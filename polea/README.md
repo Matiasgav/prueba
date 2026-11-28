@@ -80,6 +80,10 @@ Medido en el STEP del ensamble:
 | 170XL (85 dientes) | 431,80 | sube 2,73 | 2,95 (hacen falta 3,5) | Entra, hay que sacar la tensora para montarla |
 | **172XL (86 dientes)** | 436,88 | sube 0,19 | 8,03 | **Entra y se monta sin desarmar** |
 
+**Por qué la 168XL no entra aunque es solo 0,2" más corta que la 170MXL:** la correa es 5,1–6,1 mm más corta (la 170MXL tiene 212–213 dientes), pero además el recorrido crece 4,9 mm al pasar a XL: +2,8 mm porque los dientes XL (1,27 mm) apoyan sobre los rodillos lisos y +2,1 mm por la motriz XL de 7 dientes. En total faltan 10,5 mm de recorrido: la tensora tendría que subir 5,27 mm y hoy sube 4,2.
+
+**Para usar la 168XL igual:** rebajar 2 mm la cara superior del soporte de la tensora (00503-Z-200007), que hace tope contra el bastidor. El recorrido pasa a 6,2 mm (la ranura del perno permite 6,9) y en marcha la tensora queda a 5,27 mm, con 0,9 mm de reserva. Se monta sacando la polea tensora y reponiéndola con el soporte comprimido. Los resortes quedan 5,3 mm más comprimidos que con la correa original: más tensión en la correa.
+
 Archivo: `cad/polea_XL_7T_oruga.step/.stl`. Igual que la versión de 7 dientes, con los M2 a 90° separados 8,2 mm (z = 5,4 y 13,6) y los extremos (1,2 mm por lado) rebajados a Ø10,0 para no pisar las pestañas del rodillo superior.
 
 ## Fabricación en torno y fresa (`polea_XL_7T_M2x2_90_taladrada`)
