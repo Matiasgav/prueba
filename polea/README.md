@@ -8,7 +8,8 @@ Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados
 
 | Archivo | Contenido |
 |---|---|
-| `polea_XL_7T_M2x2_agujeroD.step/.stl` | **Para 0,3 N·m.** XL, 7 dientes, agujero en D, 2 M2 sobre el plano |
+| `polea_XL_7T_M2x2_90grados.step/.stl` | **Para tu eje (planos de 0,5 mm a 90°).** M2×2 a 90°, a ±6,4° del centro de diente. Pegar con epoxi para 0,3 N·m |
+| `polea_XL_7T_M2x2_agujeroD.step/.stl` | Solo si los planos llegan hasta la punta del eje. XL, 7 dientes, agujero en D, 2 M2 sobre el plano |
 | `polea_XL_7T_M2x2.step/.stl` | Agujero redondo: solo con epoxi para 0,3 N·m. XL, 7 dientes, agujeros Ø1,6 para roscar M2 |
 | `polea_XL_7T_M3x3.step/.stl` | XL, 7 dientes, agujeros Ø2,5 para roscar M3 (ver condiciones) |
 | `polea_XL_8T_M3x3.step/.stl` | XL, 8 dientes, M3 a 135°. **No entra: exterior 12,43 > 12** |
@@ -73,6 +74,8 @@ Tensión efectiva Fe = 0,3 N·m ÷ 5,66 mm = **53 N**, 3 dientes engranados, el 
 | Prisioneros M2 en agujero redondo | 0,16 N·m por roce → CS 0,5. **No alcanza** |
 | Agujero en D, eje con plano de 0,5 mm | CS 1,7 (pico) / 3,3 (media). Cumple |
 | Agujero redondo + epoxi | 0,96 N·m → CS 3,2. Cumple |
+
+**Eje real con planos de 0,5 mm a 90°** (`polea_90.py`): prisioneros M2×2 a 90°, rosca útil 2,23 mm, 0,56 mm de luz con la correa. Por roce más la traba del plano transmiten ~0,17 N·m (CS 0,57): no alcanza solo. Con epoxi en el agujero: 1,06 N·m (CS 3,5).
 
 Archivo con agujero en D: `cad/polea_XL_7T_M2x2_agujeroD.step/.stl` (`polea_D.py`): Ø4,10, plano a 1,55 mm del centro, los dos M2×2 sobre el plano a z = 4,5 y 14,5.
 

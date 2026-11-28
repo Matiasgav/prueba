@@ -111,19 +111,19 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
   <header>
     <span class="eyebrow">Polea de emergencia · 24 h de servicio</span>
     <h1>Polea XL de 7 dientes para eje Ø4</h1>
-    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · Exterior máximo 12 mm · 2 prisioneros centrados en dientes, a 102,86° (2 pasos), separados 10 mm en z (4,5 y 14,5) · abrazamiento 170°</p>
+    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · Exterior máximo 12 mm · eje con 2 planos de 0,5 mm a 90° · 2 prisioneros M2 sobre los planos, separados 10 mm en z (4,5 y 14,5) · abrazamiento 170°</p>
   </header>
 
   <section class="verdicts" aria-label="Veredicto">
     <div class="verdict">
-      <span class="pill bad">No entra</span>
-      <strong>XL 8 dientes</strong>
-      <p>Diámetro exterior 12,43 mm, por encima del límite de 12 mm. Se deja como referencia.</p>
+      <span class="pill ok">Elegida para tu eje</span>
+      <strong>XL 7 dientes + M2×2 a 90°</strong>
+      <p>Exterior 10,81 mm. Los prisioneros caen en los planos de 0,5 mm del eje, a ±6,4° del centro de diente: 2,2 mm de rosca y 0,56 mm de luz con la correa. Para 0,3 N·m, pegar con epoxi.</p>
     </div>
     <div class="verdict">
-      <span class="pill ok">Elegida</span>
-      <strong>XL 7 dientes + M2×2</strong>
-      <p>Exterior 10,81 mm, dentro del límite de 12. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
+      <span class="pill warn">Eje redondo</span>
+      <strong>XL 7 dientes + M2×2 a 102,86°</strong>
+      <p>Para un eje sin planos. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
     </div>
     <div class="verdict">
       <span class="pill warn">Solo modificada</span>
@@ -134,6 +134,11 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       <span class="pill bad">No viable</span>
       <strong>5M 7 dientes</strong>
       <p>Con 7 dientes: pared de 0,76 mm y dientes de 0,36 mm. Con 8 dientes (exterior 11,59): dientes de 0,54 mm y 0,7 mm de juego. En ningún caso hay dónde roscar.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill bad">No entra</span>
+      <strong>XL 8 dientes</strong>
+      <p>Diámetro exterior 12,43 mm, por encima del límite de 12 mm. Se deja como referencia.</p>
     </div>
   </section>
 
@@ -155,7 +160,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       <div class="legend">
         <span><i class="sw" style="background:var(--metal)"></i>Polea</span>
         <span><i class="sw" style="background:var(--belt)"></i>Correa</span>
-        <span><i class="sw" style="background:var(--steel)"></i>Prisionero apoyado en eje redondo</span>
+        <span><i class="sw" style="background:var(--steel)"></i>Prisionero apoyado en el eje</span>
         <span><i class="sw" style="background:var(--bad)"></i>Choque con el diente de la correa</span>
       </div>
     </div>
@@ -182,7 +187,9 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
           <tr><td>Dientes de la polea (PETG)</td><td class="num">flexión 1,6 MPa · corte 1,0 MPa</td><td class="num">~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 6,4</span></td></tr>
           <tr><td>Salto de dientes</td><td class="num">ramal flojo ≥ 22 N</td><td class="num">con montaje de 50–60 N por ramal: 23–33 N</td><td><span class="pill ok">Cumple tensando</span></td></tr>
           <tr><td>Correa XL 17 mm</td><td class="num">Fe 53 N</td><td class="num">catálogo 84 N; con 3 dientes 33 N</td><td><span class="pill warn">0,6× a 1,6× del catálogo</span></td></tr>
-          <tr><td>Prisioneros M2 en agujero redondo</td><td class="num">0,30 N·m</td><td class="num">0,16 N·m por roce (la rosca en PETG limita el apriete)</td><td><span class="pill bad">CS 0,5 · no alcanza</span></td></tr>
+          <tr><td>Prisioneros M2 sobre los planos a 90°</td><td class="num">0,30 N·m</td><td class="num">0,17 N·m (roce 0,11 + traba del plano 0,06)</td><td><span class="pill bad">CS 0,57 · no alcanza</span></td></tr>
+          <tr><td>Planos a 90° + epoxi en el agujero</td><td class="num">0,30 N·m</td><td class="num">1,06 N·m</td><td><span class="pill ok">CS 3,5</span></td></tr>
+          <tr><td>Prisioneros M2 en eje redondo</td><td class="num">0,30 N·m</td><td class="num">0,16 N·m por roce (la rosca en PETG limita el apriete)</td><td><span class="pill bad">CS 0,5 · no alcanza</span></td></tr>
           <tr><td>Agujero en D (eje con plano de 0,5 mm)</td><td class="num">0,30 N·m</td><td class="num">presión 27 MPa pico / 14 MPa media</td><td><span class="pill ok">CS 1,7 pico · 3,3 media</span></td></tr>
           <tr><td>Agujero redondo + epoxi</td><td class="num">0,30 N·m</td><td class="num">0,96 N·m con 2 MPa sobre 239 mm²</td><td><span class="pill ok">CS 3,2</span></td></tr>
         </tbody>
@@ -321,9 +328,9 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       ['Dientes engranados a 170°', v => v.teeth_in_mesh + ' (polea mín. ' + v.min_teeth + ' dientes)'],
       ['Juego en el primitivo', v => fmt(v.backlash_mm) + ' mm'],
       ['Tensión efectiva a 0,3 N·m', v => fmt(0.3 / (v.Dp / 2000), 0) + ' N'],
-      ['Prisionero / separación', v => v.screw.name + ' · ' + fmt(v.screw.sep) + '° (centro de diente)'],
+      ['Prisionero / separación', v => v.screw.name + ' · ' + fmt(v.screw.sep) + (v.shaft_flat ? '° (sobre los planos)' : '° (centro de diente)')],
       ['Rosca útil (mín. de los dos)', v => fmt(Math.min(...v.thread_len)) + ' mm'],
-      ['Punta vs. correa, eje redondo', v => ['<span class="' + cls(v.clash['0.0']) + '">' + clash(v.clash['0.0']) + '</span>']],
+      ['Punta vs. correa, sin plano', v => ['<span class="' + cls(v.clash['0.0']) + '">' + clash(v.clash['0.0']) + '</span>']],
       ['Punta vs. correa, plano 0,5 mm', v => ['<span class="' + cls(v.clash['0.5']) + '">' + clash(v.clash['0.5']) + '</span>']],
       ['Punta vs. correa, plano 0,75 mm', v => ['<span class="' + cls(v.clash['0.75']) + '">' + clash(v.clash['0.75']) + '</span>']],
       ['Punta vs. correa, plano 1,0 mm', v => ['<span class="' + cls(v.clash['1.0']) + '">' + clash(v.clash['1.0']) + '</span>']],
@@ -333,9 +340,9 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       '<tr><td>' + k + '</td>' + V.map(v => { const r = f(v); return '<td class="num">' + (Array.isArray(r) ? r[0] : r) + '</td>'; }).join('') + '</tr>').join('');
   }
 
-  const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×');
+  const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×') + (v.shaft_flat ? ' · planos 90°' : '');
   function buildTabs() {
-    const order = [0, 1, 3, 4, 2];
+    const order = [0, 1, 2, 4, 5, 3];
     const tabs = document.getElementById('tabs');
     tabs.innerHTML = order.map(i => '<button type="button" id="tab-' + i + '" data-i="' + i + '" aria-pressed="false">' + label(DATA.variants[i]) + '</button>').join('');
     tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));

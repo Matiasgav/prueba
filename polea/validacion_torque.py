@@ -102,3 +102,22 @@ A = math.pi * 4 * 19
 Ta = TAU_ADH * A * 0.002
 print("7) Agujero redondo + epoxi")
 print(f"   área {A:.0f} mm2 -> {Ta:.2f} N·m -> CS {Ta/T:.1f}")
+
+# ------------------------------------- prisioneros sobre planos a 90° (eje real)
+# Eje con dos planos de 0,5 mm a 90°, un M2 apoyado en cada uno.
+# Rosca útil 2,23 mm (los agujeros quedan a ±6,4° del centro de diente).
+# Además del roce, el plano traba: al girar, el plano empuja la punta hacia
+# afuera en el borde de la copa (e ~ 0,5 mm para M2), hasta barrer la rosca.
+L90 = 2.23
+F_strip90 = math.pi * d * L90 * 0.6 * 15
+F_pre90 = F_strip90 / 2
+R90 = 2 * F_pre90 * math.cos(math.radians(45))
+T_roce = (0.25 * 2 * F_pre90 + 0.25 * R90) * 0.002
+e_cup = 0.5
+T_traba = 2 * (F_strip90 - F_pre90) * e_cup / 1000
+T90 = T_roce + T_traba
+print("\n8) Prisioneros M2 sobre los planos a 90° (sin pegar)")
+print(f"   rosca se barre con ~{F_strip90:.0f} N; apriete {F_pre90:.0f} N por prisionero")
+print(f"   roce {T_roce:.3f} + traba del plano {T_traba:.3f} = {T90:.2f} N·m -> CS {T90/T:.2f}  (NO ALCANZA)")
+T_comb = Ta + T_roce
+print(f"   con epoxi en el agujero: {T_comb:.2f} N·m -> CS {T_comb/T:.1f}")

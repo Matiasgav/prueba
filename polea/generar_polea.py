@@ -223,6 +223,9 @@ def belt_solid(belt, z0, w):
 
 
 VARIANTS = [
+    # eje real: planos de 0,5 mm a 90°, prisioneros a 90° (ver polea_90.py)
+    dict(name="XL_7T_M2x2_90", prof="XL", N=7, angles=[-122.04, -32.04], flat=0.5,
+         screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
     dict(name="XL_7T_M2x2", prof="XL", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
     dict(name="XL_7T_M3x3", prof="XL", N=7, screw=dict(name="M3x3", d=3.0, tap=2.5, L=3.0, ch=0.30)),
     dict(name="5M_7T_M2x2", prof="5M", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
@@ -326,11 +329,16 @@ def main():
         # Prisioneros en el CENTRO DE UN DIENTE (más rosca y la punta queda
         # dentro del diente, lejos de la correa), separados un número entero
         # de pasos. Se ubican dentro del arco abrazado para el visor.
-        sep = v.get("sep", SEP_PITCHES)
-        a1 = -pitch_ang / 2 - sep * pitch_ang
-        angs = [a1, a1 + sep * pitch_ang]
+        if "angles" in v:
+            angs = list(v["angles"])
+            sc["sep"] = angs[1] - angs[0]
+        else:
+            sep = v.get("sep", SEP_PITCHES)
+            a1 = -pitch_ang / 2 - sep * pitch_ang
+            angs = [a1, a1 + sep * pitch_ang]
+            sc["sep"] = sep * pitch_ang
         sc["angles"] = angs
-        sc["sep"] = sep * pitch_ang
+        flat_v = v.get("flat", 0.0)
 
         clash = {}
         for flat in (0.0, 0.5, 0.75, 1.0):
@@ -357,7 +365,7 @@ def main():
         bv, bi = tess(bsol.val(), 0.02)
         screws = []
         for a, z in zip(angs, SCREW_Z):
-            s, _ = screw_solid(sc, a, z, 0.0)
+            s, _ = screw_solid(sc, a, z, flat_v)
             sv, si = tess(s, 0.01)
             screws.append({"v": sv, "i": si})
 
@@ -373,9 +381,10 @@ def main():
             interference_mm2=round(inter, 4), min_teeth=prof["min_teeth"],
             belt_w=bw, hs=prof["hs"], pld=prof["pld"], ht=prof["ht"],
             section=poly_coords(sec), belt=poly_coords(belt),
-            screw_rects=[poly_coords(screw_rect(sc, a, 0.0)) for a in angs],
+            screw_rects=[poly_coords(screw_rect(sc, a, flat_v)) for a in angs],
+            shaft_flat=flat_v,
             clash_polys=[poly_coords(q) for q in
-                         (screw_rect(sc, a, 0.0).intersection(belt) for a in angs)
+                         (screw_rect(sc, a, flat_v).intersection(belt) for a in angs)
                          if not q.is_empty and q.area > 1e-4],
             th_a=th_a, th_b=th_b,
             mesh=dict(pulley={"v": pv, "i": pi}, belt={"v": bv, "i": bi}, screws=screws),
