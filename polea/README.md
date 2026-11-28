@@ -8,6 +8,7 @@ Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados
 
 | Archivo | Contenido |
 |---|---|
+| `polea_XL_7T_M2x2_90_taladrada.step/.stl` | **Para mecanizar en aluminio.** Huecos con broca Ø3,0 en Ø11,00; M2 a 90° |
 | `polea_XL_7T_M2x2_90grados.step/.stl` | **Para tu eje (planos de 0,5 mm a 90°).** M2×2 a 90°, a ±6,4° del centro de diente. Pegar con epoxi para 0,3 N·m |
 | `polea_XL_7T_M2x2_agujeroD.step/.stl` | Solo si los planos llegan hasta la punta del eje. XL, 7 dientes, agujero en D, 2 M2 sobre el plano |
 | `polea_XL_7T_M2x2.step/.stl` | Agujero redondo: solo con epoxi para 0,3 N·m. XL, 7 dientes, agujeros Ø1,6 para roscar M2 |
@@ -61,6 +62,18 @@ Con 8 dientes el paso angular es 45°. Los prisioneros centrados en dientes qued
 | Tensión efectiva a 0,3 N·m | 46 N | 46 N |
 
 El M3×3 entra sin modificar. Con un plano de 0,5 mm en el eje queda con margen.
+
+## Fabricación en torno y fresa (`polea_XL_7T_M2x2_90_taladrada`)
+
+Los huecos se hacen con broca: 7 agujeros Ø3,0 en una circunferencia Ø11,00, en barra de Ø16, y después se tornea el exterior a Ø10,81. Sin interferencia con la correa doblada; juego de 0,37 mm. Tolerancia de la circunferencia de agujeros: +0,05 mm interfiere en Ø11,10; hacia abajo solo aumenta el juego.
+
+1. Torno: barra de Al 6061 de Ø16; agujero Ø3,9 y escariado Ø4 H7.
+2. Fresa con divisor, pieza sobre perno de Ø4: 7 agujeros Ø3,0 pasantes, con picoteo, en Ø11,00. Divisor 40:1: 5 vueltas + 35 agujeros (círculo de 49).
+3. Desde el centro de un hueco, girar 32,25° y 122,25°: agujeros Ø1,6 a z = 4,5 y 14,5, roscar M2.
+4. Torno sobre perno de Ø4: exterior a Ø10,81 (−0,05/0), largo 19.
+5. Desbarbar y achaflanar 0,2 mm las aristas.
+
+En aluminio los M2 sobre los planos transmiten unos 0,64 N·m solo por roce (CS 2,1), sin pegar.
 
 ## Validación a 0,3 N·m en PETG, correa de 17 mm (`validacion_torque.py`)
 

@@ -105,6 +105,19 @@ def pulley_section(prof, N):
     return sec, Rp, Ro
 
 
+def drilled_section(prof, N, D, pcd):
+    """Huecos hechos con broca: N agujeros Ø D en una circunferencia Ø pcd,
+    taladrados en una barra más gruesa que luego se tornea al exterior.
+    El hueco 0 queda en 0° (igual que el perfil generado)."""
+    Rp = N * prof["p"] / (2 * math.pi)
+    Ro = Rp - prof["pld"]
+    sec = Point(0, 0).buffer(Ro, resolution=256)
+    hole = Point(pcd / 2, 0).buffer(D / 2, resolution=64)
+    for k in range(N):
+        sec = sec.difference(affinity.rotate(hole, k * 360 / N, origin=(0, 0)))
+    return sec, Rp, Ro
+
+
 def belt_polygon_local(prof, n_teeth, s0):
     """Correa recta en coordenadas (s, d)."""
     p, pld, hs, ht = prof["p"], prof["pld"], prof["hs"], prof["ht"]
@@ -223,6 +236,10 @@ def belt_solid(belt, z0, w):
 
 
 VARIANTS = [
+    # para mecanizar en torno y fresa: 7 agujeros Ø3,0 en circunferencia Ø11,00
+    dict(name="XL_7T_M2x2_90_taladrada", prof="XL", N=7, drilled=(3.0, 11.0),
+         angles=[-122.04, -32.04], flat=0.5,
+         screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
     # eje real: planos de 0,5 mm a 90°, prisioneros a 90° (ver polea_90.py)
     dict(name="XL_7T_M2x2_90", prof="XL", N=7, angles=[-122.04, -32.04], flat=0.5,
          screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
@@ -316,9 +333,12 @@ def main():
         prof = PROFILES[v["prof"]]
         N = v["N"]
         pitch_ang = 360 / N
-        key = (v["prof"], N)
+        key = (v["prof"], N, v.get("drilled"))
         if key not in cache:
-            sec, Rp, Ro = pulley_section(prof, N)
+            if v.get("drilled"):
+                sec, Rp, Ro = drilled_section(prof, N, *v["drilled"])
+            else:
+                sec, Rp, Ro = pulley_section(prof, N)
             ring = belt_ring(prof, N)
             belt, _, th_a, th_b, n_eng = wrapped_belt(prof, N)
             cache[key] = (sec, Rp, Ro, ring, belt, th_a, th_b, n_eng)
@@ -370,7 +390,7 @@ def main():
             screws.append({"v": sv, "i": si})
 
         info = dict(
-            name=v["name"], prof=v["prof"], N=N, pitch=prof["p"],
+            name=v["name"], prof=v["prof"], N=N, pitch=prof["p"], drilled=v.get("drilled"),
             Dp=round(2 * Rp, 3), De=round(2 * Ro, 3), Droot=round(2 * r_root, 3),
             wall=round(r_root - BORE / 2, 3), belt_tip_r=round(r_belt_tip, 3),
             tooth_mid_w=round(tw, 2), backlash_deg=round(bl, 2),

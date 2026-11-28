@@ -121,3 +121,16 @@ print(f"   rosca se barre con ~{F_strip90:.0f} N; apriete {F_pre90:.0f} N por pr
 print(f"   roce {T_roce:.3f} + traba del plano {T_traba:.3f} = {T90:.2f} N·m -> CS {T90/T:.2f}  (NO ALCANZA)")
 T_comb = Ta + T_roce
 print(f"   con epoxi en el agujero: {T_comb:.2f} N·m -> CS {T_comb/T:.1f}")
+
+# --------------------------------- versión mecanizada en aluminio 6061
+# Huecos con broca Ø3,0 en Ø11,00; prisioneros M2 a 90° sobre los planos.
+# [S] par de apriete del M2 0,15 N·m; K = 0,2 -> precarga F = T/(K·d).
+# [S] corte de rosca en 6061-T6: 145 MPa.
+L_al = 2.44
+F_pre_al = 0.15 / (0.2 * 0.002)
+F_strip_al = math.pi * d * L_al * 0.6 * 145
+R_al = 2 * F_pre_al * math.cos(math.radians(45))
+T_al = (0.25 * 2 * F_pre_al + 0.25 * R_al) * 0.002
+print("\n9) Aluminio 6061, prisioneros M2 a 90° sobre los planos (sin pegar)")
+print(f"   precarga {F_pre_al:.0f} N por prisionero; la rosca se barre con ~{F_strip_al:.0f} N")
+print(f"   par solo por roce {T_al:.2f} N·m -> CS {T_al/T:.1f} (la traba del plano suma más)")

@@ -116,7 +116,12 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 
   <section class="verdicts" aria-label="Veredicto">
     <div class="verdict">
-      <span class="pill ok">Elegida para tu eje</span>
+      <span class="pill ok">Mejor opción · torno y fresa</span>
+      <strong>XL 7 dientes en aluminio, huecos con broca</strong>
+      <p>7 agujeros Ø3,0 en una circunferencia Ø11,00, taladrados en barra de Ø16 y después torneada a Ø10,81. Sin interferencia y con 0,37 mm de juego. En aluminio los M2 sobre los planos transmiten 0,64 N·m sin pegar.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill ok">Impresa en PETG</span>
       <strong>XL 7 dientes + M2×2 a 90°</strong>
       <p>Exterior 10,81 mm. Los prisioneros caen en los planos de 0,5 mm del eje, a ±6,4° del centro de diente: 2,2 mm de rosca y 0,56 mm de luz con la correa. Para 0,3 N·m, pegar con epoxi.</p>
     </div>
@@ -174,6 +179,27 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     </table>
   </section>
 
+  <section class="val" aria-labelledby="fab-h">
+    <div class="val-head">
+      <span class="eyebrow">Fabricación sin impresora · torno + fresa con divisor</span>
+      <h2 id="fab-h">Huecos hechos con broca</h2>
+      <p class="note">El perfil generado no hace falta: un agujero de Ø3,0 deja un hueco de arco circular donde entra el diente XL doblado. La clave es taladrar antes de tornear el exterior, así la broca trabaja en material cerrado y no se desvía.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="val-tbl">
+        <thead><tr><th>Paso</th><th>Máquina</th><th>Operación</th><th>Cota</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Torno</td><td>Barra de aluminio 6061 (o bronce) de Ø16. Refrentar, agujerear y escariar el eje.</td><td class="num">Ø3,9 + escariador Ø4 H7</td></tr>
+          <tr><td>2</td><td>Fresa + divisor</td><td>Montar sobre un perno de Ø4. Puntear y taladrar 7 agujeros pasantes, con picoteo.</td><td class="num">Ø3,0 en circunferencia Ø11,00 ±0,05 · cada 51,43°</td></tr>
+          <tr><td>3</td><td>Fresa + divisor</td><td>Desde el centro de un hueco, girar 32,25° y 122,25°. Agujerear y roscar los prisioneros a z = 4,5 y 14,5.</td><td class="num">Ø1,6 · macho M2</td></tr>
+          <tr><td>4</td><td>Torno</td><td>Montar en un perno de Ø4 y tornear el exterior: los agujeros se abren y quedan los 7 huecos.</td><td class="num">Ø10,81 (−0,05/0) · largo 19</td></tr>
+          <tr><td>5</td><td>Banco</td><td>Quitar las rebabas de los dientes y achaflanar 0,2 mm las aristas de las caras.</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">División de 7 con divisor 40:1: 5 vueltas + 35 agujeros en el círculo de 49. Con mesa giratoria 90:1: 12 vueltas + 42 agujeros en el círculo de 49. Tolerancia que importa: la circunferencia de agujeros. Con Ø11,10 la correa ya interfiere; con Ø10,90 solo aumenta el juego. Archivo: <code>polea_XL_7T_M2x2_90_taladrada.step</code>.</p>
+  </section>
+
   <section class="val" aria-labelledby="val-h">
     <div class="val-head">
       <span class="eyebrow">Validación · XL 7 dientes · correa de 17 mm · PETG impreso</span>
@@ -187,7 +213,8 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
           <tr><td>Dientes de la polea (PETG)</td><td class="num">flexión 1,6 MPa · corte 1,0 MPa</td><td class="num">~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 6,4</span></td></tr>
           <tr><td>Salto de dientes</td><td class="num">ramal flojo ≥ 22 N</td><td class="num">con montaje de 50–60 N por ramal: 23–33 N</td><td><span class="pill ok">Cumple tensando</span></td></tr>
           <tr><td>Correa XL 17 mm</td><td class="num">Fe 53 N</td><td class="num">catálogo 84 N; con 3 dientes 33 N</td><td><span class="pill warn">0,6× a 1,6× del catálogo</span></td></tr>
-          <tr><td>Prisioneros M2 sobre los planos a 90°</td><td class="num">0,30 N·m</td><td class="num">0,17 N·m (roce 0,11 + traba del plano 0,06)</td><td><span class="pill bad">CS 0,57 · no alcanza</span></td></tr>
+          <tr><td>Aluminio: M2 sobre los planos a 90°, sin pegar</td><td class="num">0,30 N·m</td><td class="num">0,64 N·m solo por roce (precarga 375 N)</td><td><span class="pill ok">CS 2,1</span></td></tr>
+          <tr><td>PETG: M2 sobre los planos a 90°</td><td class="num">0,30 N·m</td><td class="num">0,17 N·m (roce 0,11 + traba del plano 0,06)</td><td><span class="pill bad">CS 0,57 · no alcanza</span></td></tr>
           <tr><td>Planos a 90° + epoxi en el agujero</td><td class="num">0,30 N·m</td><td class="num">1,06 N·m</td><td><span class="pill ok">CS 3,5</span></td></tr>
           <tr><td>Prisioneros M2 en eje redondo</td><td class="num">0,30 N·m</td><td class="num">0,16 N·m por roce (la rosca en PETG limita el apriete)</td><td><span class="pill bad">CS 0,5 · no alcanza</span></td></tr>
           <tr><td>Agujero en D (eje con plano de 0,5 mm)</td><td class="num">0,30 N·m</td><td class="num">presión 27 MPa pico / 14 MPa media</td><td><span class="pill ok">CS 1,7 pico · 3,3 media</span></td></tr>
@@ -340,9 +367,9 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       '<tr><td>' + k + '</td>' + V.map(v => { const r = f(v); return '<td class="num">' + (Array.isArray(r) ? r[0] : r) + '</td>'; }).join('') + '</tr>').join('');
   }
 
-  const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×') + (v.shaft_flat ? ' · planos 90°' : '');
+  const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×') + (v.drilled ? ' · torneada' : (v.shaft_flat ? ' · planos 90°' : ''));
   function buildTabs() {
-    const order = [0, 1, 2, 4, 5, 3];
+    const order = [0, 1, 2, 3, 5, 6, 4];
     const tabs = document.getElementById('tabs');
     tabs.innerHTML = order.map(i => '<button type="button" id="tab-' + i + '" data-i="' + i + '" aria-pressed="false">' + label(DATA.variants[i]) + '</button>').join('');
     tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
