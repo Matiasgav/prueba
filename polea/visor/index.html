@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
 <style>
-/* Layout: hoja de taller — veredicto arriba, visor 3D + corte 2D lado a lado, tabla de cotas debajo */
+/* Layout: hoja de taller — qué imprimir arriba, animación de montaje, modelo 3D, cortes, rodadura y validación debajo */
 :root {
   --bg: #f3f4f2;
   --panel: #ffffff;
@@ -13,8 +13,10 @@
   --line: #d5d9d6;
   --accent: #1f6f8b;
   --metal: #a9b2b6;
+  --petg: #d98a2b;
   --belt: #2c3135;
   --steel: #6d7a82;
+  --frame: #c9ced0;
   --ok: #2f7d4f;
   --warn: #a86a12;
   --bad: #b3362c;
@@ -28,7 +30,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #14181a; --panel: #1c2124; --fg: #e4e8e6; --muted: #98a3a8; --line: #313a3e;
-    --accent: #5fb3cf; --metal: #8d979c; --belt: #0b0d0e; --steel: #9aa7ae;
+    --accent: #5fb3cf; --metal: #8d979c; --petg: #e09a45; --belt: #0b0d0e; --steel: #9aa7ae; --frame: #3a4246;
     --ok: #6cc28f; --warn: #e2a64a; --bad: #ef7d70;
     --ok-bg: #1e3327; --warn-bg: #3a2d17; --bad-bg: #3d2220;
     color-scheme: dark;
@@ -36,7 +38,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #14181a; --panel: #1c2124; --fg: #e4e8e6; --muted: #98a3a8; --line: #313a3e;
-  --accent: #5fb3cf; --metal: #8d979c; --belt: #0b0d0e; --steel: #9aa7ae;
+  --accent: #5fb3cf; --metal: #8d979c; --petg: #e09a45; --belt: #0b0d0e; --steel: #9aa7ae; --frame: #3a4246;
   --ok: #6cc28f; --warn: #e2a64a; --bad: #ef7d70;
   --ok-bg: #1e3327; --warn-bg: #3a2d17; --bad-bg: #3d2220;
   color-scheme: dark;
@@ -47,237 +49,266 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 24px 48px;
 }
-.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
-h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-h1 { font-size: 1.85rem; line-height: 1.15; }
-h2 { font-size: 1.15rem; }
-p { margin: 0; max-width: 70ch; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 1.9rem; line-height: 1.15; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.02rem; }
+p { margin: 0; max-width: 72ch; }
 .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-header { display: grid; gap: 10px; }
-.spec { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
-.verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.verdict { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
-.pill { justify-self: start; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
+.note { font-size: 0.9rem; color: var(--muted); }
+section { display: grid; gap: 12px; min-width: 0; }
+.head { display: grid; gap: 6px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.pad { padding: 14px 16px; }
+code { font-family: var(--font-mono); font-size: 0.86em; }
+
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.kit .panel { display: grid; gap: 6px; align-content: start; padding: 14px 16px; }
+.kit strong { font-family: var(--font-display); font-size: 1rem; }
+.kit p { font-size: 0.88rem; color: var(--muted); }
+.tag { justify-self: start; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
 .pill.ok { color: var(--ok); background: var(--ok-bg); }
 .pill.warn { color: var(--warn); background: var(--warn-bg); }
 .pill.bad { color: var(--bad); background: var(--bad-bg); }
-.verdict strong { font-family: var(--font-display); font-size: 1.02rem; }
-.verdict p { font-size: 0.9rem; color: var(--muted); }
 
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tabs button {
+.anim { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .anim { grid-template-columns: minmax(0, 1fr); } }
+.anim-fig { border-right: 1px solid var(--line); display: grid; align-content: start; }
+@media (max-width: 860px) { .anim-fig { border-right: 0; border-bottom: 1px solid var(--line); } }
+#closeup { width: 100%; aspect-ratio: 65 / 64; display: block; }
+#overview { width: 100%; aspect-ratio: 232 / 30; display: block; border-top: 1px solid var(--line); }
+.steps-col { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.ctrl { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+button {
   font: 500 0.88rem var(--font-body); color: var(--fg); background: var(--panel);
   border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
 }
-.tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.tabs button:focus-visible, .toggles input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+button:focus-visible, input:focus-visible, summary:focus-visible, ol.steps li:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.steps { list-style: none; margin: 0; padding: 8px 0; display: grid; align-content: start; counter-reset: st; }
+ol.steps li { counter-increment: st; display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 9px 16px; cursor: pointer; border-left: 3px solid transparent; }
+ol.steps li::before { content: counter(st); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; width: 24px; height: 24px; display: grid; place-items: center; }
+ol.steps li.on { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+ol.steps li.on::before { color: var(--panel); background: var(--accent); border-color: var(--accent); }
+ol.steps li b { display: block; font-weight: 600; font-size: 0.93rem; }
+ol.steps li span { font-size: 0.86rem; color: var(--muted); }
+.gauge-note { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 0.84rem; color: var(--muted); }
 
-.views { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+.views { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 860px) { .views { grid-template-columns: minmax(0, 1fr); } }
-.view { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: grid; grid-template-rows: auto 1fr auto; min-width: 0; overflow: hidden; }
-.view-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 12px 14px 8px; }
-#three { width: 100%; aspect-ratio: 4 / 3; max-width: 100%; display: block; touch-action: none; }
-#sec { width: 100%; aspect-ratio: 19 / 15; max-width: 100%; display: block; }
-.toggles { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
+.view { display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.view-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 14px 8px; }
+#three { width: 100%; aspect-ratio: 4 / 3; display: block; touch-action: none; }
+.toggles, .legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
 .toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-.legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; }
-.hint { font-size: 0.8rem; color: var(--muted); }
-.note { font-size: 0.9rem; color: var(--muted); }
+.cuts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+.cuts figure { margin: 0; display: grid; gap: 4px; padding: 8px; }
+.cuts figcaption { font-size: 0.8rem; color: var(--muted); text-align: center; }
+.cuts svg { width: 100%; aspect-ratio: 1 / 1; display: block; }
+.tabs { display: flex; gap: 6px; }
 
-.tbl-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
-table { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 0.88rem; }
-th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-th:first-child, td:first-child { text-align: left; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.88rem; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-td.num { font-family: var(--font-mono); }
 tbody tr:last-child td { border-bottom: 0; }
-.val { display: grid; gap: 12px; }
-.val-head { display: grid; gap: 6px; }
-.val-tbl { min-width: 760px; }
-.val-tbl td, .val-tbl th { text-align: left; vertical-align: top; }
-.val-tbl td .pill { white-space: nowrap; }
-.zooms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
-#oruga { width: 100%; aspect-ratio: 216 / 24; display: block; }
-.zooms svg { width: 100%; aspect-ratio: 34 / 24; display: block; }
-.steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
-.c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-bad { color: var(--bad); }
+td.r, th.r { text-align: right; }
+td.r { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 0.84rem; }
 
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.92rem; }
-code { font-family: var(--font-mono); font-size: 0.86em; }
+.roll { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .roll { grid-template-columns: minmax(0, 1fr); } }
+#chart { width: 100%; aspect-ratio: 16 / 9; display: block; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 2px; align-content: start; }
+.stat:nth-child(odd) { border-right: 1px solid var(--line); }
+.stat b { font-family: var(--font-display); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+.roll ul { margin: 0; padding: 12px 16px 14px 32px; display: grid; gap: 6px; }
+
+.checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.checklist ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.92rem; }
+.checklist .panel { display: grid; gap: 10px; align-content: start; }
+details summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; padding: 12px 16px; }
+details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
 #err { color: var(--bad); }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+[hidden] { display: none !important; }
 </style>
 
 <div class="wrap">
-  <header>
-    <span class="eyebrow">Polea de emergencia · 24 h de servicio</span>
-    <h1>Polea XL de 7 dientes para eje Ø4</h1>
-    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · Exterior máximo 12 mm · eje con 2 planos de 0,5 mm a 90° · 2 prisioneros M2 sobre los planos, separados 10 mm en z (4,5 y 14,5) · abrazamiento 170°</p>
+  <header class="head">
+    <span class="eyebrow">Módulo de tracción 00503-Z-200000 · correa 168XL · PETG</span>
+    <h1>Polea XL de 7 dientes para la oruga</h1>
+    <p class="note">Reemplazo de emergencia de la polea MXL. Todo se imprime en PETG y se desmonta. Las piezas originales del robot no se modifican, salvo profundizar los rebajes del eje si se elige la opción B.</p>
   </header>
 
-  <section class="verdicts" aria-label="Veredicto">
-    <div class="verdict">
-      <span class="pill ok">Mejor opción · torno y fresa</span>
-      <strong>XL 7 dientes en aluminio, huecos con broca</strong>
-      <p>7 agujeros Ø3,0 en una circunferencia Ø11,00, taladrados en barra de Ø16 y después torneada a Ø10,81. Sin interferencia y con 0,37 mm de juego. En aluminio los M2 sobre los planos transmiten 0,64 N·m sin pegar.</p>
-    </div>
-    <div class="verdict">
-      <span class="pill ok">Impresa en PETG</span>
-      <strong>XL 7 dientes + M2×2 a 90°</strong>
-      <p>Exterior 10,81 mm. Los prisioneros caen en los planos de 0,5 mm del eje, a ±6,4° del centro de diente: 2,2 mm de rosca y 0,56 mm de luz con la correa. Para 0,3 N·m, pegar con epoxi.</p>
-    </div>
-    <div class="verdict">
-      <span class="pill warn">Eje redondo</span>
-      <strong>XL 7 dientes + M2×2 a 102,86°</strong>
-      <p>Para un eje sin planos. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
-    </div>
-    <div class="verdict">
-      <span class="pill warn">Solo modificada</span>
-      <strong>XL 7 dientes + M3×3</strong>
-      <p>El M3 es más ancho que el diente (2 mm) y roza 0,22 mm el flanco de la correa. Sirve acortado a 2 mm o con un plano de 1 mm en el eje.</p>
-    </div>
-    <div class="verdict">
-      <span class="pill bad">No viable</span>
-      <strong>5M 7 dientes</strong>
-      <p>Con 7 dientes: pared de 0,76 mm y dientes de 0,36 mm. Con 8 dientes (exterior 11,59): dientes de 0,54 mm y 0,7 mm de juego. En ningún caso hay dónde roscar.</p>
-    </div>
-    <div class="verdict">
-      <span class="pill bad">No entra</span>
-      <strong>XL 8 dientes</strong>
-      <p>Diámetro exterior 12,43 mm, por encima del límite de 12 mm. Se deja como referencia.</p>
+  <section aria-labelledby="kit-h">
+    <h2 id="kit-h">Qué imprimir y qué preparar</h2>
+    <div class="kit">
+      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Polea XL 7 dientes</strong><p>Ø10,81 exterior, 19 mm de largo, extremos rebajados a Ø10,0 para no pisar las pestañas del rodillo superior. <code>polea_XL_7T_oruga_B_M3.stl</code> con los rebajes del eje a 1,2 mm; <code>_A_M2.5.stl</code> si quedan como están.</p></div>
+      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Soporte de tensora 00503-Z-200007</strong><p>Copia del original 2,0 mm más corta (23,0 mm de alto). El recorrido de la tensora pasa de 4,0 a 6,0 mm. <code>00503-Z-200007_rebaje2.0_PETG.stl</code></p></div>
+      <div class="panel"><span class="tag">Correa</span><strong>168XL, 17 mm de ancho</strong><p>84 dientes, 426,72 mm de largo primitivo. En marcha la tensora queda 5,27 mm por encima de donde trabajaba con la MXL.</p></div>
+      <div class="panel"><span class="tag">Prisioneros</span><strong>2 en los rebajes + 4 en dientes</strong><p>B: 2× M3×3 en los rebajes profundizados a 1,2 mm. A: 2× M2,5×2,5 en los rebajes como están. En ambos casos, 4× M2,5×2,5 limados a 2,0 mm en los dientes.</p></div>
     </div>
   </section>
 
-  <div class="tabs" role="group" aria-label="Variante" id="tabs"></div>
+  <section aria-labelledby="anim-h">
+    <div class="head">
+      <h2 id="anim-h">Montaje de la correa y posición de trabajo</h2>
+      <p class="note">Extremo de la tensora visto de costado, cortado por el plano medio de la correa. Abajo, la oruga entera. Cotas del STEP del ensamble.</p>
+    </div>
+    <div class="panel anim">
+      <div class="anim-fig">
+        <svg id="closeup" viewBox="-13 55 65 64" role="img" aria-label="Animación del montaje de la correa en la tensora"></svg>
+        <svg id="overview" viewBox="-126 -15 232 30" role="img" aria-label="Vista de la oruga completa"></svg>
+      </div>
+      <div class="steps-col">
+        <div class="ctrl">
+          <button type="button" id="prev">Anterior</button>
+          <button type="button" id="play" aria-pressed="true">Pausar</button>
+          <button type="button" id="next">Siguiente</button>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <p class="gauge-note">La escala de la derecha marca la posición del soporte respecto de donde trabajaba con la correa MXL original. Con el soporte impreso, el soporte y el vástago 00503-Z-201002 tocan el bastidor a la vez a 6,0 mm; el tornillo de la ranura queda 0,5 mm antes de su fin.</p>
+      </div>
+    </div>
+  </section>
 
-  <section class="views">
-    <div class="view">
-      <div class="view-head"><h2>Modelo 3D</h2><span class="hint">Arrastrá para girar, rueda o pellizco para acercar</span></div>
-      <canvas id="three" aria-label="Vista 3D de la polea con la correa"></canvas>
-      <div class="toggles">
-        <label><input type="checkbox" id="t-belt" checked> Correa</label>
-        <label><input type="checkbox" id="t-screw" checked> Prisioneros</label>
-        <label><input type="checkbox" id="t-ghost"> Polea transparente</label>
+  <section aria-labelledby="m3d-h">
+    <div class="head">
+      <h2 id="m3d-h">Modelo 3D</h2>
+      <p class="note">Polea en el eje con sus 6 prisioneros y la correa abrazando 208° (4 dientes engranados). En la otra pestaña, el soporte impreso y en rojo los 2 mm que se le quitan.</p>
+    </div>
+    <div class="views">
+      <div class="panel view">
+        <div class="view-head">
+          <div class="tabs" role="group" aria-label="Pieza">
+            <button type="button" id="tab-p" aria-pressed="true">Polea</button>
+            <button type="button" id="tab-h" aria-pressed="false">Soporte de tensora</button>
+          </div>
+          <span class="note">Arrastrá para girar</span>
+        </div>
+        <canvas id="three" aria-label="Vista 3D"></canvas>
+        <div class="toggles" id="tg-p">
+          <label><input type="checkbox" id="t-belt" checked> Correa</label>
+          <label><input type="checkbox" id="t-screw" checked> Prisioneros</label>
+          <label><input type="checkbox" id="t-shaft" checked> Eje</label>
+          <label><input type="checkbox" id="t-ghost"> Polea transparente</label>
+        </div>
+      </div>
+      <div class="panel view">
+        <div class="view-head"><h3>Cortes por los planos de prisioneros</h3></div>
+        <div class="cuts" id="cuts"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--petg)"></i>Polea</span>
+          <span><i class="sw" style="background:var(--belt)"></i>Correa</span>
+          <span><i class="sw" style="background:var(--accent)"></i>En el rebaje (M3×3, opción B)</span>
+          <span><i class="sw" style="background:var(--steel)"></i>En diente (M2,5 limado)</span>
+        </div>
       </div>
     </div>
-    <div class="view">
-      <div class="view-head"><h2>Corte por el plano del prisionero</h2><span class="hint" id="sec-hint"></span></div>
-      <svg id="sec" viewBox="-9.5 -6.5 19 15" role="img" aria-label="Corte transversal: polea, correa y prisioneros"></svg>
-      <div class="legend">
-        <span><i class="sw" style="background:var(--metal)"></i>Polea</span>
-        <span><i class="sw" style="background:var(--belt)"></i>Correa</span>
-        <span><i class="sw" style="background:var(--steel)"></i>Prisionero apoyado en el eje</span>
-        <span><i class="sw" style="background:var(--bad)"></i>Choque con el diente de la correa</span>
+    <div class="panel tbl"><table>
+      <thead><tr><th>Plano</th><th>Prisionero</th><th class="r">Ángulo</th><th>Apoya en</th><th class="r">Rosca</th><th class="r">Luz con la correa</th></tr></thead>
+      <tbody id="screw-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="roll-h">
+    <div class="head">
+      <h2 id="roll-h">Cuánto sube y baja el módulo sobre los rodillos lisos</h2>
+      <p class="note">Los tres rodillos lisos (Ø14,70) apoyan sobre los dientes del tramo inferior, que a su vez apoya por el dorso en el acero. El rodillo pasa de punta de diente a punta de diente y baja en el hueco entre dientes. Con MXL el hueco es tan angosto que casi no baja; con XL mide unos 3,7 mm.</p>
+    </div>
+    <div class="roll">
+      <div class="panel">
+        <svg id="chart" viewBox="0 0 640 360" role="img" aria-label="Caída del rodillo y del módulo según el avance de la correa"></svg>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--accent)"></i>Un rodillo, XL</span>
+          <span><i class="sw" style="background:var(--petg)"></i>Módulo sobre 3 rodillos, XL</span>
+          <span><i class="sw" style="background:var(--muted)"></i>Un rodillo, MXL</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="stats" id="roll-stats"></div>
+        <ul class="note">
+          <li>El módulo descansa sobre los rodillos más altos y los tres nunca caen en un hueco a la vez, por eso oscila menos que un rodillo solo.</li>
+          <li>La subida permanente viene del espesor de la XL (2,30 contra 1,14 mm). Entre los imanes y el acero quedan 2,05 mm en vez de 0,89: adherencia estimada ~78 % de la original.</li>
+          <li>El cálculo toma rígidos los dientes de goma; bajo la carga de los imanes se deforman y suavizan la oscilación.</li>
+        </ul>
       </div>
     </div>
+  </section>
+
+  <section aria-labelledby="val-h">
+    <div class="head">
+      <h2 id="val-h">Validación a 0,3 N·m</h2>
+      <p class="note">Tensión efectiva en la correa: 0,3 N·m ÷ 5,66 mm = 53 N, con 4 dientes engranados. Cálculos y supuestos en <code>validacion_torque.py</code> y <code>rodadura.py</code>.</p>
+    </div>
+    <div class="panel tbl"><table>
+      <thead><tr><th>Elemento</th><th class="r">Exigencia</th><th>Capacidad estimada</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Fijación B: 2× M3×3 en rebajes de 1,2 mm + 4× M2,5 en dientes</td><td class="r">0,30 N·m</td><td>0,37 N·m conservador · 0,70 N·m PETG bien impreso</td><td><span class="pill ok">CS 1,2 a 2,3</span></td></tr>
+        <tr><td>Fijación A: 6× M2,5×2,5, rebajes como están (0,9 mm)</td><td class="r">0,30 N·m</td><td>0,28 N·m conservador · 0,54 N·m PETG bien impreso</td><td><span class="pill warn">CS 0,9 a 1,8</span></td></tr>
+        <tr><td>Dientes de la polea en PETG</td><td class="r">1,6 MPa</td><td>~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 6,4</span></td></tr>
+        <tr><td>Salto de dientes</td><td class="r">ramal flojo ≥ 22 N</td><td>resortes 3,3 mm más comprimidos que con la correa original</td><td><span class="pill ok">Cumple</span></td></tr>
+        <tr><td>Correa 168XL de 17 mm</td><td class="r">53 N</td><td>catálogo 84 N (vida larga)</td><td><span class="pill ok">0,6×</span></td></tr>
+        <tr><td>Recorrido de la tensora</td><td class="r">5,27 mm</td><td>6,0 mm con el soporte impreso</td><td><span class="pill ok">Reserva 0,5 a 1,0 mm</span></td></tr>
+        <tr><td>Oscilación del módulo al rodar</td><td class="r">—</td><td>0,19 mm cada 5,08 mm de avance (MXL: 0,015 mm)</td><td><span class="pill warn">Vigilar</span></td></tr>
+        <tr><td>Adherencia magnética</td><td class="r">—</td><td>~78 % de la original por el espesor de la correa</td><td><span class="pill warn">Probar con seguro</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="chk-h">
+    <h2 id="chk-h">Impresión, preparación y prueba</h2>
+    <div class="checklist">
+      <div class="panel pad">
+        <h3>Imprimir</h3>
+        <ul>
+          <li>PETG, relleno 100 %, 5 a 6 perímetros.</li>
+          <li>La polea con el eje vertical; el soporte apoyado sobre su base.</li>
+          <li>Pasar broca: Ø4,0 al eje de la polea, Ø2,5 (M3) y Ø2,05 (M2,5) a los prisioneros.</li>
+          <li>Roscar con macho; no dejar que el prisionero rosque solo.</li>
+        </ul>
+      </div>
+      <div class="panel pad">
+        <h3>Preparar</h3>
+        <ul>
+          <li>Medir la profundidad de los rebajes del eje (el CAD dice 0,9 mm).</li>
+          <li>Opción B: profundizarlos a 1,2 mm y usar M3×3 de punta plana (ISO 4026).</li>
+          <li>Limar a 2,0 mm los 4 M2,5×2,5 que van en los dientes.</li>
+          <li>Centrar la polea en la correa: los planos de prisioneros quedan a ±4,1 mm del centro, sobre los rebajes.</li>
+        </ul>
+      </div>
+      <div class="panel pad">
+        <h3>Probar antes de usar</h3>
+        <ul>
+          <li>En banco: un eje de 4 mm con rebajes en la morsa, la polea con los 6 prisioneros y 8 kg colgados de un trozo de correa enroscado (0,45 N·m). No tiene que girar.</li>
+          <li>Apretar suave: primero los del rebaje, después los de diente.</li>
+          <li>La primera vez en el robot, con un seguro o una cuerda por la menor adherencia.</li>
+          <li>Revisar prisioneros y correa cada pocas horas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <details class="panel">
+      <summary>Alternativas descartadas</summary>
+      <ul>
+        <li>168XL con el soporte original: le faltan 1,3 mm de recorrido (necesita 5,27, tiene 4,0).</li>
+        <li>172XL (86 dientes): entraría sin tocar el soporte y sin desarmar. 170XL: entraría sacando la tensora. No están disponibles.</li>
+        <li>160MXL: 26 mm más corta; la tensora tendría que subir 13 mm.</li>
+        <li>XL de 8 dientes: 12,43 mm de exterior, por encima del límite de 12.</li>
+        <li>5M de 7 u 8 dientes: dientes de 0,36 a 0,54 mm de ancho, sin lugar para prisioneros.</li>
+        <li>Pegar la polea con epoxi: descartado para poder desmontarla.</li>
+        <li>Polea de aluminio con huecos hechos con broca Ø3,0 en Ø11,00: viable con torno y fresa (ver README).</li>
+      </ul>
+    </details>
   </section>
   <p class="note" id="err"></p>
-
-  <section class="tbl-wrap">
-    <table>
-      <thead><tr id="thead"><th>Cota</th></tr></thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </section>
-
-  <section class="val" aria-labelledby="oruga-h">
-    <div class="val-head">
-      <span class="eyebrow">Montaje en la oruga 00503-Z-200000 · medido en el STEP</span>
-      <h2 id="oruga-h">Correa 168XL con soporte de tensora impreso</h2>
-      <p class="note">Con XL el recorrido se alarga: la polea motriz es más grande y los dientes, más altos, apoyan sobre los rodillos lisos, así que la línea primitiva queda 0,76 mm más afuera en cada uno. Con el soporte original la 168XL no llega ni con la tensora a tope (recorrido 4,0 mm). Con una copia impresa del soporte 00503-Z-200007, 2,0 mm más corta, el recorrido pasa a 6,0 mm y entra. Las piezas originales no se tocan.</p>
-    </div>
-    <div class="tbl-wrap">
-      <table class="val-tbl">
-        <thead><tr><th>Correa</th><th>Largo primitivo</th><th>Posición de la tensora en marcha</th><th>Sobra de correa con la tensora a tope</th><th>Resultado</th></tr></thead>
-        <tbody id="belt-rows"></tbody>
-      </table>
-    </div>
-    <div class="view">
-      <div class="view-head"><h2>Vista lateral de la oruga</h2><span class="hint">Correa 168XL en marcha (llena) y con el soporte impreso a tope (contorno)</span></div>
-      <svg id="oruga" viewBox="0 0 10 10" role="img" aria-label="Recorrido de la correa 168XL en la oruga"></svg>
-      <div class="zooms">
-        <svg id="zoom-top" viewBox="0 0 10 10" role="img" aria-label="Detalle de la polea motriz y el rodillo superior"></svg>
-        <svg id="zoom-bot" viewBox="0 0 10 10" role="img" aria-label="Detalle de la tensora"></svg>
-      </div>
-      <div class="legend">
-        <span><i class="sw" style="background:var(--metal)"></i>Polea XL y rodillos</span>
-        <span><i class="sw" style="background:var(--belt)"></i>Correa 168XL en marcha</span>
-        <span><i class="sw" style="background:var(--accent)"></i>Correa y tensora comprimida a tope</span>
-        <span>Correa dibujada desde la base de los dientes hasta el dorso; los dientes (1,27 mm) apoyan en los rodillos</span>
-      </div>
-    </div>
-    <ul class="note steps" id="oruga-notes"></ul>
-  </section>
-
-  <section class="val" aria-labelledby="fab-h">
-    <div class="val-head">
-      <span class="eyebrow">Fabricación sin impresora · torno + fresa con divisor</span>
-      <h2 id="fab-h">Huecos hechos con broca</h2>
-      <p class="note">El perfil generado no hace falta: un agujero de Ø3,0 deja un hueco de arco circular donde entra el diente XL doblado. La clave es taladrar antes de tornear el exterior, así la broca trabaja en material cerrado y no se desvía.</p>
-    </div>
-    <div class="tbl-wrap">
-      <table class="val-tbl">
-        <thead><tr><th>Paso</th><th>Máquina</th><th>Operación</th><th>Cota</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Torno</td><td>Barra de aluminio 6061 (o bronce) de Ø16. Refrentar, agujerear y escariar el eje.</td><td class="num">Ø3,9 + escariador Ø4 H7</td></tr>
-          <tr><td>2</td><td>Fresa + divisor</td><td>Montar sobre un perno de Ø4. Puntear y taladrar 7 agujeros pasantes, con picoteo.</td><td class="num">Ø3,0 en circunferencia Ø11,00 ±0,05 · cada 51,43°</td></tr>
-          <tr><td>3</td><td>Fresa + divisor</td><td>Desde el centro de un hueco, girar 32,25° y 122,25°. Agujerear y roscar los prisioneros a z = 4,5 y 14,5.</td><td class="num">Ø1,6 · macho M2</td></tr>
-          <tr><td>4</td><td>Torno</td><td>Montar en un perno de Ø4 y tornear el exterior: los agujeros se abren y quedan los 7 huecos.</td><td class="num">Ø10,81 (−0,05/0) · largo 19</td></tr>
-          <tr><td>5</td><td>Banco</td><td>Quitar las rebabas de los dientes y achaflanar 0,2 mm las aristas de las caras.</td><td class="num">—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">División de 7 con divisor 40:1: 5 vueltas + 35 agujeros en el círculo de 49. Con mesa giratoria 90:1: 12 vueltas + 42 agujeros en el círculo de 49. Tolerancia que importa: la circunferencia de agujeros. Con Ø11,10 la correa ya interfiere; con Ø10,90 solo aumenta el juego. Archivo: <code>polea_XL_7T_M2x2_90_taladrada.step</code>.</p>
-  </section>
-
-  <section class="val" aria-labelledby="val-h">
-    <div class="val-head">
-      <span class="eyebrow">Validación · XL 7 dientes · correa de 17 mm · PETG impreso</span>
-      <h2 id="val-h">¿Transmite 0,3 N·m?</h2>
-      <p class="note">Tensión efectiva en la correa: Fe = 0,3 N·m ÷ 5,66 mm = <strong>53 N</strong>. Engranan 3 dientes; el más cargado lleva cerca de 26 N.</p>
-    </div>
-    <div class="tbl-wrap">
-      <table class="val-tbl">
-        <thead><tr><th>Elemento</th><th>Exigencia</th><th>Capacidad estimada</th><th>Resultado</th></tr></thead>
-        <tbody>
-          <tr><td>Dientes de la polea (PETG)</td><td class="num">flexión 1,6 MPa · corte 1,0 MPa</td><td class="num">~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 6,4</span></td></tr>
-          <tr><td>Salto de dientes</td><td class="num">ramal flojo ≥ 22 N</td><td class="num">con montaje de 50–60 N por ramal: 23–33 N</td><td><span class="pill ok">Cumple tensando</span></td></tr>
-          <tr><td>Correa XL 17 mm</td><td class="num">Fe 53 N</td><td class="num">catálogo 84 N; con 3 dientes 33 N</td><td><span class="pill warn">0,6× a 1,6× del catálogo</span></td></tr>
-          <tr><td>Aluminio: M2 sobre los planos a 90°, sin pegar</td><td class="num">0,30 N·m</td><td class="num">0,64 N·m solo por roce (precarga 375 N)</td><td><span class="pill ok">CS 2,1</span></td></tr>
-          <tr><td>PETG: M2 sobre los planos a 90°</td><td class="num">0,30 N·m</td><td class="num">0,17 N·m (roce 0,11 + traba del plano 0,06)</td><td><span class="pill bad">CS 0,57 · no alcanza</span></td></tr>
-          <tr><td>Planos a 90° + epoxi en el agujero</td><td class="num">0,30 N·m</td><td class="num">1,06 N·m</td><td><span class="pill ok">CS 3,5</span></td></tr>
-          <tr><td>Prisioneros M2 en eje redondo</td><td class="num">0,30 N·m</td><td class="num">0,16 N·m por roce (la rosca en PETG limita el apriete)</td><td><span class="pill bad">CS 0,5 · no alcanza</span></td></tr>
-          <tr><td>Agujero en D (eje con plano de 0,5 mm)</td><td class="num">0,30 N·m</td><td class="num">presión 27 MPa pico / 14 MPa media</td><td><span class="pill ok">CS 1,7 pico · 3,3 media</span></td></tr>
-          <tr><td>Agujero redondo + epoxi</td><td class="num">0,30 N·m</td><td class="num">0,96 N·m con 2 MPa sobre 239 mm²</td><td><span class="pill ok">CS 3,2</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">La correa de 17 mm en una cara de 19 mm sin pestañas deja 1 mm por lado: alineá bien las poleas para que no se salga. Los valores del PETG impreso, el rozamiento y la capacidad de la correa son estimaciones conservadoras; el cálculo completo con cada supuesto está en <code>validacion_torque.py</code>. Archivo con agujero en D: <code>polea_XL_7T_M2x2_agujeroD.step</code> (Ø4,10, plano a 1,55 mm, los dos M2 sobre el plano).</p>
-  </section>
-
-  <section class="cols">
-    <div class="card">
-      <h2>Cómo se obtuvo el perfil</h2>
-      <ul>
-        <li>Con 7 dientes no sirve el hueco trapezoidal de catálogo. El hueco se generó como lo corta una fresa madre: el diente de la correa, con 0,06 mm de holgura de flanco y 0,25 mm extra de profundidad, rueda sin deslizar sobre la circunferencia primitiva.</li>
-        <li>La correa se envolvió 170° doblándola sobre su línea primitiva (los cordones). Resultado: cero interferencia entre dientes, juego de 0,14 mm en el primitivo (XL).</li>
-        <li>El choque del prisionero se mide con una correa en los 7 huecos, porque al girar cualquier hueco pasa bajo la correa. Se mide cuánto se mete el prisionero, con el chaflán de su punta, dentro de la correa.</li>
-        <li>Con 7 dientes, 120° son 2,33 pasos: uno de los dos prisioneros caería siempre en un flanco. A 102,86° (2 pasos) los dos quedan en el centro de un diente. La alternativa es 154,29° (3 pasos).</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>Para que aguante las 24 h</h2>
-      <ul>
-        <li>XL pide como mínimo 10 dientes. A Ø11,3 los cordones de fibra de vidrio se fatigan rápido: revisá la correa cada pocas horas.</li>
-        <li>Engranan 3 dientes. Por catálogo eso deja cerca del 40 % de la capacidad nominal. Tensá bien la correa para que no salte de diente.</li>
-        <li>Con M2 no hace falta plano en el eje, pero uno de 0,5 mm mejora el agarre. Poné traba rosca media. Taladro de roscado: Ø1,6 (M2) o Ø2,5 (M3).</li>
-        <li>Si la imprimís, usá nailon o PETG al 100 % de relleno y pasá el macho. Si la mecanizás, aluminio 6061.</li>
-      </ul>
-    </div>
-  </section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -286,195 +317,327 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 (function () {
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const fmt = (x, d = 2) => Number(x).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
-  let DATA = null, cur = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let V = null, M = null, RD = null;
 
-  // ---------- 3D ----------
+  // ================= animación de montaje =================
+  // Cotas del STEP (plano y-z, mm). hold = desplazamiento del soporte hacia arriba
+  // respecto de donde trabajaba con la correa MXL original.
+  const G = {
+    yc: -0.6, zIdl: -111.95, rTire: 7.35, rFl: 8.35, rPitch: 8.874, pld: 0.254, ht: 1.27, back: 0.776,
+    holderBot: -119.45, holderTopCut: -96.45, holderTopOrig: -94.45,
+    rodBot: -101.45, rodTop: -79.45, slotBot: -93.9, slotTop: -81.9,
+    pinZ: -85.95, frameStop: -90.45, springTop: -66.85, frameTop: -56,
+    dzOp: 5.27, dzStop: 6.0, dzDown: -2.6, p: 5.08,
+  };
+  const STEPS = [
+    { t: 'Situación inicial', d: 'Sin correa, los resortes bajan el soporte hasta que el tornillo hace tope en la ranura del vástago (−2,6 mm).', hold: G.dzDown, idl: 1, idlOut: 0, belt: 0, taut: 0, run: 0, swap: 0 },
+    { t: 'Sacar el eje y la polea tensora', d: 'Quitar el eje M3 de la tensora y retirar la polea con sus rodamientos.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 0, taut: 0, run: 0, swap: 0 },
+    { t: 'Cambiar el soporte por el impreso', d: 'El impreso mide 23,0 mm: no tiene los 2,0 mm de arriba (en rojo), que eran los que hacían tope contra el bastidor.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 0, taut: 0, run: 0, swap: 1 },
+    { t: 'Pasar la 168XL', d: 'Por la polea motriz y los dos rodillos. Abajo la correa queda colgando, con los dientes hacia adentro.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 1, taut: 0, run: 0, swap: 1 },
+    { t: 'Empujar el soporte hasta el tope', d: 'Hasta que toca el bastidor, a 6,0 mm. Mantenerlo ahí con la mano o una cuña.', hold: G.dzStop, idl: 0, idlOut: 1, belt: 1, taut: 0, run: 0, swap: 1 },
+    { t: 'Meter la polea tensora y el eje', d: 'La polea entra dentro del lazo de la correa con unos 0,7 mm de juego. Alinear y pasar el eje.', hold: G.dzStop, idl: 1, idlOut: 0, belt: 1, taut: 0, run: 0, swap: 1 },
+    { t: 'Soltar el soporte', d: 'Baja hasta tensar la correa: queda 5,27 mm por encima de la posición original y a 0,73 mm del tope.', hold: G.dzOp, idl: 1, idlOut: 0, belt: 1, taut: 1, run: 0, swap: 1 },
+    { t: 'En marcha', d: 'Posición de trabajo. La correa abraza 208° la polea motriz: 4 dientes engranados.', hold: G.dzOp, idl: 1, idlOut: 0, belt: 1, taut: 1, run: 1, swap: 1 },
+  ];
+  const KEYS = ['hold', 'idl', 'idlOut', 'belt', 'taut', 'run', 'swap'];
+  const cur = {}; KEYS.forEach(k => cur[k] = STEPS[0][k]);
+  let step = 0, from = { ...cur }, t0 = 0, playing = !reduce, dwellUntil = 0, phase = 0, lastT = 0;
+  const DUR = reduce ? 1 : 1400, DWELL = 2800;
+
+  const stepsEl = document.getElementById('steps');
+  stepsEl.innerHTML = STEPS.map((s, i) => '<li tabindex="0" data-i="' + i + '"><div><b>' + s.t + '</b><span>' + s.d + '</span></div></li>').join('');
+  stepsEl.querySelectorAll('li').forEach(li => {
+    li.addEventListener('click', () => go(+li.dataset.i));
+    li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(+li.dataset.i); } });
+  });
+  function go(i) {
+    step = (i + STEPS.length) % STEPS.length;
+    from = { ...cur }; t0 = performance.now();
+    dwellUntil = t0 + DUR + DWELL;
+    stepsEl.querySelectorAll('li').forEach((li, k) => li.classList.toggle('on', k === step));
+  }
+  document.getElementById('next').onclick = () => go(step + 1);
+  document.getElementById('prev').onclick = () => go(step - 1);
+  const playBtn = document.getElementById('play');
+  function setPlay(p) { playing = p; playBtn.textContent = p ? 'Pausar' : 'Reproducir'; playBtn.setAttribute('aria-pressed', String(p)); if (p) dwellUntil = performance.now() + 800; }
+  playBtn.onclick = () => setPlay(!playing);
+  setPlay(!reduce);
+  const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  const cu = document.getElementById('closeup'), ov = document.getElementById('overview');
+  function el(svg, tag, a) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  const P = (y, z) => [y, -z];            // vista cercana: x = y, Y = −z
+  function beltGeom(zc, zTop) {
+    const r = G.rPitch, A = zTop - zc, arc = Math.PI * r, L = 2 * A + arc;
+    function at(s) {
+      if (s < A) return { y: G.yc - r, z: zTop - s, ty: 0, tz: -1, ny: 1, nz: 0 };
+      if (s < A + arc) {
+        const th = Math.PI + (s - A) / r;
+        return { y: G.yc + r * Math.cos(th), z: zc + r * Math.sin(th), ty: -Math.sin(th), tz: Math.cos(th), ny: -Math.cos(th), nz: -Math.sin(th) };
+      }
+      return { y: G.yc + r, z: zc + (s - A - arc), ty: 0, tz: 1, ny: -1, nz: 0 };
+    }
+    return { L, at };
+  }
+  // n apunta hacia el centro de la polea tensora (hacia los dientes)
+  function band(bg, off1, off2) {
+    const a = [], b = [];
+    for (let s = 0; s <= bg.L + 1e-6; s += 0.4) {
+      const q = bg.at(Math.min(s, bg.L));
+      a.push(P(q.y + q.ny * off1, q.z + q.nz * off1));
+      b.push(P(q.y + q.ny * off2, q.z + q.nz * off2));
+    }
+    return 'M' + a.map(p => p.join(' ')).join('L') + 'L' + b.reverse().map(p => p.join(' ')).join('L') + 'Z';
+  }
+  function teeth(bg, ph) {
+    let d = '';
+    const land = G.pld, tip = G.pld + G.ht;
+    for (let s = ((ph % G.p) + G.p) % G.p; s < bg.L; s += G.p) {
+      const q = bg.at(s);
+      const pts = [[-1.285, land], [1.285, land], [0.695, tip], [-0.695, tip]].map(([u, w]) =>
+        P(q.y + q.ty * u + q.ny * w, q.z + q.tz * u + q.nz * w));
+      d += 'M' + pts.map(p => p.join(' ')).join('L') + 'Z';
+    }
+    return d;
+  }
+  function spring(zBot, zTop, y0, y1, n) {
+    const pts = [P((y0 + y1) / 2, zBot)];
+    for (let k = 0; k <= n; k++) pts.push(P(k % 2 ? y1 : y0, zBot + (zTop - zBot) * (k + 0.5) / (n + 1)));
+    pts.push(P((y0 + y1) / 2, zTop));
+    return 'M' + pts.map(p => p.join(' ')).join('L');
+  }
+  function drawClose() {
+    const c = cur, fg = css('--fg'), mu = css('--muted'), mono = css('--font-mono');
+    cu.replaceChildren();
+    const LX = 12.2;
+    const lbl = (y, t, a) => { const e = el(cu, 'text', Object.assign({ x: LX + 0.6, y: y + 0.55, fill: mu, 'font-size': 1.55, 'font-family': mono }, a || {})); e.textContent = t; return e; };
+    const lead = (x, y, ty, col) => el(cu, 'path', { d: 'M' + x + ' ' + y + 'L' + (LX - 1) + ' ' + ty + 'L' + LX + ' ' + ty, fill: 'none', stroke: col || mu, 'stroke-width': 0.15 });
+    // bastidor y cara de tope
+    el(cu, 'rect', { x: -11, y: -G.frameTop - 0.5, width: 22, height: G.frameTop - G.frameStop + 0.5, fill: css('--frame') });
+    el(cu, 'line', { x1: -11, x2: 11, y1: -G.frameStop, y2: -G.frameStop, stroke: fg, 'stroke-width': 0.25 });
+    lead(11, -G.frameStop, -G.frameStop - 2); lbl(-G.frameStop - 2, 'bastidor: cara de tope');
+    const hz = c.hold;
+    const topNow = (c.swap > 0.5 ? G.holderTopCut : G.holderTopOrig) + hz;
+    el(cu, 'path', { d: spring(topNow, G.springTop, -3.8, 2.6, 14), fill: 'none', stroke: mu, 'stroke-width': 0.3 });
+    lead(2.6, -(G.springTop - 6), -(G.springTop - 6)); lbl(-(G.springTop - 6), 'resortes');
+    // soporte
+    const hb = G.holderBot + hz, hFill = c.swap > 0.5 ? css('--petg') : css('--metal');
+    el(cu, 'rect', { x: -8, y: -topNow, width: 16, height: topNow - hb, fill: hFill, 'fill-opacity': 0.28, stroke: hFill, 'stroke-width': 0.35 });
+    const ghost = c.swap * Math.max(0, Math.min(1, 1 - (hz - G.dzDown) / 2));
+    if (ghost > 0.02) {
+      el(cu, 'rect', { x: -8, y: -(G.holderTopOrig + hz), width: 16, height: 2.0, fill: css('--bad'), 'fill-opacity': 0.35, stroke: css('--bad'), 'stroke-width': 0.2, 'stroke-dasharray': '0.6 0.4', opacity: ghost });
+      lead(8, -(G.holderTopOrig + hz) + 1, -(G.holderTopOrig + hz) + 1, css('--bad'));
+      lbl(-(G.holderTopOrig + hz) + 1, '2,0 mm menos', { fill: css('--bad'), opacity: ghost });
+    }
+    lead(8, -(topNow - 3), -(topNow - 3)); lbl(-(topNow - 3), c.swap > 0.5 ? 'soporte impreso' : 'soporte original');
+    // vástago con ranura y tornillo de tope
+    el(cu, 'rect', { x: -4.6, y: -(G.rodTop + hz), width: 8, height: G.rodTop - G.rodBot, fill: css('--metal'), stroke: fg, 'stroke-width': 0.2 });
+    el(cu, 'rect', { x: -4.6, y: -(G.slotTop + hz), width: 8, height: G.slotTop - G.slotBot, fill: css('--panel'), 'fill-opacity': 0.75, stroke: mu, 'stroke-width': 0.15, 'stroke-dasharray': '0.5 0.4' });
+    el(cu, 'rect', { x: -5.8, y: -(G.pinZ + 1.5), width: 12, height: 3, rx: 0.4, fill: css('--steel'), stroke: fg, 'stroke-width': 0.15 });
+    lead(6.2, -G.pinZ, -G.pinZ); lbl(-G.pinZ, 'tornillo de la ranura');
+    // correa
+    const zc = G.zIdl + G.dzOp, bg = beltGeom(zc, G.frameTop + 8);
+    if (c.belt > 0.01) {
+      const g = el(cu, 'g', { opacity: c.belt });
+      el(g, 'path', { d: band(bg, -G.back, G.pld), fill: css('--belt') });
+      el(g, 'path', { d: teeth(bg, phase), fill: css('--belt') });
+      if (c.taut < 0.5) el(g, 'path', { d: band(bg, -G.back, G.pld), fill: 'none', stroke: css('--accent'), 'stroke-width': 0.25, 'stroke-dasharray': '1 0.7' });
+      lead(G.yc + G.rPitch + 0.8, -(G.frameTop + 3), -(G.frameTop + 3)); lbl(-(G.frameTop + 3), c.taut > 0.5 ? 'correa 168XL tensa' : 'correa 168XL floja');
+    }
+    // polea tensora
+    if (c.idl > 0.01) {
+      const ix = G.yc - 20 * c.idlOut, iz = G.zIdl + hz;
+      const g = el(cu, 'g', { opacity: c.idl });
+      el(g, 'circle', { cx: ix, cy: -iz, r: G.rFl, fill: 'none', stroke: mu, 'stroke-width': 0.2, 'stroke-dasharray': '0.8 0.5' });
+      el(g, 'circle', { cx: ix, cy: -iz, r: G.rTire, fill: css('--metal'), stroke: fg, 'stroke-width': 0.25 });
+      for (let k = 0; k < 3; k++) {
+        const a = phase / G.rTire + k * 2 * Math.PI / 3;
+        el(g, 'line', { x1: ix + 2 * Math.cos(a), y1: -iz + 2 * Math.sin(a), x2: ix + 5.8 * Math.cos(a), y2: -iz + 5.8 * Math.sin(a), stroke: fg, 'stroke-width': 0.3, opacity: 0.5 });
+      }
+      el(g, 'circle', { cx: ix, cy: -iz, r: 1.5, fill: css('--steel'), stroke: fg, 'stroke-width': 0.2 });
+      if (c.idlOut < 0.3) { lead(ix + 5.2, -iz + 3, -iz + 4.5); lbl(-iz + 4.5, 'polea tensora'); }
+    }
+    // escala de posición del soporte
+    const gx = 33, Y = dz => 62 + (6.6 - dz) * 5.2;
+    el(cu, 'line', { x1: gx, x2: gx, y1: Y(-2.6), y2: Y(6.6), stroke: mu, 'stroke-width': 0.25 });
+    const ttl = el(cu, 'text', { x: gx - 1, y: Y(6.6) - 2.2, fill: mu, 'font-size': 1.45, 'font-family': mono }); ttl.textContent = 'soporte (mm)';
+    [[-2.6, '−2,6 tope ranura'], [0, '0 MXL original'], [4.0, '4,0 tope original'], [5.27, '5,27 en marcha'], [6.0, '6,0 tope impreso']].forEach(([v, t]) => {
+      const col = v === 5.27 ? css('--ok') : mu;
+      el(cu, 'line', { x1: gx - 0.7, x2: gx + 0.7, y1: Y(v), y2: Y(v), stroke: col, 'stroke-width': 0.25 });
+      const e = el(cu, 'text', { x: gx + 1.4, y: Y(v) + 0.5, fill: col, 'font-size': 1.35, 'font-family': mono }); e.textContent = t;
+    });
+    el(cu, 'path', { d: 'M' + (gx - 0.6) + ' ' + Y(hz) + 'l-2 -1.2v2.4z', fill: css('--accent') });
+  }
+  function drawOverview() {
+    if (!M || !V) return;
+    ov.replaceChildren();
+    const Q = q => [q[1], -q[0]];
+    const ring = pts => 'M' + pts.map(q => Q(q).join(' ')).join('L') + 'Z';
+    const fg = css('--fg');
+    [69.95, 3.45].forEach(z => el(ov, 'circle', { cx: z, cy: 0.6, r: 7.35, fill: css('--metal'), stroke: fg, 'stroke-width': 0.3 }));
+    if (cur.idl > 0.01) el(ov, 'circle', { cx: G.zIdl + cur.hold, cy: 0.6 + 20 * cur.idlOut, r: 7.35, fill: css('--metal'), stroke: fg, 'stroke-width': 0.3, opacity: cur.idl });
+    const g = el(ov, 'g', { transform: 'translate(83.45 0) rotate(' + (phase / 5.66 * 180 / Math.PI) + ')' });
+    el(g, 'path', { d: 'M' + V.section[0].ext.map(q => q[1] + ' ' + (-q[0])).join('L') + 'Z', fill: css('--petg'), stroke: fg, 'stroke-width': 0.2 });
+    el(ov, 'circle', { cx: 83.45, cy: 0, r: 2, fill: css('--panel') });
+    if (cur.belt > 0.01) {
+      const T = M.shapes.trabajo;
+      el(ov, 'path', { d: ring(T.outer) + ring(T.inner), fill: css('--belt'), 'fill-rule': 'evenodd', opacity: cur.belt * 0.9 });
+    }
+    el(ov, 'rect', { x: -125, y: -13, width: 34, height: 26, fill: 'none', stroke: css('--accent'), 'stroke-width': 0.4, 'stroke-dasharray': '1.5 1' });
+  }
+  function frame(now) {
+    const dt = Math.min(64, now - (lastT || now)); lastT = now;
+    const k = ease(Math.min(1, (now - t0) / DUR)), s = STEPS[step];
+    KEYS.forEach(key => { cur[key] = from[key] + (s[key] - from[key]) * k; });
+    if (cur.run > 0.5 && !reduce) phase += dt * 0.004;
+    drawClose(); drawOverview();
+    if (playing && now > dwellUntil) go(step + 1);
+    requestAnimationFrame(frame);
+  }
+
+  // ================= 3D =================
   const canvas = document.getElementById('three');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.5, 500);
-  camera.position.set(30, -38, 48);
+  const camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.5, 600);
   const controls = new THREE.OrbitControls(camera, canvas);
-  controls.target.set(0, 3, 0);
   controls.enableDamping = true;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.75));
-  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(20, -10, 40); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-20, 30, -20); scene.add(rim);
-  const group = new THREE.Group(); scene.add(group);
+  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(30, -20, 50); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-30, 40, -30); scene.add(rim);
+  const groupP = new THREE.Group(), groupH = new THREE.Group(); scene.add(groupP); scene.add(groupH);
   const mats = {
-    pulley: new THREE.MeshStandardMaterial({ metalness: 0.35, roughness: 0.45 }),
-    belt: new THREE.MeshStandardMaterial({ metalness: 0.0, roughness: 0.85 }),
-    screw: new THREE.MeshStandardMaterial({ metalness: 0.6, roughness: 0.35 }),
-    screwBad: new THREE.MeshStandardMaterial({ metalness: 0.2, roughness: 0.5 }),
+    petg: new THREE.MeshStandardMaterial({ metalness: 0.05, roughness: 0.6 }),
+    belt: new THREE.MeshStandardMaterial({ metalness: 0, roughness: 0.85 }),
+    steel: new THREE.MeshStandardMaterial({ metalness: 0.6, roughness: 0.35 }),
+    pocket: new THREE.MeshStandardMaterial({ metalness: 0.5, roughness: 0.4 }),
+    shaft: new THREE.MeshStandardMaterial({ metalness: 0.7, roughness: 0.3 }),
+    gone: new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.45, depthWrite: false }),
   };
-  function applyTheme() {
-    scene.background = new THREE.Color(css('--panel'));
-    mats.pulley.color.set(css('--metal'));
-    mats.belt.color.set(css('--belt'));
-    mats.screw.color.set(css('--steel'));
-    mats.screwBad.color.set(css('--bad'));
-    if (DATA) drawSection();
-    if (typeof MONT !== 'undefined' && MONT) drawOruga(MONT);
-  }
   function geom(m) {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3));
-    g.setIndex(m.i);
-    g.computeVertexNormals();
-    return g;
+    g.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3)); g.setIndex(m.i); g.computeVertexNormals(); return g;
   }
-  let meshes = {};
+  let meshes = {}, tab = 'p';
   function build3D() {
-    while (group.children.length) { const c = group.children.pop(); c.geometry.dispose(); }
-    const v = DATA.variants[cur];
-    const off = -DATA.width / 2;
-    const p = new THREE.Mesh(geom(v.mesh.pulley), mats.pulley); p.position.z = off; group.add(p);
-    const b = new THREE.Mesh(geom(v.mesh.belt), mats.belt); b.position.z = off; group.add(b);
-    const bad = v.clash['0.0'] > 0;
-    const s = v.mesh.screws.map(m => { const x = new THREE.Mesh(geom(m), bad ? mats.screwBad : mats.screw); x.position.z = off; group.add(x); return x; });
-    meshes = { p, b, s };
-    applyToggles();
+    const off = -V.width / 2;
+    const add = (m, mat) => { const x = new THREE.Mesh(geom(m), mat); x.position.z = off; groupP.add(x); return x; };
+    meshes.pulley = add(V.pulley, mats.petg);
+    meshes.belt = add(V.belt, mats.belt);
+    meshes.shaft = add(V.shaft, mats.shaft);
+    meshes.screws = V.screws.map(s => add(s.mesh, s.role === 'rebaje' ? mats.pocket : mats.steel));
+    if (V.holder) {
+      const k = new THREE.Mesh(geom(V.holder.keep), mats.petg), gne = new THREE.Mesh(geom(V.holder.gone), mats.gone);
+      [k, gne].forEach(x => { x.position.set(0, 0, -12.5); groupH.add(x); });
+    }
+    setTab('p');
   }
   function applyToggles() {
-    if (!meshes.p) return;
-    meshes.b.visible = document.getElementById('t-belt').checked;
-    meshes.s.forEach(x => x.visible = document.getElementById('t-screw').checked);
-    const ghost = document.getElementById('t-ghost').checked;
-    mats.pulley.transparent = ghost; mats.pulley.opacity = ghost ? 0.28 : 1; mats.pulley.depthWrite = !ghost;
-    mats.pulley.needsUpdate = true;
+    if (!meshes.pulley) return;
+    meshes.belt.visible = document.getElementById('t-belt').checked;
+    meshes.shaft.visible = document.getElementById('t-shaft').checked;
+    meshes.screws.forEach(x => x.visible = document.getElementById('t-screw').checked);
+    const gh = document.getElementById('t-ghost').checked && tab === 'p';
+    mats.petg.transparent = gh; mats.petg.opacity = gh ? 0.3 : 1; mats.petg.depthWrite = !gh; mats.petg.needsUpdate = true;
   }
-  ['t-belt', 't-screw', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
+  ['t-belt', 't-screw', 't-shaft', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
+  function setTab(t) {
+    tab = t;
+    groupP.visible = t === 'p'; groupH.visible = t === 'h';
+    document.getElementById('tab-p').setAttribute('aria-pressed', String(t === 'p'));
+    document.getElementById('tab-h').setAttribute('aria-pressed', String(t === 'h'));
+    document.getElementById('tg-p').hidden = t !== 'p';
+    if (t === 'p') { camera.position.set(44, -46, 52); controls.target.set(0, 2, 0); }
+    else { camera.position.set(50, -55, 40); controls.target.set(0, 0, 0); }
+    applyToggles();
+  }
+  document.getElementById('tab-p').onclick = () => setTab('p');
+  document.getElementById('tab-h').onclick = () => setTab('h');
   function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    }
+    const w = canvas.clientWidth, h = canvas.clientHeight, pr = renderer.getPixelRatio();
+    if (canvas.width !== Math.round(w * pr) || canvas.height !== Math.round(h * pr)) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   }
-  (function loop() { resize(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  (function loop3() { resize(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop3); })();
 
-  // ---------- Corte 2D ----------
-  const svg = document.getElementById('sec');
-  const NS = 'http://www.w3.org/2000/svg';
-  const pathOf = polys => polys.map(p => [p.ext, ...p.holes].map(r => 'M' + r.map(q => q[0] + ' ' + (-q[1])).join('L') + 'Z').join('')).join('');
-  function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
-  function drawSection() {
-    const v = DATA.variants[cur];
-    svg.replaceChildren();
-    el('path', { d: pathOf(v.belt), fill: css('--belt'), 'fill-rule': 'evenodd' });
-    el('path', { d: pathOf(v.section), fill: css('--metal'), 'fill-rule': 'evenodd', stroke: css('--fg'), 'stroke-width': 0.03 });
-    el('circle', { cx: 0, cy: 0, r: DATA.bore / 2, fill: css('--panel'), stroke: css('--fg'), 'stroke-width': 0.04 });
-    el('circle', { cx: 0, cy: 0, r: v.Dp / 2, fill: 'none', stroke: css('--accent'), 'stroke-width': 0.04, 'stroke-dasharray': '0.25 0.15' });
-    v.screw_rects.forEach(r => el('path', { d: pathOf(r), fill: css('--steel'), stroke: css('--fg'), 'stroke-width': 0.03 }));
-    v.clash_polys.forEach(r => el('path', { d: pathOf(r), fill: css('--bad') }));
-    const t = el('text', { x: v.Dp / 2 + 0.25, y: 0.3, fill: css('--accent'), 'font-size': 0.55, 'font-family': css('--font-mono') });
-    t.textContent = 'Dp ' + fmt(v.Dp);
-    document.getElementById('sec-hint').textContent = v.clash_polys.length
-      ? 'La punta del prisionero invade el diente de la correa'
-      : 'Los dos prisioneros quedan fuera de la correa';
-  }
-
-  // ---------- Tabla ----------
-  function buildTable() {
-    const V = ORDER.map(i => DATA.variants[i]);
-    const cls = x => x > 0 ? 'c-bad' : (x > -0.1 ? 'c-warn' : 'c-ok');
-    const clash = x => (x > 0 ? 'choca ' + fmt(x) : 'luz ' + fmt(-x)) + ' mm';
-    const rows = [
-      ['Dientes / paso', v => v.N + ' / ' + fmt(v.pitch) + ' mm'],
-      ['Diámetro primitivo Dp', v => fmt(v.Dp, 3) + ' mm'],
-      ['Diámetro exterior', v => fmt(v.De, 3) + ' mm'],
-      ['Diámetro de fondo de hueco', v => fmt(v.Droot, 3) + ' mm'],
-      ['Pared entre eje y fondo de hueco', v => fmt(v.wall) + ' mm'],
-      ['Ancho de diente a media altura', v => fmt(v.tooth_mid_w) + ' mm'],
-      ['Dientes engranados a 170°', v => v.teeth_in_mesh + ' (polea mín. ' + v.min_teeth + ' dientes)'],
-      ['Juego en el primitivo', v => fmt(v.backlash_mm) + ' mm'],
-      ['Tensión efectiva a 0,3 N·m', v => fmt(0.3 / (v.Dp / 2000), 0) + ' N'],
-      ['Prisionero / separación', v => v.screw.name + ' · ' + fmt(v.screw.sep) + (v.shaft_flat ? '° (sobre los planos)' : '° (centro de diente)')],
-      ['Rosca útil (mín. de los dos)', v => fmt(Math.min(...v.thread_len)) + ' mm'],
-      ['Punta vs. correa, sin plano', v => ['<span class="' + cls(v.clash['0.0']) + '">' + clash(v.clash['0.0']) + '</span>']],
-      ['Punta vs. correa, plano 0,5 mm', v => ['<span class="' + cls(v.clash['0.5']) + '">' + clash(v.clash['0.5']) + '</span>']],
-      ['Punta vs. correa, plano 0,75 mm', v => ['<span class="' + cls(v.clash['0.75']) + '">' + clash(v.clash['0.75']) + '</span>']],
-      ['Punta vs. correa, plano 1,0 mm', v => ['<span class="' + cls(v.clash['1.0']) + '">' + clash(v.clash['1.0']) + '</span>']],
-      ['Largo máx. sin tocar (eje redondo)', v => fmt(v.Lmax) + ' mm'],
-    ];
-    document.getElementById('tbody').innerHTML = rows.map(([k, f]) =>
-      '<tr><td>' + k + '</td>' + V.map(v => { const r = f(v); return '<td class="num">' + (Array.isArray(r) ? r[0] : r) + '</td>'; }).join('') + '</tr>').join('');
-  }
-
-  const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×') + (v.drilled ? ' · torneada' : (v.shaft_flat ? ' · planos 90°' : ''));
-  function buildTabs() {
-    const order = [0, 1, 2, 3, 5, 6, 4];
-    const tabs = document.getElementById('tabs');
-    tabs.innerHTML = order.map(i => '<button type="button" id="tab-' + i + '" data-i="' + i + '" aria-pressed="false">' + label(DATA.variants[i]) + '</button>').join('');
-    tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
-    document.getElementById('thead').innerHTML = '<th>Cota</th>' + order.map(i => '<th>' + label(DATA.variants[i]) + '</th>').join('');
-    ORDER = order;
-  }
-  let ORDER = [0, 1, 2];
-  function select(i) {
-    cur = i;
-    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-    build3D(); drawSection();
-  }
-
-
-  // ---------- Montaje en la oruga ----------
-  function drawOruga(M) {
-    const tb = document.getElementById('belt-rows');
-    tb.innerHTML = Object.entries(M.belts).map(([k, b]) => {
-      const mount = b.slack_max >= M.need_mount;
-      const res = (!b.fits ? (b.fits_new ? '<span class="pill ok">Entra con el soporte impreso · sacando la tensora</span>' : '<span class="pill bad">No entra</span>')
-        : mount ? '<span class="pill ok">Entra · se monta sin desarmar</span>'
-        : '<span class="pill warn">Entra · hay que sacar la tensora</span>') + (k === '168XL' ? ' <span class="pill ok">Elegida</span>' : '');
-      return '<tr><td>' + k + ' (' + b.teeth + ' dientes)</td><td class="num">' + fmt(b.L) + ' mm</td><td class="num">'
-        + (b.dz >= 0 ? 'sube ' : 'baja ') + fmt(Math.abs(b.dz)) + ' mm (máx. ' + fmt(M.up, 1) + '; impreso ' + fmt(M.up_new, 1) + ')</td><td class="num">'
-        + fmt(b.slack_max) + ' mm' + (b.fits ? '' : '; con soporte impreso ' + fmt(b.slack_new) + ' mm') + '</td><td>' + res + '</td></tr>';
+  // ================= cortes =================
+  function drawCuts() {
+    const box = document.getElementById('cuts'); box.replaceChildren();
+    const path = polys => polys.map(p => [p.ext, ...p.holes].map(r => 'M' + r.map(q => q[0] + ' ' + (-q[1])).join('L') + 'Z').join('')).join('');
+    V.cuts.forEach((c, i) => {
+      const fig = document.createElement('figure');
+      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '-8 -8 16 16');
+      svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Corte en z = ' + fmt(c.z, 1) + ' mm');
+      el(svg, 'path', { d: path(V.ring), fill: css('--belt'), 'fill-rule': 'evenodd' });
+      el(svg, 'path', { d: path(V.section), fill: css('--petg'), 'fill-rule': 'evenodd', stroke: css('--fg'), 'stroke-width': 0.03 });
+      el(svg, 'circle', { cx: 0, cy: 0, r: 2, fill: css('--panel') });
+      el(svg, 'path', { d: path(c.shaft), fill: css('--metal'), stroke: css('--fg'), 'stroke-width': 0.03 });
+      c.screws.forEach(s => el(svg, 'path', { d: path(s.poly), fill: s.role === 'rebaje' ? css('--accent') : css('--steel'), stroke: css('--fg'), 'stroke-width': 0.03 }));
+      const cap = document.createElement('figcaption');
+      cap.textContent = 'Plano ' + (i + 1) + ' · z = ' + fmt(c.z, 1) + ' mm';
+      fig.appendChild(svg); fig.appendChild(cap); box.appendChild(fig);
+    });
+    document.getElementById('screw-rows').innerHTML = V.holes.map(h => {
+      const peg = h.role === 'rebaje';
+      return '<tr><td>z = ' + fmt(h.z, 1) + '</td><td>' + (peg ? 'M3×3 (B) · M2,5×2,5 (A)' : 'M2,5×2,5 limado a 2,0') + '</td><td class="r">' + fmt(h.ang, 1) + '°</td><td>'
+        + (peg ? 'rebaje del eje' : 'eje redondo, centro de diente') + '</td><td class="r">' + fmt(peg ? h.thread_m3 : h.thread) + ' mm</td><td class="r">'
+        + (peg ? fmt(h.gap_m3) + ' (B) · ' + fmt(h.gap) + ' (A)' : fmt(h.gap20)) + ' mm</td></tr>';
     }).join('');
-    const NS = 'http://www.w3.org/2000/svg';
-    // plano y-z del STEP -> dibujo: z horizontal (motriz a la derecha), y vertical
-    const P = q => [q[1], -q[0]];
-    const ring = pts => 'M' + pts.map(q => P(q).join(' ')).join('L') + 'Z';
-    function draw(svg, vb, sw) {
-      svg.setAttribute('viewBox', vb.join(' '));
-      svg.replaceChildren();
-      const add = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
-      const roll = [...M.rollers, M.idler];
-      roll.forEach((c, i) => {
-        const dz = i === roll.length - 1 ? M.shapes.trabajo.dz : 0;
-        const [x, y] = P([c[0], c[1] + dz]);
-        add('circle', { cx: x, cy: y, r: M.flange_r, fill: 'none', stroke: css('--muted'), 'stroke-width': sw * 0.6, 'stroke-dasharray': sw * 3 + ' ' + sw * 2 });
-        add('circle', { cx: x, cy: y, r: M.r_roll, fill: css('--metal'), stroke: css('--fg'), 'stroke-width': sw * 0.5 });
-      });
-      add('path', { d: ring(M.section), fill: css('--metal'), stroke: css('--fg'), 'stroke-width': sw * 0.5 });
-      const [dx, dy] = P(M.drive); add('circle', { cx: dx, cy: dy, r: 2, fill: css('--panel'), stroke: css('--fg'), 'stroke-width': sw * 0.5 });
-      const T = M.shapes.trabajo, C = M.shapes.comprimido;
-      add('path', { d: ring(T.outer) + ring(T.inner), fill: css('--belt'), 'fill-rule': 'evenodd', opacity: 0.85 });
-      add('path', { d: ring(C.outer) + ring(C.inner), fill: 'none', stroke: css('--accent'), 'stroke-width': sw, 'fill-rule': 'evenodd' });
-      const [ix, iy] = P([M.idler[0], M.idler[1] + C.dz]);
-      add('circle', { cx: ix, cy: iy, r: M.r_roll, fill: 'none', stroke: css('--accent'), 'stroke-width': sw * 0.6, 'stroke-dasharray': sw * 2 + ' ' + sw * 2 });
-    }
-    draw(document.getElementById('oruga'), [-123, -12, 216, 24], 0.3);
-    draw(document.getElementById('zoom-top'), [58, -12, 34, 24], 0.12);
-    draw(document.getElementById('zoom-bot'), [-129, -12, 34, 24], 0.12);
-    const s = M.screws;
-    document.getElementById('oruga-notes').innerHTML = [
-      'Abrazamiento real en la motriz: <strong>' + M.wrap + '°</strong>, ' + fmt(M.teeth_wrap, 1) + ' dientes engranados (más que los 170° supuestos al principio).',
-      'Montaje de la 172XL: comprimí la tensora a tope (sube ' + fmt(M.up, 1) + ' mm), pasá la correa por la motriz y los rodillos y soltá. Sobran ' + fmt(M.belts['172XL'].slack_max) + ' mm; para saltar los dientes alcanzan ' + fmt(M.need_mount, 1) + ' mm.',
-      'Con 170XL la tensora queda comprimida ' + fmt(M.belts['170XL'].dz) + ' mm en marcha y para montarla hay que sacar la polea tensora.',
-      '<strong>168XL con el soporte impreso (00503-Z-200007_rebaje2.0_PETG):</strong> 23,0 mm de alto en vez de 25,0. El recorrido pasa de 4,0 a 6,0 mm; ahí el soporte y el vástago 00503-Z-201002 tocan el bastidor juntos, y el tornillo de la ranura queda 0,5 mm antes de su fin. En marcha la tensora sube 5,27 mm: reserva de 0,48 a 0,98 mm según la tolerancia de la correa (±0,5 mm). Para montar: sacar la polea tensora, pasar la correa, empujar el soporte a tope y reponer la polea con su eje; sobran de 0,97 a 1,97 mm de correa para la maniobra.',
-      'Los extremos de la polea (los últimos 1,2 mm de cada lado) van rebajados a Ø10,0: el rodillo superior tiene pestañas Ø16,7 a 13,51 mm del eje y la polea Ø10,81 las pisaba 0,24 mm. Queda ' + fmt(M.gap_flange) + ' mm de luz.',
-      'Prisioneros, 3 por plano (z = ' + fmt(s.z[0], 1) + ' y ' + fmt(s.z[1], 1) + ', separados 8,2 mm como los rebajes del eje): ' + s.holes.map(h => h.name.replace('x', '×') + ' a ' + fmt(h.ang, 1) + '° (' + (h.role === 'rebaje' ? 'sobre el rebaje' : 'en diente') + ', rosca ' + fmt(h.thread) + ' mm, luz ' + fmt(h.gap) + ' mm)').join('; ') + '. Par estimado en PETG sin pegar: 0,38 N·m (conservador) a 0,71 N·m (bien impreso).'
-    ].map(t => '<li>' + t + '</li>').join('');
   }
-  let MONT = null;
-  fetch('montaje_172XL.json').then(r => r.json()).then(m => { MONT = m; drawOruga(m); }).catch(() => {});
+
+  // ================= rodadura =================
+  function drawRoll() {
+    const svg = document.getElementById('chart'); svg.replaceChildren();
+    const W = 640, H = 360, L = 62, Rr = 16, T = 18, B = 46, xmax = 15.24, ymin = -0.32;
+    const X = u => L + (W - L - Rr) * u / xmax, Y = v => T + (H - T - B) * (v / ymin);
+    const mu = css('--muted'), line = css('--line'), mono = css('--font-mono');
+    for (let k = 0; k <= 6; k++) {
+      const v = -0.05 * k;
+      el(svg, 'line', { x1: L, x2: W - Rr, y1: Y(v), y2: Y(v), stroke: line, 'stroke-width': 1 });
+      const t = el(svg, 'text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', fill: mu, 'font-size': 11, 'font-family': mono }); t.textContent = fmt(v, 2);
+    }
+    for (let k = 0; k <= 3; k++) {
+      const u = 5.08 * k;
+      el(svg, 'line', { x1: X(u), x2: X(u), y1: T, y2: H - B, stroke: line, 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+      const t = el(svg, 'text', { x: X(u), y: H - B + 16, 'text-anchor': 'middle', fill: mu, 'font-size': 11, 'font-family': mono }); t.textContent = fmt(u, 2);
+    }
+    const tx = el(svg, 'text', { x: (L + W - Rr) / 2, y: H - 8, 'text-anchor': 'middle', fill: mu, 'font-size': 12 }); tx.textContent = 'Avance de la correa (mm), líneas cada diente XL';
+    const ty = el(svg, 'text', { x: 16, y: (T + H - B) / 2, 'text-anchor': 'middle', fill: mu, 'font-size': 12, transform: 'rotate(-90 16 ' + (T + H - B) / 2 + ')' }); ty.textContent = 'Caída respecto de la punta (mm)';
+    const tile = (u, h, p, top) => { const pts = []; for (let k = 0; k * p <= xmax + p; k++) u.forEach((x, i) => { const uu = x + k * p; if (uu <= xmax) pts.push([uu, h[i] - top]); }); return pts.sort((a, b) => a[0] - b[0]); };
+    const poly = (pts, color, w) => el(svg, 'path', { d: 'M' + pts.map(q => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L'), fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linejoin': 'round' });
+    const xl = RD.XL, mx = RD.MXL;
+    poly(tile(mx.curve.u, mx.curve.h, mx.p, mx.roll_top), mu, 1.6);
+    poly(tile(xl.curve.u, xl.curve.h, xl.p, xl.roll_top), css('--accent'), 2.2);
+    poly(xl.motion.u.map((u, i) => [u, xl.motion.h[i] - xl.roll_top]).filter(q => q[0] <= xmax), css('--petg'), 2.6);
+    const st = [
+      ['+' + fmt(RD.delta_mean, 2) + ' mm', 'queda más alto el módulo en promedio, por el espesor de la XL'],
+      [fmt(xl.module_osc, 2) + ' mm', 'oscila el módulo sobre 3 rodillos (MXL: ' + fmt(mx.module_osc, 3) + ')'],
+      [fmt(xl.roll_drop, 2) + ' mm', 'baja un rodillo en el hueco entre dientes (MXL: ' + fmt(mx.roll_drop, 3) + ')'],
+      [fmt(xl.tilt_max, 2) + '°', 'cabeceo máximo: ±0,15 mm en las puntas del módulo'],
+      [fmt(xl.roll_top, 2) + ' mm', 'eje del rodillo sobre el acero (MXL: ' + fmt(mx.roll_top, 2) + ')'],
+      ['5,08 mm', 'una oscilación por cada diente que avanza la correa'],
+    ];
+    document.getElementById('roll-stats').innerHTML = st.map(s => '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('');
+  }
+
+  // ================= tema y carga =================
+  function applyTheme() {
+    scene.background = new THREE.Color(css('--panel'));
+    mats.petg.color.set(css('--petg')); mats.belt.color.set(css('--belt')); mats.steel.color.set(css('--steel'));
+    mats.pocket.color.set(css('--accent')); mats.shaft.color.set(css('--metal')); mats.gone.color.set(css('--bad'));
+    if (V) drawCuts();
+    if (RD) drawRoll();
+  }
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   if (mq.addEventListener) mq.addEventListener('change', applyTheme);
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   applyTheme();
+  go(0); requestAnimationFrame(frame);
 
-  fetch('datos.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-    DATA = d; buildTabs(); buildTable(); select(0);
-  }).catch(e => { document.getElementById('err').textContent = 'No se pudo cargar la geometría (datos.json): ' + e.message; });
+  Promise.all(['oruga_visor.json', 'montaje_172XL.json', 'rodadura.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f + ': HTTP ' + r.status); return r.json(); })))
+    .then(([v, m, rd]) => { V = v; M = m; RD = rd; applyTheme(); build3D(); })
+    .catch(e => { document.getElementById('err').textContent = 'No se pudieron cargar los datos: ' + e.message; });
 })();
 </script>

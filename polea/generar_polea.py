@@ -121,7 +121,7 @@ def drilled_section(prof, N, D, pcd):
 def belt_polygon_local(prof, n_teeth, s0):
     """Correa recta en coordenadas (s, d)."""
     p, pld, hs, ht = prof["p"], prof["pld"], prof["hs"], prof["ht"]
-    back = pld - hs               # dorso (d negativa = hacia afuera)
+    back = pld - (hs - ht)        # dorso: hs es el espesor total (dientes incluidos)
     tooth = prof["tooth"](pld)
     parts = [box(s0, back, s0 + n_teeth * p, pld)]
     for k in range(n_teeth):

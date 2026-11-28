@@ -136,29 +136,38 @@ print(f"   precarga {F_pre_al:.0f} N por prisionero; la rosca se barre con ~{F_s
 print(f"   par solo por roce {T_al:.2f} N·m -> CS {T_al/T:.1f} (la traba del plano suma más)")
 
 # ---------------- 10) Polea para la oruga: 3 prisioneros por plano, PETG, sin pegar
-# Por plano: M3x2,5 sobre el rebaje (rosca 1,91 mm) y dos M2x2 en dientes
-# (rosca 3,4 mm). Ángulos medidos desde el M3: plano 1 +122,1° y −135,1°;
-# plano 2 +134,9° y −122,2°.
-# Se aprietan los M2 hasta que el M3 queda con la mitad de su capacidad de rosca.
-# Par = roce de las 3 puntas y del agujero + traba del M3 contra el rebaje
-# con lo que le queda de rosca (brazo e = 1,0 mm, punta plana ISO 4026).
-def plano(ang2, mu=0.25, tau=15.0):
-    F3s = math.pi * 3 * 1.91 * 0.6 * tau
-    F2s = math.pi * 2 * 3.40 * 0.6 * tau
-    F3 = F3s / 2
+# Por plano: un prisionero sobre el rebaje del eje y dos M2,5 en dientes
+# (limados a 2,0 mm). Ángulos de los de diente medidos desde el del rebaje:
+# plano 1 +96,3° y −109,4°; plano 2 +109,2° y −96,5°.
+# Rosca que trabaja = parte del prisionero que queda fuera del agujero del eje
+# (r > 2 mm), limitada por el largo de rosca del agujero.
+# Se aprietan los de diente hasta que el del rebaje queda con la mitad de su
+# capacidad de rosca. Par = roce de las 3 puntas y del agujero + traba del
+# prisionero del rebaje contra el plano con lo que le queda de rosca.
+def plano_oruga(dp, Lp, depth, hole_p, ep, ang2, mu, tau, d2=2.5, L2=2.0):
+    eng_p = min(hole_p, 2 - depth + Lp - 2)          # r_punta + L − 2
+    eng_p = min(hole_p, (2 - depth) + Lp - 2)
+    eng_2 = min(3.41, L2)
+    Fps = math.pi * dp * eng_p * 0.6 * tau
+    F2s = math.pi * d2 * eng_2 * 0.6 * tau
+    Fp = Fps / 2
     u = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in ang2]
-    # componente de los M2 a lo largo del eje del M3 (dirección 0°) = F3; el resto lo toma el agujero
-    k = -sum(c for c, s in u)          # fuerza de los M2 hacia el M3 por unidad de F2
-    F2 = min(F3 / k, F2s / 2)
-    side = abs(sum(s for c, s in u)) * F2
-    T_roce = mu * (F3 + 2 * F2 + side) * 0.002
-    T_traba = (F3s - F3) * 1.0 / 1000
-    return F3, F2, T_roce, T_traba
-print("\n10) Oruga: 3 prisioneros por plano (M3 en rebaje + 2 M2 en dientes), PETG, sin pegar")
-for mu, tau, txt in ((0.25, 15, "conservador"), (0.30, 25, "PETG bien impreso")):
-    T_tot = 0
-    for ang2 in ((122.07, -135.07), (134.93, -122.2)):
-        F3, F2, Tr, Tt = plano(ang2, mu, tau)
-        T_tot += Tr + Tt
-    print(f"   {txt} (mu {mu}, corte rosca {tau} MPa): M3 {F3:.0f} N, M2 {F2:.0f} N c/u -> "
-          f"par {T_tot:.2f} N·m, CS {T_tot / T:.1f}")
+    k = -sum(c for c, s_ in u)
+    F2 = min(Fp / k, F2s / 2) if k > 0 else F2s / 2
+    side = abs(sum(s_ for c, s_ in u)) * F2
+    Tr = mu * (Fp + 2 * F2 + side) * 0.002
+    Tt = (Fps - Fp) * ep / 1000
+    return eng_p, Tr + Tt
+print("\n10) Oruga: 3 prisioneros por plano, PETG, sin pegar")
+OPC = (("A · rebajes del CAD (0,9 mm): M2,5x2,5 en rebajes + 4 M2,5 limados a 2,0 en dientes", 2.5, 2.5, 0.92, 2.06, 0.75),
+       ("B · rebajes a 1,2 mm: M3x3 en rebajes + 4 M2,5 limados a 2,0 en dientes", 3.0, 3.0, 1.2, 2.01, 1.0))
+for txt, dp, Lp, depth, hole, ep in OPC:
+    out = []
+    for mu, tau in ((0.25, 15), (0.30, 25)):
+        T_tot = 0
+        for ang2 in ((96.32, -109.39), (109.18, -96.54)):
+            eng, Tp = plano_oruga(dp, Lp, depth, hole, ep, ang2, mu, tau)
+            T_tot += Tp
+        out.append(T_tot)
+    print(f"   {txt}: rosca en el rebaje {eng:.2f} mm; par {out[0]:.2f} N·m (CS {out[0]/T:.1f}, conservador) "
+          f"a {out[1]:.2f} N·m (CS {out[1]/T:.1f}, PETG bien impreso)")

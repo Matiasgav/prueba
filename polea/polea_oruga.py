@@ -40,14 +40,17 @@ UP, DOWN = 4.0, 2.6
 UP_NEW = 6.0                        # con el soporte impreso 2,0 mm más corto
 
 
-M3 = dict(name="M3x2,5", d=3.0, tap=2.5, L=2.5, ch=0.30)
-M2 = dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)
+M25 = dict(name="M2,5x2,5", d=2.5, tap=2.05, L=2.5, ch=0.25)
+M3UP = dict(name="M3x3", d=3.0, tap=2.5, L=3.0, ch=0.30)   # mejora: rebajes a 1,2 mm
+POCKET = 0.92                       # profundidad del rebaje en el CAD
+POCKET_UP = 1.2
 
 
 def pulley():
-    """Tres prisioneros por plano. En cada plano de rebaje: un M3x2,5 sobre
-    el rebaje del eje (traba el giro) y dos M2x2 centrados en dientes a ~120°
-    sobre el eje redondo (aprietan el eje contra el M3 y suman roce)."""
+    """Tres prisioneros M2,5x2,5 por plano. Uno sobre el rebaje del eje
+    (traba el giro) y dos centrados en dientes a ~120° sobre el eje redondo
+    (aprietan el eje contra el del rebaje y suman roce). El agujero del
+    rebaje se puede pasar a M3 si el rebaje se profundiza a 1,2 mm."""
     prof = g.PROFILES["XL"]
     N = 7
     P = 360 / N
@@ -56,44 +59,59 @@ def pulley():
     best = None
     for a1 in np.arange(0, P, 0.25):
         angs = (a1, a1 + 90)
-        if max(g.screw_clash(ring, M3, a, 0.5) for a in angs) > -0.05:
+        if max(g.screw_clash(ring, M25, a, 0.75) for a in angs) > -0.05:
             continue
-        thr = min(g.thread_len(sec, a, M3["tap"]) for a in angs)
+        if max(g.screw_clash(ring, M3UP, a, POCKET_UP) for a in angs) > -0.05:
+            continue
+        thr = min(g.thread_len(sec, a, M3UP["tap"]) for a in angs)
         if best is None or thr > best[0]:
             best = (thr, a1)
     a1 = best[1]
     teeth = [P / 2 + k * P for k in range(N)]
     holes = []
     for A, z in ((a1, Z_SCREWS[0]), (a1 + 90, Z_SCREWS[1])):
-        holes.append(dict(screw=M3, ang=A, z=z, flat=0.5, role="rebaje"))
+        holes.append(dict(screw=M25, ang=A, z=z, flat=POCKET, role="rebaje"))
         # dos dientes a cada lado, lo más cerca posible de A ± 120°
         for side in (+1, -1):
             t = min(teeth, key=lambda t: abs(((t - (A + side * 120)) + 180) % 360 - 180))
-            holes.append(dict(screw=M2, ang=t, z=z, flat=0.0, role="diente"))
+            holes.append(dict(screw=M25, ang=t, z=z, flat=0.0, role="diente"))
     for h in holes:
         h["thread"] = round(g.thread_len(sec, h["ang"], h["screw"]["tap"]), 2)
         h["gap"] = round(-g.screw_clash(ring, h["screw"], h["ang"], h["flat"]), 2)
-        h["gap09"] = round(-g.screw_clash(ring, h["screw"], h["ang"], 0.92 if h["flat"] else 0.0), 2)
-    body = cq.Workplane("XY").polyline(list(sec.exterior.coords)[:-1]).close().extrude(W)
-    body = body.cut(cq.Workplane("XY").circle(g.BORE / 2).extrude(W))
-    body = body.faces("<Z or >Z").edges(cq.selectors.RadiusNthSelector(0)).chamfer(0.3)
-    relief = (cq.Workplane("XY").circle(Ro + 1).circle(D_RELIEF / 2).extrude(END_RELIEF))
-    body = body.cut(relief).cut(relief.translate((0, 0, W - END_RELIEF)))
-    for h in holes:
-        a = math.radians(h["ang"])
-        cyl = cq.Solid.makeCylinder(h["screw"]["tap"] / 2, 10, cq.Vector(0, 0, h["z"]),
-                                    cq.Vector(math.cos(a), math.sin(a), 0))
-        body = body.cut(cq.Workplane().add(cyl))
-    cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga.step")
-    cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga.stl", tolerance=0.005, angularTolerance=0.1)
+        h["gap05"] = round(-g.screw_clash(ring, h["screw"], h["ang"], 0.5 if h["flat"] else 0.0), 2)
+        h["gap_m3"] = round(-g.screw_clash(ring, M3UP, h["ang"], POCKET_UP), 2) if h["flat"] else None
+        h["gap20"] = round(-g.screw_clash(ring, dict(h["screw"], L=2.0), h["ang"], h["flat"]), 2)
+        h["thread_m3"] = round(g.thread_len(sec, h["ang"], M3UP["tap"]), 2) if h["flat"] else None
+    def build(pocket_tap):
+        body = cq.Workplane("XY").polyline(list(sec.exterior.coords)[:-1]).close().extrude(W)
+        body = body.cut(cq.Workplane("XY").circle(g.BORE / 2).extrude(W))
+        body = body.faces("<Z or >Z").edges(cq.selectors.RadiusNthSelector(0)).chamfer(0.3)
+        relief = (cq.Workplane("XY").circle(Ro + 1).circle(D_RELIEF / 2).extrude(END_RELIEF))
+        body = body.cut(relief).cut(relief.translate((0, 0, W - END_RELIEF)))
+        for h in holes:
+            a = math.radians(h["ang"])
+            tap = pocket_tap if h["role"] == "rebaje" else h["screw"]["tap"]
+            cyl = cq.Solid.makeCylinder(tap / 2, 10, cq.Vector(0, 0, h["z"]),
+                                        cq.Vector(math.cos(a), math.sin(a), 0))
+            body = body.cut(cq.Workplane().add(cyl))
+        return body
+    bodyA = build(M25["tap"])
+    bodyB = build(M3UP["tap"])
+    for tag, bd in (("A_M2.5", bodyA), ("B_M3", bodyB)):
+        cq.exporters.export(bd, f"{OUT}/polea_XL_7T_oruga_{tag}.step")
+        cq.exporters.export(bd, f"{OUT}/polea_XL_7T_oruga_{tag}.stl", tolerance=0.005, angularTolerance=0.1)
+    body = bodyB
     for h in holes:
         print(f"  {h['screw']['name']:7s} z={h['z']:.1f} ángulo {h['ang'] % 360:6.2f}° ({h['role']}): "
-              f"rosca {h['thread']} mm, luz con la correa {h['gap']} mm (rebaje 0,9: {h['gap09']})")
+              f"rosca {h['thread']} mm, luz {h['gap']} mm (rebaje 0,5: {h['gap05']}; limado a 2,0: {h["gap20"]}; "
+              f"M3x3 con rebaje 1,2: {h['gap_m3']} rosca {h['thread_m3']})")
     m3 = [h for h in holes if h["role"] == "rebaje"]
     return dict(angles=[h["ang"] for h in m3], z=Z_SCREWS, thread=min(h["thread"] for h in m3),
-                clash_05=-min(h["gap"] for h in m3), clash_09=-min(h["gap09"] for h in m3),
+                clash_05=-min(h["gap05"] for h in m3), clash_09=-min(h["gap"] for h in m3),
                 holes=[dict(name=h["screw"]["name"], ang=round(h["ang"] % 360, 2), z=h["z"], role=h["role"],
-                            thread=h["thread"], gap=h["gap"]) for h in holes],
+                            thread=h["thread"], gap=h["gap"], gap05=h["gap05"], gap20=h["gap20"],
+                            gap_m3=h["gap_m3"], thread_m3=h["thread_m3"]) for h in holes],
+                holes_raw=holes, body=body,
                 sec=sec, Rp=Rp, Ro=Ro, tooth_off=[0, 0])
 
 

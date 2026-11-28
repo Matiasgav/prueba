@@ -92,27 +92,32 @@ Archivo: `cad/polea_XL_7T_oruga.step/.stl`. Igual que la versión de 7 dientes, 
 
 ## Solución elegida: 168XL + soporte de tensora impreso + polea PETG con 6 prisioneros
 
-Piezas a imprimir en PETG (las originales no se tocan):
+Visor: `visor/index.html` (necesita `oruga_visor.json`, `montaje_172XL.json` y `rodadura.json` en la misma carpeta). Tiene la animación del montaje, el modelo 3D, los cortes por los planos de prisioneros, la rodadura sobre los rodillos lisos y la validación.
+
+Piezas a imprimir en PETG:
 
 | Archivo | Qué es |
 |---|---|
-| `cad/00503-Z-200007_rebaje2.0_PETG.step/.stl` | Copia del soporte de la tensora, 2,0 mm más corta en la cara que hace tope contra el bastidor (23,0 mm de alto en vez de 25,0). `cad/00503-Z-200007_original.step` para comparar. |
-| `cad/polea_XL_7T_oruga.step/.stl` | Polea XL 7 dientes, extremos rebajados a Ø10,0, 6 agujeros para prisioneros |
+| `cad/polea_XL_7T_oruga_B_M3.stl/.step` | Polea para la opción B (rebajes del eje profundizados a 1,2 mm, M3×3 en los rebajes) |
+| `cad/polea_XL_7T_oruga_A_M2.5.stl/.step` | Polea para la opción A (rebajes como están, M2,5×2,5 en los rebajes) |
+| `cad/00503-Z-200007_rebaje2.0_PETG.stl/.step` | Soporte de la tensora, 2,0 mm más corto (23,0 mm). `cad/00503-Z-200007_original.step` para comparar |
 
-**Recorrido de la tensora:** el soporte original toca el bastidor a 4,0 mm. El vástago 00503-Z-201002 toca a 6,0 mm y el tornillo-perno de la ranura llega a fondo a 6,5. Con 2,0 mm de rebaje, soporte y vástago tocan juntos a 6,0 mm. Con la 168XL la tensora trabaja a 5,27 mm: reserva de 0,48 a 0,98 mm según la tolerancia de la correa (±0,5 mm). Para montar hay que sacar la polea tensora, pasar la correa, llevar el soporte a tope y reponer la polea con su eje; sobran de 0,97 a 1,97 mm de correa.
+**Tensora:** el soporte original hace tope a 4,0 mm; el vástago 00503-Z-201002 a 6,0 mm; el tornillo de la ranura a 6,5 mm. Con 2,0 mm de rebaje el recorrido es 6,0 mm. La 168XL trabaja a 5,27 mm (reserva 0,48–0,98 mm según la tolerancia de largo de la correa). Montaje: sacar la polea tensora, cambiar el soporte, pasar la correa, empujar el soporte a tope, meter la polea tensora y su eje, soltar.
 
-**Prisioneros (3 por plano, planos a z = 5,4 y 13,6 de la polea, separados 8,2 mm como los rebajes del eje):**
+**Prisioneros (3 por plano; planos a z = 5,4 y 13,6, separados 8,2 mm como los rebajes del eje):**
 
-| Plano | Prisionero | Ángulo | Función | Rosca | Luz con la correa |
+| Plano | Ángulo | Apoya en | Opción B | Opción A | Luz con la correa |
 |---|---|---|---|---|---|
-| z = 5,4 | M3×2,5 (ISO 4026, punta plana) | 6,5° | sobre el rebaje: traba el giro | 1,91 | 0,06 (rebaje 0,5) / 0,48 (rebaje 0,9) |
-| z = 5,4 | M2×2 | 128,6° | en diente, sobre eje redondo | 3,40 | 0,41 |
-| z = 5,4 | M2×2 | 231,4° | en diente | 3,40 | 0,41 |
-| z = 13,6 | M3×2,5 | 96,5° | sobre el otro rebaje | 1,91 | igual |
-| z = 13,6 | M2×2 | 231,4° | en diente | 3,40 | 0,41 |
-| z = 13,6 | M2×2 | 334,3° | en diente | 3,40 | 0,41 |
+| z = 5,4 | 32,25° | rebaje | M3×3 (rosca 2,01) | M2,5×2,5 | B 0,15 · A 0,42 (rebaje 0,9) |
+| z = 5,4 | 128,57° | diente, eje redondo | M2,5×2,5 limado a 2,0 | igual | 0,23 |
+| z = 5,4 | 282,86° | diente | M2,5 limado a 2,0 | igual | 0,23 |
+| z = 13,6 | 122,25° | rebaje | M3×3 | M2,5×2,5 | igual |
+| z = 13,6 | 231,43° | diente | M2,5 limado a 2,0 | igual | 0,23 |
+| z = 13,6 | 25,71° | diente | M2,5 limado a 2,0 | igual | 0,23 |
 
-Si no se consigue M3×2,5, se lima un M3×3 a 2,5 mm. Par estimado en PETG sin pegar (sección 10 de `validacion_torque.py`): 0,38 N·m conservador (CS 1,3) a 0,71 N·m con PETG bien impreso (CS 2,4).
+Sin limar, un M2,5×2,5 en el diente queda a 0,07 mm de la correa y choca si el agujero sale corrido 1°. Par estimado sin pegar (sección 10 de `validacion_torque.py`): B 0,37–0,70 N·m (CS 1,2–2,3); A 0,28–0,54 N·m (CS 0,9–1,8).
+
+**Rodadura sobre los rodillos lisos (`rodadura.py`):** los rodillos apoyan sobre los dientes del tramo inferior. Con XL un rodillo baja 0,29 mm en el hueco entre dientes (MXL 0,035). El módulo, apoyado en 3 rodillos, oscila 0,19 mm cada 5,08 mm de avance, con cabeceo de 0,10° (MXL: 0,015 mm). En promedio queda 1,12 mm más alto por el espesor de la correa.
 
 ## Fabricación en torno y fresa (`polea_XL_7T_M2x2_90_taladrada`)
 
