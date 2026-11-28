@@ -86,7 +86,7 @@ header { display: grid; gap: 10px; }
 .note { font-size: 0.9rem; color: var(--muted); }
 
 .tbl-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
-table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.88rem; }
+table { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 0.88rem; }
 th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
 th:first-child, td:first-child { text-align: left; }
 thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
@@ -105,13 +105,18 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 <div class="wrap">
   <header>
     <span class="eyebrow">Polea de emergencia · 24 h de servicio</span>
-    <h1>Polea dentada 7 dientes para eje Ø4</h1>
-    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · 2 prisioneros centrados en dientes, a 102,86° (2 pasos), separados 10 mm en z (4,5 y 14,5) · abrazamiento 170°</p>
+    <h1>Polea dentada XL para eje Ø4</h1>
+    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · 2 prisioneros centrados en dientes, separados 10 mm en z (4,5 y 14,5) · 7 dientes a 102,86°, 8 dientes a 135° · abrazamiento 170°</p>
   </header>
 
   <section class="verdicts" aria-label="Veredicto">
     <div class="verdict">
-      <span class="pill ok">Recomendada</span>
+      <span class="pill ok">Recomendada si entra Ø12,9</span>
+      <strong>XL 8 dientes + M3×3</strong>
+      <p>Dp 12,94 mm. El M3×3 entra con eje redondo, con 4,2 mm de rosca. Con un plano de 0,5 mm queda a 0,37 mm de la correa. Tensión efectiva a 0,3 N·m: 46 N.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill ok">Recomendada para Dp ≤ 12</span>
       <strong>XL 7 dientes + M2×2</strong>
       <p>Dp 11,32 mm. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
     </div>
@@ -127,11 +132,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     </div>
   </section>
 
-  <div class="tabs" role="group" aria-label="Variante">
-    <button type="button" id="tab-0" data-i="0" aria-pressed="true">XL · M2×2</button>
-    <button type="button" id="tab-1" data-i="1" aria-pressed="false">XL · M3×3</button>
-    <button type="button" id="tab-2" data-i="2" aria-pressed="false">5M · M2×2</button>
-  </div>
+  <div class="tabs" role="group" aria-label="Variante" id="tabs"></div>
 
   <section class="views">
     <div class="view">
@@ -158,7 +159,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 
   <section class="tbl-wrap">
     <table>
-      <thead><tr><th>Cota</th><th>XL · M2×2</th><th>XL · M3×3</th><th>5M · M2×2</th></tr></thead>
+      <thead><tr id="thead"><th>Cota</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
   </section>
@@ -176,7 +177,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     <div class="card">
       <h2>Para que aguante las 24 h</h2>
       <ul>
-        <li>XL pide como mínimo 10 dientes. A Ø11,3 los cordones de fibra de vidrio se fatigan rápido: trabajá con carga baja y revisá la correa cada pocas horas.</li>
+        <li>XL pide como mínimo 10 dientes. A Ø11,3 o Ø12,9 los cordones de fibra de vidrio se fatigan rápido: revisá la correa cada pocas horas. Con 8 dientes el doblado es menos severo.</li>
         <li>Engranan 3 dientes. Por catálogo eso deja cerca del 40 % de la capacidad nominal. Tensá bien la correa para que no salte de diente.</li>
         <li>Con M2 no hace falta plano en el eje, pero uno de 0,5 mm mejora el agarre. Poné traba rosca media. Taladro de roscado: Ø1,6 (M2) o Ø2,5 (M3).</li>
         <li>Si la imprimís, usá nailon o PETG al 100 % de relleno y pasá el macho. Si la mecanizás, aluminio 6061.</li>
@@ -280,7 +281,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 
   // ---------- Tabla ----------
   function buildTable() {
-    const V = DATA.variants;
+    const V = ORDER.map(i => DATA.variants[i]);
     const cls = x => x > 0 ? 'c-bad' : (x > -0.1 ? 'c-warn' : 'c-ok');
     const clash = x => (x > 0 ? 'choca ' + fmt(x) : 'luz ' + fmt(-x)) + ' mm';
     const rows = [
@@ -292,6 +293,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       ['Ancho de diente a media altura', v => fmt(v.tooth_mid_w) + ' mm'],
       ['Dientes engranados a 170°', v => v.teeth_in_mesh + ' (polea mín. ' + v.min_teeth + ' dientes)'],
       ['Juego en el primitivo', v => fmt(v.backlash_mm) + ' mm'],
+      ['Tensión efectiva a 0,3 N·m', v => fmt(0.3 / (v.Dp / 2000), 0) + ' N'],
       ['Prisionero / separación', v => v.screw.name + ' · ' + fmt(v.screw.sep) + '° (centro de diente)'],
       ['Rosca útil (mín. de los dos)', v => fmt(Math.min(...v.thread_len)) + ' mm'],
       ['Punta vs. correa, eje redondo', v => ['<span class="' + cls(v.clash['0.0']) + '">' + clash(v.clash['0.0']) + '</span>']],
@@ -304,12 +306,21 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       '<tr><td>' + k + '</td>' + V.map(v => { const r = f(v); return '<td class="num">' + (Array.isArray(r) ? r[0] : r) + '</td>'; }).join('') + '</tr>').join('');
   }
 
+  const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×');
+  function buildTabs() {
+    const order = [3, 4, 0, 1, 2];
+    const tabs = document.getElementById('tabs');
+    tabs.innerHTML = order.map(i => '<button type="button" id="tab-' + i + '" data-i="' + i + '" aria-pressed="false">' + label(DATA.variants[i]) + '</button>').join('');
+    tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
+    document.getElementById('thead').innerHTML = '<th>Cota</th>' + order.map(i => '<th>' + label(DATA.variants[i]) + '</th>').join('');
+    ORDER = order;
+  }
+  let ORDER = [0, 1, 2];
   function select(i) {
     cur = i;
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
     build3D(); drawSection();
   }
-  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
 
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   if (mq.addEventListener) mq.addEventListener('change', applyTheme);
@@ -317,7 +328,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
   applyTheme();
 
   fetch('datos.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-    DATA = d; buildTable(); select(0);
+    DATA = d; buildTabs(); buildTable(); select(3);
   }).catch(e => { document.getElementById('err').textContent = 'No se pudo cargar la geometría (datos.json): ' + e.message; });
 })();
 </script>

@@ -226,6 +226,9 @@ VARIANTS = [
     dict(name="XL_7T_M2x2", prof="XL", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
     dict(name="XL_7T_M3x3", prof="XL", N=7, screw=dict(name="M3x3", d=3.0, tap=2.5, L=3.0, ch=0.30)),
     dict(name="5M_7T_M2x2", prof="5M", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
+    # 8 dientes: paso 45°, 120° = 2,67 pasos -> 3 pasos = 135° (centro de diente)
+    dict(name="XL_8T_M3x3", prof="XL", N=8, sep=3, screw=dict(name="M3x3", d=3.0, tap=2.5, L=3.0, ch=0.30)),
+    dict(name="XL_8T_M2x2", prof="XL", N=8, sep=3, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
 ]
 SEP_PITCHES = 2      # separación entre prisioneros en pasos: 2 -> 102,86°, 3 -> 154,29°
 
@@ -323,10 +326,11 @@ def main():
         # Prisioneros en el CENTRO DE UN DIENTE (más rosca y la punta queda
         # dentro del diente, lejos de la correa), separados un número entero
         # de pasos. Se ubican dentro del arco abrazado para el visor.
-        a1 = -pitch_ang / 2 - (SEP_PITCHES + 0) * pitch_ang
-        angs = [a1, a1 + SEP_PITCHES * pitch_ang]
+        sep = v.get("sep", SEP_PITCHES)
+        a1 = -pitch_ang / 2 - sep * pitch_ang
+        angs = [a1, a1 + sep * pitch_ang]
         sc["angles"] = angs
-        sc["sep"] = SEP_PITCHES * pitch_ang
+        sc["sep"] = sep * pitch_ang
 
         clash = {}
         for flat in (0.0, 0.5, 0.75, 1.0):

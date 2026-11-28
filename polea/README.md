@@ -10,6 +10,8 @@ Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados
 |---|---|
 | `polea_XL_7T_M2x2.step/.stl` | **Recomendada.** XL, 7 dientes, agujeros Ø1,6 para roscar M2 |
 | `polea_XL_7T_M3x3.step/.stl` | XL, 7 dientes, agujeros Ø2,5 para roscar M3 (ver condiciones) |
+| `polea_XL_8T_M3x3.step/.stl` | **Recomendada si entra Ø12,9.** XL, 8 dientes, M3 a 135° |
+| `polea_XL_8T_M2x2.step/.stl` | XL, 8 dientes, M2 a 135° |
 | `polea_5M_7T_M2x2.step/.stl` | HTD 5M, 7 dientes. Solo como referencia: no es viable |
 | `correa_XL_170grados.stl`, `correa_5M_170grados.stl` | Correa envuelta 170° para verificar el engrane en CAD |
 | `datos.json` | Geometría y resultados que usa el visor |
@@ -40,6 +42,21 @@ Cotas en mm.
 - **XL + M2×2:** funciona incluso con el eje redondo. Un plano de 0,5 mm en el eje mejora el agarre.
 - **XL + M3×3:** el M3 (Ø3) es más ancho que el diente (unos 2 mm) y roza el flanco de la correa. Funciona si acortás el prisionero a 2 mm o hacés un plano de 1 mm en el eje.
 - **5M:** no es viable con Dp ≤ 12. Los dientes de la polea miden 0,36 mm de ancho y no hay material para roscar.
+
+## Opción de 8 dientes
+
+Con 8 dientes el paso angular es 45°. Los prisioneros centrados en dientes quedan a 135° (3 pasos); la otra opción es 90°.
+
+| XL, 8 dientes | M3×3 | M2×2 |
+|---|---|---|
+| Diámetro primitivo / exterior | 12,936 / 12,428 | 12,936 / 12,428 |
+| Diámetro de fondo / pared bajo el hueco | 9,385 / 2,69 | 9,385 / 2,69 |
+| Rosca útil | 4,21 | 4,21 |
+| Prisionero vs. correa, eje redondo | luz 0,02 | luz 1,01 |
+| Prisionero vs. correa, plano de 0,5 mm | luz 0,37 | luz 1,42 |
+| Tensión efectiva a 0,3 N·m | 46 N | 46 N |
+
+El M3×3 entra sin modificar. Con un plano de 0,5 mm en el eje queda con margen.
 
 ## Método
 
