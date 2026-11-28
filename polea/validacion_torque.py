@@ -27,7 +27,7 @@ print(f"1) Tensión efectiva Fe = T / (Dp/2) = {Fe:.1f} N\n")
 TA_PER_MM = 125 / 25.4
 K_TIM = 0.4
 print("2) Correa (capacidad de catálogo, vida larga)")
-for name, b in (("1/4\"", 6.35), ("3/8\"", 9.53)):
+for name, b in (("1/4\"", 6.35), ("3/8\"", 9.53), ("17 mm", 17.0)):
     Ta = TA_PER_MM * b
     print(f"   {name}: tensión de trabajo {Ta:.0f} N; con 3 dientes {Ta*K_TIM:.0f} N "
           f"-> Fe/capacidad = {Fe/Ta:.1f}x a {Fe/(Ta*K_TIM):.1f}x")
@@ -41,7 +41,7 @@ h_arm = 0.9              # brazo: del fondo (r 3,88) al centro de contacto (r ~4
 flank = 1.3              # altura de flanco en contacto
 SIG_PETG = 10.0          # [S] tensión admisible PETG impreso para 24 h (creep), MPa
 print(f"3) Diente de la polea en PETG (diente más cargado: {F_tooth:.1f} N)")
-for name, b in (("1/4\"", 6.35), ("3/8\"", 9.53)):
+for name, b in (("1/4\"", 6.35), ("3/8\"", 9.53), ("17 mm", 17.0)):
     sig = 6 * F_tooth * h_arm / (b * t_root ** 2)
     tau = 1.5 * F_tooth / (b * t_root)
     pc = F_tooth / (flank * b)

@@ -61,15 +61,15 @@ Con 8 dientes el paso angular es 45°. Los prisioneros centrados en dientes qued
 
 El M3×3 entra sin modificar. Con un plano de 0,5 mm en el eje queda con margen.
 
-## Validación a 0,3 N·m en PETG (`validacion_torque.py`)
+## Validación a 0,3 N·m en PETG, correa de 17 mm (`validacion_torque.py`)
 
 Tensión efectiva Fe = 0,3 N·m ÷ 5,66 mm = **53 N**, 3 dientes engranados, el más cargado ~26 N.
 
 | Elemento | Resultado |
 |---|---|
-| Dientes de la polea en PETG (correa 3/8") | flexión 2,8 MPa → CS 3,6. Cumple |
+| Dientes de la polea en PETG (correa de 17 mm) | flexión 1,6 MPa → CS 6,4. Cumple |
 | Salto de dientes | cumple con tensión de montaje de 50–60 N por ramal (ramal flojo ≥ 22 N) |
-| Correa XL 3/8" | 1,1× a 2,8× sobre la capacidad de catálogo (vida larga). Aceptable para 24 h con carga constante; revisar |
+| Correa XL de 17 mm | 0,6× a 1,6× de la capacidad de catálogo (vida larga). Aceptable para 24 h; revisar |
 | Prisioneros M2 en agujero redondo | 0,16 N·m por roce → CS 0,5. **No alcanza** |
 | Agujero en D, eje con plano de 0,5 mm | CS 1,7 (pico) / 3,3 (media). Cumple |
 | Agujero redondo + epoxi | 0,96 N·m → CS 3,2. Cumple |

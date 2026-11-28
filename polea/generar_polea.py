@@ -73,7 +73,7 @@ def tooth_5m(pld, c=0.0, extra_depth=0.0):
 
 PROFILES = {
     "XL": dict(p=5.08, pld=0.254, hs=2.30, ht=1.27, tooth=tooth_xl,
-               c_tool=0.06, depth_tool=0.25, min_teeth=10, belt_w=9.53),
+               c_tool=0.06, depth_tool=0.25, min_teeth=10, belt_w=17.0),
     "5M": dict(p=5.00, pld=0.5715, hs=3.80, ht=2.06, tooth=tooth_5m,
                c_tool=0.06, depth_tool=0.12, min_teeth=14, belt_w=15.0),
 }
