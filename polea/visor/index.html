@@ -106,19 +106,19 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
   <header>
     <span class="eyebrow">Polea de emergencia · 24 h de servicio</span>
     <h1>Polea dentada 7 dientes para eje Ø4</h1>
-    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · 2 prisioneros a 120° separados 10 mm (z = 4,5 y 14,5) · abrazamiento 170°</p>
+    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · 2 prisioneros centrados en dientes, a 102,86° (2 pasos), separados 10 mm en z (4,5 y 14,5) · abrazamiento 170°</p>
   </header>
 
   <section class="verdicts" aria-label="Veredicto">
     <div class="verdict">
       <span class="pill ok">Recomendada</span>
       <strong>XL 7 dientes + M2×2</strong>
-      <p>Dp 11,32 mm. El prisionero no toca la correa. Con eje redondo queda 0,01 mm de luz; con un plano de 0,5 mm en el eje, 0,5 mm.</p>
+      <p>Dp 11,32 mm. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
     </div>
     <div class="verdict">
       <span class="pill warn">Solo modificada</span>
       <strong>XL 7 dientes + M3×3</strong>
-      <p>La punta asoma 0,86 mm dentro del diente de la correa. Sirve si acortás el prisionero a 2 mm o hacés un plano de 1 mm en el eje.</p>
+      <p>El M3 es más ancho que el diente (2 mm) y roza 0,22 mm el flanco de la correa. Sirve acortado a 2 mm o con un plano de 1 mm en el eje.</p>
     </div>
     <div class="verdict">
       <span class="pill bad">No viable</span>
@@ -169,7 +169,8 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       <ul>
         <li>Con 7 dientes no sirve el hueco trapezoidal de catálogo. El hueco se generó como lo corta una fresa madre: el diente de la correa, con 0,06 mm de holgura de flanco y 0,25 mm extra de profundidad, rueda sin deslizar sobre la circunferencia primitiva.</li>
         <li>La correa se envolvió 170° doblándola sobre su línea primitiva (los cordones). Resultado: cero interferencia entre dientes, juego de 0,14 mm en el primitivo (XL).</li>
-        <li>El choque del prisionero se mide con una correa en los 7 huecos, porque al girar cualquier hueco pasa bajo la correa.</li>
+        <li>El choque del prisionero se mide con una correa en los 7 huecos, porque al girar cualquier hueco pasa bajo la correa. Se mide cuánto se mete el prisionero, con el chaflán de su punta, dentro de la correa.</li>
+        <li>Con 7 dientes, 120° son 2,33 pasos: uno de los dos prisioneros caería siempre en un flanco. A 102,86° (2 pasos) los dos quedan en el centro de un diente. La alternativa es 154,29° (3 pasos).</li>
       </ul>
     </div>
     <div class="card">
@@ -177,7 +178,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       <ul>
         <li>XL pide como mínimo 10 dientes. A Ø11,3 los cordones de fibra de vidrio se fatigan rápido: trabajá con carga baja y revisá la correa cada pocas horas.</li>
         <li>Engranan 3 dientes. Por catálogo eso deja cerca del 40 % de la capacidad nominal. Tensá bien la correa para que no salte de diente.</li>
-        <li>Hacé un plano de 0,5 mm en el eje bajo cada prisionero y poné traba rosca media. Taladro de roscado: Ø1,6 (M2) o Ø2,5 (M3).</li>
+        <li>Con M2 no hace falta plano en el eje, pero uno de 0,5 mm mejora el agarre. Poné traba rosca media. Taladro de roscado: Ø1,6 (M2) o Ø2,5 (M3).</li>
         <li>Si la imprimís, usá nailon o PETG al 100 % de relleno y pasá el macho. Si la mecanizás, aluminio 6061.</li>
       </ul>
     </div>
@@ -291,10 +292,11 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       ['Ancho de diente a media altura', v => fmt(v.tooth_mid_w) + ' mm'],
       ['Dientes engranados a 170°', v => v.teeth_in_mesh + ' (polea mín. ' + v.min_teeth + ' dientes)'],
       ['Juego en el primitivo', v => fmt(v.backlash_mm) + ' mm'],
-      ['Prisionero / ángulos', v => v.screw.name + ' · ' + v.screw.angles.map(a => fmt(a, 1) + '°').join(' y ')],
+      ['Prisionero / separación', v => v.screw.name + ' · ' + fmt(v.screw.sep) + '° (centro de diente)'],
       ['Rosca útil (mín. de los dos)', v => fmt(Math.min(...v.thread_len)) + ' mm'],
       ['Punta vs. correa, eje redondo', v => ['<span class="' + cls(v.clash['0.0']) + '">' + clash(v.clash['0.0']) + '</span>']],
       ['Punta vs. correa, plano 0,5 mm', v => ['<span class="' + cls(v.clash['0.5']) + '">' + clash(v.clash['0.5']) + '</span>']],
+      ['Punta vs. correa, plano 0,75 mm', v => ['<span class="' + cls(v.clash['0.75']) + '">' + clash(v.clash['0.75']) + '</span>']],
       ['Punta vs. correa, plano 1,0 mm', v => ['<span class="' + cls(v.clash['1.0']) + '">' + clash(v.clash['1.0']) + '</span>']],
       ['Largo máx. sin tocar (eje redondo)', v => fmt(v.Lmax) + ' mm'],
     ];

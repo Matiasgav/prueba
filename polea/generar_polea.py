@@ -223,10 +223,11 @@ def belt_solid(belt, z0, w):
 
 
 VARIANTS = [
-    dict(name="XL_7T_M2x2", prof="XL", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0)),
-    dict(name="XL_7T_M3x3", prof="XL", N=7, screw=dict(name="M3x3", d=3.0, tap=2.5, L=3.0)),
-    dict(name="5M_7T_M2x2", prof="5M", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0)),
+    dict(name="XL_7T_M2x2", prof="XL", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
+    dict(name="XL_7T_M3x3", prof="XL", N=7, screw=dict(name="M3x3", d=3.0, tap=2.5, L=3.0, ch=0.30)),
+    dict(name="5M_7T_M2x2", prof="5M", N=7, screw=dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)),
 ]
+SEP_PITCHES = 2      # separación entre prisioneros en pasos: 2 -> 102,86°, 3 -> 154,29°
 
 
 def belt_ring(prof, N):
@@ -241,23 +242,25 @@ def belt_ring(prof, N):
 
 
 def screw_rect(screw, ang, flat, L=None):
+    """Prisionero visto en el plano de su eje, con el chaflán de la punta."""
     L = screw["L"] if L is None else L
     r0 = BORE / 2 - flat
-    rect = box(r0, -screw["d"] / 2, r0 + L, screw["d"] / 2)
+    h, c = screw["d"] / 2, screw.get("ch", 0.0)
+    rect = Polygon([(r0, -h), (r0 + L - c, -h), (r0 + L, -h + c),
+                    (r0 + L, h - c), (r0 + L - c, h), (r0, h)])
     return affinity.rotate(rect, ang, origin=(0, 0))
 
 
 def screw_clash(ring, screw, ang, flat, L=None):
-    """> 0: penetración radial (mm) de la punta del prisionero en el diente
-    de la correa.  < 0: holgura."""
+    """> 0: cuánto se mete el prisionero dentro de la correa (mm).
+    < 0: holgura hasta la correa."""
     rect = screw_rect(screw, ang, flat, L)
     inter = rect.intersection(ring)
-    if inter.is_empty or inter.area < 1e-6:
+    if inter.is_empty or inter.area < 1e-4:
         return -rect.distance(ring)
-    r0 = BORE / 2 - flat
-    L = screw["L"] if L is None else L
-    xy = np.vstack([np.array(g.exterior.coords) for g in getattr(inter, "geoms", [inter])])
-    return r0 + L - np.hypot(*xy.T).min()
+    edge = ring.boundary
+    pts = np.vstack([np.array(q.exterior.coords) for q in getattr(inter, "geoms", [inter])])
+    return max(edge.distance(Point(x, y)) for x, y in pts)
 
 
 def thread_len(sec, ang, d):
@@ -317,29 +320,21 @@ def main():
         r_root = Point(0, 0).distance(LineString(sec.exterior.coords))
         sc = v["screw"]
 
-        # barrido de la posición angular del par (a1, a1+120) en un paso:
-        # se elige la que minimiza la peor penetración y, a igualdad,
-        # maximiza la rosca. Luego se gira un número entero de pasos para
-        # que ambos queden dentro del arco abrazado en el visor.
-        best = None
-        for a1 in np.arange(0, pitch_ang, 0.25):
-            angs = (a1, a1 + 120)
-            pen = max(screw_clash(ring, sc, a, 0.0) for a in angs)
-            thr = min(thread_len(sec, a, sc["tap"]) for a in angs)
-            score = (round(max(pen, 0), 3), -round(thr, 2))
-            if best is None or score < best[0]:
-                best = (score, a1)
-        a1 = best[1] - 3 * pitch_ang
-        angs = [a1, a1 + 120]
+        # Prisioneros en el CENTRO DE UN DIENTE (más rosca y la punta queda
+        # dentro del diente, lejos de la correa), separados un número entero
+        # de pasos. Se ubican dentro del arco abrazado para el visor.
+        a1 = -pitch_ang / 2 - (SEP_PITCHES + 0) * pitch_ang
+        angs = [a1, a1 + SEP_PITCHES * pitch_ang]
         sc["angles"] = angs
+        sc["sep"] = SEP_PITCHES * pitch_ang
 
         clash = {}
-        for flat in (0.0, 0.5, 1.0):
+        for flat in (0.0, 0.5, 0.75, 1.0):
             clash[str(flat)] = round(float(max(screw_clash(ring, sc, a, flat) for a in angs)), 3)
         # largo máximo de prisionero que no toca la correa (eje redondo)
         Lmax = 0.0
         for L in np.arange(0.5, sc["L"] + 0.001, 0.05):
-            if max(screw_clash(ring, sc, a, 0.0, L) for a in angs) <= -0.05:
+            if max(screw_clash(ring, sc, a, 0.0, L) for a in angs) <= 0.0:
                 Lmax = L
         thr = [round(thread_len(sec, a, sc["tap"]), 2) for a in angs]
         inter, gap = mesh_check(sec, belt)

@@ -1,6 +1,8 @@
 # Polea dentada de emergencia, 7 dientes, eje Ø4
 
-Polea sin pestañas, cara de 19 mm, eje de Ø4 y dos prisioneros a 120°, separados 10 mm en sentido axial (z = 4,5 y 14,5, simétricos respecto del plano medio). Abrazamiento de la correa: 170°.
+Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados 10 mm en sentido axial (z = 4,5 y 14,5, simétricos respecto del plano medio), centrados cada uno en un diente y a 102,86° entre sí (2 pasos). Abrazamiento de la correa: 170°.
+
+¿Por qué 102,86° y no 120°? Con 7 dientes, 120° son 2,33 pasos, así que uno de los dos prisioneros caería siempre sobre un flanco. A 2 pasos, los dos quedan en el centro de un diente: la punta queda dentro del diente, lejos de la correa, y la rosca se alarga de 2,0 a 3,4 mm. La alternativa es 3 pasos (154,29°): se cambia `SEP_PITCHES` en el script.
 
 ## Archivos (`cad/`)
 
@@ -24,16 +26,19 @@ El visor 3D está en `visor/index.html`. Necesita `datos.json` en la misma carpe
 | Diámetro exterior | 10,811 | 10,811 | 9,998 |
 | Diámetro de fondo | 7,77 | 7,77 | 5,52 |
 | Pared bajo el hueco | 1,88 | 1,88 | 0,76 |
+| Ancho de diente a media altura | 1,98 | 1,98 | 0,36 |
 | Dientes engranados a 170° | 3 | 3 | 3 |
 | Juego en el primitivo | 0,14 | 0,14 | 0,86 |
-| Punta del prisionero, eje redondo | luz 0,01 | **choca 0,86** | **choca 1,06** |
-| Punta del prisionero, plano de 0,5 mm | luz 0,50 | **choca 0,36** | **choca 0,56** |
-| Punta del prisionero, plano de 1,0 mm | luz 0,97 | luz 0,02 | **choca 0,06** |
+| Rosca útil | 3,40 | 3,40 | 1,08 |
+| Prisionero vs. correa, eje redondo | luz 0,41 | **choca 0,22** | **choca 0,23** |
+| Prisionero vs. correa, plano de 0,5 mm | luz 0,73 | **choca 0,18** | **choca 0,14** |
+| Prisionero vs. correa, plano de 1,0 mm | luz 1,10 | luz 0,09 | luz 0,08 |
+| Largo máximo sin tocar, eje redondo | 2,0 | 2,1 | 1,1 |
 
 Cotas en mm.
 
-- **XL + M2×2:** funciona. Hacé un plano de 0,5 mm en el eje bajo cada prisionero.
-- **XL + M3×3:** solo funciona si acortás el prisionero a 2 mm o hacés un plano de 1 mm en el eje.
+- **XL + M2×2:** funciona incluso con el eje redondo. Un plano de 0,5 mm en el eje mejora el agarre.
+- **XL + M3×3:** el M3 (Ø3) es más ancho que el diente (unos 2 mm) y roza el flanco de la correa. Funciona si acortás el prisionero a 2 mm o hacés un plano de 1 mm en el eje.
 - **5M:** no es viable con Dp ≤ 12. Los dientes de la polea miden 0,36 mm de ancho y no hay material para roscar.
 
 ## Método
@@ -42,7 +47,7 @@ Cotas en mm.
 
 1. **Perfil por generación.** El diente de la correa, con 0,06 mm de holgura de flanco y 0,25 mm de profundidad extra (0,12 mm en 5M), rueda sin deslizar sobre la circunferencia primitiva y se resta del disco. Es lo que hace la fresa madre. Con 7 dientes el hueco trapezoidal de catálogo no sirve.
 2. **Engrane.** La correa se dobla 170° alrededor de su línea primitiva. No hay interferencia entre dientes.
-3. **Prisioneros.** Se prueba con un diente de correa en cada uno de los 7 huecos y se elige la posición angular del par (separado 120°) que choca menos y tiene más rosca.
+3. **Prisioneros.** Se prueba con un diente de correa en cada uno de los 7 huecos. Se mide cuánto se mete el prisionero, con el chaflán de su punta, dentro de la correa. Al barrer el ángulo, el mejor lugar resultó el centro del diente.
 
 Los datos del diente XL son los de ISO 5296. El diente HTD 5M es una aproximación: punta circular de R1,5 y altura 2,06.
 
