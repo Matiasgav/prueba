@@ -1,0 +1,321 @@
+<meta charset="utf-8">
+<title>Polea XL 7 dientes Ø4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
+<style>
+/* Layout: hoja de taller — veredicto arriba, visor 3D + corte 2D lado a lado, tabla de cotas debajo */
+:root {
+  --bg: #f3f4f2;
+  --panel: #ffffff;
+  --fg: #1d2326;
+  --muted: #5d676c;
+  --line: #d5d9d6;
+  --accent: #1f6f8b;
+  --metal: #a9b2b6;
+  --belt: #2c3135;
+  --steel: #6d7a82;
+  --ok: #2f7d4f;
+  --warn: #a86a12;
+  --bad: #b3362c;
+  --ok-bg: #e3f1e8;
+  --warn-bg: #f7ecd9;
+  --bad-bg: #f6e1de;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181a; --panel: #1c2124; --fg: #e4e8e6; --muted: #98a3a8; --line: #313a3e;
+    --accent: #5fb3cf; --metal: #8d979c; --belt: #0b0d0e; --steel: #9aa7ae;
+    --ok: #6cc28f; --warn: #e2a64a; --bad: #ef7d70;
+    --ok-bg: #1e3327; --warn-bg: #3a2d17; --bad-bg: #3d2220;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181a; --panel: #1c2124; --fg: #e4e8e6; --muted: #98a3a8; --line: #313a3e;
+  --accent: #5fb3cf; --metal: #8d979c; --belt: #0b0d0e; --steel: #9aa7ae;
+  --ok: #6cc28f; --warn: #e2a64a; --bad: #ef7d70;
+  --ok-bg: #1e3327; --warn-bg: #3a2d17; --bad-bg: #3d2220;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 1.85rem; line-height: 1.15; }
+h2 { font-size: 1.15rem; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 10px; }
+.spec { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.verdict { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.pill { justify-self: start; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.warn { color: var(--warn); background: var(--warn-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+.verdict strong { font-family: var(--font-display); font-size: 1.02rem; }
+.verdict p { font-size: 0.9rem; color: var(--muted); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button {
+  font: 500 0.88rem var(--font-body); color: var(--fg); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tabs button:focus-visible, .toggles input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.views { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .views { grid-template-columns: minmax(0, 1fr); } }
+.view { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: grid; grid-template-rows: auto 1fr auto; min-width: 0; overflow: hidden; }
+.view-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 12px 14px 8px; }
+#three { width: 100%; aspect-ratio: 4 / 3; max-width: 100%; display: block; touch-action: none; }
+#sec { width: 100%; aspect-ratio: 19 / 15; max-width: 100%; display: block; }
+.toggles { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
+.toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; }
+.hint { font-size: 0.8rem; color: var(--muted); }
+.note { font-size: 0.9rem; color: var(--muted); }
+
+.tbl-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.88rem; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--font-mono); }
+tbody tr:last-child td { border-bottom: 0; }
+.c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-bad { color: var(--bad); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.92rem; }
+code { font-family: var(--font-mono); font-size: 0.86em; }
+#err { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Polea de emergencia · 24 h de servicio</span>
+    <h1>Polea dentada 7 dientes para eje Ø4</h1>
+    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · 2 prisioneros a 120° separados 10 mm (z = 4,5 y 14,5) · abrazamiento 170°</p>
+  </header>
+
+  <section class="verdicts" aria-label="Veredicto">
+    <div class="verdict">
+      <span class="pill ok">Recomendada</span>
+      <strong>XL 7 dientes + M2×2</strong>
+      <p>Dp 11,32 mm. El prisionero no toca la correa. Con eje redondo queda 0,01 mm de luz; con un plano de 0,5 mm en el eje, 0,5 mm.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill warn">Solo modificada</span>
+      <strong>XL 7 dientes + M3×3</strong>
+      <p>La punta asoma 0,86 mm dentro del diente de la correa. Sirve si acortás el prisionero a 2 mm o hacés un plano de 1 mm en el eje.</p>
+    </div>
+    <div class="verdict">
+      <span class="pill bad">No viable</span>
+      <strong>5M 7 dientes</strong>
+      <p>Pared de 0,76 mm bajo el hueco y dientes de 0,36 mm de ancho. No hay dónde roscar un prisionero.</p>
+    </div>
+  </section>
+
+  <div class="tabs" role="group" aria-label="Variante">
+    <button type="button" id="tab-0" data-i="0" aria-pressed="true">XL · M2×2</button>
+    <button type="button" id="tab-1" data-i="1" aria-pressed="false">XL · M3×3</button>
+    <button type="button" id="tab-2" data-i="2" aria-pressed="false">5M · M2×2</button>
+  </div>
+
+  <section class="views">
+    <div class="view">
+      <div class="view-head"><h2>Modelo 3D</h2><span class="hint">Arrastrá para girar, rueda o pellizco para acercar</span></div>
+      <canvas id="three" aria-label="Vista 3D de la polea con la correa"></canvas>
+      <div class="toggles">
+        <label><input type="checkbox" id="t-belt" checked> Correa</label>
+        <label><input type="checkbox" id="t-screw" checked> Prisioneros</label>
+        <label><input type="checkbox" id="t-ghost"> Polea transparente</label>
+      </div>
+    </div>
+    <div class="view">
+      <div class="view-head"><h2>Corte por el plano del prisionero</h2><span class="hint" id="sec-hint"></span></div>
+      <svg id="sec" viewBox="-9.5 -6.5 19 15" role="img" aria-label="Corte transversal: polea, correa y prisioneros"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--metal)"></i>Polea</span>
+        <span><i class="sw" style="background:var(--belt)"></i>Correa</span>
+        <span><i class="sw" style="background:var(--steel)"></i>Prisionero apoyado en eje redondo</span>
+        <span><i class="sw" style="background:var(--bad)"></i>Choque con el diente de la correa</span>
+      </div>
+    </div>
+  </section>
+  <p class="note" id="err"></p>
+
+  <section class="tbl-wrap">
+    <table>
+      <thead><tr><th>Cota</th><th>XL · M2×2</th><th>XL · M3×3</th><th>5M · M2×2</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <section class="cols">
+    <div class="card">
+      <h2>Cómo se obtuvo el perfil</h2>
+      <ul>
+        <li>Con 7 dientes no sirve el hueco trapezoidal de catálogo. El hueco se generó como lo corta una fresa madre: el diente de la correa, con 0,06 mm de holgura de flanco y 0,25 mm extra de profundidad, rueda sin deslizar sobre la circunferencia primitiva.</li>
+        <li>La correa se envolvió 170° doblándola sobre su línea primitiva (los cordones). Resultado: cero interferencia entre dientes, juego de 0,14 mm en el primitivo (XL).</li>
+        <li>El choque del prisionero se mide con una correa en los 7 huecos, porque al girar cualquier hueco pasa bajo la correa.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Para que aguante las 24 h</h2>
+      <ul>
+        <li>XL pide como mínimo 10 dientes. A Ø11,3 los cordones de fibra de vidrio se fatigan rápido: trabajá con carga baja y revisá la correa cada pocas horas.</li>
+        <li>Engranan 3 dientes. Por catálogo eso deja cerca del 40 % de la capacidad nominal. Tensá bien la correa para que no salte de diente.</li>
+        <li>Hacé un plano de 0,5 mm en el eje bajo cada prisionero y poné traba rosca media. Taladro de roscado: Ø1,6 (M2) o Ø2,5 (M3).</li>
+        <li>Si la imprimís, usá nailon o PETG al 100 % de relleno y pasá el macho. Si la mecanizás, aluminio 6061.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const fmt = (x, d = 2) => Number(x).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  let DATA = null, cur = 0;
+
+  // ---------- 3D ----------
+  const canvas = document.getElementById('three');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.5, 500);
+  camera.position.set(30, -38, 48);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.target.set(0, 3, 0);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.75));
+  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(20, -10, 40); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-20, 30, -20); scene.add(rim);
+  const group = new THREE.Group(); scene.add(group);
+  const mats = {
+    pulley: new THREE.MeshStandardMaterial({ metalness: 0.35, roughness: 0.45 }),
+    belt: new THREE.MeshStandardMaterial({ metalness: 0.0, roughness: 0.85 }),
+    screw: new THREE.MeshStandardMaterial({ metalness: 0.6, roughness: 0.35 }),
+    screwBad: new THREE.MeshStandardMaterial({ metalness: 0.2, roughness: 0.5 }),
+  };
+  function applyTheme() {
+    scene.background = new THREE.Color(css('--panel'));
+    mats.pulley.color.set(css('--metal'));
+    mats.belt.color.set(css('--belt'));
+    mats.screw.color.set(css('--steel'));
+    mats.screwBad.color.set(css('--bad'));
+    if (DATA) drawSection();
+  }
+  function geom(m) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3));
+    g.setIndex(m.i);
+    g.computeVertexNormals();
+    return g;
+  }
+  let meshes = {};
+  function build3D() {
+    while (group.children.length) { const c = group.children.pop(); c.geometry.dispose(); }
+    const v = DATA.variants[cur];
+    const off = -DATA.width / 2;
+    const p = new THREE.Mesh(geom(v.mesh.pulley), mats.pulley); p.position.z = off; group.add(p);
+    const b = new THREE.Mesh(geom(v.mesh.belt), mats.belt); b.position.z = off; group.add(b);
+    const bad = v.clash['0.0'] > 0;
+    const s = v.mesh.screws.map(m => { const x = new THREE.Mesh(geom(m), bad ? mats.screwBad : mats.screw); x.position.z = off; group.add(x); return x; });
+    meshes = { p, b, s };
+    applyToggles();
+  }
+  function applyToggles() {
+    if (!meshes.p) return;
+    meshes.b.visible = document.getElementById('t-belt').checked;
+    meshes.s.forEach(x => x.visible = document.getElementById('t-screw').checked);
+    const ghost = document.getElementById('t-ghost').checked;
+    mats.pulley.transparent = ghost; mats.pulley.opacity = ghost ? 0.28 : 1; mats.pulley.depthWrite = !ghost;
+    mats.pulley.needsUpdate = true;
+  }
+  ['t-belt', 't-screw', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+  }
+  (function loop() { resize(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+
+  // ---------- Corte 2D ----------
+  const svg = document.getElementById('sec');
+  const NS = 'http://www.w3.org/2000/svg';
+  const pathOf = polys => polys.map(p => [p.ext, ...p.holes].map(r => 'M' + r.map(q => q[0] + ' ' + (-q[1])).join('L') + 'Z').join('')).join('');
+  function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
+  function drawSection() {
+    const v = DATA.variants[cur];
+    svg.replaceChildren();
+    el('path', { d: pathOf(v.belt), fill: css('--belt'), 'fill-rule': 'evenodd' });
+    el('path', { d: pathOf(v.section), fill: css('--metal'), 'fill-rule': 'evenodd', stroke: css('--fg'), 'stroke-width': 0.03 });
+    el('circle', { cx: 0, cy: 0, r: DATA.bore / 2, fill: css('--panel'), stroke: css('--fg'), 'stroke-width': 0.04 });
+    el('circle', { cx: 0, cy: 0, r: v.Dp / 2, fill: 'none', stroke: css('--accent'), 'stroke-width': 0.04, 'stroke-dasharray': '0.25 0.15' });
+    v.screw_rects.forEach(r => el('path', { d: pathOf(r), fill: css('--steel'), stroke: css('--fg'), 'stroke-width': 0.03 }));
+    v.clash_polys.forEach(r => el('path', { d: pathOf(r), fill: css('--bad') }));
+    const t = el('text', { x: v.Dp / 2 + 0.25, y: 0.3, fill: css('--accent'), 'font-size': 0.55, 'font-family': css('--font-mono') });
+    t.textContent = 'Dp ' + fmt(v.Dp);
+    document.getElementById('sec-hint').textContent = v.clash_polys.length
+      ? 'La punta del prisionero invade el diente de la correa'
+      : 'Los dos prisioneros quedan fuera de la correa';
+  }
+
+  // ---------- Tabla ----------
+  function buildTable() {
+    const V = DATA.variants;
+    const cls = x => x > 0 ? 'c-bad' : (x > -0.1 ? 'c-warn' : 'c-ok');
+    const clash = x => (x > 0 ? 'choca ' + fmt(x) : 'luz ' + fmt(-x)) + ' mm';
+    const rows = [
+      ['Dientes / paso', v => v.N + ' / ' + fmt(v.pitch) + ' mm'],
+      ['Diámetro primitivo Dp', v => fmt(v.Dp, 3) + ' mm'],
+      ['Diámetro exterior', v => fmt(v.De, 3) + ' mm'],
+      ['Diámetro de fondo de hueco', v => fmt(v.Droot, 3) + ' mm'],
+      ['Pared entre eje y fondo de hueco', v => fmt(v.wall) + ' mm'],
+      ['Ancho de diente a media altura', v => fmt(v.tooth_mid_w) + ' mm'],
+      ['Dientes engranados a 170°', v => v.teeth_in_mesh + ' (polea mín. ' + v.min_teeth + ' dientes)'],
+      ['Juego en el primitivo', v => fmt(v.backlash_mm) + ' mm'],
+      ['Prisionero / ángulos', v => v.screw.name + ' · ' + v.screw.angles.map(a => fmt(a, 1) + '°').join(' y ')],
+      ['Rosca útil (mín. de los dos)', v => fmt(Math.min(...v.thread_len)) + ' mm'],
+      ['Punta vs. correa, eje redondo', v => ['<span class="' + cls(v.clash['0.0']) + '">' + clash(v.clash['0.0']) + '</span>']],
+      ['Punta vs. correa, plano 0,5 mm', v => ['<span class="' + cls(v.clash['0.5']) + '">' + clash(v.clash['0.5']) + '</span>']],
+      ['Punta vs. correa, plano 1,0 mm', v => ['<span class="' + cls(v.clash['1.0']) + '">' + clash(v.clash['1.0']) + '</span>']],
+      ['Largo máx. sin tocar (eje redondo)', v => fmt(v.Lmax) + ' mm'],
+    ];
+    document.getElementById('tbody').innerHTML = rows.map(([k, f]) =>
+      '<tr><td>' + k + '</td>' + V.map(v => { const r = f(v); return '<td class="num">' + (Array.isArray(r) ? r[0] : r) + '</td>'; }).join('') + '</tr>').join('');
+  }
+
+  function select(i) {
+    cur = i;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    build3D(); drawSection();
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
+
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', applyTheme);
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  applyTheme();
+
+  fetch('datos.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+    DATA = d; buildTable(); select(0);
+  }).catch(e => { document.getElementById('err').textContent = 'No se pudo cargar la geometría (datos.json): ' + e.message; });
+})();
+</script>
