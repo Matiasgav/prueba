@@ -142,16 +142,17 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   <header class="head">
     <span class="eyebrow">Módulo de tracción 00503-Z-200000 · correa 168XL · PETG</span>
     <h1>Polea XL de 7 dientes para la oruga</h1>
-    <p class="note">Reemplazo de emergencia de la polea MXL. Todo se imprime en PETG y se desmonta. Las piezas originales del robot no se modifican, salvo profundizar los rebajes del eje si se elige la opción B.</p>
+    <p class="note">Reemplazo de emergencia de la polea MXL. Las piezas originales del robot no se tocan: se imprimen en PETG copias de la polea, de las tres ruedas lisas y del soporte de la tensora, y se tornea un buje de aluminio. Todo se desmonta.</p>
   </header>
 
   <section aria-labelledby="kit-h">
     <h2 id="kit-h">Qué imprimir y qué preparar</h2>
     <div class="kit">
-      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Polea XL 7 dientes</strong><p>Ø10,81 exterior, 19 mm de largo, extremos rebajados a Ø10,0 para no pisar las pestañas del rodillo superior. <code>polea_XL_7T_oruga_B_M3.stl</code> con los rebajes del eje a 1,2 mm; <code>_A_M2.5.stl</code> si quedan como están.</p></div>
-      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Soporte de tensora 00503-Z-200007</strong><p>Copia del original 2,0 mm más corta (23,0 mm de alto). El recorrido de la tensora pasa de 4,0 a 6,0 mm. <code>00503-Z-200007_rebaje2.0_PETG.stl</code></p></div>
-      <div class="panel"><span class="tag">Correa</span><strong>168XL, 17 mm de ancho</strong><p>84 dientes, 426,72 mm de largo primitivo. En marcha la tensora queda 5,27 mm por encima de donde trabajaba con la MXL.</p></div>
-      <div class="panel"><span class="tag">Prisioneros</span><strong>2 en los rebajes + 4 en dientes</strong><p>B: 2× M3×3 en los rebajes profundizados a 1,2 mm. A: 2× M2,5×2,5 en los rebajes como están. En ambos casos, 4× M2,5×2,5 limados a 2,0 mm en los dientes.</p></div>
+      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Polea XL 7 dientes</strong><p>Ø10,81 exterior, 19 mm de dentado completo. Agujero en D para el buje y dos agujeros de paso Ø2,7 para la llave de los prisioneros. <code>polea_XL_7T_oruga_buje_PETG.stl</code></p></div>
+      <div class="panel"><span class="tag">Tornear · aluminio</span><strong>Buje Ø6 × Ø4 × 19</strong><p>Con un plano a 2,45 mm del eje que arrastra a la polea y dos roscas M2,5 a 90° que caen sobre los rebajes del eje. Los prisioneros roscan en metal, no en el plástico. <code>buje_polea_Al_6x4x19.step</code></p></div>
+      <div class="panel"><span class="tag">Imprimir · PETG × 3</span><strong>Ruedas lisas sin pestaña</strong><p>Copia del aro 206006 con Ø14,70 en todo el ancho. Sin pestañas el rodillo superior queda a 0,76 mm de la polea motriz. <code>rueda_206006_sin_pestana_PETG.stl</code></p></div>
+      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Soporte de tensora</strong><p>Copia de 00503-Z-200007 2,0 mm más corta arriba y con los dos brazos laterales 3 mm más largos hacia la tensora: encierran la correa en toda la curva y no la dejan salirse de costado. <code>00503-Z-200007_rebaje2.0_brazos3_PETG.stl</code></p></div>
+      <div class="panel"><span class="tag">Correa y tornillería</span><strong>168XL + 2× M2,5×2,5</strong><p>Correa de 84 dientes y 17 mm de ancho. Solo dos prisioneros M2,5×2,5, en el buje, sobre los rebajes del eje.</p></div>
     </div>
   </section>
 
@@ -180,7 +181,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   <section aria-labelledby="m3d-h">
     <div class="head">
       <h2 id="m3d-h">Modelo 3D</h2>
-      <p class="note">Polea en el eje con sus 6 prisioneros y la correa abrazando 208° (4 dientes engranados). En la otra pestaña, el soporte impreso y en rojo los 2 mm que se le quitan.</p>
+      <p class="note">Polea de PETG sobre el buje de aluminio, con los dos prisioneros en los rebajes del eje y la correa abrazando 208° (4 dientes engranados). En la otra pestaña, el soporte impreso con los brazos alargados, la rueda sin pestaña y la correa; en rojo, los 2 mm que se le quitan arriba.</p>
     </div>
     <div class="views">
       <div class="panel view">
@@ -196,6 +197,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
           <label><input type="checkbox" id="t-belt" checked> Correa</label>
           <label><input type="checkbox" id="t-screw" checked> Prisioneros</label>
           <label><input type="checkbox" id="t-shaft" checked> Eje</label>
+          <label><input type="checkbox" id="t-hub" checked> Buje</label>
           <label><input type="checkbox" id="t-ghost"> Polea transparente</label>
         </div>
       </div>
@@ -205,13 +207,13 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
         <div class="legend">
           <span><i class="sw" style="background:var(--petg)"></i>Polea</span>
           <span><i class="sw" style="background:var(--belt)"></i>Correa</span>
-          <span><i class="sw" style="background:var(--accent)"></i>En el rebaje (M3×3, opción B)</span>
-          <span><i class="sw" style="background:var(--steel)"></i>En diente (M2,5 limado)</span>
+          <span><i class="sw" style="background:var(--steel)"></i>Buje de aluminio</span>
+          <span><i class="sw" style="background:var(--accent)"></i>Prisionero M2,5×2,5</span>
         </div>
       </div>
     </div>
     <div class="panel tbl"><table>
-      <thead><tr><th>Plano</th><th>Prisionero</th><th class="r">Ángulo</th><th>Apoya en</th><th class="r">Rosca</th><th class="r">Luz con la correa</th></tr></thead>
+      <thead><tr><th>Plano</th><th>Prisionero</th><th class="r">Ángulo</th><th>Rosca en</th><th class="r">Luz con la correa, rebaje 0,9</th><th class="r">Rebaje 0,5</th></tr></thead>
       <tbody id="screw-rows"></tbody>
     </table></div>
   </section>
@@ -244,13 +246,13 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   <section aria-labelledby="val-h">
     <div class="head">
       <h2 id="val-h">Validación a 0,3 N·m</h2>
-      <p class="note">Tensión efectiva en la correa: 0,3 N·m ÷ 5,66 mm = 53 N, con 4 dientes engranados. Cálculos y supuestos en <code>validacion_torque.py</code> y <code>rodadura.py</code>.</p>
+      <p class="note">Tensión efectiva en la correa: 0,3 N·m ÷ 5,66 mm = 53 N, con 4 dientes engranados. Cálculos y supuestos en <code>validacion_torque.py</code> (sección 11) y <code>rodadura.py</code>.</p>
     </div>
     <div class="panel tbl"><table>
       <thead><tr><th>Elemento</th><th class="r">Exigencia</th><th>Capacidad estimada</th><th>Resultado</th></tr></thead>
       <tbody>
-        <tr><td>Fijación B: 2× M3×3 en rebajes de 1,2 mm + 4× M2,5 en dientes</td><td class="r">0,30 N·m</td><td>0,37 N·m conservador · 0,70 N·m PETG bien impreso</td><td><span class="pill ok">CS 1,2 a 2,3</span></td></tr>
-        <tr><td>Fijación A: 6× M2,5×2,5, rebajes como están (0,9 mm)</td><td class="r">0,30 N·m</td><td>0,28 N·m conservador · 0,54 N·m PETG bien impreso</td><td><span class="pill warn">CS 0,9 a 1,8</span></td></tr>
+        <tr><td>Eje → buje: 2× M2,5×2,5 roscados en aluminio, sobre los rebajes</td><td class="r">0,30 N·m</td><td>0,91 N·m (roce 0,51 + traba del rebaje 0,40); la rosca aguanta ~565 N</td><td><span class="pill ok">CS 3,0</span></td></tr>
+        <tr><td>Buje → polea PETG por el plano</td><td class="r">15,8 MPa pico</td><td>~45 MPa en compresión</td><td><span class="pill ok">CS 2,8 pico · 5,7 media</span></td></tr>
         <tr><td>Dientes de la polea en PETG</td><td class="r">1,6 MPa</td><td>~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 6,4</span></td></tr>
         <tr><td>Salto de dientes</td><td class="r">ramal flojo ≥ 22 N</td><td>resortes 3,3 mm más comprimidos que con la correa original</td><td><span class="pill ok">Cumple</span></td></tr>
         <tr><td>Correa 168XL de 17 mm</td><td class="r">53 N</td><td>catálogo 84 N (vida larga)</td><td><span class="pill ok">0,6×</span></td></tr>
@@ -265,29 +267,29 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     <h2 id="chk-h">Impresión, preparación y prueba</h2>
     <div class="checklist">
       <div class="panel pad">
-        <h3>Imprimir</h3>
+        <h3>Imprimir y tornear</h3>
         <ul>
-          <li>PETG, relleno 100 %, 5 a 6 perímetros.</li>
-          <li>La polea con el eje vertical; el soporte apoyado sobre su base.</li>
-          <li>Pasar broca: Ø4,0 al eje de la polea, Ø2,5 (M3) y Ø2,05 (M2,5) a los prisioneros.</li>
-          <li>Roscar con macho; no dejar que el prisionero rosque solo.</li>
+          <li>PETG, relleno 100 %, 5 a 6 perímetros. Polea y ruedas con el eje vertical.</li>
+          <li>Soporte: imprimirlo apoyado sobre la cara de tope (la rebajada), con los brazos hacia arriba.</li>
+          <li>Buje: barra de aluminio Ø8 → Ø6,0 (h7); agujero Ø3,9 y escariado Ø4 H7; largo 19,0; plano a 2,45 del eje; dos roscas M2,5 a 90° (z 5,4 y 13,6), opuestas al plano.</li>
+          <li>Polea: pasar broca a los agujeros de paso Ø2,7 y ajustar el agujero en D al buje (entra a mano, sin juego).</li>
         </ul>
       </div>
       <div class="panel pad">
-        <h3>Preparar</h3>
+        <h3>Armar</h3>
         <ul>
-          <li>Medir la profundidad de los rebajes del eje (el CAD dice 0,9 mm).</li>
-          <li>Opción B: profundizarlos a 1,2 mm y usar M3×3 de punta plana (ISO 4026).</li>
-          <li>Limar a 2,0 mm los 4 M2,5×2,5 que van en los dientes.</li>
-          <li>Centrar la polea en la correa: los planos de prisioneros quedan a ±4,1 mm del centro, sobre los rebajes.</li>
+          <li>Meter el buje en la polea con los agujeros alineados. Si queda flojo, una gota de cianoacrilato entre buje y polea (no toca el eje).</li>
+          <li>Medir los rebajes del eje: con 0,9 mm (CAD) el M2,5×2,5 queda a 0,42 mm de la correa; con 0,5 mm limarlo a 2,2.</li>
+          <li>Colocar la polea con los planos de prisioneros sobre los rebajes (±4,1 mm del centro de la correa) y apretar los M2,5 a ~0,15 N·m con traba rosca media.</li>
+          <li>Cambiar los tres aros por las ruedas sin pestaña y el soporte por el impreso; montar la correa como en la animación.</li>
         </ul>
       </div>
       <div class="panel pad">
         <h3>Probar antes de usar</h3>
         <ul>
-          <li>En banco: un eje de 4 mm con rebajes en la morsa, la polea con los 6 prisioneros y 8 kg colgados de un trozo de correa enroscado (0,45 N·m). No tiene que girar.</li>
-          <li>Apretar suave: primero los del rebaje, después los de diente.</li>
-          <li>La primera vez en el robot, con un seguro o una cuerda por la menor adherencia.</li>
+          <li>En banco: eje de 4 mm con rebajes en la morsa, polea con buje y 10 kg colgados de un trozo de correa enroscado (0,55 N·m). No tiene que girar.</li>
+          <li>Hacer girar la oruga en vacío y mirar que la correa corra centrada entre los brazos (1,5 mm de lado a lado), sin rozar siempre el mismo.</li>
+          <li>La primera vez en el robot, con un seguro o una cuerda por la menor adherencia magnética.</li>
           <li>Revisar prisioneros y correa cada pocas horas.</li>
         </ul>
       </div>
@@ -303,7 +305,9 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
         <li>160MXL: 26 mm más corta; la tensora tendría que subir 13 mm.</li>
         <li>XL de 8 dientes: 12,43 mm de exterior, por encima del límite de 12.</li>
         <li>5M de 7 u 8 dientes: dientes de 0,36 a 0,54 mm de ancho, sin lugar para prisioneros.</li>
-        <li>Pegar la polea con epoxi: descartado para poder desmontarla.</li>
+        <li>Prisioneros roscados directamente en el PETG (3 por plano): CS 0,9 a 2,3 según la calidad de impresión. Reemplazado por el buje metálico.</li>
+        <li>Profundizar los rebajes del eje a 1,2 mm para usar M3: descartado, no se quiere tocar el eje.</li>
+        <li>Pegar la polea al eje con epoxi: descartado para poder desmontarla.</li>
         <li>Polea de aluminio con huecos hechos con broca Ø3,0 en Ø11,00: viable con torno y fresa (ver README).</li>
       </ul>
     </details>
@@ -334,10 +338,10 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   const STEPS = [
     { t: 'Situación inicial', d: 'Sin correa, los resortes bajan el soporte hasta que el tornillo hace tope en la ranura del vástago (−2,6 mm).', hold: G.dzDown, idl: 1, idlOut: 0, belt: 0, taut: 0, run: 0, swap: 0 },
     { t: 'Sacar el eje y la polea tensora', d: 'Quitar el eje M3 de la tensora y retirar la polea con sus rodamientos.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 0, taut: 0, run: 0, swap: 0 },
-    { t: 'Cambiar el soporte por el impreso', d: 'El impreso mide 23,0 mm: no tiene los 2,0 mm de arriba (en rojo), que eran los que hacían tope contra el bastidor.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 0, taut: 0, run: 0, swap: 1 },
+    { t: 'Cambiar el soporte por el impreso', d: 'Arriba le faltan los 2,0 mm (en rojo) que hacían tope contra el bastidor; abajo los brazos son 3 mm más largos y encierran la correa.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 0, taut: 0, run: 0, swap: 1 },
     { t: 'Pasar la 168XL', d: 'Por la polea motriz y los dos rodillos. Abajo la correa queda colgando, con los dientes hacia adentro.', hold: G.dzDown, idl: 0, idlOut: 1, belt: 1, taut: 0, run: 0, swap: 1 },
     { t: 'Empujar el soporte hasta el tope', d: 'Hasta que toca el bastidor, a 6,0 mm. Mantenerlo ahí con la mano o una cuña.', hold: G.dzStop, idl: 0, idlOut: 1, belt: 1, taut: 0, run: 0, swap: 1 },
-    { t: 'Meter la polea tensora y el eje', d: 'La polea entra dentro del lazo de la correa con unos 0,7 mm de juego. Alinear y pasar el eje.', hold: G.dzStop, idl: 1, idlOut: 0, belt: 1, taut: 0, run: 0, swap: 1 },
+    { t: 'Meter la polea tensora y el eje', d: 'Con la rueda sin pestaña dentro del lazo, entrar desde abajo entre los brazos (quedan 0,7 mm de juego). Alinear y pasar el eje.', hold: G.dzStop, idl: 1, idlOut: 0, belt: 1, taut: 0, run: 0, swap: 1 },
     { t: 'Soltar el soporte', d: 'Baja hasta tensar la correa: queda 5,27 mm por encima de la posición original y a 0,73 mm del tope.', hold: G.dzOp, idl: 1, idlOut: 0, belt: 1, taut: 1, run: 0, swap: 1 },
     { t: 'En marcha', d: 'Posición de trabajo. La correa abraza 208° la polea motriz: 4 dientes engranados.', hold: G.dzOp, idl: 1, idlOut: 0, belt: 1, taut: 1, run: 1, swap: 1 },
   ];
@@ -423,7 +427,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     el(cu, 'path', { d: spring(topNow, G.springTop, -3.8, 2.6, 14), fill: 'none', stroke: mu, 'stroke-width': 0.3 });
     lead(2.6, -(G.springTop - 6), -(G.springTop - 6)); lbl(-(G.springTop - 6), 'resortes');
     // soporte
-    const hb = G.holderBot + hz, hFill = c.swap > 0.5 ? css('--petg') : css('--metal');
+    const hb = G.holderBot - 3 * Math.min(1, Math.max(0, c.swap)) + hz, hFill = c.swap > 0.5 ? css('--petg') : css('--metal');
     el(cu, 'rect', { x: -8, y: -topNow, width: 16, height: topNow - hb, fill: hFill, 'fill-opacity': 0.28, stroke: hFill, 'stroke-width': 0.35 });
     const ghost = c.swap * Math.max(0, Math.min(1, 1 - (hz - G.dzDown) / 2));
     if (ghost > 0.02) {
@@ -432,6 +436,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
       lbl(-(G.holderTopOrig + hz) + 1, '2,0 mm menos', { fill: css('--bad'), opacity: ghost });
     }
     lead(8, -(topNow - 3), -(topNow - 3)); lbl(-(topNow - 3), c.swap > 0.5 ? 'soporte impreso' : 'soporte original');
+    if (c.swap > 0.5) { lead(8, -(hb + 1.5), -(hb + 1.5)); lbl(-(hb + 1.5), 'brazos +3 mm'); }
     // vástago con ranura y tornillo de tope
     el(cu, 'rect', { x: -4.6, y: -(G.rodTop + hz), width: 8, height: G.rodTop - G.rodBot, fill: css('--metal'), stroke: fg, 'stroke-width': 0.2 });
     el(cu, 'rect', { x: -4.6, y: -(G.slotTop + hz), width: 8, height: G.slotTop - G.slotBot, fill: css('--panel'), 'fill-opacity': 0.75, stroke: mu, 'stroke-width': 0.15, 'stroke-dasharray': '0.5 0.4' });
@@ -450,14 +455,13 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     if (c.idl > 0.01) {
       const ix = G.yc - 20 * c.idlOut, iz = G.zIdl + hz;
       const g = el(cu, 'g', { opacity: c.idl });
-      el(g, 'circle', { cx: ix, cy: -iz, r: G.rFl, fill: 'none', stroke: mu, 'stroke-width': 0.2, 'stroke-dasharray': '0.8 0.5' });
       el(g, 'circle', { cx: ix, cy: -iz, r: G.rTire, fill: css('--metal'), stroke: fg, 'stroke-width': 0.25 });
       for (let k = 0; k < 3; k++) {
         const a = phase / G.rTire + k * 2 * Math.PI / 3;
         el(g, 'line', { x1: ix + 2 * Math.cos(a), y1: -iz + 2 * Math.sin(a), x2: ix + 5.8 * Math.cos(a), y2: -iz + 5.8 * Math.sin(a), stroke: fg, 'stroke-width': 0.3, opacity: 0.5 });
       }
       el(g, 'circle', { cx: ix, cy: -iz, r: 1.5, fill: css('--steel'), stroke: fg, 'stroke-width': 0.2 });
-      if (c.idlOut < 0.3) { lead(ix + 5.2, -iz + 3, -iz + 4.5); lbl(-iz + 4.5, 'polea tensora'); }
+      if (c.idlOut < 0.3) { lead(ix + 5.2, -iz + 3, -iz + 4.5); lbl(-iz + 4.5, 'rueda sin pestaña'); }
     }
     // escala de posición del soporte
     const gx = 33, Y = dz => 62 + (6.6 - dz) * 5.2;
@@ -515,6 +519,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     steel: new THREE.MeshStandardMaterial({ metalness: 0.6, roughness: 0.35 }),
     pocket: new THREE.MeshStandardMaterial({ metalness: 0.5, roughness: 0.4 }),
     shaft: new THREE.MeshStandardMaterial({ metalness: 0.7, roughness: 0.3 }),
+    hub: new THREE.MeshStandardMaterial({ metalness: 0.75, roughness: 0.3 }),
     gone: new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.45, depthWrite: false }),
   };
   function geom(m) {
@@ -528,10 +533,12 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     meshes.pulley = add(V.pulley, mats.petg);
     meshes.belt = add(V.belt, mats.belt);
     meshes.shaft = add(V.shaft, mats.shaft);
-    meshes.screws = V.screws.map(s => add(s.mesh, s.role === 'rebaje' ? mats.pocket : mats.steel));
+    meshes.hub = add(V.hub, mats.hub);
+    meshes.screws = V.screws.map(s => add(s.mesh, mats.pocket));
     if (V.holder) {
-      const k = new THREE.Mesh(geom(V.holder.keep), mats.petg), gne = new THREE.Mesh(geom(V.holder.gone), mats.gone);
-      [k, gne].forEach(x => { x.position.set(0, 0, -12.5); groupH.add(x); });
+      [[V.holder.keep, mats.petg], [V.holder.gone, mats.gone], [V.holder.tire, mats.shaft], [V.holder.loop, mats.belt]].forEach(([m, mt]) => {
+        const x = new THREE.Mesh(geom(m), mt); x.rotation.y = Math.PI / 2; x.position.set(0, 0, 0); groupH.add(x);
+      });
     }
     setTab('p');
   }
@@ -539,11 +546,12 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     if (!meshes.pulley) return;
     meshes.belt.visible = document.getElementById('t-belt').checked;
     meshes.shaft.visible = document.getElementById('t-shaft').checked;
+    meshes.hub.visible = document.getElementById('t-hub').checked;
     meshes.screws.forEach(x => x.visible = document.getElementById('t-screw').checked);
     const gh = document.getElementById('t-ghost').checked && tab === 'p';
     mats.petg.transparent = gh; mats.petg.opacity = gh ? 0.3 : 1; mats.petg.depthWrite = !gh; mats.petg.needsUpdate = true;
   }
-  ['t-belt', 't-screw', 't-shaft', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
+  ['t-belt', 't-screw', 't-shaft', 't-hub', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
   function setTab(t) {
     tab = t;
     groupP.visible = t === 'p'; groupH.visible = t === 'h';
@@ -551,7 +559,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     document.getElementById('tab-h').setAttribute('aria-pressed', String(t === 'h'));
     document.getElementById('tg-p').hidden = t !== 'p';
     if (t === 'p') { camera.position.set(44, -46, 52); controls.target.set(0, 2, 0); }
-    else { camera.position.set(50, -55, 40); controls.target.set(0, 0, 0); }
+    else { camera.position.set(-38, -48, 34); controls.target.set(0, 2, 0); }
     applyToggles();
   }
   document.getElementById('tab-p').onclick = () => setTab('p');
@@ -573,18 +581,16 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
       el(svg, 'path', { d: path(V.ring), fill: css('--belt'), 'fill-rule': 'evenodd' });
       el(svg, 'path', { d: path(V.section), fill: css('--petg'), 'fill-rule': 'evenodd', stroke: css('--fg'), 'stroke-width': 0.03 });
       el(svg, 'circle', { cx: 0, cy: 0, r: 2, fill: css('--panel') });
+      el(svg, 'path', { d: path(c.hub), fill: css('--steel'), 'fill-rule': 'evenodd', stroke: css('--fg'), 'stroke-width': 0.03 });
       el(svg, 'path', { d: path(c.shaft), fill: css('--metal'), stroke: css('--fg'), 'stroke-width': 0.03 });
-      c.screws.forEach(s => el(svg, 'path', { d: path(s.poly), fill: s.role === 'rebaje' ? css('--accent') : css('--steel'), stroke: css('--fg'), 'stroke-width': 0.03 }));
+      el(svg, 'path', { d: path(c.screw), fill: css('--accent'), stroke: css('--fg'), 'stroke-width': 0.03 });
       const cap = document.createElement('figcaption');
       cap.textContent = 'Plano ' + (i + 1) + ' · z = ' + fmt(c.z, 1) + ' mm';
       fig.appendChild(svg); fig.appendChild(cap); box.appendChild(fig);
     });
-    document.getElementById('screw-rows').innerHTML = V.holes.map(h => {
-      const peg = h.role === 'rebaje';
-      return '<tr><td>z = ' + fmt(h.z, 1) + '</td><td>' + (peg ? 'M3×3 (B) · M2,5×2,5 (A)' : 'M2,5×2,5 limado a 2,0') + '</td><td class="r">' + fmt(h.ang, 1) + '°</td><td>'
-        + (peg ? 'rebaje del eje' : 'eje redondo, centro de diente') + '</td><td class="r">' + fmt(peg ? h.thread_m3 : h.thread) + ' mm</td><td class="r">'
-        + (peg ? fmt(h.gap_m3) + ' (B) · ' + fmt(h.gap) + ' (A)' : fmt(h.gap20)) + ' mm</td></tr>';
-    }).join('');
+    document.getElementById('screw-rows').innerHTML = V.holes.map(h =>
+      '<tr><td>z = ' + fmt(h.z, 1) + '</td><td>M2,5×2,5</td><td class="r">' + fmt(h.ang, 2) + '°</td><td>buje de aluminio (1,0 mm de pared)</td><td class="r">' + fmt(h.gap09) + ' mm</td><td class="r">'
+      + fmt(h.gap05) + ' mm (' + fmt(h.gap05_22) + ' limado a 2,2)</td></tr>').join('');
   }
 
   // ================= rodadura =================
@@ -626,7 +632,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   function applyTheme() {
     scene.background = new THREE.Color(css('--panel'));
     mats.petg.color.set(css('--petg')); mats.belt.color.set(css('--belt')); mats.steel.color.set(css('--steel'));
-    mats.pocket.color.set(css('--accent')); mats.shaft.color.set(css('--metal')); mats.gone.color.set(css('--bad'));
+    mats.pocket.color.set(css('--accent')); mats.shaft.color.set(css('--metal')); mats.hub.color.set(css('--steel')); mats.gone.color.set(css('--bad'));
     if (V) drawCuts();
     if (RD) drawRoll();
   }

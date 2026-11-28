@@ -171,3 +171,23 @@ for txt, dp, Lp, depth, hole, ep in OPC:
         out.append(T_tot)
     print(f"   {txt}: rosca en el rebaje {eng:.2f} mm; par {out[0]:.2f} N·m (CS {out[0]/T:.1f}, conservador) "
           f"a {out[1]:.2f} N·m (CS {out[1]/T:.1f}, PETG bien impreso)")
+
+# ---------------- 11) Polea con buje metálico (solución definitiva)
+# Buje de aluminio 6061 Ø6,0 × Ø4,0 × 19, dos M2,5×2,5 a 90° roscados en el
+# buje (pared 1,0 mm) apoyados en los rebajes del eje. El buje pasa el par al
+# PETG por un plano a 2,45 mm del eje.
+# [S] corte de rosca en aluminio: 120 MPa (conservador para 6061-T6).
+# [S] apriete 0,15 N·m por prisionero -> precarga F = T/(0,2·d).
+eng = 1.0
+F_strip = math.pi * 2.5 * eng * 0.6 * 120
+F_pre = 0.15 / (0.2 * 0.0025)
+R_b = 2 * F_pre * math.cos(math.radians(45))
+T_roce = (0.25 * 2 * F_pre + 0.25 * R_b) * 0.002
+T_traba = 2 * (F_strip - F_pre) * 0.75 / 1000
+T_buje = T_roce + T_traba
+c_flat = math.sqrt(3.0 ** 2 - 2.45 ** 2)
+p_flat = 3 * T * 1000 / (c_flat ** 2 * 19)
+print("\n11) Polea PETG con buje de aluminio y 2× M2,5 en los rebajes")
+print(f"   rosca en aluminio se barre con ~{F_strip:.0f} N; precarga {F_pre:.0f} N")
+print(f"   par eje-buje: roce {T_roce:.2f} + traba del rebaje {T_traba:.2f} = {T_buje:.2f} N·m -> CS {T_buje / T:.1f}")
+print(f"   par buje-PETG por el plano: presión máx {p_flat:.1f} MPa (media {p_flat / 2:.1f}) -> CS {45 / p_flat:.1f} (pico) / {90 / p_flat:.1f} (media)")

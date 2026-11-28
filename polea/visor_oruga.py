@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Datos del visor de la solución elegida (cad/oruga_visor.json)."""
+"""Datos del visor (cad/oruga_visor.json) para la solución definitiva:
+polea PETG con buje metálico, rueda sin pestaña y soporte con guías.
+Uso: python3 visor_oruga.py <carpeta con las piezas .brep del STEP>"""
 import json, math, sys
-import numpy as np
 import cadquery as cq
 from shapely.geometry import Point, box
 from shapely import affinity
 import generar_polea as g
-import polea_oruga as po
+import piezas_oruga as pz
 
-STP = sys.argv[1] if len(sys.argv) > 1 else None
+POCKET = 0.92                  # profundidad de los rebajes en el CAD
 
 
 def tess(shape, tol=0.01):
@@ -23,76 +24,54 @@ def pc(poly):
 
 
 def main():
-    pr = po.pulley()
-    holes = pr["holes_raw"]
-    body = pr["body"]
+    folder = sys.argv[1]
     prof = g.PROFILES["XL"]
-    N = 7
-    sec, Rp, Ro = pr["sec"], pr["Rp"], pr["Ro"]
-    # correa envuelta 208° (abrazamiento real), ancho 17 centrado
+    body, sec, Ro = pz.pulley()
+    hub = pz.hub()
     g.WRAP = 208.0
-    belt, _, th_a, th_b, n_eng = g.wrapped_belt(prof, N, span=16.0)
-    bsol = g.belt_solid(belt, (po.W - 17) / 2, 17)
-    # eje con los dos rebajes (opción B: 1,2 mm de profundidad, 3,5 mm de largo)
-    shaft = cq.Workplane("XY").workplane(offset=-4).circle(2.0).extrude(po.W + 8).val()
-    for h in holes:
-        if h["role"] != "rebaje":
-            continue
-        a = math.radians(h["ang"])
-        cut = cq.Solid.makeBox(3, 6, 3.5, cq.Vector(0, -3, -1.75))
-        cut = cut.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), h["ang"]).translate(
-            cq.Vector(0.8 * math.cos(a), 0.8 * math.sin(a), h["z"]))
+    belt, _, _, _, _ = g.wrapped_belt(prof, 7, span=16.0)
+    bsol = g.belt_solid(belt, (pz.W - 17) / 2, 17)
+    ring = g.belt_ring(prof, 7)
+    # eje con los rebajes y prisioneros M2,5×2,5 apoyados en ellos
+    shaft = cq.Workplane("XY").workplane(offset=-4).circle(2.0).extrude(pz.W + 8).val()
+    screws, cuts, holes = [], [], []
+    sc = dict(d=2.5, L=2.5, ch=0.25)
+    for ang, z in zip(pz.ANGS, pz.Z_SCREWS):
+        a = math.radians(ang)
+        r0 = 2 - POCKET
+        cut = cq.Solid.makeBox(3, 6, 3.5, cq.Vector(0, -3, -1.75)).rotate(
+            cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), ang).translate(cq.Vector(r0 * math.cos(a), r0 * math.sin(a), z))
         shaft = shaft.cut(cut)
-    screws = []
-    for h in holes:
-        a = math.radians(h["ang"])
-        if h["role"] == "rebaje":
-            d, L, r0 = 3.0, 3.0, 0.8
-        else:
-            d, L, r0 = 2.5, 2.0, 2.0
-        s = cq.Solid.makeCylinder(d / 2, L, cq.Vector(r0 * math.cos(a), r0 * math.sin(a), h["z"]),
-                                  cq.Vector(math.cos(a), math.sin(a), 0))
-        screws.append(dict(mesh=tess(s, 0.01), role=h["role"]))
-    # cortes en los dos planos de prisioneros
-    cuts = []
-    for z in po.Z_SCREWS:
-        hs_ = [h for h in holes if abs(h["z"] - z) < 1e-6]
-        shaft2 = Point(0, 0).buffer(2.0, resolution=128)
-        rects = []
-        for h in hs_:
-            if h["role"] == "rebaje":
-                flat = affinity.rotate(box(0.8, -3, 3, 3), h["ang"], origin=(0, 0))
-                shaft2 = shaft2.difference(flat)
-                sc, depth = dict(d=3.0, L=3.0, ch=0.3), 1.2
-            else:
-                sc, depth = dict(d=2.5, L=2.0, ch=0.25), 0.0
-            rects.append(dict(role=h["role"], poly=pc(g.screw_rect(sc, h["ang"], depth)),
-                              ang=round(h["ang"] % 360, 2)))
-        ring = g.belt_ring(prof, N)
-        cuts.append(dict(z=z, shaft=pc(shaft2), screws=rects))
-    ring = g.belt_ring(prof, N)
+        screws.append(dict(mesh=tess(cq.Solid.makeCylinder(1.25, 2.5, cq.Vector(r0 * math.cos(a), r0 * math.sin(a), z),
+                                                         cq.Vector(math.cos(a), math.sin(a), 0)), 0.01), role="rebaje"))
+        sh2 = Point(0, 0).buffer(2.0, resolution=128).difference(affinity.rotate(box(r0, -3, 3, 3), ang, origin=(0, 0)))
+        hub2 = pz.d_shape(pz.HUB_R, pz.HUB_FLAT, pz.FLAT_ANG).difference(Point(0, 0).buffer(2.0, resolution=128))
+        hub2 = hub2.difference(affinity.rotate(box(1.5, -pz.TAP25 / 2, 3.5, pz.TAP25 / 2), ang, origin=(0, 0)))
+        rect = g.screw_rect(sc, ang, POCKET)
+        cuts.append(dict(z=z, shaft=pc(sh2), hub=pc(hub2), screw=pc(rect)))
+        holes.append(dict(ang=round(ang % 360, 2), z=z,
+                          gap09=round(-g.screw_clash(ring, sc, ang, POCKET), 2),
+                          gap05=round(-g.screw_clash(ring, sc, ang, 0.5), 2),
+                          gap05_22=round(-g.screw_clash(ring, dict(sc, L=2.2), ang, 0.5), 2)))
+    # soporte con guías, rueda sin pestaña y lazo de correa, en coordenadas del ensamble
+    H, keep, Hg = pz.holder(folder)
+    gone = H.intersect(cq.Solid.makeBox(40, 30, 10, cq.Vector(-20, -15, -94.45 - pz.CUT)))
+    T, T2 = pz.tire_flangeless(folder)
+    rr = pz.R_TIRE + 1.27 + 0.254
+    loop = Point(pz.YC, pz.ZC).buffer(rr + 0.776, resolution=256).union(box(pz.YC - rr - 0.776, pz.ZC, pz.YC + rr + 0.776, pz.ZC + 14))
+    loop = loop.difference(Point(pz.YC, pz.ZC).buffer(pz.R_TIRE, resolution=256).union(box(pz.YC - pz.R_TIRE, pz.ZC, pz.YC + pz.R_TIRE, pz.ZC + 15)))
+    lsol = cq.Workplane("YZ").workplane(offset=-8.5).polyline(list(loop.exterior.coords)[:-1]).close().extrude(17).val()
+    off = cq.Vector(0, -pz.YC, -pz.ZC)
     data = dict(
-        pulley=tess(body.val(), 0.006), belt=tess(bsol.val(), 0.02), shaft=tess(shaft, 0.01),
-        screws=screws, section=pc(sec), ring=pc(ring), cuts=cuts, Dp=2 * Rp, De=2 * Ro,
-        holes=pr["holes"], width=po.W,
+        width=pz.W, De=2 * Ro, section=pc(sec), ring=pc(ring), cuts=cuts, holes=holes,
+        pulley=tess(body.val(), 0.006), hub=tess(hub.val(), 0.006), belt=tess(bsol.val(), 0.02),
+        shaft=tess(shaft, 0.01), screws=screws,
+        holder=dict(keep=tess(Hg.translate(off), 0.02), gone=tess(gone.translate(off), 0.02),
+                    tire=tess(T2.translate(off), 0.02), loop=tess(lsol.translate(off), 0.03)),
     )
-    # soporte de la tensora (original y rebajado) desde el STEP
-    if STP:
-        import importlib.util
-        from OCP.BRepTools import BRepTools
-        from OCP.TopoDS import TopoDS_Shape
-        from OCP.BRep import BRep_Builder
-        s = TopoDS_Shape(); BRepTools.Read_s(s, STP, BRep_Builder())
-        H = cq.Shape.cast(s)
-        z0 = H.BoundingBox().zmin
-        cutz = -94.45 - 2.0
-        keep = H.intersect(cq.Solid.makeBox(40, 30, 40, cq.Vector(-20, -15, cutz - 40)))
-        gone = H.intersect(cq.Solid.makeBox(40, 30, 10, cq.Vector(-20, -15, cutz)))
-        data["holder"] = dict(keep=tess(keep.translate(cq.Vector(0, 0, -z0)), 0.02),
-                              gone=tess(gone.translate(cq.Vector(0, 0, -z0)), 0.02))
     with open("cad/oruga_visor.json", "w") as fh:
         json.dump(data, fh, separators=(",", ":"))
-    print("ok", n_eng, "dientes engranados (envuelta de visualización)")
+    print("ok", holes)
 
 
 if __name__ == "__main__":

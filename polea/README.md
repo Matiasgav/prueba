@@ -90,32 +90,21 @@ Medido en el STEP del ensamble:
 
 Archivo: `cad/polea_XL_7T_oruga.step/.stl`. Igual que la versión de 7 dientes, con los M2 a 90° separados 8,2 mm (z = 5,4 y 13,6) y los extremos (1,2 mm por lado) rebajados a Ø10,0 para no pisar las pestañas del rodillo superior.
 
-## Solución elegida: 168XL + soporte de tensora impreso + polea PETG con 6 prisioneros
+## Solución elegida: 168XL + polea PETG con buje de aluminio + ruedas sin pestaña + soporte impreso
 
-Visor: `visor/index.html` (necesita `oruga_visor.json`, `montaje_172XL.json` y `rodadura.json` en la misma carpeta). Tiene la animación del montaje, el modelo 3D, los cortes por los planos de prisioneros, la rodadura sobre los rodillos lisos y la validación.
+Generado por `piezas_oruga.py` (necesita las piezas del STEP del ensamble). Visor: `visor/index.html` con `oruga_visor.json`, `montaje_172XL.json` y `rodadura.json`.
 
-Piezas a imprimir en PETG:
+| Archivo | Qué es | Cómo |
+|---|---|---|
+| `cad/polea_XL_7T_oruga_buje_PETG.stl/.step` | Polea XL 7 dientes, 19 mm de dentado completo, agujero en D para el buje y dos agujeros de paso Ø2,7 | PETG |
+| `cad/buje_polea_Al_6x4x19.step` | Buje Ø6,0 × Ø4,0 H7 × 19, plano a 2,45 del eje, dos roscas M2,5 a 90° (z 5,4 y 13,6; 32,25° y 122,25°) | Aluminio, torno y fresa |
+| `cad/rueda_206006_sin_pestana_PETG.stl/.step` | Aro 206006 sin pestañas: Ø14,70 en todo el ancho (×3) | PETG |
+| `cad/00503-Z-200007_rebaje2.0_brazos3_PETG.stl/.step` | Soporte de tensora 2,0 mm más corto arriba y con los dos brazos laterales 3 mm más largos hacia la tensora | PETG |
 
-| Archivo | Qué es |
-|---|---|
-| `cad/polea_XL_7T_oruga_B_M3.stl/.step` | Polea para la opción B (rebajes del eje profundizados a 1,2 mm, M3×3 en los rebajes) |
-| `cad/polea_XL_7T_oruga_A_M2.5.stl/.step` | Polea para la opción A (rebajes como están, M2,5×2,5 en los rebajes) |
-| `cad/00503-Z-200007_rebaje2.0_PETG.stl/.step` | Soporte de la tensora, 2,0 mm más corto (23,0 mm). `cad/00503-Z-200007_original.step` para comparar |
-
-**Tensora:** el soporte original hace tope a 4,0 mm; el vástago 00503-Z-201002 a 6,0 mm; el tornillo de la ranura a 6,5 mm. Con 2,0 mm de rebaje el recorrido es 6,0 mm. La 168XL trabaja a 5,27 mm (reserva 0,48–0,98 mm según la tolerancia de largo de la correa). Montaje: sacar la polea tensora, cambiar el soporte, pasar la correa, empujar el soporte a tope, meter la polea tensora y su eje, soltar.
-
-**Prisioneros (3 por plano; planos a z = 5,4 y 13,6, separados 8,2 mm como los rebajes del eje):**
-
-| Plano | Ángulo | Apoya en | Opción B | Opción A | Luz con la correa |
-|---|---|---|---|---|---|
-| z = 5,4 | 32,25° | rebaje | M3×3 (rosca 2,01) | M2,5×2,5 | B 0,15 · A 0,42 (rebaje 0,9) |
-| z = 5,4 | 128,57° | diente, eje redondo | M2,5×2,5 limado a 2,0 | igual | 0,23 |
-| z = 5,4 | 282,86° | diente | M2,5 limado a 2,0 | igual | 0,23 |
-| z = 13,6 | 122,25° | rebaje | M3×3 | M2,5×2,5 | igual |
-| z = 13,6 | 231,43° | diente | M2,5 limado a 2,0 | igual | 0,23 |
-| z = 13,6 | 25,71° | diente | M2,5 limado a 2,0 | igual | 0,23 |
-
-Sin limar, un M2,5×2,5 en el diente queda a 0,07 mm de la correa y choca si el agujero sale corrido 1°. Par estimado sin pegar (sección 10 de `validacion_torque.py`): B 0,37–0,70 N·m (CS 1,2–2,3); A 0,28–0,54 N·m (CS 0,9–1,8).
+- **Ruedas sin pestaña:** la polea motriz queda a 0,76 mm del rodillo superior, así que ya no hace falta rebajar sus extremos.
+- **Brazos del soporte:** terminan en z = −122,45, 0,85 mm más allá del dorso de la correa en la curva. La correa (17 mm) corre entre los brazos (20 mm). La rueda entra desde abajo entre los brazos como antes. Sin choques en todo el recorrido (−2,6 a 6,0 mm).
+- **Fijación:** solo 2 prisioneros M2,5×2,5, roscados en el buje (1,0 mm de aluminio), apoyados en los rebajes del eje. Par eje-buje 0,91 N·m (CS 3,0); buje-PETG por el plano 15,8 MPa pico (CS 2,8). Sección 11 de `validacion_torque.py`. Luz con la correa: 0,42 mm con rebajes de 0,9 mm; con rebajes de 0,5 mm, limar los prisioneros a 2,2 mm (0,30 mm).
+- **Tensora:** recorrido 6,0 mm con el soporte impreso; la 168XL trabaja a 5,27 mm.
 
 **Rodadura sobre los rodillos lisos (`rodadura.py`):** los rodillos apoyan sobre los dientes del tramo inferior. Con XL un rodillo baja 0,29 mm en el hueco entre dientes (MXL 0,035). El módulo, apoyado en 3 rodillos, oscila 0,19 mm cada 5,08 mm de avance, con cabeceo de 0,10° (MXL: 0,015 mm). En promedio queda 1,12 mm más alto por el espesor de la correa.
 
