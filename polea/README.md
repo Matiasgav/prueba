@@ -8,6 +8,7 @@ Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados
 
 | Archivo | Contenido |
 |---|---|
+| `polea_XL_7T_oruga.step/.stl` | **Para imprimir y montar en la oruga.** M2 a 90° separados 8,2 mm, extremos rebajados |
 | `polea_XL_7T_M2x2_90_taladrada.step/.stl` | **Para mecanizar en aluminio.** Huecos con broca Ø3,0 en Ø11,00; M2 a 90° |
 | `polea_XL_7T_M2x2_90grados.step/.stl` | **Para tu eje (planos de 0,5 mm a 90°).** M2×2 a 90°, a ±6,4° del centro de diente. Pegar con epoxi para 0,3 N·m |
 | `polea_XL_7T_M2x2_agujeroD.step/.stl` | Solo si los planos llegan hasta la punta del eje. XL, 7 dientes, agujero en D, 2 M2 sobre el plano |
@@ -62,6 +63,24 @@ Con 8 dientes el paso angular es 45°. Los prisioneros centrados en dientes qued
 | Tensión efectiva a 0,3 N·m | 46 N | 46 N |
 
 El M3×3 entra sin modificar. Con un plano de 0,5 mm en el eje queda con margen.
+
+## Montaje en la oruga 00503-Z-200000 (`polea_oruga.py`)
+
+Medido en el STEP del ensamble:
+
+- Polea original: MXL de 15 dientes; la MXL calculada da 212,8 dientes, lo que valida el modelo.
+- Eje: dos rebajes a 90°, centrados a ±4,1 mm (separación **8,2 mm**, no 10) y de 0,9 mm de profundidad en el CAD.
+- Tensor: la polea tensora sube 4,2 mm (soporte contra bastidor) y baja 2,6 mm (perno Ø2,5 en ranura).
+- Rodillo superior a 13,51 mm del eje motriz, con pestañas Ø16,7 desde |x| = 8,4.
+- Abrazamiento real en la motriz: 208°, 4 dientes engranados.
+
+| Correa | Largo primitivo | Tensora en marcha | Sobra con tensora a tope | Resultado |
+|---|---|---|---|---|
+| 168XL (84 dientes) | 426,72 | sube 5,27 (máx. 4,2) | −2,13 | **No entra** |
+| 170XL (85 dientes) | 431,80 | sube 2,73 | 2,95 (hacen falta 3,5) | Entra, hay que sacar la tensora para montarla |
+| **172XL (86 dientes)** | 436,88 | sube 0,19 | 8,03 | **Entra y se monta sin desarmar** |
+
+Archivo: `cad/polea_XL_7T_oruga.step/.stl`. Igual que la versión de 7 dientes, con los M2 a 90° separados 8,2 mm (z = 5,4 y 13,6) y los extremos (1,2 mm por lado) rebajados a Ø10,0 para no pisar las pestañas del rodillo superior.
 
 ## Fabricación en torno y fresa (`polea_XL_7T_M2x2_90_taladrada`)
 

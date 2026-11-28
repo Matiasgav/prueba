@@ -97,6 +97,10 @@ tbody tr:last-child td { border-bottom: 0; }
 .val-tbl { min-width: 760px; }
 .val-tbl td, .val-tbl th { text-align: left; vertical-align: top; }
 .val-tbl td .pill { white-space: nowrap; }
+.zooms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+#oruga { width: 100%; aspect-ratio: 216 / 24; display: block; }
+.zooms svg { width: 100%; aspect-ratio: 34 / 24; display: block; }
+.steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-bad { color: var(--bad); }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -177,6 +181,35 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       <thead><tr id="thead"><th>Cota</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
+  </section>
+
+  <section class="val" aria-labelledby="oruga-h">
+    <div class="val-head">
+      <span class="eyebrow">Montaje en la oruga 00503-Z-200000 · medido en el STEP</span>
+      <h2 id="oruga-h">Correa: 172XL, no 168XL</h2>
+      <p class="note">Con XL el recorrido se alarga: la polea motriz es más grande y los dientes, más altos, apoyan sobre los rodillos lisos, así que la línea primitiva queda 0,76 mm más afuera en cada uno. La 168XL no llega ni con la tensora comprimida a tope. La 172XL deja la tensora donde estaba con la MXL original.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="val-tbl">
+        <thead><tr><th>Correa</th><th>Largo primitivo</th><th>Posición de la tensora en marcha</th><th>Sobra con la tensora a tope</th><th>Resultado</th></tr></thead>
+        <tbody id="belt-rows"></tbody>
+      </table>
+    </div>
+    <div class="view">
+      <div class="view-head"><h2>Vista lateral de la oruga</h2><span class="hint">Correa 172XL en marcha (llena) y con la tensora comprimida a tope (contorno)</span></div>
+      <svg id="oruga" viewBox="0 0 10 10" role="img" aria-label="Recorrido de la correa 172XL en la oruga"></svg>
+      <div class="zooms">
+        <svg id="zoom-top" viewBox="0 0 10 10" role="img" aria-label="Detalle de la polea motriz y el rodillo superior"></svg>
+        <svg id="zoom-bot" viewBox="0 0 10 10" role="img" aria-label="Detalle de la tensora"></svg>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--metal)"></i>Polea XL y rodillos</span>
+        <span><i class="sw" style="background:var(--belt)"></i>Correa 172XL en marcha</span>
+        <span><i class="sw" style="background:var(--accent)"></i>Correa y tensora comprimida a tope</span>
+        <span>Correa dibujada desde la base de los dientes hasta el dorso; los dientes (1,27 mm) apoyan en los rodillos</span>
+      </div>
+    </div>
+    <ul class="note steps" id="oruga-notes"></ul>
   </section>
 
   <section class="val" aria-labelledby="fab-h">
@@ -282,6 +315,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     mats.screw.color.set(css('--steel'));
     mats.screwBad.color.set(css('--bad'));
     if (DATA) drawSection();
+    if (typeof MONT !== 'undefined' && MONT) drawOruga(MONT);
   }
   function geom(m) {
     const g = new THREE.BufferGeometry();
@@ -383,6 +417,56 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     build3D(); drawSection();
   }
 
+
+  // ---------- Montaje en la oruga ----------
+  function drawOruga(M) {
+    const tb = document.getElementById('belt-rows');
+    tb.innerHTML = Object.entries(M.belts).map(([k, b]) => {
+      const mount = b.slack_max >= M.need_mount;
+      const res = !b.fits ? '<span class="pill bad">No entra</span>'
+        : mount ? '<span class="pill ok">Entra · se monta sin desarmar</span>'
+        : '<span class="pill warn">Entra · hay que sacar la tensora</span>';
+      return '<tr><td>' + k + ' (' + b.teeth + ' dientes)</td><td class="num">' + fmt(b.L) + ' mm</td><td class="num">'
+        + (b.dz >= 0 ? 'sube ' : 'baja ') + fmt(Math.abs(b.dz)) + ' mm (rango −' + fmt(M.down, 1) + ' / +' + fmt(M.up, 1) + ')</td><td class="num">'
+        + fmt(b.slack_max) + ' mm (hacen falta ' + fmt(M.need_mount, 1) + ')</td><td>' + res + '</td></tr>';
+    }).join('');
+    const NS = 'http://www.w3.org/2000/svg';
+    // plano y-z del STEP -> dibujo: z horizontal (motriz a la derecha), y vertical
+    const P = q => [q[1], -q[0]];
+    const ring = pts => 'M' + pts.map(q => P(q).join(' ')).join('L') + 'Z';
+    function draw(svg, vb, sw) {
+      svg.setAttribute('viewBox', vb.join(' '));
+      svg.replaceChildren();
+      const add = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+      const roll = [...M.rollers, M.idler];
+      roll.forEach((c, i) => {
+        const dz = i === roll.length - 1 ? M.shapes.trabajo.dz : 0;
+        const [x, y] = P([c[0], c[1] + dz]);
+        add('circle', { cx: x, cy: y, r: M.flange_r, fill: 'none', stroke: css('--muted'), 'stroke-width': sw * 0.6, 'stroke-dasharray': sw * 3 + ' ' + sw * 2 });
+        add('circle', { cx: x, cy: y, r: M.r_roll, fill: css('--metal'), stroke: css('--fg'), 'stroke-width': sw * 0.5 });
+      });
+      add('path', { d: ring(M.section), fill: css('--metal'), stroke: css('--fg'), 'stroke-width': sw * 0.5 });
+      const [dx, dy] = P(M.drive); add('circle', { cx: dx, cy: dy, r: 2, fill: css('--panel'), stroke: css('--fg'), 'stroke-width': sw * 0.5 });
+      const T = M.shapes.trabajo, C = M.shapes.comprimido;
+      add('path', { d: ring(T.outer) + ring(T.inner), fill: css('--belt'), 'fill-rule': 'evenodd', opacity: 0.85 });
+      add('path', { d: ring(C.outer) + ring(C.inner), fill: 'none', stroke: css('--accent'), 'stroke-width': sw, 'fill-rule': 'evenodd' });
+      const [ix, iy] = P([M.idler[0], M.idler[1] + C.dz]);
+      add('circle', { cx: ix, cy: iy, r: M.r_roll, fill: 'none', stroke: css('--accent'), 'stroke-width': sw * 0.6, 'stroke-dasharray': sw * 2 + ' ' + sw * 2 });
+    }
+    draw(document.getElementById('oruga'), [-123, -12, 216, 24], 0.3);
+    draw(document.getElementById('zoom-top'), [58, -12, 34, 24], 0.12);
+    draw(document.getElementById('zoom-bot'), [-129, -12, 34, 24], 0.12);
+    const s = M.screws;
+    document.getElementById('oruga-notes').innerHTML = [
+      'Abrazamiento real en la motriz: <strong>' + M.wrap + '°</strong>, ' + fmt(M.teeth_wrap, 1) + ' dientes engranados (más que los 170° supuestos al principio).',
+      'Montaje de la 172XL: comprimí la tensora a tope (sube ' + fmt(M.up, 1) + ' mm), pasá la correa por la motriz y los rodillos y soltá. Sobran ' + fmt(M.belts['172XL'].slack_max) + ' mm; para saltar los dientes alcanzan ' + fmt(M.need_mount, 1) + ' mm.',
+      'Con 170XL la tensora queda comprimida ' + fmt(M.belts['170XL'].dz) + ' mm en marcha y para montarla hay que sacar la polea tensora.',
+      'Los extremos de la polea (los últimos 1,2 mm de cada lado) van rebajados a Ø10,0: el rodillo superior tiene pestañas Ø16,7 a 13,51 mm del eje y la polea Ø10,81 las pisaba 0,24 mm. Queda ' + fmt(M.gap_flange) + ' mm de luz.',
+      'Prisioneros M2 a 90° y separados 8,2 mm (z = ' + fmt(s.z[0], 1) + ' y ' + fmt(s.z[1], 1) + '), igual que los rebajes del eje en el STEP. Rosca ' + fmt(s.thread) + ' mm; luz con la correa ' + fmt(s.gap05) + ' mm (rebaje 0,5) o ' + fmt(s.gap09) + ' mm (rebaje 0,9 como en el CAD).'
+    ].map(t => '<li>' + t + '</li>').join('');
+  }
+  let MONT = null;
+  fetch('montaje_172XL.json').then(r => r.json()).then(m => { MONT = m; drawOruga(m); }).catch(() => {});
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   if (mq.addEventListener) mq.addEventListener('change', applyTheme);
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
