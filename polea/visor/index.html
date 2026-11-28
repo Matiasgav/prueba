@@ -186,25 +186,25 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
   <section class="val" aria-labelledby="oruga-h">
     <div class="val-head">
       <span class="eyebrow">Montaje en la oruga 00503-Z-200000 · medido en el STEP</span>
-      <h2 id="oruga-h">Correa: 172XL, no 168XL</h2>
-      <p class="note">Con XL el recorrido se alarga: la polea motriz es más grande y los dientes, más altos, apoyan sobre los rodillos lisos, así que la línea primitiva queda 0,76 mm más afuera en cada uno. La 168XL no llega ni con la tensora comprimida a tope. La 172XL deja la tensora donde estaba con la MXL original.</p>
+      <h2 id="oruga-h">Correa 168XL con soporte de tensora impreso</h2>
+      <p class="note">Con XL el recorrido se alarga: la polea motriz es más grande y los dientes, más altos, apoyan sobre los rodillos lisos, así que la línea primitiva queda 0,76 mm más afuera en cada uno. Con el soporte original la 168XL no llega ni con la tensora a tope (recorrido 4,0 mm). Con una copia impresa del soporte 00503-Z-200007, 2,0 mm más corta, el recorrido pasa a 6,0 mm y entra. Las piezas originales no se tocan.</p>
     </div>
     <div class="tbl-wrap">
       <table class="val-tbl">
-        <thead><tr><th>Correa</th><th>Largo primitivo</th><th>Posición de la tensora en marcha</th><th>Sobra con la tensora a tope</th><th>Resultado</th></tr></thead>
+        <thead><tr><th>Correa</th><th>Largo primitivo</th><th>Posición de la tensora en marcha</th><th>Sobra de correa con la tensora a tope</th><th>Resultado</th></tr></thead>
         <tbody id="belt-rows"></tbody>
       </table>
     </div>
     <div class="view">
-      <div class="view-head"><h2>Vista lateral de la oruga</h2><span class="hint">Correa 172XL en marcha (llena) y con la tensora comprimida a tope (contorno)</span></div>
-      <svg id="oruga" viewBox="0 0 10 10" role="img" aria-label="Recorrido de la correa 172XL en la oruga"></svg>
+      <div class="view-head"><h2>Vista lateral de la oruga</h2><span class="hint">Correa 168XL en marcha (llena) y con el soporte impreso a tope (contorno)</span></div>
+      <svg id="oruga" viewBox="0 0 10 10" role="img" aria-label="Recorrido de la correa 168XL en la oruga"></svg>
       <div class="zooms">
         <svg id="zoom-top" viewBox="0 0 10 10" role="img" aria-label="Detalle de la polea motriz y el rodillo superior"></svg>
         <svg id="zoom-bot" viewBox="0 0 10 10" role="img" aria-label="Detalle de la tensora"></svg>
       </div>
       <div class="legend">
         <span><i class="sw" style="background:var(--metal)"></i>Polea XL y rodillos</span>
-        <span><i class="sw" style="background:var(--belt)"></i>Correa 172XL en marcha</span>
+        <span><i class="sw" style="background:var(--belt)"></i>Correa 168XL en marcha</span>
         <span><i class="sw" style="background:var(--accent)"></i>Correa y tensora comprimida a tope</span>
         <span>Correa dibujada desde la base de los dientes hasta el dorso; los dientes (1,27 mm) apoyan en los rodillos</span>
       </div>
@@ -423,12 +423,12 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     const tb = document.getElementById('belt-rows');
     tb.innerHTML = Object.entries(M.belts).map(([k, b]) => {
       const mount = b.slack_max >= M.need_mount;
-      const res = !b.fits ? '<span class="pill bad">No entra</span>'
+      const res = (!b.fits ? (b.fits_new ? '<span class="pill ok">Entra con el soporte impreso · sacando la tensora</span>' : '<span class="pill bad">No entra</span>')
         : mount ? '<span class="pill ok">Entra · se monta sin desarmar</span>'
-        : '<span class="pill warn">Entra · hay que sacar la tensora</span>';
+        : '<span class="pill warn">Entra · hay que sacar la tensora</span>') + (k === '168XL' ? ' <span class="pill ok">Elegida</span>' : '');
       return '<tr><td>' + k + ' (' + b.teeth + ' dientes)</td><td class="num">' + fmt(b.L) + ' mm</td><td class="num">'
-        + (b.dz >= 0 ? 'sube ' : 'baja ') + fmt(Math.abs(b.dz)) + ' mm (rango −' + fmt(M.down, 1) + ' / +' + fmt(M.up, 1) + ')</td><td class="num">'
-        + fmt(b.slack_max) + ' mm (hacen falta ' + fmt(M.need_mount, 1) + ')</td><td>' + res + '</td></tr>';
+        + (b.dz >= 0 ? 'sube ' : 'baja ') + fmt(Math.abs(b.dz)) + ' mm (máx. ' + fmt(M.up, 1) + '; impreso ' + fmt(M.up_new, 1) + ')</td><td class="num">'
+        + fmt(b.slack_max) + ' mm' + (b.fits ? '' : '; con soporte impreso ' + fmt(b.slack_new) + ' mm') + '</td><td>' + res + '</td></tr>';
     }).join('');
     const NS = 'http://www.w3.org/2000/svg';
     // plano y-z del STEP -> dibujo: z horizontal (motriz a la derecha), y vertical
@@ -461,9 +461,9 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       'Abrazamiento real en la motriz: <strong>' + M.wrap + '°</strong>, ' + fmt(M.teeth_wrap, 1) + ' dientes engranados (más que los 170° supuestos al principio).',
       'Montaje de la 172XL: comprimí la tensora a tope (sube ' + fmt(M.up, 1) + ' mm), pasá la correa por la motriz y los rodillos y soltá. Sobran ' + fmt(M.belts['172XL'].slack_max) + ' mm; para saltar los dientes alcanzan ' + fmt(M.need_mount, 1) + ' mm.',
       'Con 170XL la tensora queda comprimida ' + fmt(M.belts['170XL'].dz) + ' mm en marcha y para montarla hay que sacar la polea tensora.',
-      '<strong>Si hay que usar la 168XL:</strong> rebajar 2 mm la cara superior del soporte de la tensora (00503-Z-200007), la que hace tope contra el bastidor. El recorrido pasa de 4,2 a 6,2 mm (la ranura del perno permite hasta 6,9). En marcha la tensora queda comprimida 5,27 mm, con 0,9 mm de reserva. Para montarla hay que sacar la polea tensora y volver a colocarla comprimiendo el soporte.',
+      '<strong>168XL con el soporte impreso (00503-Z-200007_rebaje2.0_PETG):</strong> 23,0 mm de alto en vez de 25,0. El recorrido pasa de 4,0 a 6,0 mm; ahí el soporte y el vástago 00503-Z-201002 tocan el bastidor juntos, y el tornillo de la ranura queda 0,5 mm antes de su fin. En marcha la tensora sube 5,27 mm: reserva de 0,48 a 0,98 mm según la tolerancia de la correa (±0,5 mm). Para montar: sacar la polea tensora, pasar la correa, empujar el soporte a tope y reponer la polea con su eje; sobran de 0,97 a 1,97 mm de correa para la maniobra.',
       'Los extremos de la polea (los últimos 1,2 mm de cada lado) van rebajados a Ø10,0: el rodillo superior tiene pestañas Ø16,7 a 13,51 mm del eje y la polea Ø10,81 las pisaba 0,24 mm. Queda ' + fmt(M.gap_flange) + ' mm de luz.',
-      'Prisioneros M2 a 90° y separados 8,2 mm (z = ' + fmt(s.z[0], 1) + ' y ' + fmt(s.z[1], 1) + '), igual que los rebajes del eje en el STEP. Rosca ' + fmt(s.thread) + ' mm; luz con la correa ' + fmt(s.gap05) + ' mm (rebaje 0,5) o ' + fmt(s.gap09) + ' mm (rebaje 0,9 como en el CAD).'
+      'Prisioneros, 3 por plano (z = ' + fmt(s.z[0], 1) + ' y ' + fmt(s.z[1], 1) + ', separados 8,2 mm como los rebajes del eje): ' + s.holes.map(h => h.name.replace('x', '×') + ' a ' + fmt(h.ang, 1) + '° (' + (h.role === 'rebaje' ? 'sobre el rebaje' : 'en diente') + ', rosca ' + fmt(h.thread) + ' mm, luz ' + fmt(h.gap) + ' mm)').join('; ') + '. Par estimado en PETG sin pegar: 0,38 N·m (conservador) a 0,71 N·m (bien impreso).'
     ].map(t => '<li>' + t + '</li>').join('');
   }
   let MONT = null;

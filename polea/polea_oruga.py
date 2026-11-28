@@ -36,40 +36,65 @@ R_ROLL = 7.35                       # banda de rodadura de los rodillos
 FLANGE_R, FLANGE_X = 8.35, 8.4
 ROLLERS = [(-0.6, 69.95), (-0.6, 3.45)]
 IDLER = (-0.6, -111.95)
-UP, DOWN = 4.2, 2.6
+UP, DOWN = 4.0, 2.6
+UP_NEW = 6.0                        # con el soporte impreso 2,0 mm más corto
+
+
+M3 = dict(name="M3x2,5", d=3.0, tap=2.5, L=2.5, ch=0.30)
+M2 = dict(name="M2x2", d=2.0, tap=1.6, L=2.0, ch=0.21)
 
 
 def pulley():
+    """Tres prisioneros por plano. En cada plano de rebaje: un M3x2,5 sobre
+    el rebaje del eje (traba el giro) y dos M2x2 centrados en dientes a ~120°
+    sobre el eje redondo (aprietan el eje contra el M3 y suman roce)."""
     prof = g.PROFILES["XL"]
-    N, P = 7, 360 / 7
+    N = 7
+    P = 360 / N
     sec, Rp, Ro = g.pulley_section(prof, N)
     ring = g.belt_ring(prof, N)
     best = None
     for a1 in np.arange(0, P, 0.25):
         angs = (a1, a1 + 90)
-        thr = min(g.thread_len(sec, a, SC["tap"]) for a in angs)
-        clash = max(g.screw_clash(ring, SC, a, 0.5) for a in angs)
-        if clash < 0 and (best is None or thr > best[0]):
-            best = (thr, a1, clash)
-    thr, a1, clash = best
-    angs = [a1, a1 + 90]
+        if max(g.screw_clash(ring, M3, a, 0.5) for a in angs) > -0.05:
+            continue
+        thr = min(g.thread_len(sec, a, M3["tap"]) for a in angs)
+        if best is None or thr > best[0]:
+            best = (thr, a1)
+    a1 = best[1]
+    teeth = [P / 2 + k * P for k in range(N)]
+    holes = []
+    for A, z in ((a1, Z_SCREWS[0]), (a1 + 90, Z_SCREWS[1])):
+        holes.append(dict(screw=M3, ang=A, z=z, flat=0.5, role="rebaje"))
+        # dos dientes a cada lado, lo más cerca posible de A ± 120°
+        for side in (+1, -1):
+            t = min(teeth, key=lambda t: abs(((t - (A + side * 120)) + 180) % 360 - 180))
+            holes.append(dict(screw=M2, ang=t, z=z, flat=0.0, role="diente"))
+    for h in holes:
+        h["thread"] = round(g.thread_len(sec, h["ang"], h["screw"]["tap"]), 2)
+        h["gap"] = round(-g.screw_clash(ring, h["screw"], h["ang"], h["flat"]), 2)
+        h["gap09"] = round(-g.screw_clash(ring, h["screw"], h["ang"], 0.92 if h["flat"] else 0.0), 2)
     body = cq.Workplane("XY").polyline(list(sec.exterior.coords)[:-1]).close().extrude(W)
     body = body.cut(cq.Workplane("XY").circle(g.BORE / 2).extrude(W))
     body = body.faces("<Z or >Z").edges(cq.selectors.RadiusNthSelector(0)).chamfer(0.3)
     relief = (cq.Workplane("XY").circle(Ro + 1).circle(D_RELIEF / 2).extrude(END_RELIEF))
     body = body.cut(relief).cut(relief.translate((0, 0, W - END_RELIEF)))
-    for ang, z in zip(angs, Z_SCREWS):
-        a = math.radians(ang)
-        cyl = cq.Solid.makeCylinder(SC["tap"] / 2, 10, cq.Vector(0, 0, z),
+    for h in holes:
+        a = math.radians(h["ang"])
+        cyl = cq.Solid.makeCylinder(h["screw"]["tap"] / 2, 10, cq.Vector(0, 0, h["z"]),
                                     cq.Vector(math.cos(a), math.sin(a), 0))
         body = body.cut(cq.Workplane().add(cyl))
     cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga.step")
     cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga.stl", tolerance=0.005, angularTolerance=0.1)
-    off = [((a - P / 2 + P / 2) % P) - P / 2 for a in angs]
-    clash_09 = max(g.screw_clash(ring, SC, a, 0.92) for a in angs)
-    return dict(angles=angs, z=Z_SCREWS, thread=round(thr, 2), clash_05=round(clash, 2),
-                clash_09=round(clash_09, 2), sec=sec, Rp=Rp, Ro=Ro,
-                tooth_off=[round(o, 2) for o in off])
+    for h in holes:
+        print(f"  {h['screw']['name']:7s} z={h['z']:.1f} ángulo {h['ang'] % 360:6.2f}° ({h['role']}): "
+              f"rosca {h['thread']} mm, luz con la correa {h['gap']} mm (rebaje 0,9: {h['gap09']})")
+    m3 = [h for h in holes if h["role"] == "rebaje"]
+    return dict(angles=[h["ang"] for h in m3], z=Z_SCREWS, thread=min(h["thread"] for h in m3),
+                clash_05=-min(h["gap"] for h in m3), clash_09=-min(h["gap09"] for h in m3),
+                holes=[dict(name=h["screw"]["name"], ang=round(h["ang"] % 360, 2), z=h["z"], role=h["role"],
+                            thread=h["thread"], gap=h["gap"]) for h in holes],
+                sec=sec, Rp=Rp, Ro=Ro, tooth_off=[0, 0])
 
 
 def belt_path(Rp, rr, dz):
@@ -95,7 +120,8 @@ def main():
             (lo, hi) = (mid, hi) if L(mid) > Lb else (lo, mid)
         slack_up = Lb - L(UP)
         res[f"{teeth * 2}XL"] = dict(teeth=teeth, L=round(Lb, 2), dz=round(lo, 2),
-                                     fits=-DOWN <= lo <= UP, slack_max=round(slack_up, 2))
+                                     fits=-DOWN <= lo <= UP, slack_max=round(slack_up, 2),
+                                     fits_new=-DOWN <= lo <= UP_NEW, slack_new=round(Lb - L(UP_NEW), 2))
     # holgura necesaria para pasar la correa sobre los dientes de la motriz
     need_mount = belt_path(Rp + ht, rr, UP).exterior.length - L(UP)
     d = math.dist(DRIVE, ROLLERS[0])
@@ -103,10 +129,6 @@ def main():
     gap_flange = d - FLANGE_R - D_RELIEF / 2
     gap_tire = d - R_ROLL - Ro
 
-    print(f"prisioneros M2 a {pr['angles'][0]:.2f}° y {pr['angles'][1]:.2f}° en z = "
-          f"{Z_SCREWS[0]:.1f} y {Z_SCREWS[1]:.1f}; a {pr['tooth_off']}° del centro de diente")
-    print(f"rosca útil {pr['thread']} mm; luz con la correa: rebaje 0,5 -> {-pr['clash_05']} mm, "
-          f"rebaje 0,9 -> {-pr['clash_09']} mm")
     print(f"distancia motriz-rodillo {d:.3f}; luz extremos Ø{D_RELIEF} a pestaña {gap_flange:.2f} mm; "
           f"luz dientes a banda del rodillo {gap_tire:.2f} mm")
     print(f"abrazamiento en la motriz {wrap:.0f}° -> {wrap / (360 / 7):.1f} dientes")
@@ -120,19 +142,20 @@ def main():
         P = belt_path(Rp, rr, dz)
         return P, P.buffer(hs - ht - pld, resolution=96), P.buffer(-pld, resolution=96)
     shapes = {}
-    for key, dz in (("trabajo", res["172XL"]["dz"]), ("comprimido", UP)):
+    for key, dz in (("trabajo", res["168XL"]["dz"]), ("comprimido", UP_NEW)):
         P, o, i = ring_poly(dz)
         shapes[key] = dict(dz=dz, pitch=[[round(x, 2), round(y, 2)] for x, y in P.simplify(0.02).exterior.coords],
                            outer=[[round(x, 2), round(y, 2)] for x, y in o.simplify(0.02).exterior.coords],
                            inner=[[round(x, 2), round(y, 2)] for x, y in i.simplify(0.02).exterior.coords])
     sec = pr["sec"]
     data = dict(drive=DRIVE, rollers=ROLLERS, idler=IDLER, r_roll=R_ROLL, flange_r=FLANGE_R,
-                up=UP, down=DOWN, wrap=round(wrap), teeth_wrap=round(wrap / (360 / 7), 1),
+                up=UP, up_new=UP_NEW, down=DOWN, wrap=round(wrap), teeth_wrap=round(wrap / (360 / 7), 1),
                 section=[[round(x + DRIVE[0], 3), round(y + DRIVE[1], 3)] for x, y in sec.simplify(0.003).exterior.coords],
                 belts=res, shapes=shapes, need_mount=round(need_mount, 1),
                 gap_flange=round(gap_flange, 2), gap_tire=round(gap_tire, 2),
                 screws=dict(angles=pr["angles"], z=Z_SCREWS, thread=pr["thread"],
-                            gap05=-pr["clash_05"], gap09=-pr["clash_09"]))
+                            gap05=-pr["clash_05"], gap09=-pr["clash_09"], holes=pr["holes"]),
+                holder_cut=2.0, travel_new=6.0)
     with open(f"{OUT}/montaje_172XL.json", "w") as fh:
         json.dump(data, fh, separators=(",", ":"))
 

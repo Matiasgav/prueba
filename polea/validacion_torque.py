@@ -134,3 +134,31 @@ T_al = (0.25 * 2 * F_pre_al + 0.25 * R_al) * 0.002
 print("\n9) Aluminio 6061, prisioneros M2 a 90° sobre los planos (sin pegar)")
 print(f"   precarga {F_pre_al:.0f} N por prisionero; la rosca se barre con ~{F_strip_al:.0f} N")
 print(f"   par solo por roce {T_al:.2f} N·m -> CS {T_al/T:.1f} (la traba del plano suma más)")
+
+# ---------------- 10) Polea para la oruga: 3 prisioneros por plano, PETG, sin pegar
+# Por plano: M3x2,5 sobre el rebaje (rosca 1,91 mm) y dos M2x2 en dientes
+# (rosca 3,4 mm). Ángulos medidos desde el M3: plano 1 +122,1° y −135,1°;
+# plano 2 +134,9° y −122,2°.
+# Se aprietan los M2 hasta que el M3 queda con la mitad de su capacidad de rosca.
+# Par = roce de las 3 puntas y del agujero + traba del M3 contra el rebaje
+# con lo que le queda de rosca (brazo e = 1,0 mm, punta plana ISO 4026).
+def plano(ang2, mu=0.25, tau=15.0):
+    F3s = math.pi * 3 * 1.91 * 0.6 * tau
+    F2s = math.pi * 2 * 3.40 * 0.6 * tau
+    F3 = F3s / 2
+    u = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in ang2]
+    # componente de los M2 a lo largo del eje del M3 (dirección 0°) = F3; el resto lo toma el agujero
+    k = -sum(c for c, s in u)          # fuerza de los M2 hacia el M3 por unidad de F2
+    F2 = min(F3 / k, F2s / 2)
+    side = abs(sum(s for c, s in u)) * F2
+    T_roce = mu * (F3 + 2 * F2 + side) * 0.002
+    T_traba = (F3s - F3) * 1.0 / 1000
+    return F3, F2, T_roce, T_traba
+print("\n10) Oruga: 3 prisioneros por plano (M3 en rebaje + 2 M2 en dientes), PETG, sin pegar")
+for mu, tau, txt in ((0.25, 15, "conservador"), (0.30, 25, "PETG bien impreso")):
+    T_tot = 0
+    for ang2 in ((122.07, -135.07), (134.93, -122.2)):
+        F3, F2, Tr, Tt = plano(ang2, mu, tau)
+        T_tot += Tr + Tt
+    print(f"   {txt} (mu {mu}, corte rosca {tau} MPa): M3 {F3:.0f} N, M2 {F2:.0f} N c/u -> "
+          f"par {T_tot:.2f} N·m, CS {T_tot / T:.1f}")

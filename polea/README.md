@@ -90,6 +90,30 @@ Medido en el STEP del ensamble:
 
 Archivo: `cad/polea_XL_7T_oruga.step/.stl`. Igual que la versión de 7 dientes, con los M2 a 90° separados 8,2 mm (z = 5,4 y 13,6) y los extremos (1,2 mm por lado) rebajados a Ø10,0 para no pisar las pestañas del rodillo superior.
 
+## Solución elegida: 168XL + soporte de tensora impreso + polea PETG con 6 prisioneros
+
+Piezas a imprimir en PETG (las originales no se tocan):
+
+| Archivo | Qué es |
+|---|---|
+| `cad/00503-Z-200007_rebaje2.0_PETG.step/.stl` | Copia del soporte de la tensora, 2,0 mm más corta en la cara que hace tope contra el bastidor (23,0 mm de alto en vez de 25,0). `cad/00503-Z-200007_original.step` para comparar. |
+| `cad/polea_XL_7T_oruga.step/.stl` | Polea XL 7 dientes, extremos rebajados a Ø10,0, 6 agujeros para prisioneros |
+
+**Recorrido de la tensora:** el soporte original toca el bastidor a 4,0 mm. El vástago 00503-Z-201002 toca a 6,0 mm y el tornillo-perno de la ranura llega a fondo a 6,5. Con 2,0 mm de rebaje, soporte y vástago tocan juntos a 6,0 mm. Con la 168XL la tensora trabaja a 5,27 mm: reserva de 0,48 a 0,98 mm según la tolerancia de la correa (±0,5 mm). Para montar hay que sacar la polea tensora, pasar la correa, llevar el soporte a tope y reponer la polea con su eje; sobran de 0,97 a 1,97 mm de correa.
+
+**Prisioneros (3 por plano, planos a z = 5,4 y 13,6 de la polea, separados 8,2 mm como los rebajes del eje):**
+
+| Plano | Prisionero | Ángulo | Función | Rosca | Luz con la correa |
+|---|---|---|---|---|---|
+| z = 5,4 | M3×2,5 (ISO 4026, punta plana) | 6,5° | sobre el rebaje: traba el giro | 1,91 | 0,06 (rebaje 0,5) / 0,48 (rebaje 0,9) |
+| z = 5,4 | M2×2 | 128,6° | en diente, sobre eje redondo | 3,40 | 0,41 |
+| z = 5,4 | M2×2 | 231,4° | en diente | 3,40 | 0,41 |
+| z = 13,6 | M3×2,5 | 96,5° | sobre el otro rebaje | 1,91 | igual |
+| z = 13,6 | M2×2 | 231,4° | en diente | 3,40 | 0,41 |
+| z = 13,6 | M2×2 | 334,3° | en diente | 3,40 | 0,41 |
+
+Si no se consigue M3×2,5, se lima un M3×3 a 2,5 mm. Par estimado en PETG sin pegar (sección 10 de `validacion_torque.py`): 0,38 N·m conservador (CS 1,3) a 0,71 N·m con PETG bien impreso (CS 2,4).
+
 ## Fabricación en torno y fresa (`polea_XL_7T_M2x2_90_taladrada`)
 
 Los huecos se hacen con broca: 7 agujeros Ø3,0 en una circunferencia Ø11,00, en barra de Ø16, y después se tornea el exterior a Ø10,81. Sin interferencia con la correa doblada; juego de 0,37 mm. Tolerancia de la circunferencia de agujeros: +0,05 mm interfiere en Ø11,10; hacia abajo solo aumenta el juego.
