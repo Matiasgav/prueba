@@ -8,7 +8,8 @@ Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados
 
 | Archivo | Contenido |
 |---|---|
-| `polea_XL_7T_M2x2.step/.stl` | **Recomendada.** XL, 7 dientes, agujeros Ø1,6 para roscar M2 |
+| `polea_XL_7T_M2x2_agujeroD.step/.stl` | **Para 0,3 N·m.** XL, 7 dientes, agujero en D, 2 M2 sobre el plano |
+| `polea_XL_7T_M2x2.step/.stl` | Agujero redondo: solo con epoxi para 0,3 N·m. XL, 7 dientes, agujeros Ø1,6 para roscar M2 |
 | `polea_XL_7T_M3x3.step/.stl` | XL, 7 dientes, agujeros Ø2,5 para roscar M3 (ver condiciones) |
 | `polea_XL_8T_M3x3.step/.stl` | XL, 8 dientes, M3 a 135°. **No entra: exterior 12,43 > 12** |
 | `polea_XL_8T_M2x2.step/.stl` | XL, 8 dientes, M2 a 135°. **No entra: exterior 12,43 > 12** |
@@ -59,6 +60,23 @@ Con 8 dientes el paso angular es 45°. Los prisioneros centrados en dientes qued
 | Tensión efectiva a 0,3 N·m | 46 N | 46 N |
 
 El M3×3 entra sin modificar. Con un plano de 0,5 mm en el eje queda con margen.
+
+## Validación a 0,3 N·m en PETG (`validacion_torque.py`)
+
+Tensión efectiva Fe = 0,3 N·m ÷ 5,66 mm = **53 N**, 3 dientes engranados, el más cargado ~26 N.
+
+| Elemento | Resultado |
+|---|---|
+| Dientes de la polea en PETG (correa 3/8") | flexión 2,8 MPa → CS 3,6. Cumple |
+| Salto de dientes | cumple con tensión de montaje de 50–60 N por ramal (ramal flojo ≥ 22 N) |
+| Correa XL 3/8" | 1,1× a 2,8× sobre la capacidad de catálogo (vida larga). Aceptable para 24 h con carga constante; revisar |
+| Prisioneros M2 en agujero redondo | 0,16 N·m por roce → CS 0,5. **No alcanza** |
+| Agujero en D, eje con plano de 0,5 mm | CS 1,7 (pico) / 3,3 (media). Cumple |
+| Agujero redondo + epoxi | 0,96 N·m → CS 3,2. Cumple |
+
+Archivo con agujero en D: `cad/polea_XL_7T_M2x2_agujeroD.step/.stl` (`polea_D.py`): Ø4,10, plano a 1,55 mm del centro, los dos M2×2 sobre el plano a z = 4,5 y 14,5.
+
+Control de tensión: en el centro del ramal, unos 350 g deben flechar 1/64 del largo del ramal (1,6 mm cada 100 mm).
 
 ## Método
 

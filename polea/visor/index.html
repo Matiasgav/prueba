@@ -92,6 +92,11 @@ th:first-child, td:first-child { text-align: left; }
 thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 td.num { font-family: var(--font-mono); }
 tbody tr:last-child td { border-bottom: 0; }
+.val { display: grid; gap: 12px; }
+.val-head { display: grid; gap: 6px; }
+.val-tbl { min-width: 760px; }
+.val-tbl td, .val-tbl th { text-align: left; vertical-align: top; }
+.val-tbl td .pill { white-space: nowrap; }
 .c-ok { color: var(--ok); } .c-warn { color: var(--warn); } .c-bad { color: var(--bad); }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -162,6 +167,28 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
       <thead><tr id="thead"><th>Cota</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
+  </section>
+
+  <section class="val" aria-labelledby="val-h">
+    <div class="val-head">
+      <span class="eyebrow">Validación · XL 7 dientes · PETG impreso</span>
+      <h2 id="val-h">¿Transmite 0,3 N·m?</h2>
+      <p class="note">Tensión efectiva en la correa: Fe = 0,3 N·m ÷ 5,66 mm = <strong>53 N</strong>. Engranan 3 dientes; el más cargado lleva cerca de 26 N.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="val-tbl">
+        <thead><tr><th>Elemento</th><th>Exigencia</th><th>Capacidad estimada</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Dientes de la polea (PETG)</td><td class="num">flexión 2,8 MPa · corte 1,8 MPa</td><td class="num">~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 3,6</span></td></tr>
+          <tr><td>Salto de dientes</td><td class="num">ramal flojo ≥ 22 N</td><td class="num">con montaje de 50–60 N por ramal: 23–33 N</td><td><span class="pill ok">Cumple tensando</span></td></tr>
+          <tr><td>Correa XL 3/8"</td><td class="num">Fe 53 N</td><td class="num">catálogo 47 N; con 3 dientes 19 N</td><td><span class="pill warn">1,1× a 2,8× sobre catálogo</span></td></tr>
+          <tr><td>Prisioneros M2 en agujero redondo</td><td class="num">0,30 N·m</td><td class="num">0,16 N·m por roce (la rosca en PETG limita el apriete)</td><td><span class="pill bad">CS 0,5 · no alcanza</span></td></tr>
+          <tr><td>Agujero en D (eje con plano de 0,5 mm)</td><td class="num">0,30 N·m</td><td class="num">presión 27 MPa pico / 14 MPa media</td><td><span class="pill ok">CS 1,7 pico · 3,3 media</span></td></tr>
+          <tr><td>Agujero redondo + epoxi</td><td class="num">0,30 N·m</td><td class="num">0,96 N·m con 2 MPa sobre 239 mm²</td><td><span class="pill ok">CS 3,2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Los valores del PETG impreso, el rozamiento y la capacidad de la correa son estimaciones conservadoras; el cálculo completo con cada supuesto está en <code>validacion_torque.py</code>. Archivo con agujero en D: <code>polea_XL_7T_M2x2_agujeroD.step</code> (Ø4,10, plano a 1,55 mm, los dos M2 sobre el plano).</p>
   </section>
 
   <section class="cols">

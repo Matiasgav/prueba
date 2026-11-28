@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""
+Validación a 0,3 N·m de la polea XL 7 dientes impresa en PETG.
+
+Cada supuesto está marcado con [S]. Los valores de material del PETG
+impreso son conservadores y varían mucho con la impresora y los parámetros.
+"""
+import math
+
+T = 0.30                 # N·m, par a transmitir
+N, p = 7, 5.08
+Dp = N * p / math.pi     # 11,319 mm
+r_p = Dp / 2 / 1000
+wrap = math.radians(170)
+theta_p = 2 * math.pi / N
+teeth_mesh = 3
+
+print(f"Dp = {Dp:.3f} mm")
+Fe = T / r_p
+print(f"1) Tensión efectiva Fe = T / (Dp/2) = {Fe:.1f} N\n")
+
+# ---------------------------------------------------------------- correa
+# [S] tensión de trabajo de correa XL de neopreno: 125 N por 25,4 mm de ancho
+#     (hoja de datos de un fabricante de correas XL de neopreno).
+# [S] factor por dientes engranados (convención de catálogo): 6 o más -> 1,0;
+#     5 -> 0,8; 4 -> 0,6; 3 -> 0,4.
+TA_PER_MM = 125 / 25.4
+K_TIM = 0.4
+print("2) Correa (capacidad de catálogo, vida larga)")
+for name, b in (("1/4\"", 6.35), ("3/8\"", 9.53)):
+    Ta = TA_PER_MM * b
+    print(f"   {name}: tensión de trabajo {Ta:.0f} N; con 3 dientes {Ta*K_TIM:.0f} N "
+          f"-> Fe/capacidad = {Fe/Ta:.1f}x a {Fe/(Ta*K_TIM):.1f}x")
+print()
+
+# ------------------------------------------------- carga por diente y PETG
+# [S] reparto desigual: el diente más cargado lleva el 50 % de Fe.
+F_tooth = 0.5 * Fe
+t_root = 2.33            # ancho del diente de la polea a r = 4,0 mm (del modelo)
+h_arm = 0.9              # brazo: del fondo (r 3,88) al centro de contacto (r ~4,8)
+flank = 1.3              # altura de flanco en contacto
+SIG_PETG = 10.0          # [S] tensión admisible PETG impreso para 24 h (creep), MPa
+print(f"3) Diente de la polea en PETG (diente más cargado: {F_tooth:.1f} N)")
+for name, b in (("1/4\"", 6.35), ("3/8\"", 9.53)):
+    sig = 6 * F_tooth * h_arm / (b * t_root ** 2)
+    tau = 1.5 * F_tooth / (b * t_root)
+    pc = F_tooth / (flank * b)
+    print(f"   correa {name}: flexión {sig:.1f} MPa, corte {tau:.1f} MPa, "
+          f"presión de flanco {pc:.1f} MPa -> CS flexión {SIG_PETG/sig:.1f}")
+print()
+
+# ------------------------------------------------------ salto de dientes
+# Modelo de cuña: el flanco a 25° empuja la correa hacia afuera; la
+# tensión local de la correa la retiene a lo largo de un paso angular.
+# [S] rozamiento correa-PETG mu = 0,2 (bajo, conservador).
+# [S] factor 3 por deformación del diente de goma (los ensayos muestran
+#     salto antes que el modelo rígido).
+phi = math.radians(25)
+mu = 0.2
+k = (math.sin(phi) - mu * math.cos(phi)) / (math.cos(phi) + mu * math.sin(phi))
+Fr = k * F_tooth
+T_min = Fr / theta_p
+T2_req = 3 * T_min
+Tst_req = T2_req + Fe / 2
+print("4) Salto de dientes")
+print(f"   empuje radial del diente más cargado: {Fr:.1f} N (k = {k:.3f})")
+print(f"   tensión mínima en el ramal flojo: rígido {T_min:.1f} N, con factor 3 -> {T2_req:.1f} N")
+print(f"   tensión de montaje por ramal necesaria Tst >= {Tst_req:.0f} N -> usar 50-60 N")
+for Tst in (50, 55, 60):
+    print(f"     Tst {Tst} N: T1 = {Tst+Fe/2:.0f} N, T2 = {Tst-Fe/2:.0f} N, "
+          f"carga radial en el eje = {2*Tst*math.sin(wrap/2):.0f} N")
+print("   control: en el centro del ramal, una fuerza de Tst/16 debe flechar 1/64 de su largo")
+print(f"     (Tst 55 N -> {55/16:.1f} N ~ {55/16/9.81*1000:.0f} g, 1,6 mm por cada 100 mm de ramal)\n")
+
+# ----------------------------------------------- prisioneros, agujero redondo
+# [S] rosca M2 en PETG impreso: área de corte = pi*d*L*0,6, tau = 15 MPa.
+# [S] rozamiento punta de copa-acero 0,25 y eje-PETG 0,25.
+d, L = 2.0, 3.4
+F_strip = math.pi * d * L * 0.6 * 15
+F_pre = F_strip / 2
+sep = math.radians(360 / N * 2)       # 102,86°
+R = 2 * F_pre * math.cos(sep / 2)
+Tf = (0.25 * 2 * F_pre + 0.25 * R) * 0.002
+print("5) Prisioneros M2 en agujero redondo (solo roce)")
+print(f"   rosca se barre con ~{F_strip:.0f} N; apriete admisible {F_pre:.0f} N por prisionero "
+      f"(par de apriete ~{0.2*F_pre*d/1000*1000:.0f} N·mm)")
+print(f"   par por roce: {Tf:.3f} N·m -> CS = {Tf/T:.2f}  (NO ALCANZA)\n")
+
+# ------------------------------------------------------ agujero en D
+# Eje con plano de 0,5 mm (cuerda del plano 2c). Giro rígido: presión
+# lineal desde el centro del plano hasta su borde, sobre medio plano.
+SIG_C = 45.0             # [S] compresión admisible PETG impreso, MPa
+c = math.sqrt(2.0 ** 2 - 1.5 ** 2)
+pmax = 3 * T * 1000 / (c ** 2 * 19)
+print("6) Agujero en D (el par pasa por la forma)")
+print(f"   media cuerda del plano {c:.2f} mm; presión máx {pmax:.0f} MPa, media {pmax/2:.0f} MPa "
+      f"-> CS {SIG_C/pmax:.1f} (pico) / {SIG_C/(pmax/2):.1f} (media)\n")
+
+# -------------------------------------------------- pegado en agujero redondo
+TAU_ADH = 2.0            # [S] epoxi sobre PETG lijado, MPa (conservador)
+A = math.pi * 4 * 19
+Ta = TAU_ADH * A * 0.002
+print("7) Agujero redondo + epoxi")
+print(f"   área {A:.0f} mm2 -> {Ta:.2f} N·m -> CS {Ta/T:.1f}")
