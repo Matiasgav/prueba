@@ -10,8 +10,8 @@ Polea sin pestañas, cara de 19 mm y eje de Ø4. Tiene dos prisioneros separados
 |---|---|
 | `polea_XL_7T_M2x2.step/.stl` | **Recomendada.** XL, 7 dientes, agujeros Ø1,6 para roscar M2 |
 | `polea_XL_7T_M3x3.step/.stl` | XL, 7 dientes, agujeros Ø2,5 para roscar M3 (ver condiciones) |
-| `polea_XL_8T_M3x3.step/.stl` | **Recomendada si entra Ø12,9.** XL, 8 dientes, M3 a 135° |
-| `polea_XL_8T_M2x2.step/.stl` | XL, 8 dientes, M2 a 135° |
+| `polea_XL_8T_M3x3.step/.stl` | XL, 8 dientes, M3 a 135°. **No entra: exterior 12,43 > 12** |
+| `polea_XL_8T_M2x2.step/.stl` | XL, 8 dientes, M2 a 135°. **No entra: exterior 12,43 > 12** |
 | `polea_5M_7T_M2x2.step/.stl` | HTD 5M, 7 dientes. Solo como referencia: no es viable |
 | `correa_XL_170grados.stl`, `correa_5M_170grados.stl` | Correa envuelta 170° para verificar el engrane en CAD |
 | `datos.json` | Geometría y resultados que usa el visor |
@@ -43,7 +43,9 @@ Cotas en mm.
 - **XL + M3×3:** el M3 (Ø3) es más ancho que el diente (unos 2 mm) y roza el flanco de la correa. Funciona si acortás el prisionero a 2 mm o hacés un plano de 1 mm en el eje.
 - **5M:** no es viable con Dp ≤ 12. Los dientes de la polea miden 0,36 mm de ancho y no hay material para roscar.
 
-## Opción de 8 dientes
+## Opción de 8 dientes (descartada: exterior 12,43 mm > 12 mm)
+
+Con exterior ≤ 12 mm solo entran XL de 7 dientes (10,81) y 5M de 7 u 8 dientes (10,00 / 11,59). La 5M de 8 dientes tiene dientes de 0,54 mm de ancho y 0,7 mm de juego: no es viable. **La polea elegida es XL de 7 dientes con M2×2.**
 
 Con 8 dientes el paso angular es 45°. Los prisioneros centrados en dientes quedan a 135° (3 pasos); la otra opción es 90°.
 

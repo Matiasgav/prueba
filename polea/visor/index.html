@@ -105,20 +105,20 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 <div class="wrap">
   <header>
     <span class="eyebrow">Polea de emergencia · 24 h de servicio</span>
-    <h1>Polea dentada XL para eje Ø4</h1>
-    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · 2 prisioneros centrados en dientes, separados 10 mm en z (4,5 y 14,5) · 7 dientes a 102,86°, 8 dientes a 135° · abrazamiento 170°</p>
+    <h1>Polea XL de 7 dientes para eje Ø4</h1>
+    <p class="spec">Cara 19 mm sin pestañas · eje Ø4 · Exterior máximo 12 mm · 2 prisioneros centrados en dientes, a 102,86° (2 pasos), separados 10 mm en z (4,5 y 14,5) · abrazamiento 170°</p>
   </header>
 
   <section class="verdicts" aria-label="Veredicto">
     <div class="verdict">
-      <span class="pill ok">Recomendada si entra Ø12,9</span>
-      <strong>XL 8 dientes + M3×3</strong>
-      <p>Dp 12,94 mm. El M3×3 entra con eje redondo, con 4,2 mm de rosca. Con un plano de 0,5 mm queda a 0,37 mm de la correa. Tensión efectiva a 0,3 N·m: 46 N.</p>
+      <span class="pill bad">No entra</span>
+      <strong>XL 8 dientes</strong>
+      <p>Diámetro exterior 12,43 mm, por encima del límite de 12 mm. Se deja como referencia.</p>
     </div>
     <div class="verdict">
-      <span class="pill ok">Recomendada para Dp ≤ 12</span>
+      <span class="pill ok">Elegida</span>
       <strong>XL 7 dientes + M2×2</strong>
-      <p>Dp 11,32 mm. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
+      <p>Exterior 10,81 mm, dentro del límite de 12. Centrado en el diente, el prisionero queda a 0,41 mm de la correa aun con eje redondo, y tiene 3,4 mm de rosca.</p>
     </div>
     <div class="verdict">
       <span class="pill warn">Solo modificada</span>
@@ -128,7 +128,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     <div class="verdict">
       <span class="pill bad">No viable</span>
       <strong>5M 7 dientes</strong>
-      <p>Pared de 0,76 mm bajo el hueco y dientes de 0,36 mm de ancho. No hay dónde roscar un prisionero.</p>
+      <p>Con 7 dientes: pared de 0,76 mm y dientes de 0,36 mm. Con 8 dientes (exterior 11,59): dientes de 0,54 mm y 0,7 mm de juego. En ningún caso hay dónde roscar.</p>
     </div>
   </section>
 
@@ -177,7 +177,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
     <div class="card">
       <h2>Para que aguante las 24 h</h2>
       <ul>
-        <li>XL pide como mínimo 10 dientes. A Ø11,3 o Ø12,9 los cordones de fibra de vidrio se fatigan rápido: revisá la correa cada pocas horas. Con 8 dientes el doblado es menos severo.</li>
+        <li>XL pide como mínimo 10 dientes. A Ø11,3 los cordones de fibra de vidrio se fatigan rápido: revisá la correa cada pocas horas.</li>
         <li>Engranan 3 dientes. Por catálogo eso deja cerca del 40 % de la capacidad nominal. Tensá bien la correa para que no salte de diente.</li>
         <li>Con M2 no hace falta plano en el eje, pero uno de 0,5 mm mejora el agarre. Poné traba rosca media. Taladro de roscado: Ø1,6 (M2) o Ø2,5 (M3).</li>
         <li>Si la imprimís, usá nailon o PETG al 100 % de relleno y pasá el macho. Si la mecanizás, aluminio 6061.</li>
@@ -308,7 +308,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
 
   const label = v => v.prof + ' ' + v.N + 'T · ' + v.screw.name.replace('x', '×');
   function buildTabs() {
-    const order = [3, 4, 0, 1, 2];
+    const order = [0, 1, 3, 4, 2];
     const tabs = document.getElementById('tabs');
     tabs.innerHTML = order.map(i => '<button type="button" id="tab-' + i + '" data-i="' + i + '" aria-pressed="false">' + label(DATA.variants[i]) + '</button>').join('');
     tabs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => select(+b.dataset.i)));
@@ -328,7 +328,7 @@ code { font-family: var(--font-mono); font-size: 0.86em; }
   applyTheme();
 
   fetch('datos.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-    DATA = d; buildTabs(); buildTable(); select(3);
+    DATA = d; buildTabs(); buildTable(); select(0);
   }).catch(e => { document.getElementById('err').textContent = 'No se pudo cargar la geometría (datos.json): ' + e.message; });
 })();
 </script>
