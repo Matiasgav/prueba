@@ -84,6 +84,10 @@ Medido en el STEP del ensamble:
 
 **Para usar la 168XL igual:** rebajar 2 mm la cara superior del soporte de la tensora (00503-Z-200007), que hace tope contra el bastidor. El recorrido pasa a 6,2 mm (la ranura del perno permite 6,9) y en marcha la tensora queda a 5,27 mm, con 0,9 mm de reserva. Se monta sacando la polea tensora y reponiéndola con el soporte comprimido. Los resortes quedan 5,3 mm más comprimidos que con la correa original: más tensión en la correa.
 
+**160MXL:** no sirve. Son 200 dientes (406,4 mm): la tensora tendría que subir 13 mm (11 mm aun con una motriz MXL de 10 dientes).
+
+**Imanes:** la correa XL (2,3 mm) es 1,16 mm más gruesa que la MXL (1,14 mm). El entrehierro entre los imanes y el acero pasa de 0,89 a 2,05 mm; la adherencia estimada baja a ~78 % (cálculo aproximado con el campo en el eje de dos imanes Ø20×4 apilados).
+
 Archivo: `cad/polea_XL_7T_oruga.step/.stl`. Igual que la versión de 7 dientes, con los M2 a 90° separados 8,2 mm (z = 5,4 y 13,6) y los extremos (1,2 mm por lado) rebajados a Ø10,0 para no pisar las pestañas del rodillo superior.
 
 ## Fabricación en torno y fresa (`polea_XL_7T_M2x2_90_taladrada`)
