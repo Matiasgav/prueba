@@ -97,7 +97,7 @@ Generado por `piezas_oruga.py` (necesita las piezas del STEP del ensamble). Viso
 | Archivo | Qué es |
 |---|---|
 | `cad/polea_XL_7T_oruga_PETG.stl/.step` | Polea XL 7 dientes, 19 mm de dentado completo, agujero Ø4,1 (para epoxi), dos agujeros Ø2,05 para M2,5 a 90° (z 5,4 y 13,6; 32,25° y 122,25°) |
-| `cad/rueda_206006_sin_pestana_PETG.stl/.step` | Aro 206006 sin pestañas: Ø14,70 en todo el ancho (×3) |
+| `cad/rueda_lisa_D14.7_rodamientos_PETG.stl/.step` | Rueda lisa en una pieza (reemplaza aro 206006 + cubo 206001), ×3: Ø14,70 × 19,6, agujero Ø6, abocardado Ø10 × 4,5 de cada lado como tope axial de los rodamientos |
 | `cad/00503-Z-200007_rebaje2.0_brazos3_PETG.stl/.step` | Soporte de tensora 2,0 mm más corto arriba; la cara cilíndrica del extremo de los brazos (R 8,0) corrida 3 mm hacia afuera |
 
 Todo en PETG con boquilla 0,4 (el diente mide ~2 mm: 5 pasadas).

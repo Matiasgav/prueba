@@ -82,10 +82,27 @@ def load(folder, k):
     return cq.Shape.cast(s)
 
 
+WHEEL_W, WHEEL_D = 19.6, 14.70        # ancho y diámetro de la rueda (igual que el aro 206006 sin pestaña)
+WHEEL_BORE, CB_D, CB_H = 6.0, 10.0, 4.5   # anillo central Ø6; abocardado Ø10 × 4,5 de cada lado
+
+
+def wheel_local():
+    """Rueda lisa en una pieza: Ø14,70 × 19,6, agujero Ø6 y abocardados Ø10 × 4,5
+    en ambas caras. El anillo central (10,6 mm) es el tope axial de los rodamientos."""
+    w = cq.Workplane("XY").circle(WHEEL_D / 2).extrude(WHEEL_W)
+    w = w.cut(cq.Workplane("XY").circle(WHEEL_BORE / 2).extrude(WHEEL_W))
+    w = w.cut(cq.Workplane("XY").circle(CB_D / 2).extrude(CB_H))
+    w = w.cut(cq.Workplane("XY").workplane(offset=WHEEL_W - CB_H).circle(CB_D / 2).extrude(CB_H))
+    w = w.faces(">Z or <Z").edges().chamfer(0.3)          # entrada de rodamientos y borde exterior
+    return w.val()
+
+
 def tire_flangeless(folder):
+    """Devuelve el aro original y la rueda nueva ubicada en el ensamble (eje x, en la tensora)."""
     T = load(folder, 58)
-    cyl = cq.Solid.makeCylinder(R_TIRE, 30, cq.Vector(-15, YC, ZC), cq.Vector(1, 0, 0))
-    return T, T.intersect(cyl)
+    w = wheel_local().translate(cq.Vector(0, 0, -WHEEL_W / 2))
+    w = w.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90).translate(cq.Vector(0, YC, ZC))
+    return T, w
 
 
 EXT = 3.0                      # alargue de los brazos hacia el lado de la tensora
@@ -121,9 +138,9 @@ def main():
     cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga_PETG.step")
     cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga_PETG.stl", tolerance=0.005, angularTolerance=0.1)
     T, T2 = tire_flangeless(folder)
-    T2l = T2.translate(cq.Vector(0, -YC, -ZC))
-    cq.exporters.export(cq.Workplane().add(T2l), f"{OUT}/rueda_206006_sin_pestana_PETG.step")
-    cq.exporters.export(cq.Workplane().add(T2l), f"{OUT}/rueda_206006_sin_pestana_PETG.stl", tolerance=0.01, angularTolerance=0.1)
+    wl = wheel_local()
+    cq.exporters.export(cq.Workplane().add(wl), f"{OUT}/rueda_lisa_D14.7_rodamientos_PETG.step")
+    cq.exporters.export(cq.Workplane().add(wl), f"{OUT}/rueda_lisa_D14.7_rodamientos_PETG.stl", tolerance=0.01, angularTolerance=0.1)
     H, keep, Hg = holder(folder)
     z0 = Hg.BoundingBox().zmin
     Hl = Hg.translate(cq.Vector(0, 0, -z0))
