@@ -99,10 +99,10 @@ Generado por `piezas_oruga.py` (necesita las piezas del STEP del ensamble). Viso
 | `cad/polea_XL_7T_oruga_buje_PETG.stl/.step` | Polea XL 7 dientes, 19 mm de dentado completo, agujero en D para el buje y dos agujeros de paso Ø2,7 | PETG |
 | `cad/buje_polea_Al_6x4x19.step` | Buje Ø6,0 × Ø4,0 H7 × 19, plano a 2,45 del eje, dos roscas M2,5 a 90° (z 5,4 y 13,6; 32,25° y 122,25°) | Aluminio, torno y fresa |
 | `cad/rueda_206006_sin_pestana_PETG.stl/.step` | Aro 206006 sin pestañas: Ø14,70 en todo el ancho (×3) | PETG |
-| `cad/00503-Z-200007_rebaje2.0_brazos3_PETG.stl/.step` | Soporte de tensora 2,0 mm más corto arriba y con los dos brazos laterales 3 mm más largos hacia la tensora | PETG |
+| `cad/00503-Z-200007_rebaje2.0_brazos3_PETG.stl/.step` | Soporte de tensora 2,0 mm más corto arriba; en los dos brazos laterales la cara cilíndrica del extremo (R 8,0) se corre 3 mm hacia afuera | PETG |
 
 - **Ruedas sin pestaña:** la polea motriz queda a 0,76 mm del rodillo superior, así que ya no hace falta rebajar sus extremos.
-- **Brazos del soporte:** terminan en z = −122,45, 0,85 mm más allá del dorso de la correa en la curva. La correa (17 mm) corre entre los brazos (20 mm). La rueda entra desde abajo entre los brazos como antes. Sin choques en todo el recorrido (−2,6 a 6,0 mm).
+- **Brazos del soporte:** la cara cilíndrica del extremo (R 8,0, centro z −111,44) se corre 3 mm; los lados del brazo se prolongan rectos y el agujero del eje queda en su lugar. Terminan en z = −122,44, 0,85 mm más allá del dorso de la correa en la curva. La correa (17 mm) corre entre los brazos (20 mm). La rueda entra desde abajo entre los brazos como antes. Sin choques en todo el recorrido (−2,6 a 6,0 mm).
 - **Fijación:** solo 2 prisioneros M2,5×2,5, roscados en el buje (1,0 mm de aluminio), apoyados en los rebajes del eje. Par eje-buje 0,91 N·m (CS 3,0); buje-PETG por el plano 15,8 MPa pico (CS 2,8). Sección 11 de `validacion_torque.py`. Luz con la correa: 0,42 mm con rebajes de 0,9 mm; con rebajes de 0,5 mm, limar los prisioneros a 2,2 mm (0,30 mm).
 - **Tensora:** recorrido 6,0 mm con el soporte impreso; la 168XL trabaja a 5,27 mm.
 

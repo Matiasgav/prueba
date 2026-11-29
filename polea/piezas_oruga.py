@@ -10,8 +10,8 @@ Piezas definitivas para la oruga 00503-Z-200000 con correa 168XL:
    que caen sobre los rebajes del eje. Los prisioneros roscan en metal.
 3. Aro 206006 sin pestañas (Ø14,70 en todo el ancho), para los 3 rodillos.
 4. Soporte de tensora 00503-Z-200007 impreso: 2,0 mm más corto arriba y con
-   los dos brazos laterales 3 mm más largos hacia la tensora, para que la
-   correa no pueda salirse de costado.
+   la cara cilíndrica del extremo de los dos brazos corrida 3 mm hacia la
+   tensora, para que la correa no pueda salirse de costado.
 
 Uso: python3 piezas_oruga.py <carpeta con las piezas .brep del STEP>
      (002 = soporte 00503-Z-200007, 058 = aro 206006 de la tensora)
@@ -88,18 +88,25 @@ EXT = 3.0                      # alargue de los brazos hacia el lado de la tenso
 
 
 def holder(folder):
-    """Soporte 2,0 mm más corto arriba y con los dos brazos laterales 3 mm más
-    largos abajo (z −119,45 → −122,45): encierran la correa en toda la curva
-    alrededor de la polea tensora."""
+    """Soporte 2,0 mm más corto arriba. Abajo, la cara cilíndrica del extremo
+    de cada brazo (alrededor del eje de la tensora) se corre 3 mm hacia afuera:
+    el brazo se alarga con sus mismos lados y el agujero del eje no se mueve."""
     H = load(folder, 2)
     keep = H.intersect(cq.Solid.makeBox(40, 30, 40, cq.Vector(-20, -15, -94.45 - CUT - 40)))
-    zb = H.BoundingBox().zmin
-    slab = H.intersect(cq.Solid.makeBox(40, 30, 0.05, cq.Vector(-20, -15, zb)))
     out = keep
-    for sol in slab.Solids():
-        for face in sol.Faces():
-            if face.normalAt().z < -0.99:
-                out = out.fuse(cq.Solid.extrudeLinear(face, cq.Vector(0, 0, -EXT)))
+    CZ, R = -111.44, 8.0                                 # centro y radio de la cara cilíndrica (medidos)
+    for sx in (1, -1):
+        x0, x1 = (9.95, 15.05) if sx > 0 else (-15.05, -9.95)
+        lowbox = cq.Solid.makeBox(x1 - x0, 40, CZ - (-130), cq.Vector(x0, -20, -130))
+        A = keep.intersect(lowbox)                       # mitad inferior del extremo del brazo
+        bb = A.BoundingBox()
+        ybox = cq.Solid.makeBox(bb.xlen, bb.ylen, 60, cq.Vector(bb.xmin, bb.ymin, -150))   # planos laterales
+        cyl = cq.Solid.makeCylinder(R, bb.xlen, cq.Vector(bb.xmin, 0, CZ), cq.Vector(1, 0, 0)).intersect(ybox)
+        voids = cyl.cut(A)                               # agujero del eje y avellanado, en su lugar
+        filler = cq.Solid.makeBox(bb.xlen, bb.ylen, EXT, cq.Vector(bb.xmin, bb.ymin, CZ - EXT))
+        newA = A.fuse(cyl.translate(cq.Vector(0, 0, -EXT))).fuse(filler).cut(voids)
+        print(f"  brazo x {bb.xmin:.2f}..{bb.xmax:.2f}: y {bb.ymin:.2f}..{bb.ymax:.2f}, vacíos {voids.Volume():.1f} mm3")
+        out = out.cut(lowbox).fuse(newA)
     return H, keep, out.clean()
 
 
