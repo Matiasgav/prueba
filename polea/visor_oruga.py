@@ -27,7 +27,6 @@ def main():
     folder = sys.argv[1]
     prof = g.PROFILES["XL"]
     body, sec, Ro = pz.pulley()
-    hub = pz.hub()
     g.WRAP = 208.0
     belt, _, _, _, _ = g.wrapped_belt(prof, 7, span=16.0)
     bsol = g.belt_solid(belt, (pz.W - 17) / 2, 17)
@@ -45,10 +44,8 @@ def main():
         screws.append(dict(mesh=tess(cq.Solid.makeCylinder(1.25, 2.5, cq.Vector(r0 * math.cos(a), r0 * math.sin(a), z),
                                                          cq.Vector(math.cos(a), math.sin(a), 0)), 0.01), role="rebaje"))
         sh2 = Point(0, 0).buffer(2.0, resolution=128).difference(affinity.rotate(box(r0, -3, 3, 3), ang, origin=(0, 0)))
-        hub2 = pz.d_shape(pz.HUB_R, pz.HUB_FLAT, pz.FLAT_ANG).difference(Point(0, 0).buffer(2.0, resolution=128))
-        hub2 = hub2.difference(affinity.rotate(box(1.5, -pz.TAP25 / 2, 3.5, pz.TAP25 / 2), ang, origin=(0, 0)))
         rect = g.screw_rect(sc, ang, POCKET)
-        cuts.append(dict(z=z, shaft=pc(sh2), hub=pc(hub2), screw=pc(rect)))
+        cuts.append(dict(z=z, shaft=pc(sh2), hub=[], screw=pc(rect)))
         holes.append(dict(ang=round(ang % 360, 2), z=z,
                           gap09=round(-g.screw_clash(ring, sc, ang, POCKET), 2),
                           gap05=round(-g.screw_clash(ring, sc, ang, 0.5), 2),
@@ -64,7 +61,7 @@ def main():
     off = cq.Vector(0, -pz.YC, -pz.ZC)
     data = dict(
         width=pz.W, De=2 * Ro, section=pc(sec), ring=pc(ring), cuts=cuts, holes=holes,
-        pulley=tess(body.val(), 0.006), hub=tess(hub.val(), 0.006), belt=tess(bsol.val(), 0.02),
+        pulley=tess(body.val(), 0.006), belt=tess(bsol.val(), 0.02),
         shaft=tess(shaft, 0.01), screws=screws,
         holder=dict(keep=tess(Hg.translate(off), 0.02), gone=tess(gone.translate(off), 0.02),
                     tire=tess(T2.translate(off), 0.02), loop=tess(lsol.translate(off), 0.03)),

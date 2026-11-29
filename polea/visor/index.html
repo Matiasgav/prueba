@@ -142,17 +142,17 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   <header class="head">
     <span class="eyebrow">Módulo de tracción 00503-Z-200000 · correa 168XL · PETG</span>
     <h1>Polea XL de 7 dientes para la oruga</h1>
-    <p class="note">Reemplazo de emergencia de la polea MXL. Las piezas originales del robot no se tocan: se imprimen en PETG copias de la polea, de las tres ruedas lisas y del soporte de la tensora, y se tornea un buje de aluminio. Todo se desmonta.</p>
+    <p class="note">Reemplazo de emergencia de la polea MXL. Las piezas originales del robot no se tocan: se imprimen en PETG copias de la polea, de las tres ruedas lisas y del soporte de la tensora, y se fija la polea al eje con epoxi y dos prisioneros M2,5.</p>
   </header>
 
   <section aria-labelledby="kit-h">
     <h2 id="kit-h">Qué imprimir y qué preparar</h2>
     <div class="kit">
-      <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Polea XL 7 dientes</strong><p>Ø10,81 exterior, 19 mm de dentado completo. Agujero en D para el buje y dos agujeros de paso Ø2,7 para la llave de los prisioneros. <code>polea_XL_7T_oruga_buje_PETG.stl</code></p></div>
-      <div class="panel"><span class="tag">Tornear · aluminio</span><strong>Buje Ø6 × Ø4 × 19</strong><p>Con un plano a 2,45 mm del eje que arrastra a la polea y dos roscas M2,5 a 90° que caen sobre los rebajes del eje. Los prisioneros roscan en metal, no en el plástico. <code>buje_polea_Al_6x4x19.step</code></p></div>
+      <div class="panel"><span class="tag">Imprimir · PETG · boquilla 0,4</span><strong>Polea XL 7 dientes</strong><p>Ø10,81 exterior, 19 mm de dentado completo, agujero Ø4,1 (0,05 mm por lado para el epoxi) y dos agujeros Ø2,05 para roscar M2,5. Dientes de ~2 mm: 5 pasadas de 0,4. <code>polea_XL_7T_oruga_PETG.stl</code></p></div>
+      <div class="panel"><span class="tag">Fijación</span><strong>Epoxi + 2× M2,5×2,5</strong><p>Epoxi bicomponente en el agujero: 1,06 N·m, 3,5 veces lo necesario. Los dos prisioneros apoyan en los rebajes del eje: ubican la polea mientras fragua y quedan de respaldo. Para cambiarla se corta la polea.</p></div>
       <div class="panel"><span class="tag">Imprimir · PETG × 3</span><strong>Ruedas lisas sin pestaña</strong><p>Copia del aro 206006 con Ø14,70 en todo el ancho. Sin pestañas el rodillo superior queda a 0,76 mm de la polea motriz. <code>rueda_206006_sin_pestana_PETG.stl</code></p></div>
       <div class="panel"><span class="tag">Imprimir · PETG</span><strong>Soporte de tensora</strong><p>Copia de 00503-Z-200007 2,0 mm más corta arriba y con la cara cilíndrica del extremo de los dos brazos corrida 3 mm hacia la tensora: encierran la correa en toda la curva y no la dejan salirse de costado. <code>00503-Z-200007_rebaje2.0_brazos3_PETG.stl</code></p></div>
-      <div class="panel"><span class="tag">Correa y tornillería</span><strong>168XL + 2× M2,5×2,5</strong><p>Correa de 84 dientes y 17 mm de ancho. Solo dos prisioneros M2,5×2,5, en el buje, sobre los rebajes del eje.</p></div>
+      <div class="panel"><span class="tag">Correa</span><strong>168XL</strong><p>84 dientes, 17 mm de ancho. En marcha la tensora queda 5,27 mm por encima de donde trabajaba con la MXL.</p></div>
     </div>
   </section>
 
@@ -181,7 +181,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   <section aria-labelledby="m3d-h">
     <div class="head">
       <h2 id="m3d-h">Modelo 3D</h2>
-      <p class="note">Polea de PETG sobre el buje de aluminio, con los dos prisioneros en los rebajes del eje y la correa abrazando 208° (4 dientes engranados). En la otra pestaña, el soporte impreso con los brazos alargados, la rueda sin pestaña y la correa; en rojo, los 2 mm que se le quitan arriba.</p>
+      <p class="note">Polea de PETG pegada al eje, con los dos prisioneros en los rebajes del eje y la correa abrazando 208° (4 dientes engranados). En la otra pestaña, el soporte impreso con los brazos alargados, la rueda sin pestaña y la correa; en rojo, los 2 mm que se le quitan arriba.</p>
     </div>
     <div class="views">
       <div class="panel view">
@@ -197,7 +197,6 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
           <label><input type="checkbox" id="t-belt" checked> Correa</label>
           <label><input type="checkbox" id="t-screw" checked> Prisioneros</label>
           <label><input type="checkbox" id="t-shaft" checked> Eje</label>
-          <label><input type="checkbox" id="t-hub" checked> Buje</label>
           <label><input type="checkbox" id="t-ghost"> Polea transparente</label>
         </div>
       </div>
@@ -207,7 +206,6 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
         <div class="legend">
           <span><i class="sw" style="background:var(--petg)"></i>Polea</span>
           <span><i class="sw" style="background:var(--belt)"></i>Correa</span>
-          <span><i class="sw" style="background:var(--steel)"></i>Buje de aluminio</span>
           <span><i class="sw" style="background:var(--accent)"></i>Prisionero M2,5×2,5</span>
         </div>
       </div>
@@ -246,13 +244,13 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
   <section aria-labelledby="val-h">
     <div class="head">
       <h2 id="val-h">Validación a 0,3 N·m</h2>
-      <p class="note">Tensión efectiva en la correa: 0,3 N·m ÷ 5,66 mm = 53 N, con 4 dientes engranados. Cálculos y supuestos en <code>validacion_torque.py</code> (sección 11) y <code>rodadura.py</code>.</p>
+      <p class="note">Tensión efectiva en la correa: 0,3 N·m ÷ 5,66 mm = 53 N, con 4 dientes engranados. Cálculos y supuestos en <code>validacion_torque.py</code> (secciones 7 y 8) y <code>rodadura.py</code>.</p>
     </div>
     <div class="panel tbl"><table>
       <thead><tr><th>Elemento</th><th class="r">Exigencia</th><th>Capacidad estimada</th><th>Resultado</th></tr></thead>
       <tbody>
-        <tr><td>Eje → buje: 2× M2,5×2,5 roscados en aluminio, sobre los rebajes</td><td class="r">0,30 N·m</td><td>0,91 N·m (roce 0,51 + traba del rebaje 0,40); la rosca aguanta ~565 N</td><td><span class="pill ok">CS 3,0</span></td></tr>
-        <tr><td>Buje → polea PETG por el plano</td><td class="r">15,8 MPa pico</td><td>~45 MPa en compresión</td><td><span class="pill ok">CS 2,8 pico · 5,7 media</span></td></tr>
+        <tr><td>Epoxi en el agujero (Ø4,1 sobre eje Ø4, 19 mm)</td><td class="r">0,30 N·m</td><td>1,06 N·m con 2 MPa de adherencia sobre PETG lijado</td><td><span class="pill ok">CS 3,5</span></td></tr>
+        <tr><td>2× M2,5×2,5 sobre los rebajes (respaldo)</td><td class="r">—</td><td>~0,2 N·m solos; ubican la polea y la retienen si el pegado falla</td><td><span class="pill ok">Respaldo</span></td></tr>
         <tr><td>Dientes de la polea en PETG</td><td class="r">1,6 MPa</td><td>~10 MPa admisible para 24 h</td><td><span class="pill ok">CS 6,4</span></td></tr>
         <tr><td>Salto de dientes</td><td class="r">ramal flojo ≥ 22 N</td><td>resortes 3,3 mm más comprimidos que con la correa original</td><td><span class="pill ok">Cumple</span></td></tr>
         <tr><td>Correa 168XL de 17 mm</td><td class="r">53 N</td><td>catálogo 84 N (vida larga)</td><td><span class="pill ok">0,6×</span></td></tr>
@@ -267,27 +265,26 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     <h2 id="chk-h">Impresión, preparación y prueba</h2>
     <div class="checklist">
       <div class="panel pad">
-        <h3>Imprimir y tornear</h3>
+        <h3>Imprimir</h3>
         <ul>
-          <li>PETG, relleno 100 %, 5 a 6 perímetros. Polea y ruedas con el eje vertical.</li>
-          <li>Soporte: imprimirlo apoyado sobre la cara de tope (la rebajada), con los brazos hacia arriba.</li>
-          <li>Buje: barra de aluminio Ø8 → Ø6,0 (h7); agujero Ø3,9 y escariado Ø4 H7; largo 19,0; plano a 2,45 del eje; dos roscas M2,5 a 90° (z 5,4 y 13,6), opuestas al plano.</li>
-          <li>Polea: pasar broca a los agujeros de paso Ø2,7 y ajustar el agujero en D al buje (entra a mano, sin juego).</li>
+          <li>PETG, boquilla 0,4, capa 0,12–0,16, relleno 100 %, 5 a 6 perímetros.</li>
+          <li>Polea y ruedas con el eje vertical. Soporte apoyado sobre la cara de tope (la rebajada), brazos hacia arriba.</li>
+          <li>Pasar broca Ø4,1 al agujero de la polea y Ø2,05 a los de los prisioneros; roscar M2,5 con macho.</li>
         </ul>
       </div>
       <div class="panel pad">
         <h3>Armar</h3>
         <ul>
-          <li>Meter el buje en la polea con los agujeros alineados. Si queda flojo, una gota de cianoacrilato entre buje y polea (no toca el eje).</li>
-          <li>Medir los rebajes del eje: con 0,9 mm (CAD) el M2,5×2,5 queda a 0,42 mm de la correa; con 0,5 mm limarlo a 2,2.</li>
-          <li>Colocar la polea con los planos de prisioneros sobre los rebajes (±4,1 mm del centro de la correa) y apretar los M2,5 a ~0,15 N·m con traba rosca media.</li>
-          <li>Cambiar los tres aros por las ruedas sin pestaña y el soporte por el impreso; montar la correa como en la animación.</li>
+          <li>Lijar el agujero de la polea y limpiar el eje con alcohol. Proteger los rodamientos con cinta.</li>
+          <li>Epoxi bicomponente (5 a 10 min) en capa fina sobre el eje, solo en la zona de la polea; entrar girando.</li>
+          <li>Alinear los prisioneros con los rebajes (planos a ±4,1 mm del centro de la correa) y apretarlos suave. Con rebajes de 0,5 mm, limarlos a 2,2.</li>
+          <li>Esperar 1 h como mínimo (mejor 3–4 h) antes de cargarla. Cambiar los aros y el soporte, y montar la correa como en la animación.</li>
         </ul>
       </div>
       <div class="panel pad">
         <h3>Probar antes de usar</h3>
         <ul>
-          <li>En banco: eje de 4 mm con rebajes en la morsa, polea con buje y 10 kg colgados de un trozo de correa enroscado (0,55 N·m). No tiene que girar.</li>
+          <li>Si hay un eje de prueba: pegar una polea igual y colgar 10 kg de un trozo de correa enroscado (0,55 N·m). No tiene que girar.</li>
           <li>Hacer girar la oruga en vacío y mirar que la correa corra centrada entre los brazos (1,5 mm de lado a lado), sin rozar siempre el mismo.</li>
           <li>La primera vez en el robot, con un seguro o una cuerda por la menor adherencia magnética.</li>
           <li>Revisar prisioneros y correa cada pocas horas.</li>
@@ -305,9 +302,8 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
         <li>160MXL: 26 mm más corta; la tensora tendría que subir 13 mm.</li>
         <li>XL de 8 dientes: 12,43 mm de exterior, por encima del límite de 12.</li>
         <li>5M de 7 u 8 dientes: dientes de 0,36 a 0,54 mm de ancho, sin lugar para prisioneros.</li>
-        <li>Prisioneros roscados directamente en el PETG (3 por plano): CS 0,9 a 2,3 según la calidad de impresión. Reemplazado por el buje metálico.</li>
+        <li>Solo prisioneros en el PETG (3 por plano): CS 0,9 a 2,3 según la impresión. Buje de aluminio: no se puede mecanizar.</li>
         <li>Profundizar los rebajes del eje a 1,2 mm para usar M3: descartado, no se quiere tocar el eje.</li>
-        <li>Pegar la polea al eje con epoxi: descartado para poder desmontarla.</li>
         <li>Polea de aluminio con huecos hechos con broca Ø3,0 en Ø11,00: viable con torno y fresa (ver README).</li>
       </ul>
     </details>
@@ -533,7 +529,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     meshes.pulley = add(V.pulley, mats.petg);
     meshes.belt = add(V.belt, mats.belt);
     meshes.shaft = add(V.shaft, mats.shaft);
-    meshes.hub = add(V.hub, mats.hub);
+    meshes.hub = V.hub ? add(V.hub, mats.hub) : null;
     meshes.screws = V.screws.map(s => add(s.mesh, mats.pocket));
     if (V.holder) {
       [[V.holder.keep, mats.petg], [V.holder.gone, mats.gone], [V.holder.tire, mats.shaft], [V.holder.loop, mats.belt]].forEach(([m, mt]) => {
@@ -546,12 +542,11 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
     if (!meshes.pulley) return;
     meshes.belt.visible = document.getElementById('t-belt').checked;
     meshes.shaft.visible = document.getElementById('t-shaft').checked;
-    meshes.hub.visible = document.getElementById('t-hub').checked;
     meshes.screws.forEach(x => x.visible = document.getElementById('t-screw').checked);
     const gh = document.getElementById('t-ghost').checked && tab === 'p';
     mats.petg.transparent = gh; mats.petg.opacity = gh ? 0.3 : 1; mats.petg.depthWrite = !gh; mats.petg.needsUpdate = true;
   }
-  ['t-belt', 't-screw', 't-shaft', 't-hub', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
+  ['t-belt', 't-screw', 't-shaft', 't-ghost'].forEach(id => document.getElementById(id).addEventListener('change', applyToggles));
   function setTab(t) {
     tab = t;
     groupP.visible = t === 'p'; groupH.visible = t === 'h';
@@ -589,7 +584,7 @@ details ul { margin: 0; padding: 0 16px 14px 34px; display: grid; gap: 6px; font
       fig.appendChild(svg); fig.appendChild(cap); box.appendChild(fig);
     });
     document.getElementById('screw-rows').innerHTML = V.holes.map(h =>
-      '<tr><td>z = ' + fmt(h.z, 1) + '</td><td>M2,5×2,5</td><td class="r">' + fmt(h.ang, 2) + '°</td><td>buje de aluminio (1,0 mm de pared)</td><td class="r">' + fmt(h.gap09) + ' mm</td><td class="r">'
+      '<tr><td>z = ' + fmt(h.z, 1) + '</td><td>M2,5×2,5</td><td class="r">' + fmt(h.ang, 2) + '°</td><td>PETG (Ø2,05 roscado)</td><td class="r">' + fmt(h.gap09) + ' mm</td><td class="r">'
       + fmt(h.gap05) + ' mm (' + fmt(h.gap05_22) + ' limado a 2,2)</td></tr>').join('');
   }
 

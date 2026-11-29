@@ -45,16 +45,20 @@ def d_shape(r, flat, ang):
     return affinity.rotate(s, ang, origin=(0, 0))
 
 
+BORE_EPOXI = 4.1               # Ø del agujero: 0,05 mm por lado para el epoxi
+
+
 def pulley():
+    """Polea PETG, agujero redondo Ø4,1 (se pega al eje con epoxi) y dos
+    agujeros Ø2,05 para roscar M2,5 que caen sobre los rebajes del eje."""
     prof = g.PROFILES["XL"]
     sec, Rp, Ro = g.pulley_section(prof, 7)
     body = cq.Workplane("XY").polyline(list(sec.exterior.coords)[:-1]).close().extrude(W)
-    bore = d_shape(HUB_R + CLR, HUB_FLAT + CLR, FLAT_ANG)
-    body = body.cut(cq.Workplane("XY").polyline(list(bore.exterior.coords)[:-1]).close().extrude(W))
+    body = body.cut(cq.Workplane("XY").circle(BORE_EPOXI / 2).extrude(W))
     for ang, z in zip(ANGS, Z_SCREWS):
         a = math.radians(ang)
         body = body.cut(cq.Workplane().add(cq.Solid.makeCylinder(
-            ACCESS_D / 2, 10, cq.Vector(0, 0, z), cq.Vector(math.cos(a), math.sin(a), 0))))
+            TAP25 / 2, 10, cq.Vector(0, 0, z), cq.Vector(math.cos(a), math.sin(a), 0))))
     return body, sec, Ro
 
 
@@ -114,9 +118,8 @@ def main():
     folder = sys.argv[1]
     body, sec, Ro = pulley()
     h = hub()
-    cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga_buje_PETG.step")
-    cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga_buje_PETG.stl", tolerance=0.005, angularTolerance=0.1)
-    cq.exporters.export(h, f"{OUT}/buje_polea_Al_6x4x19.step")
+    cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga_PETG.step")
+    cq.exporters.export(body, f"{OUT}/polea_XL_7T_oruga_PETG.stl", tolerance=0.005, angularTolerance=0.1)
     T, T2 = tire_flangeless(folder)
     T2l = T2.translate(cq.Vector(0, -YC, -ZC))
     cq.exporters.export(cq.Workplane().add(T2l), f"{OUT}/rueda_206006_sin_pestana_PETG.step")
