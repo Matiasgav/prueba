@@ -1,0 +1,7 @@
+{
+  "aerolinea": "https://www.latamairlines.com/ar/es/mis-viajes",
+  "salidas_aeropuerto": "https://www.aena.es/es/infovuelos.html",
+  "ruta": "https://www.google.com/maps/dir/?api=1&origin=ORIGEN&destination=DESTINO&travelmode=transit",
+  "salidas_tren": "https://www.adif.es/w/98305-aeropuerto-t4",
+  "avisos_tren": "https://x.com/CercaniasMadrid"
+}

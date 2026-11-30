@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de viaje [DESTINO]</title>
+<style>
+{{ESTILOS}}
+</style>
+</head>
+<body>
+<!--
+  PLANTILLA DE GUÍA DE BOLSILLO A5
+  - Reemplazá todo lo que está entre [CORCHETES].
+  - Duplicá las secciones de "paso" que necesites (un paso = una página).
+  - Cada <section class="page"> con data-tz="ARG|BRA|ESP|..." agrega la zona horaria
+    entre paréntesis a cada hora (13:00 → 13:00 (ARG)). Usá data-tz en un <tr> o
+    <div> si una parte de la página está en otra zona. Usá class="notz" para excluir.
+  - QR: escribir QR:clave entre dobles llaves (claves en qr.json).
+    Imágenes: IMG:ruta entre dobles llaves (ruta relativa a este HTML).
+  - El número de página del pie se pone solo.
+-->
+
+<!-- ============ PORTADA ============ -->
+<section class="page cover">
+  <div class="arc"></div><div class="arc b"></div>
+  <div class="in">
+    <div class="flag"><i style="background:#74ACDF"></i><i style="background:#fff"></i><i style="background:#74ACDF"></i><i style="background:#AA151B"></i><i style="background:#F1BF00"></i><i style="background:#AA151B"></i></div>
+    <div class="eyebrow">Guía de bolsillo · [Viaje de trabajo]</div>
+    <div class="title">[Destino]</div>
+    <div class="sub">Ida y vuelta · [fechas]</div>
+    <div class="route">
+      <div class="grp">Ida</div>
+      <div class="stop fill"><i></i><div class="c">[COD]<span>[Ciudad]</span></div><div class="d">[Día · HH:MM (TZ)]</div></div>
+      <div class="stop"><i></i><div class="c">[COD]<span>[escala]</span></div><div class="d">[Día · HH:MM (TZ)]</div></div>
+      <div class="stop fill"><i></i><div class="c">[DESTINO]<span>[hotel / trabajo]</span></div><div class="d">[fechas]</div></div>
+      <div class="grp">Vuelta</div>
+      <div class="stop fill"><i></i><div class="c">[COD]<span>casa</span></div><div class="d">[Día · HH:MM (TZ)]</div></div>
+    </div>
+    <div class="bottom"><div class="who">[Nombre]<span>[Empresa · Proyecto · Cliente]</span></div></div>
+  </div>
+</section>
+
+<!-- ============ RESUMEN ============ -->
+<section class="page">
+  <div class="shead"><div><div class="kicker">Vista general</div><h1>Tu viaje en una página</h1></div></div>
+  <div class="grid3" style="margin-bottom:2mm">
+    <div class="kv"><div class="k">Reserva aérea · [N] vuelos</div><div class="v">[PNR]</div><div class="x">Ticket [número]</div></div>
+    <div class="kv"><div class="k">[Bus / tren]</div><div class="v">[reserva]</div><div class="x">[empresa · asiento]</div></div>
+    <div class="kv"><div class="k">Seguro</div><div class="v sm">[N° póliza]</div><div class="x">[teléfono]</div></div>
+  </div>
+  <div class="chips" style="margin-bottom:1.6mm">
+    <span class="chip red"><span class="dot r"></span>Apurate</span>
+    <span class="chip green"><span class="dot g"></span>Tiempo libre</span>
+    <span class="chip">[(ARG) = (BRA) · (ESP) = +4 h]</span>
+  </div>
+  <table>
+    <tr><th style="width:17mm">Hora</th><th>Qué</th><th style="width:20mm">Duración</th></tr>
+    <tr class="day"><td colspan="3">Ida · [Día dd/mm]</td></tr>
+    <tr data-tz="[TZ]"><td class="t">[08:30]</td><td><span class="tag al">ALARMA</span> Despertarse</td><td>—</td></tr>
+    <tr data-tz="[TZ]"><td class="t">[10:00]</td><td>[Traslado al aeropuerto]</td><td>[~25 min]</td></tr>
+    <tr data-tz="[TZ]"><td class="t">[16:30]</td><td><span class="dot g"></span> [Escala · libre]</td><td><b>[~2 h libres]</b></td></tr>
+    <tr data-tz="[TZ]"><td class="t">[11:30]</td><td><span class="dot r"></span> [Aterrizaje → migración → valija]</td><td>[~75 min]</td></tr>
+    <tr class="day"><td colspan="3">Vuelta · [Día dd/mm]</td></tr>
+    <tr data-tz="[TZ]"><td class="t">[22:45]</td><td>[Vuelo X → Y]</td><td>[~10 h]</td></tr>
+  </table>
+  <div class="foot"><span>Resumen</span><span></span></div>
+</section>
+
+<!-- ============ PASO (timeline) — duplicar por cada tramo ============ -->
+<section class="page" data-tz="[TZ]">
+  <div class="shead"><div class="snum"><small>PASO</small>1</div><div><div class="kicker">Ida · [Día · momento]</div><h1>[Origen → Destino]</h1></div></div>
+  <div class="chips"><span class="chip">[Medio · duración · distancia]</span></div>
+  <div class="tl">
+    <div class="row"><div class="t">[08:30]</div><div class="m"><i></i></div><div class="d"><b>Despertarse <span class="tag al">ALARMA</span></b><span>[detalle]</span></div></div>
+    <div class="row"><div class="t">[09:00]</div><div class="m"><i></i></div><div class="d"><b>Desayuno <span class="tag">DESAYUNO</span></b><span>[detalle]</span></div></div>
+    <div class="row"><div class="t">[10:00]</div><div class="m"><i class="r"></i></div><div class="d"><b>[Momento de apurarse]</b><span>[detalle]</span></div></div>
+    <div class="row"><div class="t">[10:25]</div><div class="m"><i class="g"></i></div><div class="d"><b>[Tiempo libre]</b><span>[qué hacer]</span></div></div>
+    <div class="row"><div class="t">[11:50]</div><div class="m"><i></i></div><div class="d"><b>Cerca de la puerta <span class="tag">PUERTA</span></b><span>[puerta en pantallas o QR]</span></div></div>
+  </div>
+  <div class="box">
+    <div class="lbl">Por qué a esta hora</div>
+    [Justificación corta del horario.]
+  </div>
+  <div class="box red">
+    <div class="lbl">Límites</div>
+    [Cierre de mostrador, embarque, etc.]
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="{{QR:aerolinea}}"><div class="c"><span class="live">OFICIAL</span><b>[App aerolínea · Mis viajes]</b>Puerta, demoras</div></div>
+    <div class="qr"><img src="{{QR:ruta}}"><div class="c"><span class="live">EN VIVO</span><b>[Ruta con tránsito]</b>[A → B]</div></div>
+  </div>
+  <div class="foot"><span>Paso 1 · [lugar]</span><span></span></div>
+</section>
+
+<!-- ============ PASO (aeropuerto: flujo + tarjeta de embarque) ============ -->
+<section class="page" data-tz="[TZ]">
+  <div class="shead"><div class="snum"><small>PASO</small>2</div><div><div class="kicker">[Aeropuerto · Terminal]</div><h1>[Valija, migración y embarque]</h1></div></div>
+  <div class="flow">
+    <div class="fstep"><div class="ic">1</div><div class="tt">[Mostrador · dejar la valija]<span class="s">[detalle]</span></div><div class="tm">[10:25]</div></div>
+    <div class="farrow"></div>
+    <div class="fstep hl"><div class="ic">!</div><div class="tt">[Paso crítico]<span class="s">[detalle]</span></div><div class="tm">clave</div></div>
+    <div class="farrow"></div>
+    <div class="fstep"><div class="ic">2</div><div class="tt">[Seguir carteles]<div class="signs"><span class="sign">[Texto del cartel]</span></div></div><div class="tm">[~15 min]</div></div>
+    <div class="farrow"></div>
+    <div class="fstep ok"><div class="ic">✓</div><div class="tt">[Zona de embarque · libre]<span class="s">[qué hacer]</span><span class="s gate"><span class="tag">PUERTA</span> Cerca de la puerta desde las [11:50]</span></div><div class="tm">[~11:10]</div></div>
+  </div>
+  <div class="bp">
+    <img src="{{IMG:img/tarjeta_embarque.png}}">
+    <div class="c"><span class="h">Tarjeta de embarque · [XXX → YYY]</span>
+      Vuelo <b>[XX 0000]</b> · Terminal [N]
+      <span class="big">[21B] <small>asiento · zona [N]</small></span>
+      Embarque <b>[12:10]</b> · Sale <b>[13:00]</b>
+    </div>
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="{{QR:aerolinea}}"><div class="c"><span class="live">OFICIAL</span><b>[App aerolínea · Mis viajes]</b>Puerta, demoras</div></div>
+    <div class="qr"><img src="{{QR:salidas_aeropuerto}}"><div class="c"><span class="live">OFICIAL</span><b>[Partidas aeropuerto]</b>Pantalla oficial</div></div>
+  </div>
+  <div class="foot"><span>Paso 2 · [lugar]</span><span></span></div>
+</section>
+
+<!-- ============ PASO (vuelo) ============ -->
+<section class="page" data-tz="[TZ destino]">
+  <div class="shead"><div class="snum"><small>PASO</small>3</div><div><div class="kicker">[Día → Día]</div><h1>[Vuelo nocturno a X]</h1></div></div>
+  <div class="flight notz">
+    <div class="ap"><div class="c">[XXX]</div><div class="h">[21:25]</div><div class="n">([TZ origen])</div></div>
+    <div class="mid">[XX 0000 · Asiento 43F]<div class="bar"></div>[~10 h · al despegar, reloj +4 h]</div>
+    <div class="ap"><div class="c">[YYY]</div><div class="h">[11:30]</div><div class="n">([TZ destino]) · [07:30 (TZ casa)]</div></div>
+  </div>
+  <div class="box green" style="margin-top:0">
+    <div class="lbl">Prioridad: dormir</div>
+    [Por qué conviene dormir.]
+  </div>
+  <h2>A bordo</h2>
+  <div class="tl">
+    <div class="row"><div class="t">[09:00]</div><div class="m"><i></i></div><div class="d"><b>Despertarse <span class="tag al">ALARMA</span></b><span class="notz">[Si el celu sigue en hora de casa, la alarma va a las 05:00.]</span></div></div>
+  </div>
+  <h2>Tené a mano en migración</h2>
+  <div class="grid2">
+    <div class="kv"><div class="k">Pasaporte</div><div class="v">[N°]</div></div>
+    <div class="kv"><div class="k">Motivo del viaje</div><div class="v sm">[Trabajo]</div></div>
+  </div>
+  <div class="foot"><span>Paso 3 · Vuelo</span><span></span></div>
+</section>
+
+<!-- ============ PASO (transporte público con línea) ============ -->
+<section class="page" data-tz="[TZ]">
+  <div class="shead"><div class="snum"><small>PASO</small>4</div><div><div class="kicker">[Día · ciudad]</div><h1>[Tren X a Y]</h1></div></div>
+  <div class="chips"><span class="chip">[~35 min]</span><span class="chip">[~€2,60]</span><span class="chip">[cada ~15 min]</span></div>
+  <div class="line">
+    <div class="st start"><i></i><span>[Origen]</span></div>
+    <div class="st"><i></i><span>[Parada]</span></div>
+    <div class="st"><i></i><span>[Transbordo]</span></div>
+    <div class="st end"><i></i><span>[Destino]</span></div>
+  </div>
+  <p class="small muted" style="text-align:center;margin-bottom:2mm">[Línea · dirección · dónde cambiar · dónde bajar]</p>
+  <div class="box">
+    <div class="lbl">Plan B</div>
+    [Taxi / alternativa con precio y tiempo.]
+  </div>
+  <div class="qrs">
+    <div class="qr"><img src="{{QR:salidas_tren}}"><div class="c"><span class="live">EN VIVO</span><b>[Salidas estación]</b>Próximos trenes</div></div>
+    <div class="qr"><img src="{{QR:avisos_tren}}"><div class="c"><span class="live">EN VIVO</span><b>[Avisos operador]</b>Huelgas e incidencias</div></div>
+  </div>
+  <div class="foot"><span>Paso 4 · [ciudad]</span><span></span></div>
+</section>
+
+<!-- ============ PLAN B ============ -->
+<section class="page" data-tz="[TZ]">
+  <div class="shead"><div><div class="kicker">Plan B</div><h1>Qué hacer si…</h1></div></div>
+  <div class="pb"><i>1</i><div><b>Se demora o cancela un vuelo</b><span>[1 línea concreta.]</span></div></div>
+  <div class="pb"><i>2</i><div><b>Perdés una conexión</b><span>[1 línea concreta.]</span></div></div>
+  <div class="pb"><i>3</i><div><b>Perdés el bus / tren</b><span>[1 línea concreta.]</span></div></div>
+  <div class="pb"><i>4</i><div><b>No aparece la valija</b><span>[1 línea concreta.]</span></div></div>
+  <div class="pb"><i>5</i><div><b>Perdés el pasaporte</b><span>[Denuncia → consulado (teléfono).]</span></div></div>
+  <div class="pb"><i>6</i><div><b>Perdés el celular</b><span>[1 línea concreta.]</span></div></div>
+  <div class="pb" style="border:none"><i>7</i><div><b>Te enfermás o te accidentás</b><span>[Emergencias + seguro primero.]</span></div></div>
+  <div class="foot"><span>Plan B</span><span></span></div>
+</section>
+
+<!-- ============ CONTACTOS + DATOS ============ -->
+<section class="page">
+  <div class="shead"><div><div class="kicker">Tené esto siempre</div><h1>Contactos y datos útiles</h1></div></div>
+  <div class="box red" style="margin-top:0;display:flex;align-items:center;gap:3mm">
+    <span style="font-size:20pt;font-weight:800;color:var(--red);line-height:1">[112]</span><span><b>Emergencias en [país].</b> [Detalle.]</span>
+  </div>
+  <div class="contact"><span class="n">[Nombre]</span><span class="p">[teléfono]</span><span class="r">[rol]</span></div>
+  <h2>[País] en 1 minuto</h2>
+  <div class="grid3">
+    <div class="kv"><div class="k">Hora</div><div class="v">[+4 h]</div><div class="x">vs. [casa]</div></div>
+    <div class="kv"><div class="k">Moneda</div><div class="v">[€]</div><div class="x">[pago]</div></div>
+    <div class="kv"><div class="k">Enchufe</div><div class="v">[C / F]</div><div class="x">[230 V]</div></div>
+  </div>
+  <div class="foot"><span>Contactos</span><span></span></div>
+</section>
+
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
