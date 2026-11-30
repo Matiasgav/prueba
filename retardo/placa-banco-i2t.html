@@ -125,6 +125,12 @@ button.ghost{background:transparent;color:var(--accent)}
 .banh{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
 .lug{fill:none;stroke:var(--cu);stroke-width:5} .lugt{stroke:var(--cu);stroke-width:5;stroke-linecap:round} .drill{fill:var(--bg);stroke:var(--muted);stroke-width:1}
 .sw1{fill:var(--part);stroke:var(--fg);stroke-width:1.6} .swb{fill:var(--bg);stroke:var(--fg);stroke-width:1.6}
+.badge circle{fill:var(--paper);stroke:var(--fg);stroke-width:1.4}.badge text{fill:var(--fg);font:700 10px var(--f-mono)}
+.dev{fill:var(--paper);stroke:var(--fg);stroke-width:1.6}
+.wr{fill:none;stroke:#c62828;stroke-width:3} .wb{fill:none;stroke:var(--fg);stroke-width:3}
+.w2{fill:none;stroke:var(--fg);stroke-width:2.4}
+.cx{fill:none;stroke-width:3.5} .cx.ch1{stroke:var(--ch1)} .cx.ch2{stroke:var(--ch2)}
+.wl{fill:var(--muted);font:12px var(--f-body)}
 .peg{fill:none;stroke:var(--fg);stroke-width:1.5}
 .bnco{fill:var(--part);stroke:var(--fg);stroke-width:2} .bnci{fill:var(--bg);stroke:var(--muted);stroke-width:1.5}
 .net{fill:var(--cu);font:600 11px var(--f-mono)}
@@ -437,13 +443,125 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 <rect class="peg" x="359" y="409" width="10" height="10" rx="2"/>
 <text class="tpl ch2" x="408" y="478.4" text-anchor="middle">BNC2</text>
 <text class="net" x="628" y="433" dx="0" text-anchor="middle">estrella</text>
+<g class="badge"><circle cx="331.0" cy="238.0" r="8.5"/><text x="331.0" y="241.5" text-anchor="middle">1</text></g>
+<g class="badge"><circle cx="232.0" cy="172.0" r="8.5"/><text x="232.0" y="175.5" text-anchor="middle">2</text></g>
+<g class="badge"><circle cx="474.0" cy="106.0" r="8.5"/><text x="474.0" y="109.5" text-anchor="middle">3</text></g>
+<g class="badge"><circle cx="628.0" cy="172.0" r="8.5"/><text x="628.0" y="175.5" text-anchor="middle">4</text></g>
+<g class="badge"><circle cx="628.0" cy="381.0" r="8.5"/><text x="628.0" y="384.5" text-anchor="middle">5</text></g>
+<g class="badge"><circle cx="463.0" cy="414.0" r="8.5"/><text x="463.0" y="417.5" text-anchor="middle">6</text></g>
+<g class="badge"><circle cx="298.0" cy="359.0" r="8.5"/><text x="298.0" y="362.5" text-anchor="middle">7</text></g>
+<g class="badge"><circle cx="672.0" cy="40.0" r="8.5"/><text x="672.0" y="43.5" text-anchor="middle">8</text></g>
+<g class="badge"><circle cx="375.0" cy="238.0" r="8.5"/><text x="375.0" y="241.5" text-anchor="middle">9</text></g>
+<g class="badge"><circle cx="408.0" cy="282.0" r="8.5"/><text x="408.0" y="285.5" text-anchor="middle">10</text></g>
+<g class="badge"><circle cx="881.0" cy="172.0" r="8.5"/><text x="881.0" y="175.5" text-anchor="middle">11</text></g>
+<g class="badge"><circle cx="727.0" cy="238.0" r="8.5"/><text x="727.0" y="241.5" text-anchor="middle">12</text></g>
+<g class="badge"><circle cx="694.0" cy="150.0" r="8.5"/><text x="694.0" y="153.5" text-anchor="middle">13</text></g>
+<g class="badge"><circle cx="672.0" cy="161.0" r="8.5"/><text x="672.0" y="164.5" text-anchor="middle">14</text></g>
+<g class="badge"><circle cx="672.0" cy="337.0" r="8.5"/><text x="672.0" y="340.5" text-anchor="middle">15</text></g>
+<g class="badge"><circle cx="870.0" cy="370.0" r="8.5"/><text x="870.0" y="373.5" text-anchor="middle">16</text></g>
+<g class="badge"><circle cx="606.0" cy="304.0" r="8.5"/><text x="606.0" y="307.5" text-anchor="middle">17</text></g>
 </svg></div>
   <div class="legend"><span><i class="sw"></i>Lazo de descarga: alambre de cobre estañado de 1 mm soldado en cada agujero</span><span><i class="sw thin"></i>Señal y masa: alambre estañado fino (0,5 mm) o pata de resistor sobrante</span></div>
   <p class="cap">En la vista del cobre la placa está dada vuelta: lo que en los componentes está a la derecha, en el cobre queda a la izquierda. Los números sirven para ubicar cada agujero como (columna, fila); en esa vista las columnas aparecen en orden inverso.</p>
 </section>
 
 <section>
-  <h2><span class="n">3</span>Por qué está ubicado así</h2>
+  <h2><span class="n">3</span>Cómo conectar todo</h2>
+  <div class="fig"><svg viewBox="0 0 1120 640" width="100%" style="min-width:900px" role="img" aria-label="Cómo conectar la placa: fuente a las bananas, pila de 9 V a J1, llave de armado a J3, caja con el iniciador y el puente de seguridad a J4, y los dos BNC al osciloscopio.">
+<rect class="pcb" x="321.6" y="141.6" width="436.8" height="220.8" rx="5"/>
+<text class="tl" x="606" y="253.2" text-anchor="middle">PLACA</text>
+<text class="ts" x="606" y="272.4" text-anchor="middle">SW1 = pulsador de disparo, en la placa</text>
+<rect class="cmpo" x="397.2" y="217.2" width="69.6" height="57.599999999999994" rx="3"/><circle class="swb" cx="432.0" cy="246" r="16.799999999999997"/><text class="ref" x="432.0" y="208.8" text-anchor="middle">SW1</text>
+<circle class="ban red" cx="354" cy="174" r="15.0"/><circle class="banh" cx="354" cy="174" r="5.4"/><text class="ref" x="376" y="178">B+</text>
+<circle class="ban blk" cx="354" cy="330" r="15.0"/><circle class="banh" cx="354" cy="330" r="5.4"/><text class="ref" x="376" y="334">B−</text>
+<rect class="cmpo" x="330.6" y="210.6" width="22.799999999999997" height="46.8" rx="2"/>
+<circle class="cmpo" cx="342" cy="222" r="4"/>
+<circle class="cmpo" cx="342" cy="246" r="4"/>
+<text class="ref" x="360" y="238.0" text-anchor="start">J1</text>
+<rect class="cmpo" x="726.6" y="174.6" width="22.799999999999997" height="46.8" rx="2"/>
+<circle class="cmpo" cx="738" cy="186" r="4"/>
+<circle class="cmpo" cx="738" cy="210" r="4"/>
+<text class="ref" x="720" y="202.0" text-anchor="end">J4</text>
+<rect class="cmpo" x="726.6" y="222.6" width="22.799999999999997" height="46.8" rx="2"/>
+<circle class="cmpo" cx="738" cy="234" r="4"/>
+<circle class="cmpo" cx="738" cy="258" r="4"/>
+<text class="ref" x="720" y="250.0" text-anchor="end">J3</text>
+<rect class="bnc" x="535.2" y="322.8" width="69.6" height="38.400000000000006" rx="2"/><rect class="bncn" x="558.6" y="361.20000000000005" width="22.799999999999997" height="19.200000000000003" rx="2"/><text class="ref" x="570" y="344.4" text-anchor="middle">BNC1</text>
+<rect class="bnc" x="607.2" y="322.8" width="69.6" height="38.400000000000006" rx="2"/><rect class="bncn" x="630.6" y="361.20000000000005" width="22.799999999999997" height="19.200000000000003" rx="2"/><text class="ref" x="642" y="344.4" text-anchor="middle">BNC2</text>
+<rect class="dev" x="16" y="200" width="170" height="110" rx="6"/><text class="tl" x="30" y="232">FUENTE REGULABLE</text><text class="ts" x="30" y="252">máx. 15 V · límite 0,1 A</text><text class="ts" x="30" y="268">salida en OFF antes de armar</text>
+<circle class="ban red" cx="70" cy="200" r="8"/><circle class="ban blk" cx="130" cy="310" r="8"/><text class="tl" x="84" y="196">+</text><text class="tl" x="144" y="326">−</text>
+<path class="wr" d="M70 192V120H354V158.4"/>
+<path class="wb" d="M130 318V440H354V345.6"/>
+<text class="wl" x="200" y="114">cable banana rojo → B+</text><text class="wl" x="160" y="456">cable banana negro → B−</text>
+<rect class="dev" x="196" y="200" width="104" height="70" rx="6"/><text class="tl" x="208" y="224">PILA 9 V</text><text class="ts" x="208" y="242">con broche</text>
+<path class="wr" d="M300 222H330.6"/><path class="wb" d="M300 246H330.6"/>
+<text class="wl" x="246" y="294">rojo → J1 arriba (+)</text><text class="wl" x="246" y="310">negro → J1 abajo (−)</text>
+<rect class="box" x="800" y="30" width="300" height="200" rx="8"/><text class="tb" x="812" y="50">CAJA DE CONTENCIÓN</text>
+<rect class="cmp" x="855" y="95" width="22" height="64" rx="3"/><path class="w" d="M860 104L872 118L860 132L872 146" style="stroke-width:1.4"/>
+<text class="tl" x="888" y="120">INICIADOR</text><text class="ts" x="888" y="136">o 2,2 Ω 5 W para validar</text>
+<path class="w" d="M866 95V80H1050V100M1050 150V172H866V159"/><circle class="cmp" cx="1050" cy="103" r="3"/><circle class="cmp" cx="1050" cy="147" r="3"/><path class="w" d="M1050 106V144"/>
+<text class="tl" x="950" y="198" text-anchor="middle">PUENTE DE SEGURIDAD (en paralelo)</text><text class="ts" x="950" y="216" text-anchor="middle">cerrado hasta armar</text>
+<path class="w2" d="M749.4 186H770V80H866"/><path class="w2" d="M749.4 210H782V172H866"/>
+<rect class="dev" x="870" y="268" width="200" height="84" rx="6"/><text class="tl" x="884" y="292">LLAVE DE ARMADO</text><text class="ts" x="884" y="310">con llave física</text>
+<circle class="cmp" cx="920" cy="334" r="3"/><circle class="cmp" cx="990" cy="334" r="3"/><path class="w" d="M922 333L982 318"/>
+<path class="w2" d="M749.4 234H830V334H917"/><path class="w2" d="M749.4 258H818V370H1010V334H993"/>
+<rect class="dev" x="430" y="500" width="360" height="120" rx="8"/><text class="tl" x="446" y="526">OSCILOSCOPIO</text><text class="ts" x="446" y="544">CH1 y CH2 en ×1, acoplamiento DC, disparo único en CH1</text>
+<circle class="bnco" cx="570" cy="584" r="13"/><circle class="tp ch1" cx="570" cy="584" r="4"/><text class="tpl ch1" x="570" y="612" text-anchor="middle">CH1</text>
+<circle class="bnco" cx="650" cy="584" r="13"/><circle class="tp ch2" cx="650" cy="584" r="4"/><text class="tpl ch2" x="650" y="612" text-anchor="middle">CH2</text>
+<path class="cx ch1" d="M570 380.4V420Q570 450 570 470V571"/><path class="cx ch2" d="M642 380.4V420Q642 450 650 470V571"/>
+<text class="wl" x="682" y="430">cables BNC–BNC</text>
+<text class="tpl ch1" x="556" y="410.4" text-anchor="end">BNC1 → CH1 (corriente)</text><text class="tpl ch2" x="658" y="410.4">BNC2 → CH2 (tensión de C1)</text>
+</svg></div>
+  <div class="tw"><table style="min-width:640px"><thead><tr><th>Conector</th><th>Va a</th><th>Cable</th><th>Cuidado</th></tr></thead><tbody>
+    <tr><td>B+ (banana roja)</td><td>+ de la fuente regulable</td><td>Cable banana rojo</td><td>Fuente a 15 V como máximo y límite de 0,1 A.</td></tr>
+    <tr><td>B− (banana negra)</td><td>− de la fuente regulable</td><td>Cable banana negro</td><td>Es la masa de todo el banco.</td></tr>
+    <tr><td>J1 arriba</td><td>+ de la pila de 9 V (cable rojo del broche)</td><td>Broche</td><td>Pila con más de 8 V. Si la invertís, Q1 no enciende pero no se rompe nada.</td></tr>
+    <tr><td>J1 abajo</td><td>− de la pila (cable negro del broche)</td><td>Broche</td><td></td></tr>
+    <tr><td>J3 (los dos bornes)</td><td>Los dos contactos de la llave de armado</td><td>Par trenzado de 1 mm², lo más corto posible</td><td>Da igual el orden.</td></tr>
+    <tr><td>J4 (los dos bornes)</td><td>Los dos bornes del iniciador, dentro de la caja</td><td>Par trenzado de 1 mm², lo más corto posible</td><td>Da igual el orden. En la caja, el puente de seguridad va en paralelo con el iniciador.</td></tr>
+    <tr><td>BNC1</td><td>CH1 del osciloscopio</td><td>Cable BNC–BNC</td><td>Corriente: 0,1 V por ampere.</td></tr>
+    <tr><td>BNC2</td><td>CH2 del osciloscopio</td><td>Cable BNC–BNC</td><td>Tensión de C1.</td></tr>
+  </tbody></table></div>
+  <h3>Orden para conectar y disparar</h3>
+  <ol class="steps">
+    <li><div><p>Los cables de J3 y J4 van en par trenzado de 1 mm², lo más cortos posible. Con todo desconectado: llave de armado abierta y puente de seguridad cerrado. Iniciador (o el resistor de 2,2 Ω) en la caja.</p></div></li>
+    <li><div><p>Conectá los dos BNC al osciloscopio, J3 a la llave, J4 a la caja y la pila en J1.</p></div></li>
+    <li><div><p>Fuente con la salida en OFF: ajustá la tensión del escalón (máximo 15 V) y el límite en 0,1 A. Conectá las bananas.</p></div></li>
+    <li><div><p>Salida ON: C1 se carga. Mirá en CH2 que llegue a la tensión buscada (V₀).</p></div></li>
+    <li><div><p>Salida OFF. Osciloscopio en disparo único (Single).</p></div></li>
+    <li><div><p>Abrí el puente de seguridad, alejate de la caja y cerrá la llave de armado.</p></div></li>
+    <li><div><p>Apretá SW1, el pulsador de la placa.</p></div></li>
+    <li><div><p>Abrí la llave de armado, cerrá el puente de seguridad y comprobá en CH2 que C1 quedó en 0 V. Recién ahí abrí la caja.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Pistas, una por una</h2>
+  <p>Son 17 pistas, todas del lado del cobre. El número de cada una coincide con el que aparece sobre la pista en la vista del cobre (sección 2). Las coordenadas son (columna, fila) en la vista de los componentes. Hacé primero las de 1 mm (1 a 7): son el lazo de descarga.</p>
+  <div class="tw"><table style="min-width:760px"><thead><tr><th>#</th><th>Red</th><th>Alambre</th><th>Une</th><th>Recorrido (col, fila)</th><th>Largo</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>C1 +</td><td>1 mm</td><td>C1 + → J3 (a la llave)</td><td class="n" style="white-space:normal">29,12 → 29,9 → 34,9</td><td class="n">23 mm</td></tr>
+<tr><td class="n">2</td><td>Llave ↔ iniciador</td><td>1 mm</td><td>J4 (al iniciador) → J3 (retorno de la llave)</td><td class="n" style="white-space:normal">34,5 → 34,7</td><td class="n">5 mm</td></tr>
+<tr><td class="n">3</td><td>Iniciador ↔ drain</td><td>1 mm</td><td>drain de Q1 → J4 (retorno del iniciador)</td><td class="n" style="white-space:normal">15,5 → 15,3 → 34,3</td><td class="n">56 mm</td></tr>
+<tr><td class="n">4</td><td>Source / shunt</td><td>1 mm</td><td>source de Q1 → RS (arriba)</td><td class="n" style="white-space:normal">16,5 → 16,7</td><td class="n">5 mm</td></tr>
+<tr><td class="n">5</td><td>Masa</td><td>1 mm</td><td>RS (abajo) → estrella de masa</td><td class="n" style="white-space:normal">16,14 → 16,17</td><td class="n">8 mm</td></tr>
+<tr><td class="n">6</td><td>Masa</td><td>1 mm</td><td>estrella de masa → extremo derecho del bus de masa<br><span class="note">pasa por: malla de BNC1, malla de BNC2</span></td><td class="n" style="white-space:normal">16,17 → 31,17</td><td class="n">38 mm</td></tr>
+<tr><td class="n">7</td><td>Masa</td><td>1 mm</td><td>C1 − → extremo derecho del bus de masa</td><td class="n" style="white-space:normal">31,12 → 31,17</td><td class="n">13 mm</td></tr>
+<tr><td class="n">8</td><td>Fuente +</td><td>0,5 mm</td><td>banana roja → R1</td><td class="n" style="white-space:normal">5,2 → 5,0 → 26,0</td><td class="n">61 mm</td></tr>
+<tr><td class="n">9</td><td>C1 +</td><td>0,5 mm</td><td>R1 → pista de C1 +</td><td class="n" style="white-space:normal">26,9 → 29,9</td><td class="n">8 mm</td></tr>
+<tr><td class="n">10</td><td>C1 +</td><td>0,5 mm</td><td>centro de BNC2 → pista de C1 +</td><td class="n" style="white-space:normal">26,15 → 26,11 → 29,11</td><td class="n">20 mm</td></tr>
+<tr><td class="n">11</td><td>+ pila</td><td>0,5 mm</td><td>J1 (+ pila) → SW1</td><td class="n" style="white-space:normal">1,6 → 6,6 → 6,7</td><td class="n">18 mm</td></tr>
+<tr><td class="n">12</td><td>Pulsador → R2</td><td>0,5 mm</td><td>SW1 → R2</td><td class="n" style="white-space:normal">11,9 → 12,9</td><td class="n">3 mm</td></tr>
+<tr><td class="n">13</td><td>Gate</td><td>0,5 mm</td><td>R2 → gate de Q1</td><td class="n" style="white-space:normal">12,5 → 14,5</td><td class="n">5 mm</td></tr>
+<tr><td class="n">14</td><td>Gate</td><td>0,5 mm</td><td>gate de Q1 → R3</td><td class="n" style="white-space:normal">14,5 → 14,6</td><td class="n">3 mm</td></tr>
+<tr><td class="n">15</td><td>Masa</td><td>0,5 mm</td><td>R3 → pista de Masa</td><td class="n" style="white-space:normal">14,10 → 14,17</td><td class="n">18 mm</td></tr>
+<tr><td class="n">16</td><td>Masa</td><td>0,5 mm</td><td>J1 (− pila) → estrella de masa<br><span class="note">pasa por: banana negra</span></td><td class="n" style="white-space:normal">1,8 → 1,10 → 5,10 → 5,15 → 5,17 → 16,17</td><td class="n">71 mm</td></tr>
+<tr><td class="n">17</td><td>Source / shunt</td><td>0,5 mm</td><td>RS (arriba) → centro de BNC1</td><td class="n" style="white-space:normal">16,7 → 17,7 → 17,12 → 20,12 → 20,15</td><td class="n">38 mm</td></tr>
+  </tbody></table></div>
+  <p class="note">En cada agujero por donde pasa una pista, soldá el alambre a la isla. Son 159 puntos de soldadura en total, contando las patas.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Por qué está ubicado así</h2>
   <ul class="list">
     <li><b>Sin cruces ni cables.</b> Todas las pistas van del lado del cobre y ninguna se cruza. R1 queda parado sobre la placa pasando por arriba de la pista del drain: así lleva la carga desde la banana roja hasta C1 sin puentes.</li>
     <li><b>Lazo de descarga grueso.</b> C1+ → J3 → llave → J3 → J4 → iniciador → J4 → drain de Q1 → RS → estrella → bus de masa → C1−. Unos 14 cm de alambre de 1 mm suman ~3 mΩ, nada frente a los 2 Ω del puente. Con un pulso de 1,5 ms, el tamaño del lazo no cambia la medición.</li>
@@ -457,8 +575,15 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 </section>
 
 <section>
-  <h2><span class="n">4</span>Revisión del diseño</h2>
-  <p>Revisé el conexionado con un programa que recorre todas las pistas: cada una de las 8 redes (fuente, C1+, llave, drain, source, gate, pulsador, masa) conecta exactamente las patas que corresponde, y ninguna toca a otra. Además corregí esto:</p>
+  <h2><span class="n">6</span>Revisión del diseño</h2>
+  <p>El conexionado se verifica dos veces, con dos programas distintos, cada vez que se genera esta página:</p>
+  <ol class="list">
+    <li><b>Primera verificación, por redes.</b> Recorre todas las pistas y comprueba que cada una de las 9 redes (fuente, C1+, llave, drain, source, gate, + pila, pulsador y masa) une exactamente las patas que corresponde, y que ninguna red toca a otra.</li>
+    <li><b>Segunda verificación, por pistas.</b> Comprueba que cada pata (salvo las dos libres de SW1) tiene su pista, que ninguna pista termina en el aire, que ninguna pasa por los agujeros de las bananas ni sale de la placa, y busca islas vecinas de redes distintas (riesgo de puente de estaño).</li>
+  </ol>
+  <p>Resultado: las dos pasan. Las únicas islas vecinas de redes distintas son las patas de Q1, que en un TO-220 están siempre a 2,54 mm:</p>
+  <ul class="list"><li>14,5 (gate de Q1) junto a 15,5 (drain de Q1)</li><li>15,5 (drain de Q1) junto a 16,5 (source de Q1)</li></ul>
+  <p>Ahí soldá con poco estaño y revisá con lupa. Además corregí esto:</p>
   <div class="tw"><table style="min-width:640px"><thead><tr><th>Qué había</th><th>Problema</th><th>Cómo quedó</th></tr></thead><tbody>
     <tr><td>Fuente y pulsador en la misma bornera</td><td>Si se invertían los cables, la fuente quedaba en el gate: Q1 podía encenderse y, armado, disparar.</td><td>Fuente en bananas rojo/negro, pila en su propia bornera J1 y pulsador soldado en la placa.</td></tr>
     <tr><td>R1 de 3 W con patas a 15 mm</td><td>Su cuerpo mide ~17 mm: no entraba.</td><td>Patas a 23 mm (9 agujeros).</td></tr>
@@ -473,7 +598,7 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 </section>
 
 <section>
-  <h2><span class="n">5</span>Materiales de la placa</h2>
+  <h2><span class="n">7</span>Materiales de la placa</h2>
   <div class="tw"><table style="min-width:640px"><thead><tr><th>Ref.</th><th>Componente</th><th>Agujeros (col, fila)</th><th>Nota</th></tr></thead><tbody>
     <tr><td>B+, B−</td><td>Borne banana 4 mm de panel, rojo y negro</td><td class="n">centros 2,2 · 2,15</td><td>Separados 33 mm. Agujero de 6–8 mm según el borne, arandela aislante a cada lado, y el terminal de ojal abajo, soldado a su pista (5,2 y 5,15).</td></tr>
     <tr><td>Q1</td><td>MOSFET IRLZ44N o IRFZ44N (también IRL540N, IRLB8721)</td><td class="n">G 14,5 · D 15,5 · S 16,5</td><td>Parado, aleta hacia atrás. Sin disipador: el pulso dura milisegundos.</td></tr>
@@ -491,7 +616,7 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 </section>
 
 <section>
-  <h2><span class="n">6</span>Qué pedir en Electrónica Mendoza</h2>
+  <h2><span class="n">8</span>Qué pedir en Electrónica Mendoza</h2>
   <div class="tw"><table style="min-width:640px"><thead><tr><th>Cant.</th><th>Componente</th><th>Nota</th></tr></thead><tbody>
     <tr><td class="n">1 + 1</td><td>Borne banana 4 mm de panel, rojo y negro</td><td>Con tuerca y terminal de ojal para soldar.</td></tr>
     <tr><td class="n">1</td><td>Par de cables banana–banana (rojo y negro)</td><td>Si la fuente tiene bornes banana.</td></tr>
@@ -508,7 +633,7 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 </section>
 
 <section>
-  <h2><span class="n">7</span>Orden de armado</h2>
+  <h2><span class="n">9</span>Orden de armado</h2>
   <ol class="steps">
     <li><div><h3>Agujeros de las bananas</h3><p>Antes de soldar nada, agujereá la placa en los centros de B+ y B− (2,2 y 2,14) y montá los bornes con sus arandelas aislantes y el terminal de ojal del lado del cobre.</p></div></li>
     <li><div><h3>Componentes bajos</h3><p>R2, R3, RS, R1 y SW1. Doblá cada pata hacia el lado de su pista: la misma pata sirve de pista hasta el agujero siguiente.</p></div></li>
@@ -519,7 +644,7 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 </section>
 
 <section>
-  <h2><span class="n">8</span>Verificación antes de conectar nada</h2>
+  <h2><span class="n">10</span>Verificación antes de conectar nada</h2>
   <ul class="list">
     <li>Con el tester en continuidad: no hay continuidad entre el centro y la malla de BNC2 (C1+ y masa), ni entre drain y source de Q1, ni entre las dos bananas.</li>
     <li>Entre el centro y la malla de BNC1 mide casi 0 Ω (el shunt).</li>

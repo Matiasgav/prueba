@@ -76,6 +76,56 @@ for c in pins:
     if c in allcells: assert allcells[c]==f(c)
 for p in (SW1["a2"],SW1["b1"]): assert p not in allcells, "pata libre de SW1 sobre una pista"
 print("conexionado OK:", {k:len(v) for k,v in expected.items()})
+
+# ---- segunda verificación, independiente de la primera
+problemas=[]
+tr_all=[("1 mm",t) for t in thick]+[("0,5 mm",t) for t in thin]
+cellsets=[set(cells(t)) for _,t in tr_all]
+libres={SW1["a2"],SW1["b1"]}
+for p in pins:
+    if p not in libres and not any(p in cs for cs in cellsets): problemas.append(f"pata {p} sin pista")
+for k,(_,t) in enumerate(tr_all):
+    for e in (t[0],t[-1]):
+        if e in pins: continue
+        if not any(e in cs for j,cs in enumerate(cellsets) if j!=k): problemas.append(f"pista {k+1}: extremo {e} suelto")
+for nm,lab,(ci,cj),lug,c in bananas:
+    for cs in cellsets:
+        for (x,y) in cs:
+            if (x-ci)**2+(y-cj)**2 < 1.6**2: problemas.append(f"pista en el agujero de {nm}")
+for cs in cellsets:
+    for (x,y) in cs:
+        if not (0<=x<W and 0<=y<H): problemas.append(f"pista fuera de la placa {(x,y)}")
+assert not problemas, problemas
+NN={"VIN":"Fuente +","A":"C1 +","K":"Llave ↔ iniciador","I":"Iniciador ↔ drain","S":"Source / shunt","GND":"Masa","BAT":"+ pila","PB":"Pulsador → R2","G":"Gate"}
+rootname={f(pinmap[ps[0]]):net for net,ps in expected.items()}
+PN={"B+":"banana roja","B-":"banana negra","J1.BAT":"J1 (+ pila)","J1.PILA":"J1 (− pila)","SW1.a":"SW1","SW1.b":"SW1","J4.RET":"J4 (retorno del iniciador)","J4.INI":"J4 (al iniciador)","J3.RET":"J3 (retorno de la llave)","J3.LLAVE":"J3 (a la llave)",
+ "R1.a":"R1","R1.b":"R1","R2.a":"R2","R2.b":"R2","R3.a":"R3","R3.b":"R3","RS.a":"RS (arriba)","RS.b":"RS (abajo)","Q1.G":"gate de Q1","Q1.D":"drain de Q1","Q1.S":"source de Q1",
+ "C1+":"C1 +","C1-":"C1 −","BNC1.c":"centro de BNC1","BNC1.m":"malla de BNC1","BNC2.c":"centro de BNC2","BNC2.m":"malla de BNC2"}
+rev={p:PN[k] for k,p in pinmap.items()}
+rev[bncs[0][4][1]]="malla de BNC1"; rev[bncs[1][4][1]]="malla de BNC2"; rev[(16,17)]="estrella de masa"; rev[(31,17)]="extremo derecho del bus de masa"
+net_of={}
+for cs in cellsets:
+    for c in cs: net_of[c]=f(c)
+for p in pins:
+    if p not in libres: net_of.setdefault(p,f(p))
+vec=[]
+for (x,y),r in sorted(net_of.items()):
+    for d in ((1,0),(0,1)):
+        q=(x+d[0],y+d[1])
+        if q in net_of and net_of[q]!=r: vec.append(((x,y),q))
+def nm(p): return rev.get(p, "pista de "+NN[rootname[f(p)]])
+joints=sum(len(cs) for cs in cellsets)
+print("segunda verificación OK; vecinos de redes distintas:", len(vec))
+track_rows=[]
+for k,(w,t) in enumerate(tr_all):
+    cs=cells(t); L=(len(cs)-1)*2.54
+    ends=[nm(t[0]), nm(t[-1])]
+    path=" → ".join(f"{x},{y}" for x,y in t)
+    via=[rev[c] for c in cs[1:-1] if c in rev]
+    vtxt=("<br><span class=\"note\">pasa por: "+", ".join(dict.fromkeys(via))+"</span>") if via else ""
+    track_rows.append(f'<tr><td class="n">{k+1}</td><td>{NN[rootname[f(t[0])]]}</td><td>{w}</td><td>{ends[0]} → {ends[1]}{vtxt}</td><td class="n" style="white-space:normal">{path}</td><td class="n">{L:.0f} mm</td></tr>')
+tracks_html="\n".join(track_rows)
+vec_html="".join(f"<li>{a[0]},{a[1]} ({nm(a)}) junto a {b[0]},{b[1]} ({nm(b)})</li>" for a,b in vec)
 def pts(tr,m): return " ".join(f"{X(i,m)},{Y(j)}" for i,j in tr)
 
 def board(m, view):
@@ -170,10 +220,70 @@ def board(m, view):
         pass
     else:
         o.append(f'<text class="net" x="{X(16,m)}" y="{Y(17)+19}" dx="0" text-anchor="middle">estrella</text>')
+    if view=="cu":
+        for k,(w,t) in enumerate(tr_all):
+            cs=cells(t); n=len(cs)
+            a,b=cs[(n-1)//2],cs[n//2]
+            bx,by=(X(a[0],m)+X(b[0],m))/2,(Y(a[1])+Y(b[1]))/2
+            o.append(f'<g class="badge"><circle cx="{bx}" cy="{by}" r="8.5"/><text x="{bx}" y="{by+3.5}" text-anchor="middle">{k+1}</text></g>')
     o.append('</svg>')
     return "\n".join(o)
 
 comp=board(False,"comp"); cu=board(True,"cu")
+
+def wiring_svg():
+    q=12; ox,oy=330,150
+    bx=lambda i: ox+i*q
+    by=lambda j: oy+j*q
+    o=['<svg viewBox="0 0 1120 640" width="100%" style="min-width:900px" role="img" aria-label="Cómo conectar la placa: fuente a las bananas, pila de 9 V a J1, llave de armado a J3, caja con el iniciador y el puente de seguridad a J4, y los dos BNC al osciloscopio.">']
+    # placa
+    o.append(f'<rect class="pcb" x="{bx(-0.7)}" y="{by(-0.7)}" width="{35*q+1.4*q}" height="{17*q+1.4*q}" rx="5"/>')
+    o.append(f'<text class="tl" x="{bx(23)}" y="{by(8.6)}" text-anchor="middle">PLACA</text>')
+    o.append(f'<text class="ts" x="{bx(23)}" y="{by(10.2)}" text-anchor="middle">SW1 = pulsador de disparo, en la placa</text>')
+    o.append(f'<rect class="cmpo" x="{bx(5.6)}" y="{by(5.6)}" width="{5.8*q}" height="{4.8*q}" rx="3"/><circle class="swb" cx="{bx(8.5)}" cy="{by(8)}" r="{1.4*q}"/><text class="ref" x="{bx(8.5)}" y="{by(4.9)}" text-anchor="middle">SW1</text>')
+    # bananas
+    for (ci,cj),col,lab in [((2,2),"red","B+"),((2,15),"blk","B−")]:
+        o.append(f'<circle class="ban {col}" cx="{bx(ci)}" cy="{by(cj)}" r="{1.25*q}"/><circle class="banh" cx="{bx(ci)}" cy="{by(cj)}" r="{0.45*q}"/><text class="ref" x="{bx(ci)+22}" y="{by(cj)+4}">{lab}</text>')
+    # borneras
+    for x,(j0,j1),lab,side in [(1,(6,8),"J1","L"),(34,(3,5),"J4","R"),(34,(7,9),"J3","R")]:
+        o.append(f'<rect class="cmpo" x="{bx(x)-0.95*q}" y="{by(j0)-0.95*q}" width="{1.9*q}" height="{(j1-j0+1.9)*q}" rx="2"/>')
+        for j in (j0,j1): o.append(f'<circle class="cmpo" cx="{bx(x)}" cy="{by(j)}" r="4"/>')
+        o.append(f'<text class="ref" x="{bx(x)+(18 if side=="L" else -18)}" y="{by((j0+j1)/2)+4}" text-anchor="{"start" if side=="L" else "end"}">{lab}</text>')
+    # BNC
+    for cx,lab in [(20,"BNC1"),(26,"BNC2")]:
+        o.append(f'<rect class="bnc" x="{bx(cx-2.9)}" y="{by(14.4)}" width="{5.8*q}" height="{3.2*q}" rx="2"/><rect class="bncn" x="{bx(cx)-0.95*q}" y="{by(17.6)}" width="{1.9*q}" height="{1.6*q}" rx="2"/><text class="ref" x="{bx(cx)}" y="{by(16.2)}" text-anchor="middle">{lab}</text>')
+    # fuente
+    o.append('<rect class="dev" x="16" y="200" width="170" height="110" rx="6"/><text class="tl" x="30" y="232">FUENTE REGULABLE</text><text class="ts" x="30" y="252">máx. 15 V · límite 0,1 A</text><text class="ts" x="30" y="268">salida en OFF antes de armar</text>')
+    o.append('<circle class="ban red" cx="70" cy="200" r="8"/><circle class="ban blk" cx="130" cy="310" r="8"/><text class="tl" x="84" y="196">+</text><text class="tl" x="144" y="326">−</text>')
+    o.append(f'<path class="wr" d="M70 192V120H{bx(2)}V{by(2)-1.3*q}"/>')
+    o.append(f'<path class="wb" d="M130 318V440H{bx(2)}V{by(15)+1.3*q}"/>')
+    o.append(f'<text class="wl" x="200" y="114">cable banana rojo → B+</text><text class="wl" x="160" y="456">cable banana negro → B−</text>')
+    # pila
+    o.append('<rect class="dev" x="196" y="200" width="104" height="70" rx="6"/><text class="tl" x="208" y="224">PILA 9 V</text><text class="ts" x="208" y="242">con broche</text>')
+    o.append(f'<path class="wr" d="M300 222H{bx(1)-0.95*q}"/><path class="wb" d="M300 246H{bx(1)-0.95*q}"/>')
+    o.append(f'<text class="wl" x="246" y="294">rojo → J1 arriba (+)</text><text class="wl" x="246" y="310">negro → J1 abajo (−)</text>')
+    # caja de contención con iniciador y puente de seguridad
+    o.append('<rect class="box" x="800" y="30" width="300" height="200" rx="8"/><text class="tb" x="812" y="50">CAJA DE CONTENCIÓN</text>')
+    o.append('<rect class="cmp" x="855" y="95" width="22" height="64" rx="3"/><path class="w" d="M860 104L872 118L860 132L872 146" style="stroke-width:1.4"/>')
+    o.append('<text class="tl" x="888" y="120">INICIADOR</text><text class="ts" x="888" y="136">o 2,2 Ω 5 W para validar</text>')
+    o.append('<path class="w" d="M866 95V80H1050V100M1050 150V172H866V159"/><circle class="cmp" cx="1050" cy="103" r="3"/><circle class="cmp" cx="1050" cy="147" r="3"/><path class="w" d="M1050 106V144"/>')
+    o.append('<text class="tl" x="950" y="198" text-anchor="middle">PUENTE DE SEGURIDAD (en paralelo)</text><text class="ts" x="950" y="216" text-anchor="middle">cerrado hasta armar</text>')
+    o.append(f'<path class="w2" d="M{bx(34)+0.95*q} {by(3)}H770V80H866"/><path class="w2" d="M{bx(34)+0.95*q} {by(5)}H782V172H866"/>')
+    # llave de armado
+    o.append('<rect class="dev" x="870" y="268" width="200" height="84" rx="6"/><text class="tl" x="884" y="292">LLAVE DE ARMADO</text><text class="ts" x="884" y="310">con llave física</text>')
+    o.append('<circle class="cmp" cx="920" cy="334" r="3"/><circle class="cmp" cx="990" cy="334" r="3"/><path class="w" d="M922 333L982 318"/>')
+    o.append(f'<path class="w2" d="M{bx(34)+0.95*q} {by(7)}H830V334H917"/><path class="w2" d="M{bx(34)+0.95*q} {by(9)}H818V370H1010V334H993"/>')
+    # osciloscopio
+    o.append('<rect class="dev" x="430" y="500" width="360" height="120" rx="8"/><text class="tl" x="446" y="526">OSCILOSCOPIO</text><text class="ts" x="446" y="544">CH1 y CH2 en ×1, acoplamiento DC, disparo único en CH1</text>')
+    for x,lab,c in [(570,"CH1",'ch1'),(650,"CH2",'ch2')]:
+        o.append(f'<circle class="bnco" cx="{x}" cy="584" r="13"/><circle class="tp {c}" cx="{x}" cy="584" r="4"/><text class="tpl {c}" x="{x}" y="612" text-anchor="middle">{lab}</text>')
+    o.append(f'<path class="cx ch1" d="M{bx(20)} {by(19.2)}V420Q{bx(20)} 450 570 470V571"/><path class="cx ch2" d="M{bx(26)} {by(19.2)}V420Q{bx(26)} 450 650 470V571"/>')
+    o.append(f'<text class="wl" x="{bx(26)+40}" y="430">cables BNC–BNC</text>')
+    o.append(f'<text class="tpl ch1" x="{bx(20)-14}" y="{by(19.2)+30}" text-anchor="end">BNC1 → CH1 (corriente)</text><text class="tpl ch2" x="{bx(26)+16}" y="{by(19.2)+30}">BNC2 → CH2 (tensión de C1)</text>')
+    o.append('</svg>')
+    return "\n".join(o)
+wiring=wiring_svg()
+
 
 # ---------- schematic
 sch=open(SP+'sch.svg').read()
@@ -236,6 +346,12 @@ extra="""
 .banh{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
 .lug{fill:none;stroke:var(--cu);stroke-width:5} .lugt{stroke:var(--cu);stroke-width:5;stroke-linecap:round} .drill{fill:var(--bg);stroke:var(--muted);stroke-width:1}
 .sw1{fill:var(--part);stroke:var(--fg);stroke-width:1.6} .swb{fill:var(--bg);stroke:var(--fg);stroke-width:1.6}
+.badge circle{fill:var(--paper);stroke:var(--fg);stroke-width:1.4}.badge text{fill:var(--fg);font:700 10px var(--f-mono)}
+.dev{fill:var(--paper);stroke:var(--fg);stroke-width:1.6}
+.wr{fill:none;stroke:#c62828;stroke-width:3} .wb{fill:none;stroke:var(--fg);stroke-width:3}
+.w2{fill:none;stroke:var(--fg);stroke-width:2.4}
+.cx{fill:none;stroke-width:3.5} .cx.ch1{stroke:var(--ch1)} .cx.ch2{stroke:var(--ch2)}
+.wl{fill:var(--muted);font:12px var(--f-body)}
 .peg{fill:none;stroke:var(--fg);stroke-width:1.5}
 .bnco{fill:var(--part);stroke:var(--fg);stroke-width:2} .bnci{fill:var(--bg);stroke:var(--muted);stroke-width:1.5}
 .net{fill:var(--cu);font:600 11px var(--f-mono)}
@@ -251,6 +367,7 @@ ul.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;ma
 """
 style=style.replace("</style>",extra+"</style>")
 
+ntr=len(tr_all); nthick=len(thick)
 body=f"""<title>Placa del banco de I²t</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,7 +400,42 @@ body=f"""<title>Placa del banco de I²t</title>
 </section>
 
 <section>
-  <h2><span class="n">3</span>Por qué está ubicado así</h2>
+  <h2><span class="n">3</span>Cómo conectar todo</h2>
+  <div class="fig">{wiring}</div>
+  <div class="tw"><table style="min-width:640px"><thead><tr><th>Conector</th><th>Va a</th><th>Cable</th><th>Cuidado</th></tr></thead><tbody>
+    <tr><td>B+ (banana roja)</td><td>+ de la fuente regulable</td><td>Cable banana rojo</td><td>Fuente a 15 V como máximo y límite de 0,1 A.</td></tr>
+    <tr><td>B− (banana negra)</td><td>− de la fuente regulable</td><td>Cable banana negro</td><td>Es la masa de todo el banco.</td></tr>
+    <tr><td>J1 arriba</td><td>+ de la pila de 9 V (cable rojo del broche)</td><td>Broche</td><td>Pila con más de 8 V. Si la invertís, Q1 no enciende pero no se rompe nada.</td></tr>
+    <tr><td>J1 abajo</td><td>− de la pila (cable negro del broche)</td><td>Broche</td><td></td></tr>
+    <tr><td>J3 (los dos bornes)</td><td>Los dos contactos de la llave de armado</td><td>Par trenzado de 1 mm², lo más corto posible</td><td>Da igual el orden.</td></tr>
+    <tr><td>J4 (los dos bornes)</td><td>Los dos bornes del iniciador, dentro de la caja</td><td>Par trenzado de 1 mm², lo más corto posible</td><td>Da igual el orden. En la caja, el puente de seguridad va en paralelo con el iniciador.</td></tr>
+    <tr><td>BNC1</td><td>CH1 del osciloscopio</td><td>Cable BNC–BNC</td><td>Corriente: 0,1 V por ampere.</td></tr>
+    <tr><td>BNC2</td><td>CH2 del osciloscopio</td><td>Cable BNC–BNC</td><td>Tensión de C1.</td></tr>
+  </tbody></table></div>
+  <h3>Orden para conectar y disparar</h3>
+  <ol class="steps">
+    <li><div><p>Los cables de J3 y J4 van en par trenzado de 1 mm², lo más cortos posible. Con todo desconectado: llave de armado abierta y puente de seguridad cerrado. Iniciador (o el resistor de 2,2 Ω) en la caja.</p></div></li>
+    <li><div><p>Conectá los dos BNC al osciloscopio, J3 a la llave, J4 a la caja y la pila en J1.</p></div></li>
+    <li><div><p>Fuente con la salida en OFF: ajustá la tensión del escalón (máximo 15 V) y el límite en 0,1 A. Conectá las bananas.</p></div></li>
+    <li><div><p>Salida ON: C1 se carga. Mirá en CH2 que llegue a la tensión buscada (V₀).</p></div></li>
+    <li><div><p>Salida OFF. Osciloscopio en disparo único (Single).</p></div></li>
+    <li><div><p>Abrí el puente de seguridad, alejate de la caja y cerrá la llave de armado.</p></div></li>
+    <li><div><p>Apretá SW1, el pulsador de la placa.</p></div></li>
+    <li><div><p>Abrí la llave de armado, cerrá el puente de seguridad y comprobá en CH2 que C1 quedó en 0 V. Recién ahí abrí la caja.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Pistas, una por una</h2>
+  <p>Son {ntr} pistas, todas del lado del cobre. El número de cada una coincide con el que aparece sobre la pista en la vista del cobre (sección 2). Las coordenadas son (columna, fila) en la vista de los componentes. Hacé primero las de 1 mm (1 a {nthick}): son el lazo de descarga.</p>
+  <div class="tw"><table style="min-width:760px"><thead><tr><th>#</th><th>Red</th><th>Alambre</th><th>Une</th><th>Recorrido (col, fila)</th><th>Largo</th></tr></thead><tbody>
+{tracks_html}
+  </tbody></table></div>
+  <p class="note">En cada agujero por donde pasa una pista, soldá el alambre a la isla. Son {joints} puntos de soldadura en total, contando las patas.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Por qué está ubicado así</h2>
   <ul class="list">
     <li><b>Sin cruces ni cables.</b> Todas las pistas van del lado del cobre y ninguna se cruza. R1 queda parado sobre la placa pasando por arriba de la pista del drain: así lleva la carga desde la banana roja hasta C1 sin puentes.</li>
     <li><b>Lazo de descarga grueso.</b> C1+ → J3 → llave → J3 → J4 → iniciador → J4 → drain de Q1 → RS → estrella → bus de masa → C1−. Unos 14 cm de alambre de 1 mm suman ~3 mΩ, nada frente a los 2 Ω del puente. Con un pulso de 1,5 ms, el tamaño del lazo no cambia la medición.</li>
@@ -297,8 +449,15 @@ body=f"""<title>Placa del banco de I²t</title>
 </section>
 
 <section>
-  <h2><span class="n">4</span>Revisión del diseño</h2>
-  <p>Revisé el conexionado con un programa que recorre todas las pistas: cada una de las 8 redes (fuente, C1+, llave, drain, source, gate, pulsador, masa) conecta exactamente las patas que corresponde, y ninguna toca a otra. Además corregí esto:</p>
+  <h2><span class="n">6</span>Revisión del diseño</h2>
+  <p>El conexionado se verifica dos veces, con dos programas distintos, cada vez que se genera esta página:</p>
+  <ol class="list">
+    <li><b>Primera verificación, por redes.</b> Recorre todas las pistas y comprueba que cada una de las 9 redes (fuente, C1+, llave, drain, source, gate, + pila, pulsador y masa) une exactamente las patas que corresponde, y que ninguna red toca a otra.</li>
+    <li><b>Segunda verificación, por pistas.</b> Comprueba que cada pata (salvo las dos libres de SW1) tiene su pista, que ninguna pista termina en el aire, que ninguna pasa por los agujeros de las bananas ni sale de la placa, y busca islas vecinas de redes distintas (riesgo de puente de estaño).</li>
+  </ol>
+  <p>Resultado: las dos pasan. Las únicas islas vecinas de redes distintas son las patas de Q1, que en un TO-220 están siempre a 2,54 mm:</p>
+  <ul class="list">{vec_html}</ul>
+  <p>Ahí soldá con poco estaño y revisá con lupa. Además corregí esto:</p>
   <div class="tw"><table style="min-width:640px"><thead><tr><th>Qué había</th><th>Problema</th><th>Cómo quedó</th></tr></thead><tbody>
     <tr><td>Fuente y pulsador en la misma bornera</td><td>Si se invertían los cables, la fuente quedaba en el gate: Q1 podía encenderse y, armado, disparar.</td><td>Fuente en bananas rojo/negro, pila en su propia bornera J1 y pulsador soldado en la placa.</td></tr>
     <tr><td>R1 de 3 W con patas a 15 mm</td><td>Su cuerpo mide ~17 mm: no entraba.</td><td>Patas a 23 mm (9 agujeros).</td></tr>
@@ -313,7 +472,7 @@ body=f"""<title>Placa del banco de I²t</title>
 </section>
 
 <section>
-  <h2><span class="n">5</span>Materiales de la placa</h2>
+  <h2><span class="n">7</span>Materiales de la placa</h2>
   <div class="tw"><table style="min-width:640px"><thead><tr><th>Ref.</th><th>Componente</th><th>Agujeros (col, fila)</th><th>Nota</th></tr></thead><tbody>
     <tr><td>B+, B−</td><td>Borne banana 4 mm de panel, rojo y negro</td><td class="n">centros 2,2 · 2,15</td><td>Separados 33 mm. Agujero de 6–8 mm según el borne, arandela aislante a cada lado, y el terminal de ojal abajo, soldado a su pista (5,2 y 5,15).</td></tr>
     <tr><td>Q1</td><td>MOSFET IRLZ44N o IRFZ44N (también IRL540N, IRLB8721)</td><td class="n">G 14,5 · D 15,5 · S 16,5</td><td>Parado, aleta hacia atrás. Sin disipador: el pulso dura milisegundos.</td></tr>
@@ -331,7 +490,7 @@ body=f"""<title>Placa del banco de I²t</title>
 </section>
 
 <section>
-  <h2><span class="n">6</span>Qué pedir en Electrónica Mendoza</h2>
+  <h2><span class="n">8</span>Qué pedir en Electrónica Mendoza</h2>
   <div class="tw"><table style="min-width:640px"><thead><tr><th>Cant.</th><th>Componente</th><th>Nota</th></tr></thead><tbody>
     <tr><td class="n">1 + 1</td><td>Borne banana 4 mm de panel, rojo y negro</td><td>Con tuerca y terminal de ojal para soldar.</td></tr>
     <tr><td class="n">1</td><td>Par de cables banana–banana (rojo y negro)</td><td>Si la fuente tiene bornes banana.</td></tr>
@@ -348,7 +507,7 @@ body=f"""<title>Placa del banco de I²t</title>
 </section>
 
 <section>
-  <h2><span class="n">7</span>Orden de armado</h2>
+  <h2><span class="n">9</span>Orden de armado</h2>
   <ol class="steps">
     <li><div><h3>Agujeros de las bananas</h3><p>Antes de soldar nada, agujereá la placa en los centros de B+ y B− (2,2 y 2,14) y montá los bornes con sus arandelas aislantes y el terminal de ojal del lado del cobre.</p></div></li>
     <li><div><h3>Componentes bajos</h3><p>R2, R3, RS, R1 y SW1. Doblá cada pata hacia el lado de su pista: la misma pata sirve de pista hasta el agujero siguiente.</p></div></li>
@@ -359,7 +518,7 @@ body=f"""<title>Placa del banco de I²t</title>
 </section>
 
 <section>
-  <h2><span class="n">8</span>Verificación antes de conectar nada</h2>
+  <h2><span class="n">10</span>Verificación antes de conectar nada</h2>
   <ul class="list">
     <li>Con el tester en continuidad: no hay continuidad entre el centro y la malla de BNC2 (C1+ y masa), ni entre drain y source de Q1, ni entre las dos bananas.</li>
     <li>Entre el centro y la malla de BNC1 mide casi 0 Ω (el shunt).</li>
