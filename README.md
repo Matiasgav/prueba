@@ -45,3 +45,7 @@ pdflatex informe_robotica_inspeccion.tex   # tres veces, por el índice
 Paquetes LaTeX requeridos (TeX Live): `texlive-latex-recommended`,
 `texlive-latex-extra`, `texlive-lang-spanish`, `texlive-fonts-recommended`.
 Para exportar las figuras a PDF: `pip install cairosvg`.
+
+## Reportes diarios (FO-OEI-011)
+
+Habilidad de Claude Code en `.claude/skills/reporte-diario/`: a partir de lo que se dicta en el chat (texto, voz o fotos) arma el reporte diario en el formulario FO-OEI-011, genera Word y PDF y los guarda en `reportes/<número de proyecto>/Dia_NN_AAAA-MM-DD/`. El índice de todos los proyectos y días está en [`reportes/README.md`](reportes/README.md).
