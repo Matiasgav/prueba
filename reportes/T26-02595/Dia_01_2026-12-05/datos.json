@@ -21,10 +21,10 @@
   "proximo_turno": [
     "Retiro de tapa de acceso de hombre del lado DE para realizar el bobinado de excitación del ensayo ELCID. El lado DE no se desarmará.",
     "Pasaje del cable de excitación para ensayo ELCID.",
-    "Ingreso del robot al entrehierro, una vez liberado el equipo de los ensayos en curso."
+    "Ingreso del robot al entrehierro, sujeto a la disponibilidad del generador."
   ],
   "atrasos": [
-    "No fue posible ingresar con el robot al entrehierro por ensayos en curso sobre el equipo."
+    "Generador no disponible para la inspección robótica por ensayos en curso del cliente. No fue posible ingresar con el robot al entrehierro."
   ],
   "eventos_sst": [],
   "fotos": [
