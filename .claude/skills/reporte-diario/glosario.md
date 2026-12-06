@@ -19,3 +19,4 @@ Lo cargan las correcciones del usuario. Leerlo antes de redactar. Agregar acá c
 - Si una tarea la hizo personal del cliente, indicarlo al final de la viñeta («…, realizado por personal de PESS.»).
 - Referenciar las fotos desde el texto: «(Foto 2)».
 - Cuando no se pudo avanzar por causas del cliente o de otros contratistas, ponerlo en Atrasos sin culpar («por ensayos en curso sobre el equipo»), y lo pendiente en Próximo turno.
+- Atrasos es solo lo que demoró o impidió trabajo planificado para el turno (esperas, permisos, equipo ocupado). Una tarea que simplemente falta hacer no es atraso: va en Próximo turno.

@@ -24,8 +24,7 @@
     "Ingreso del robot al entrehierro, una vez liberado el equipo de los ensayos en curso."
   ],
   "atrasos": [
-    "No fue posible ingresar con el robot al entrehierro por ensayos en curso sobre el equipo.",
-    "Pendiente el pasaje del cable de excitación para ensayo ELCID."
+    "No fue posible ingresar con el robot al entrehierro por ensayos en curso sobre el equipo."
   ],
   "eventos_sst": [],
   "fotos": [
