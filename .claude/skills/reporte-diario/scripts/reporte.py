@@ -27,7 +27,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from docx.shared import Cm, Pt
@@ -100,6 +100,10 @@ def cmd_estado(args):
         info = leer_json(p / "proyecto.json")
         dias = dias_de(p)
         print(f"\n== Proyecto {info.get('numero')} | {info.get('titulo')} | {info.get('ubicacion', '-')}")
+        if info.get("zona_horaria"):
+            from zoneinfo import ZoneInfo
+            local = dt.datetime.now(ZoneInfo(info["zona_horaria"]))
+            print(f"   Hora local del proyecto ({info['zona_horaria']}): {local:%Y-%m-%d %H:%M} ({fecha_larga(local.date().isoformat())})")
         print("   Datos:", json.dumps(info, ensure_ascii=False))
         for n, f, d in dias:
             print(f"   Día {n:>2}  {f}  (reportes/{d.relative_to(REPORTES).as_posix()})")
@@ -165,6 +169,7 @@ def limpiar_celda(celda):
 
 def escribir_valor(celda, texto):
     p = limpiar_celda(celda)
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.add_run(str(texto))
 
 
@@ -206,39 +211,49 @@ def sin_bordes(tabla):
 
 
 def escribir_fotos(celda, fotos, ancho_util_cm):
+    """Fotos de a pares, en línea y a la misma altura, con epígrafes debajo.
+
+    Se usan párrafos (no tablas anidadas): una línea con imágenes nunca se corta
+    entre páginas, pasa entera a la siguiente y la imagen conserva su proporción.
+    """
     p = limpiar_celda(celda)
     if not fotos:
         p.add_run("Sin registro fotográfico.")
         return
-    p._element.getparent().remove(p._element)
-    cols = 1 if len(fotos) == 1 else 2
-    ancho_img = Cm(min(12.0, ancho_util_cm - 0.6)) if cols == 1 else Cm((ancho_util_cm - 1.0) / 2)
-    alto_max = Cm(7.0) if cols == 2 else Cm(10.0)
-    filas = (len(fotos) + cols - 1) // cols
-    t = celda.add_table(rows=filas, cols=cols)
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    sin_bordes(t)
-    for i, f in enumerate(fotos):
-        c = t.cell(i // cols, i % cols)
-        pi = c.paragraphs[0]
-        pi.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        pi.paragraph_format.keep_with_next = True
-        w, h = f["px"]
-        ancho = ancho_img
-        if ancho * h / w > alto_max:
-            ancho = int(alto_max * w / h)
-        pi.add_run().add_picture(str(f["archivo"]), width=ancho)
-        pc = c.add_paragraph()
-        pc.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        pc.paragraph_format.space_after = Pt(6)
-        r = pc.add_run(f"Foto {i + 1}. {f.get('descripcion', '').strip()}".strip())
-        r.font.size = Pt(8)
-        r.italic = True
-    for fila in t.rows:  # una fila de fotos nunca se corta entre páginas
-        trPr = fila._tr.get_or_add_trPr()
-        cs = OxmlElement("w:cantSplit")
-        trPr.append(cs)
-    celda.add_paragraph()  # Word exige un párrafo al final de la celda
+    ancho_disp = ancho_util_cm - 0.8          # margen interno de la celda
+    separacion = 0.6                          # cm entre fotos de un par
+    actual = p
+    primera = True
+    for k in range(0, len(fotos), 2):
+        grupo = fotos[k:k + 2]
+        alto_max = 12.0
+        # altura común que hace entrar el par en el ancho disponible
+        suma_rel = sum(w / h for (w, h) in (f["px"] for f in grupo))
+        alto = min(alto_max, (ancho_disp - separacion * (len(grupo) - 1)) / suma_rel)
+        if not primera:
+            actual = nuevo_parrafo_tras(actual)
+        primera = False
+        actual.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fmt = actual.paragraph_format
+        fmt.keep_with_next = True
+        fmt.line_spacing_rule = WD_LINE_SPACING.SINGLE  # el estilo del formulario tiene interlineado fijo
+        fmt.space_before = Pt(4)
+        fmt.space_after = Pt(2)
+        for n, f in enumerate(grupo):
+            if n:
+                actual.add_run("    ")
+            w, h = f["px"]
+            actual.add_run().add_picture(str(f["archivo"]), width=Cm(alto * w / h), height=Cm(alto))
+        for n, f in enumerate(grupo):
+            actual = nuevo_parrafo_tras(actual)
+            actual.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            fmt = actual.paragraph_format
+            fmt.keep_with_next = n < len(grupo) - 1
+            fmt.space_before = Pt(0)
+            fmt.space_after = Pt(6 if n == len(grupo) - 1 else 0)
+            r = actual.add_run(f"Foto {k + n + 1}. {f.get('descripcion', '').strip()}".strip())
+            r.font.size = Pt(8)
+            r.italic = True
 
 
 def quitar_espaciadores(doc):
@@ -258,8 +273,13 @@ def armar_docx(datos, proyecto, dia_n, fotos_prep, destino: Path):
     ancho_util_cm = (sec.page_width - sec.left_margin - sec.right_margin) / 360000
 
     titulo = proyecto["titulo"]
+    extra = []
+    if proyecto.get("cliente"):
+        extra.append(f"Cliente: {proyecto['cliente']}")
     if proyecto.get("ubicacion"):
-        titulo = f"{titulo} ({proyecto['ubicacion']})"
+        extra.append(proyecto["ubicacion"])
+    if extra:
+        titulo = f"{titulo}. " + ". ".join(extra) + "."
     escribir_valor(t[1].cell(0, 1), titulo)
     escribir_valor(t[1].cell(1, 1), proyecto["numero"])
     escribir_valor(t[1].cell(2, 1), str(dia_n))
@@ -271,6 +291,10 @@ def armar_docx(datos, proyecto, dia_n, fotos_prep, destino: Path):
     escribir_lista(t[4].cell(1, 0), datos.get("proximo_turno"), "A definir.")
     escribir_lista(t[5].cell(1, 0), datos.get("atrasos"), "Sin atrasos.")
     escribir_fotos(t[6].cell(1, 0), fotos_prep, ancho_util_cm)
+    if fotos_prep:  # el título del anexo no queda solo al pie de página
+        for par in t[6].cell(0, 0).paragraphs:
+            par.paragraph_format.keep_with_next = True
+        t[6].rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
     escribir_lista(t[7].cell(1, 0), datos.get("eventos_sst"), "Sin eventos SST.")
     escribir_valor(t[8].cell(0, 1), datos.get("autor") or proyecto.get("autor", ""))
     escribir_valor(t[8].cell(1, 1), datos.get("puesto") or proyecto.get("puesto", ""))
@@ -325,7 +349,8 @@ def cmd_generar(args):
     pdir = REPORTES / slug(p_in["numero"])
     proyecto = {**{k: cfg[k] for k in ("autor", "puesto", "horario") if k in cfg},
                 **leer_json(pdir / "proyecto.json"),
-                **{k: v for k, v in p_in.items() if v}}
+                **{k: v for k, v in p_in.items() if v},
+                **{k: datos[k] for k in ("autor", "puesto") if datos.get(k)}}
     faltan = [k for k in OBLIGATORIOS_PROYECTO if not proyecto.get(k)]
     if not datos.get("fecha"):
         faltan.append("fecha")
@@ -373,9 +398,9 @@ def cmd_generar(args):
     guardado["fotos"] = [{"archivo": f"fotos/{x['archivo'].name}", "descripcion": x["descripcion"]} for x in fotos_prep]
     escribir_json(ddir / "datos.json", guardado)
     escribir_json(pdir / "proyecto.json", {k: proyecto[k] for k in
-                  ("numero", "titulo", "ubicacion", "cliente", "autor", "puesto", "horario") if proyecto.get(k)})
+                  ("numero", "titulo", "cliente", "ubicacion", "zona_horaria", "autor", "puesto", "horario") if proyecto.get(k)})
     for k in ("autor", "puesto"):
-        if proyecto.get(k) and not cfg.get(k):
+        if proyecto.get(k) and (not cfg.get(k) or datos.get(k)):
             cfg[k] = proyecto[k]
     escribir_json(REPORTES / "config.json", cfg)
     actualizar_indice()

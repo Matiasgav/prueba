@@ -19,16 +19,18 @@ python3 .claude/skills/reporte-diario/scripts/reporte.py estado
 ```
 `estado` muestra la fecha y hora de Argentina, los datos por defecto (autor, puesto) y cada proyecto con sus días cargados y el próximo número de día.
 
+Leer también `.claude/skills/reporte-diario/glosario.md` (términos, formato de número de proyecto, criterios ya corregidos por el usuario).
+
 ### 2. Identificar proyecto
 - Si el mensaje nombra el proyecto (número, cliente, planta, nombre aproximado) → usar el que coincida.
 - Si hay un solo proyecto con reportes recientes y nada indica otro → asumir ese y decirlo en el resumen final.
 - Si hay varios posibles o es uno nuevo → preguntar.
-- Proyecto nuevo: hacen falta **número**, **título** y **ubicación** (también cliente si lo dice). Se guardan en `reportes/<NUM>/proyecto.json` y no se vuelven a preguntar.
+- Proyecto nuevo: hacen falta **número**, **título**, **cliente** y **ubicación**. Deducir lo que se pueda (país/estado por la ciudad, título por el tipo de servicio). Agregar `zona_horaria` IANA de la ubicación (p. ej. `America/Mexico_City`): «hoy» y «ayer» se resuelven con la hora local del proyecto, que `estado` muestra. Se guarda todo en `reportes/<NUM>/proyecto.json` y no se vuelve a preguntar.
 
 ### 3. Detectar la fecha (en este orden)
 1. Lo que diga el usuario («hoy», «ayer», «el viernes», «el 3»), resuelto contra la fecha actual de `estado`.
-2. Fecha EXIF de las fotos: `reporte.py fotos <rutas>` (si todas coinciden en un día, usar ese).
-3. Fecha actual de Argentina. Si la hora local es antes de las 06:00, preguntar si el reporte es de ayer.
+2. Fecha EXIF de las fotos: `reporte.py fotos <rutas>` (si todas coinciden en un día, usar ese). Las fotos que pasan por WhatsApp no traen EXIF.
+3. Fecha actual (hora local del proyecto si tiene `zona_horaria`, si no Argentina). Si la hora local es antes de las 06:00, preguntar si el reporte es de ayer.
 
 Si ya existe un reporte de ese proyecto en esa fecha, se reemplaza (mismo número de día); avisarlo.
 
@@ -38,7 +40,8 @@ Lo calcula el script: último día cargado + 1. Si la fecha ya existe, reusa ese
 ### 5. Preguntar lo que falta, todo junto y una sola vez
 Preguntar **solo** lo que no se puede deducir ni está guardado, en un único mensaje corto con viñetas. Típicamente:
 - Proyecto nuevo: número, título, ubicación.
-- Primera vez: nombre del autor y puesto (quedan en `reportes/config.json`).
+- Primera vez: nombre del autor y puesto (quedan en `reportes/config.json`). No tomar el nombre de la cuenta: preguntarlo.
+- Para preguntar, usar AskUserQuestion con 2 a 4 opciones probables (el usuario contesta rápido desde el celular).
 - Horario del turno si no lo dijo y el proyecto no tiene uno habitual guardado.
 
 No preguntar por secciones vacías: si no menciona trabajo adicional, atrasos o eventos SST, se completan con el texto por defecto («No aplica.», «Sin atrasos.», «Sin eventos SST.»). Si algo es ambiguo pero no crítico, decidir lo razonable y mencionarlo en el resumen.
@@ -60,6 +63,7 @@ Clasificar lo dictado en las secciones:
 - Mirar cada foto y escribir un epígrafe breve y objetivo de lo que se ve, vinculado a la tarea («TK-101, virola 2. Puntos de medición marcados.»). Sin interpretar lo que no se ve.
 - Ordenarlas siguiendo el orden de los trabajos descritos.
 - El script corrige la orientación del celular y las comprime (el PDF queda liviano para WhatsApp).
+- Las fotos van de a pares, a la misma altura, con su proporción original, y el anexo pasa entero a la página siguiente si no entra. Respetar el orden y la numeración que indique el usuario («primera foto…»).
 - Si la foto muestra un dato útil (placa, TAG, lectura de equipo, condición insegura), usarlo en el texto.
 
 ### 8. Generar
@@ -101,6 +105,13 @@ Los reportes viven en la rama `main`, para tenerlos todos juntos sin importar de
 - Respuesta final corta: proyecto, día y fecha, lo que se asumió (si algo) y el nombre del archivo. Sin repetir el contenido del reporte.
 
 Para pedidos como «pasame el PDF del día 3 del P-2412»: `estado --proyecto P-2412`, ubicar el archivo y enviarlo. Para corregir un día: editar su `datos.json` (las rutas de fotos son relativas a esa carpeta: pasarlas como ruta completa) y volver a generar.
+
+## Mejora continua
+
+La habilidad tiene que ir mejorando con el uso. Al terminar cada reporte:
+- Si el usuario corrigió un término, un dato fijo o un criterio de redacción, agregarlo a `glosario.md` (o a este archivo si es del flujo) en el mismo commit del reporte.
+- Si el PDF salió con un problema de formato, corregir `scripts/reporte.py`, regenerar y anotar la causa en un comentario del código.
+- Mencionar en una línea del resumen final qué se agregó a la habilidad.
 
 ## Estilo de redacción
 

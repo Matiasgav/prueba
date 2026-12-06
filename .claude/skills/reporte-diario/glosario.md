@@ -1,0 +1,21 @@
+# Glosario y criterios del rubro
+
+Lo cargan las correcciones del usuario. Leerlo antes de redactar. Agregar acá cada término o criterio nuevo que el usuario corrija o explique.
+
+## Proyectos
+- Número de proyecto: formato `T26-02595` (letra T, año en 2 cifras, guion, 5 cifras). Si el usuario dicta otro formato, normalizarlo a este y confirmarlo en el resumen.
+- GRIS: servicio de inspección robótica de generadores (robot que ingresa al entrehierro). Título tipo: «Inspección robótica GRIS de generador».
+- Cuando el servicio se hace para un contratista en la planta de un tercero (p. ej. PESS en planta Naturgy), el cliente es el contratista y la planta va en la ubicación.
+
+## Generadores
+- Entrehierro (no «intrehierro»/«entrehiero»): espacio entre rotor y estator por donde ingresa el robot.
+- Lado excitación = NDE (non drive end). Lado no excitación = DE (drive end, lado turbina). Escribir «lado excitación (NDE)» / «lado DE» la primera vez.
+- ELCID: ensayo de imperfecciones de laminación del núcleo del estator. Requiere un bobinado de excitación que se pasa por el entrehierro (cable de excitación).
+- Tapa de acceso de hombre (manhole): alternativa para acceder sin desarmar un lado completo.
+- Deflectores superiores e inferiores, tapas de ventilador: se desarman para acceder al entrehierro.
+- Cabezas de bobina: extremos del bobinado del estator visibles al retirar deflectores.
+
+## Criterios de redacción aprendidos
+- Si una tarea la hizo personal del cliente, indicarlo al final de la viñeta («…, realizado por personal de PESS.»).
+- Referenciar las fotos desde el texto: «(Foto 2)».
+- Cuando no se pudo avanzar por causas del cliente o de otros contratistas, ponerlo en Atrasos sin culpar («por ensayos en curso sobre el equipo»), y lo pendiente en Próximo turno.

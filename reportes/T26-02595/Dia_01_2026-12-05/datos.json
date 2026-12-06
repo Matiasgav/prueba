@@ -1,0 +1,42 @@
+{
+  "proyecto": {
+    "numero": "T26-02595",
+    "titulo": "Inspección robótica GRIS de generador",
+    "cliente": "PESS",
+    "ubicacion": "Planta Naturgy, Tuxpan, Veracruz, México",
+    "zona_horaria": "America/Mexico_City",
+    "horario": "08:30 a 20:30"
+  },
+  "autor": "Matías Gaviño",
+  "puesto": "Inspector de campo",
+  "fecha": "2026-12-05",
+  "horario": "08:30 a 20:30",
+  "trabajo_completado": [
+    "Desarme de tapas de ventilador y deflectores superiores e inferiores del lado excitación (NDE), realizado por personal de PESS.",
+    "Acceso al entrehierro desde el lado excitación e inspección visual (Foto 2).",
+    "Toma de medidas del entrehierro para la configuración de la geometría del robot.",
+    "Cierre provisorio del acceso al entrehierro con placa de madera y film plástico, realizado por personal de PESS (Foto 1)."
+  ],
+  "trabajo_adicional": [],
+  "proximo_turno": [
+    "Retiro de tapa de acceso de hombre del lado DE para realizar el bobinado de excitación del ensayo ELCID. El lado DE no se desarmará.",
+    "Pasaje del cable de excitación para ensayo ELCID.",
+    "Ingreso del robot al entrehierro, una vez liberado el equipo de los ensayos en curso."
+  ],
+  "atrasos": [
+    "No fue posible ingresar con el robot al entrehierro por ensayos en curso sobre el equipo.",
+    "Pendiente el pasaje del cable de excitación para ensayo ELCID."
+  ],
+  "eventos_sst": [],
+  "fotos": [
+    {
+      "archivo": "fotos/foto_01.jpg",
+      "descripcion": "Lado excitación. Acceso al entrehierro cerrado en forma provisoria con placa de madera y film plástico."
+    },
+    {
+      "archivo": "fotos/foto_02.jpg",
+      "descripcion": "Acceso al entrehierro con deflectores retirados. Cabezas de bobina del estator."
+    }
+  ],
+  "dia": 1
+}
