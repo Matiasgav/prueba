@@ -24,7 +24,7 @@
     "Ingreso del robot al entrehierro, sujeto a la disponibilidad del generador."
   ],
   "atrasos": [
-    "Generador no disponible para la inspección robótica por ensayos en curso del cliente. No fue posible ingresar con el robot al entrehierro."
+    "Generador no disponible para la inspección robótica por ensayos en curso del cliente. A las 10:25 no se habían iniciado las tareas de inspección y no fue posible ingresar con el robot al entrehierro."
   ],
   "eventos_sst": [],
   "fotos": [

@@ -1,0 +1,45 @@
+{
+  "proyecto": {
+    "numero": "T26-02595"
+  },
+  "trabajo_adicional": [],
+  "fecha": "2026-12-06",
+  "horario": "07:50 a 20:38",
+  "trabajo_completado": [
+    "Montaje del puesto de trabajo y de los equipos de inspección junto al generador (Foto 1).",
+    "Preparación del robot e ingreso al entrehierro. Verificación de la configuración y del funcionamiento del robot (Fotos 2 a 4).",
+    "Relevamiento de la ranura 1: longitud y cantidad de cuñas.",
+    "Pasaje del cable de excitación para ensayo ELCID por la tapa de acceso de hombre, sin desarme del lado DE (2 h aprox.)."
+  ],
+  "proximo_turno": [
+    "Montaje de la excitación para ensayo ELCID.",
+    "Inicio de la inspección robótica de ranuras."
+  ],
+  "atrasos": [
+    "Generador disponible para la inspección robótica a partir de las 17:00, por ensayos del cliente en curso.",
+    "Retiro del generador durante 30 min por maniobras de izaje en el área.",
+    "Pasaje del cable de excitación sujeto a la coordinación con el responsable de PESS."
+  ],
+  "eventos_sst": [
+    "Pasaje de cable por el acceso de hombre en espacio reducido y con temperatura elevada. Sin incidentes."
+  ],
+  "fotos": [
+    {
+      "archivo": "fotos/foto_01.jpg",
+      "descripcion": "Puesto de trabajo y equipos de inspección junto al generador."
+    },
+    {
+      "archivo": "fotos/foto_02.jpg",
+      "descripcion": "Robot de inspección GRIS."
+    },
+    {
+      "archivo": "fotos/foto_03.jpg",
+      "descripcion": "Robot configurado para el entrehierro del generador."
+    },
+    {
+      "archivo": "fotos/foto_04.jpg",
+      "descripcion": "Ingreso del robot al entrehierro por el lado excitación."
+    }
+  ],
+  "dia": 2
+}

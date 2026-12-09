@@ -1,0 +1,35 @@
+{
+  "proyecto": {
+    "numero": "T26-02595"
+  },
+  "trabajo_adicional": [],
+  "fecha": "2026-12-08",
+  "horario": "07:53 a 20:30",
+  "trabajo_completado": [
+    "Montaje de equipos y medición de atmósfera para el ingreso al espacio confinado.",
+    "Continuación de la inspección robótica desde la ranura 27 (Fotos 1 a 3).",
+    "Inspección completa de la totalidad de las ranuras del estator."
+  ],
+  "proximo_turno": [
+    "A coordinar con el cliente."
+  ],
+  "atrasos": [
+    "Inicio de tareas a las 09:40, a la espera de permisos de trabajo y de la medición de atmósfera (1 h 45 min aprox. desde el ingreso a planta)."
+  ],
+  "eventos_sst": [],
+  "fotos": [
+    {
+      "archivo": "fotos/foto_01.jpg",
+      "descripcion": "Operación del robot y adquisición de datos."
+    },
+    {
+      "archivo": "fotos/foto_02.jpg",
+      "descripcion": "Seguimiento de la inspección en pantalla."
+    },
+    {
+      "archivo": "fotos/foto_03.jpg",
+      "descripcion": "Puesto de trabajo en el lado excitación."
+    }
+  ],
+  "dia": 4
+}

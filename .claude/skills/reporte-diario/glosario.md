@@ -29,3 +29,6 @@ Lo cargan las correcciones del usuario. Leerlo antes de redactar. Agregar acá c
 - Trabajo fuera de planta (software, preparación en hotel) va en un reporte sin numerar (`"sin_numerar": true`), fuera de los días en sitio.
 - Bitácora tipo WhatsApp («[hora, fecha] Matias: …»): cada mensaje lleva la hora en que se envió, pero si el texto trae otra hora («Lunes 7 7:05 salgo»), vale la del texto. «Ayer» se resuelve contra la fecha del mensaje, no contra hoy.
 - Videos: extraer fotogramas representativos (ffmpeg) y usarlos como fotos del anexo.
+- Personal de apoyo del cliente que cambia de un día a otro: se registra en Atrasos en forma neutra («Cambio del personal de apoyo asignado. Se destinó tiempo a la inducción»).
+- Cortes de energía: registrar intervalo y duración aproximada.
+- Siglas del cliente que no se conocen (p. ej. RCO): mantenerlas tal cual, entre paréntesis, sin inventar el significado.

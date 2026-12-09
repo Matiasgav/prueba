@@ -1,0 +1,48 @@
+{
+  "proyecto": {
+    "numero": "T26-02595"
+  },
+  "trabajo_adicional": [],
+  "fecha": "2026-12-07",
+  "horario": "07:53 a 20:30",
+  "trabajo_completado": [
+    "Charla de seguridad y preparación de equipos.",
+    "Montaje de la excitación para ensayo ELCID.",
+    "Inicio de la inspección robótica desde la ranura 1 (Fotos 1 a 4).",
+    "Avance del día: 26 ranuras inspeccionadas."
+  ],
+  "proximo_turno": [
+    "Continuación de la inspección robótica desde la ranura 27."
+  ],
+  "atrasos": [
+    "Espera de habilitación del espacio confinado al inicio de la jornada.",
+    "Corte de energía entre las 10:34 y las 12:10 (1 h 35 min aprox.).",
+    "Se requirió una alimentación eléctrica de mayor capacidad. El cliente gestionó una extensión adicional.",
+    "Corte de energía entre las 15:05 y las 16:07 (1 h aprox.).",
+    "Operación del robot detenida a partir de las 17:53 por tareas del cliente (RCO).",
+    "Cambio del personal de apoyo asignado respecto del día anterior. Se destinó tiempo a la inducción del nuevo acompañante."
+  ],
+  "eventos_sst": [
+    "Durante el primer corte de energía no fue posible salir del generador por maniobras de izaje en el área. Se aguardó dentro del recinto hasta su finalización.",
+    "Goteo sobre el área de trabajo. Se colocó una lona de protección y se continuaron las tareas."
+  ],
+  "fotos": [
+    {
+      "archivo": "fotos/foto_01.jpg",
+      "descripcion": "Puesto de inspección con equipo de excitación y adquisición."
+    },
+    {
+      "archivo": "fotos/foto_02.jpg",
+      "descripcion": "Equipos de medición junto al acceso al entrehierro."
+    },
+    {
+      "archivo": "fotos/foto_03.jpg",
+      "descripcion": "Operación del robot desde el acceso al entrehierro."
+    },
+    {
+      "archivo": "fotos/foto_04.jpg",
+      "descripcion": "Imagen de las cámaras del robot durante la inspección de ranuras."
+    }
+  ],
+  "dia": 3
+}

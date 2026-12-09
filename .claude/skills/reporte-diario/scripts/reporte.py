@@ -212,50 +212,94 @@ def sin_bordes(tabla):
     tblPr.append(bordes)
 
 
-def escribir_fotos(celda, fotos, ancho_util_cm):
-    """Fotos de a pares, en línea y a la misma altura, con epígrafes debajo.
+FUENTE_EPIGRAFE = ["/usr/share/fonts/truetype/crosextra/Carlito-Italic.ttf",
+                   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"]
+PX_CM = 80  # resolución de las láminas compuestas (~200 dpi)
 
-    Se usan párrafos (no tablas anidadas): una línea con imágenes nunca se corta
-    entre páginas, pasa entera a la siguiente y la imagen conserva su proporción.
+
+def componer_lamina(grupo, numeros, alto_cm, sep_cm, destino):
+    """Une 1 o 2 fotos (misma altura) con sus epígrafes debajo en UNA imagen.
+
+    Motivo: dentro de la celda del formulario LibreOffice separa foto y epígrafe
+    entre hojas aunque se marquen «conservar juntos»; una sola imagen no se parte.
     """
+    from PIL import Image, ImageDraw, ImageFont
+    alto = int(alto_cm * PX_CM)
+    fotos = []
+    for f in grupo:
+        im = Image.open(f["archivo"]).convert("RGB")
+        w, h = im.size
+        fotos.append(im.resize((int(alto * w / h), alto), Image.LANCZOS))
+    sep = int(sep_cm * PX_CM)
+    ancho = sum(im.width for im in fotos) + sep * (len(fotos) - 1)
+    fuente = None
+    for ruta in FUENTE_EPIGRAFE:
+        if Path(ruta).exists():
+            fuente = ImageFont.truetype(ruta, int(0.30 * PX_CM))  # ~8,5 pt
+            break
+    fuente = fuente or ImageFont.load_default()
+    lineas_por_foto = []
+    for im, f, n in zip(fotos, grupo, numeros):
+        texto = f"Foto {n}. {f.get('descripcion', '').strip()}".strip()
+        lineas, actual = [], ""
+        for palabra in texto.split():
+            prueba = (actual + " " + palabra).strip()
+            if fuente.getlength(prueba) <= im.width or not actual:
+                actual = prueba
+            else:
+                lineas.append(actual)
+                actual = palabra
+        lineas.append(actual)
+        lineas_por_foto.append(lineas)
+    alto_linea = int(fuente.size * 1.25)
+    alto_texto = max(len(l) for l in lineas_por_foto) * alto_linea + int(0.15 * PX_CM)
+    lamina = Image.new("RGB", (ancho, alto + alto_texto), "white")
+    d = ImageDraw.Draw(lamina)
+    x = 0
+    for im, lineas in zip(fotos, lineas_por_foto):
+        lamina.paste(im, (x, 0))
+        y = alto + int(0.12 * PX_CM)
+        for l in lineas:
+            d.text((x + (im.width - fuente.getlength(l)) / 2, y), l, font=fuente, fill=(40, 40, 40))
+            y += alto_linea
+        x += im.width + sep
+    lamina.save(destino, "JPEG", quality=82, optimize=True)
+    return lamina.width / PX_CM, lamina.height / PX_CM
+
+
+def agrupar_fotos(fotos):
+    """Pares consecutivos, respetando el orden (y la numeración) de las fotos.
+    Un par mixto vertical + horizontal se ve bien a la misma altura (~7 cm)."""
+    return [fotos[k:k + 2] for k in range(0, len(fotos), 2)]
+
+
+def escribir_fotos(celda, fotos, ancho_util_cm):
+    """Anexo fotográfico: una lámina (fotos + epígrafes) por grupo, centrada."""
     p = limpiar_celda(celda)
     if not fotos:
         p.add_run("Sin registro fotográfico.")
         return
-    ancho_disp = ancho_util_cm - 0.8          # margen interno de la celda
-    separacion = 0.6                          # cm entre fotos de un par
+    ancho_disp = ancho_util_cm - 0.8
+    sep = 0.5
+    alto_max = 10.0 if len(fotos) <= 2 else 7.5  # 2 filas + SST + autor entran en una hoja
+    carpeta = Path(fotos[0]["archivo"]).parent
     actual = p
-    primera = True
-    for k in range(0, len(fotos), 2):
-        grupo = fotos[k:k + 2]
-        alto_max = 12.0
-        # altura común que hace entrar el par en el ancho disponible
-        suma_rel = sum(w / h for (w, h) in (f["px"] for f in grupo))
-        alto = min(alto_max, (ancho_disp - separacion * (len(grupo) - 1)) / suma_rel)
-        if not primera:
+    for g, grupo in enumerate(agrupar_fotos(fotos)):
+        if g:
             actual = nuevo_parrafo_tras(actual)
-        primera = False
         actual.alignment = WD_ALIGN_PARAGRAPH.CENTER
         fmt = actual.paragraph_format
-        fmt.keep_with_next = True
         fmt.line_spacing_rule = WD_LINE_SPACING.SINGLE  # el estilo del formulario tiene interlineado fijo
         fmt.space_before = Pt(4)
-        fmt.space_after = Pt(2)
-        for n, f in enumerate(grupo):
-            if n:
-                actual.add_run("    ")
-            w, h = f["px"]
-            actual.add_run().add_picture(str(f["archivo"]), width=Cm(alto * w / h), height=Cm(alto))
-        for n, f in enumerate(grupo):
-            actual = nuevo_parrafo_tras(actual)
-            actual.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            fmt = actual.paragraph_format
-            fmt.keep_with_next = n < len(grupo) - 1
-            fmt.space_before = Pt(0)
-            fmt.space_after = Pt(6 if n == len(grupo) - 1 else 0)
-            r = actual.add_run(f"Foto {k + n + 1}. {f.get('descripcion', '').strip()}".strip())
-            r.font.size = Pt(8)
-            r.italic = True
+        fmt.space_after = Pt(6)
+        rel = sum(w / h for (w, h) in (f["px"] for f in grupo))
+        alto = min(alto_max, (ancho_disp - sep * (len(grupo) - 1)) / rel)
+        numeros = [fotos.index(f) + 1 for f in grupo]
+        with tempfile.NamedTemporaryFile(suffix=".jpg", dir=carpeta, delete=False) as tmp:
+            destino = Path(tmp.name)
+        w_cm, h_cm = componer_lamina(grupo, numeros, alto, sep, destino)
+        actual.add_run().add_picture(str(destino), width=Cm(w_cm), height=Cm(h_cm))
+        destino.unlink()
 
 
 def quitar_espaciadores(doc):
