@@ -21,3 +21,11 @@ Lo cargan las correcciones del usuario. Leerlo antes de redactar. Agregar acá c
 - Cuando no se pudo avanzar por causas del cliente o de otros contratistas, ponerlo en Atrasos sin culpar («por ensayos en curso sobre el equipo»), y lo pendiente en Próximo turno.
 - Atrasos es solo lo que demoró o impidió trabajo planificado para el turno (esperas, permisos, equipo ocupado). Una tarea que simplemente falta hacer no es atraso: va en Próximo turno.
 - En Atrasos, nombrar la causa de fondo primero: «Generador no disponible para la inspección robótica por ensayos en curso del cliente.» y después la consecuencia.
+
+## Criterios del usuario (09/12/2026)
+- Tono con el cliente: no ser duro. Dejar claro que no se pudo trabajar y por qué, en forma neutra («Generador no disponible por…», «Sin suministro eléctrico entre…»), sin calificar ni responsabilizar.
+- Sin detalles técnicos de ensayo (tensiones de excitación, calibraciones, ajustes internos). Lo importante es el avance: ranuras inspeccionadas en el día y acumuladas, etapas completadas.
+- Horario: hora de llegada a planta a hora de salida de planta. Los traslados hotel-planta no van en el reporte salvo que el usuario lo pida.
+- Trabajo fuera de planta (software, preparación en hotel) va en un reporte sin numerar (`"sin_numerar": true`), fuera de los días en sitio.
+- Bitácora tipo WhatsApp («[hora, fecha] Matias: …»): cada mensaje lleva la hora en que se envió, pero si el texto trae otra hora («Lunes 7 7:05 salgo»), vale la del texto. «Ayer» se resuelve contra la fecha del mensaje, no contra hoy.
+- Videos: extraer fotogramas representativos (ffmpeg) y usarlos como fotos del anexo.

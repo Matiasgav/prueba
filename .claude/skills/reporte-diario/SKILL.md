@@ -66,6 +66,12 @@ Clasificar lo dictado en las secciones:
 - Las fotos van de a pares, a la misma altura, con su proporción original, y el anexo pasa entero a la página siguiente si no entra. Respetar el orden y la numeración que indique el usuario («primera foto…»).
 - Si la foto muestra un dato útil (placa, TAG, lectura de equipo, condición insegura), usarlo en el texto.
 
+### 7 bis. Audios, videos y archivos en la computadora del usuario
+- Si dice que algo está «en descargas» o en su compu: `list_computer_folders` y `request_computer_folder`. Si no hay carpetas compartidas, explicarle que active Remote Control en la app de escritorio de Claude y comparta la carpeta, y mientras tanto avanzar con lo que no depende de esos archivos.
+- Audios: transcribir (whisper si está disponible; si no, pedir que los mande como texto) y usarlos como dictado.
+- Zip con fotos y videos: descomprimir en una carpeta propia del scratchpad; de cada video sacar 1 o 2 fotogramas representativos (`ffmpeg -ss <t> -i video -frames:v 1 foto.jpg`). Elegir pocas fotos por día (2 a 6) que muestren avance.
+- Varios días en un mismo mensaje: armar un reporte por día, en orden cronológico, y un solo commit al final.
+
 ### 8. Generar
 Escribir el JSON en el scratchpad y correr:
 ```bash
@@ -86,6 +92,8 @@ python3 .claude/skills/reporte-diario/scripts/reporte.py generar /ruta/datos.jso
   "puesto": "opcional si ya está guardado"
 }
 ```
+Para un reporte fuera de los días en sitio (trabajo en hotel, viaje) agregar `"sin_numerar": true` y opcionalmente `"dias_en_sitio": "No aplica (trabajo en hotel)"`: queda como `Dia_00_AAAA-MM-DD` y el archivo lleva la fecha.
+
 Los datos del proyecto ya guardados no hace falta repetirlos (alcanza con `"numero"`). Con `--forzar` se reemplaza un día que choque en número o fecha.
 
 Salida: `reportes/<NUM>/Dia_NN_AAAA-MM-DD/` con `<NUM>_Reporte_diario_Dia_NN.docx`, `.pdf`, `datos.json` y `fotos/`. Se actualiza `reportes/README.md` (índice con links).

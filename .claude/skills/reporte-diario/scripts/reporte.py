@@ -11,6 +11,8 @@ Estructura del registro (raíz del repositorio):
   reportes/<NUM>/proyecto.json               Datos fijos del proyecto.
   reportes/<NUM>/Dia_NN_AAAA-MM-DD/          Un directorio por día:
       datos.json, fotos/, <NUM>_Reporte_diario_Dia_NN.docx / .pdf
+  Día 00 = reporte sin numerar (fuera de los días en sitio, p. ej. trabajo en hotel o
+  viaje): se activa con "sin_numerar": true y el archivo lleva la fecha en vez del día.
   reportes/README.md                         Índice generado automáticamente.
 """
 import argparse
@@ -282,7 +284,7 @@ def armar_docx(datos, proyecto, dia_n, fotos_prep, destino: Path):
         titulo = f"{titulo}. " + ". ".join(extra) + "."
     escribir_valor(t[1].cell(0, 1), titulo)
     escribir_valor(t[1].cell(1, 1), proyecto["numero"])
-    escribir_valor(t[1].cell(2, 1), str(dia_n))
+    escribir_valor(t[1].cell(2, 1), str(dia_n) if dia_n else (datos.get("dias_en_sitio") or "No aplica"))
     escribir_valor(t[1].cell(3, 1), dt.date.fromisoformat(datos["fecha"]).strftime("%d/%m/%Y"))
     escribir_valor(t[1].cell(4, 1), datos.get("horario") or proyecto.get("horario", ""))
 
@@ -301,7 +303,7 @@ def armar_docx(datos, proyecto, dia_n, fotos_prep, destino: Path):
 
     quitar_espaciadores(doc)
     cp = doc.core_properties
-    cp.title = f"Reporte diario Día {dia_n} - {proyecto['numero']}"
+    cp.title = f"Reporte diario {'Día ' + str(dia_n) if dia_n else datos['fecha']} - {proyecto['numero']}"
     cp.author = datos.get("autor") or proyecto.get("autor", "")
     cp.comments = ""
     doc.save(str(destino))
@@ -318,6 +320,12 @@ def a_pdf(docx: Path):
     return pdf
 
 
+def nombre_base(numero, n, fecha):
+    if n:
+        return f"{slug(numero)}_Reporte_diario_Dia_{n:02d}"
+    return f"{slug(numero)}_Reporte_diario_{fecha}"
+
+
 # ---------------------------------------------------------------- índice
 
 def actualizar_indice():
@@ -328,9 +336,9 @@ def actualizar_indice():
                    f"Ubicación: {info.get('ubicacion', '-')}", "",
                    "| Día | Fecha | PDF | Word |", "|---|---|---|---|"]
         for n, f, d in dias_de(p):
-            base = f"{slug(info['numero'])}_Reporte_diario_Dia_{n:02d}"
+            base = nombre_base(info["numero"], n, f)
             rel = d.relative_to(REPORTES).as_posix()
-            lineas.append(f"| {n} | {dt.date.fromisoformat(f):%d/%m/%Y} | [PDF]({rel}/{base}.pdf) | [Word]({rel}/{base}.docx) |")
+            lineas.append(f"| {n or 'Sin numerar'} | {dt.date.fromisoformat(f):%d/%m/%Y} | [PDF]({rel}/{base}.pdf) | [Word]({rel}/{base}.docx) |")
         lineas.append("")
     (REPORTES / "README.md").write_text("\n".join(lineas), encoding="utf-8")
 
@@ -362,15 +370,17 @@ def cmd_generar(args):
 
     existentes = dias_de(pdir)
     mismo = [d for d in existentes if d[1] == datos["fecha"]]
-    if datos.get("dia"):
+    if datos.get("sin_numerar"):
+        dia_n = 0
+    elif datos.get("dia"):
         dia_n = int(datos["dia"])
     elif mismo:
         dia_n = mismo[0][0]  # se reemplaza el reporte de esa fecha
     else:
-        dia_n = (existentes[-1][0] + 1) if existentes else 1
+        dia_n = max([n for n, _, _ in existentes] + [0]) + 1
 
     for n, f, d in existentes:
-        if (n == dia_n or f == datos["fecha"]) and d.name != f"Dia_{dia_n:02d}_{datos['fecha']}":
+        if ((n == dia_n and dia_n) or f == datos["fecha"]) and d.name != f"Dia_{dia_n:02d}_{datos['fecha']}":
             if not args.forzar:
                 sys.exit(f"ERROR: ya existe {d.name}. Revisá día/fecha o usá --forzar para reemplazarlo.")
             shutil.rmtree(d)
@@ -387,7 +397,7 @@ def cmd_generar(args):
         px = preparar_foto(src, dst)
         fotos_prep.append({"archivo": dst, "descripcion": desc, "px": px})
 
-    base = f"{slug(proyecto['numero'])}_Reporte_diario_Dia_{dia_n:02d}"
+    base = nombre_base(proyecto["numero"], dia_n, datos["fecha"])
     docx = ddir / f"{base}.docx"
     armar_docx(datos, proyecto, dia_n, fotos_prep, docx)
     pdf = a_pdf(docx)

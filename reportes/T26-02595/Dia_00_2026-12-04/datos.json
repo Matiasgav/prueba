@@ -1,0 +1,20 @@
+{
+  "proyecto": {
+    "numero": "T26-02595"
+  },
+  "sin_numerar": true,
+  "dias_en_sitio": "No aplica (trabajo en hotel)",
+  "fecha": "2026-12-04",
+  "horario": "4 h aprox.",
+  "trabajo_completado": [
+    "Desarrollo de mejoras en el software del sistema de inspección robótica GRIS, realizado en el hotel (4 h aprox.)."
+  ],
+  "trabajo_adicional": [],
+  "proximo_turno": [
+    "Ingreso a planta. Desarme del lado excitación (NDE) y acceso al entrehierro."
+  ],
+  "atrasos": [],
+  "eventos_sst": [],
+  "fotos": [],
+  "dia": 0
+}
