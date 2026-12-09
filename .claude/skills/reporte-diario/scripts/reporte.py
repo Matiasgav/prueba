@@ -267,10 +267,46 @@ def componer_lamina(grupo, numeros, alto_cm, sep_cm, destino):
     return lamina.width / PX_CM, lamina.height / PX_CM
 
 
+def es_vertical(f):
+    w, h = f["px"]
+    return h > w
+
+
+def ordenar_para_pares(fotos):
+    """Reordena para que cada par tenga fotos de la misma orientación.
+
+    Un par vertical + horizontal a la misma altura deja la vertical muy chica.
+    Se recorre en orden y a cada foto se le busca la siguiente de igual
+    orientación; la numeración final sigue este orden (se guarda así en datos.json).
+    """
+    resto, orden = list(fotos), []
+    while resto:
+        a = resto.pop(0)
+        orden.append(a)
+        pareja = next((b for b in resto if es_vertical(b) == es_vertical(a)), None)
+        if pareja is not None:
+            resto.remove(pareja)
+            orden.append(pareja)
+        else:
+            orden.append(None)  # queda sola en su fila
+    return orden
+
+
 def agrupar_fotos(fotos):
-    """Pares consecutivos, respetando el orden (y la numeración) de las fotos.
-    Un par mixto vertical + horizontal se ve bien a la misma altura (~7 cm)."""
-    return [fotos[k:k + 2] for k in range(0, len(fotos), 2)]
+    """Filas de 1 o 2 fotos según ordenar_para_pares (None = fila de una sola)."""
+    grupos, fila = [], []
+    for f in fotos:
+        if f is None:
+            grupos.append(fila)
+            fila = []
+            continue
+        fila.append(f)
+        if len(fila) == 2:
+            grupos.append(fila)
+            fila = []
+    if fila:
+        grupos.append(fila)
+    return grupos
 
 
 def escribir_fotos(celda, fotos, ancho_util_cm):
@@ -281,8 +317,9 @@ def escribir_fotos(celda, fotos, ancho_util_cm):
         return
     ancho_disp = ancho_util_cm - 0.8
     sep = 0.5
-    alto_max = 10.0 if len(fotos) <= 2 else 7.5  # 2 filas + SST + autor entran en una hoja
-    carpeta = Path(fotos[0]["archivo"]).parent
+    n_fotos = len([x for x in fotos if x is not None])
+    alto_max = 10.0 if n_fotos <= 2 else 7.5  # 2 filas + SST + autor entran en una hoja
+    carpeta = Path(next(x for x in fotos if x is not None)["archivo"]).parent
     actual = p
     for g, grupo in enumerate(agrupar_fotos(fotos)):
         if g:
@@ -293,8 +330,12 @@ def escribir_fotos(celda, fotos, ancho_util_cm):
         fmt.space_before = Pt(4)
         fmt.space_after = Pt(6)
         rel = sum(w / h for (w, h) in (f["px"] for f in grupo))
-        alto = min(alto_max, (ancho_disp - sep * (len(grupo) - 1)) / rel)
-        numeros = [fotos.index(f) + 1 for f in grupo]
+        tope = alto_max
+        if len(grupo) == 1 and not es_vertical(grupo[0]) and n_fotos > 2:
+            tope = min(alto_max, 6.0)  # horizontal sola: más baja para que el anexo entre en una hoja
+        alto = min(tope, (ancho_disp - sep * (len(grupo) - 1)) / rel)
+        reales = [x for x in fotos if x is not None]
+        numeros = [reales.index(f) + 1 for f in grupo]
         with tempfile.NamedTemporaryFile(suffix=".jpg", dir=carpeta, delete=False) as tmp:
             destino = Path(tmp.name)
         w_cm, h_cm = componer_lamina(grupo, numeros, alto, sep, destino)
@@ -345,6 +386,10 @@ def armar_docx(datos, proyecto, dia_n, fotos_prep, destino: Path):
     escribir_valor(t[8].cell(0, 1), datos.get("autor") or proyecto.get("autor", ""))
     escribir_valor(t[8].cell(1, 1), datos.get("puesto") or proyecto.get("puesto", ""))
 
+    for fila in t[8].rows:  # AUTOR y PUESTO siempre en la misma hoja
+        fila._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        for par in fila.cells[0].paragraphs:
+            par.paragraph_format.keep_with_next = True
     quitar_espaciadores(doc)
     cp = doc.core_properties
     cp.title = f"Reporte diario {'Día ' + str(dia_n) if dia_n else datos['fecha']} - {proyecto['numero']}"
@@ -441,9 +486,11 @@ def cmd_generar(args):
         px = preparar_foto(src, dst)
         fotos_prep.append({"archivo": dst, "descripcion": desc, "px": px})
 
+    disposicion = ordenar_para_pares(fotos_prep)
+    fotos_prep = [x for x in disposicion if x is not None]  # numeración = orden del anexo
     base = nombre_base(proyecto["numero"], dia_n, datos["fecha"])
     docx = ddir / f"{base}.docx"
-    armar_docx(datos, proyecto, dia_n, fotos_prep, docx)
+    armar_docx(datos, proyecto, dia_n, disposicion, docx)
     pdf = a_pdf(docx)
 
     # Registro: datos del día (con rutas relativas) y del proyecto

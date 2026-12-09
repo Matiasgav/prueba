@@ -21,10 +21,7 @@
     "Operación del robot detenida durante la tarde por tareas del cliente (RCO).",
     "Cambio del personal de apoyo asignado respecto del día anterior. Se destinó tiempo a la inducción del nuevo acompañante."
   ],
-  "eventos_sst": [
-    "Durante el primer corte de energía no fue posible salir del generador por maniobras de izaje en el área. Se aguardó dentro del recinto hasta su finalización.",
-    "Goteo sobre el área de trabajo. Se colocó una lona de protección y se continuaron las tareas."
-  ],
+  "eventos_sst": [],
   "fotos": [
     {
       "archivo": "fotos/foto_01.jpg",
