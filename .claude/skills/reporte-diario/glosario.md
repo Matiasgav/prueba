@@ -30,5 +30,8 @@ Lo cargan las correcciones del usuario. Leerlo antes de redactar. Agregar acá c
 - Bitácora tipo WhatsApp («[hora, fecha] Matias: …»): cada mensaje lleva la hora en que se envió, pero si el texto trae otra hora («Lunes 7 7:05 salgo»), vale la del texto. «Ayer» se resuelve contra la fecha del mensaje, no contra hoy.
 - Videos: extraer fotogramas representativos (ffmpeg) y usarlos como fotos del anexo.
 - Personal de apoyo del cliente que cambia de un día a otro: se registra en Atrasos en forma neutra («Cambio del personal de apoyo asignado. Se destinó tiempo a la inducción»).
-- Cortes de energía: registrar intervalo y duración aproximada.
+- Cortes de energía: registrar solo la duración aproximada, sin hora de inicio y fin.
 - Siglas del cliente que no se conocen (p. ej. RCO): mantenerlas tal cual, entre paréntesis, sin inventar el significado.
+- Sin horas puntuales del reloj en el texto (las horas van solo en HORARIO). Expresar demoras por duración («demora de 1 h 45 min aprox.») o por momento general («durante la tarde», «en la última parte de la jornada»). La bitácora del usuario trae horas: son para calcular duraciones, no para copiarlas.
+- Cuando no se pudo trabajar, decir lo que no se pudo hacer en términos de la tarea («No fue posible iniciar la inspección»), no de una acción física que puede leerse como que se intentó y falló («no fue posible ingresar con el robot»).
+- Antes de entregar, revisar TODOS los días generados en la misma tanda con estos criterios, no solo el que se corrigió.

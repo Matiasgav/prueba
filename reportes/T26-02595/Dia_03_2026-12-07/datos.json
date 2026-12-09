@@ -16,10 +16,9 @@
   ],
   "atrasos": [
     "Espera de habilitación del espacio confinado al inicio de la jornada.",
-    "Corte de energía entre las 10:34 y las 12:10 (1 h 35 min aprox.).",
+    "Dos cortes de energía, de 1 h 35 min y 1 h aprox.",
     "Se requirió una alimentación eléctrica de mayor capacidad. El cliente gestionó una extensión adicional.",
-    "Corte de energía entre las 15:05 y las 16:07 (1 h aprox.).",
-    "Operación del robot detenida a partir de las 17:53 por tareas del cliente (RCO).",
+    "Operación del robot detenida durante la tarde por tareas del cliente (RCO).",
     "Cambio del personal de apoyo asignado respecto del día anterior. Se destinó tiempo a la inducción del nuevo acompañante."
   ],
   "eventos_sst": [
