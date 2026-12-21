@@ -1,0 +1,569 @@
+{
+ "tiempos": {
+  "tobera": {
+   "T_objetivo_s": 30,
+   "R_ideal_ohm": 16783,
+   "R_elegido_ohm": 16800.0,
+   "T_con_R_elegido_s": 30.08,
+   "sensibilidad_dT_dR": 2.62
+  },
+  "garganta": {
+   "T_objetivo_s": 50,
+   "R_ideal_ohm": 20478,
+   "R_elegido_ohm": 20500.0,
+   "T_con_R_elegido_s": 50.14,
+   "sensibilidad_dT_dR": 2.51
+  }
+ },
+ "presupuesto_tiempo": {
+  "tobera": {
+   "items_pct": {
+    "oscilador a 25 °C (garantizado)": 0.5,
+    "ajuste de intervalo (típico)": 0.6,
+    "resistor 0,1 %": 0.26,
+    "TCR 25 ppm/°C × 45 °C": 0.29,
+    "deriva térmica 400 ppm/°C × 45 °C (máx. típico)": 1.8,
+    "envejecimiento (típico)": 0.24
+   },
+   "peor_caso_pct": 3.7,
+   "rss_pct": 2.02,
+   "peor_caso_s": 1.11
+  },
+  "garganta": {
+   "items_pct": {
+    "oscilador a 25 °C (garantizado)": 0.5,
+    "ajuste de intervalo (típico)": 0.6,
+    "resistor 0,1 %": 0.25,
+    "TCR 25 ppm/°C × 45 °C": 0.28,
+    "deriva térmica 400 ppm/°C × 45 °C (máx. típico)": 1.8,
+    "envejecimiento (típico)": 0.24
+   },
+   "peor_caso_pct": 3.67,
+   "rss_pct": 2.01,
+   "peor_caso_s": 1.84
+  }
+ },
+ "U3": {
+  "C7_uF": 2.2,
+  "retardo_nominal_s": 12.57,
+  "rango_s": [
+   5.6,
+   20.6
+  ],
+  "nota": "C_T(nF)/175 + 0,5 ms con ±42 % del integrado y ±20 % de C7; documentado hasta 10 s (supuesto extrapolado)"
+ },
+ "consumo_uA": {
+  "items": [
+   {
+    "pieza": "U3 TPS3808",
+    "tipico": 2.4,
+    "maximo": 5.0
+   },
+   {
+    "pieza": "U2 HT7533S",
+    "tipico": 2.0,
+    "maximo": 3.0
+   },
+   {
+    "pieza": "R_bleed 10 MΩ",
+    "tipico": 1.1,
+    "maximo": 1.2
+   },
+   {
+    "pieza": "D5 zener baja fuga",
+    "tipico": 0.1,
+    "maximo": 1.0
+   },
+   {
+    "pieza": "Puente, llaves, Q_in",
+    "tipico": 0.1,
+    "maximo": 2.0
+   },
+   {
+    "pieza": "U4 TPL5010-Q1",
+    "tipico": 0.035,
+    "maximo": 0.05
+   },
+   {
+    "pieza": "C_F propia (11 V)",
+    "tipico": 1.0,
+    "maximo": null
+   }
+  ],
+  "tipico_total": 6.74,
+  "maximo_sin_C_F": 12.25,
+  "criterio_banco_total": 12.0,
+  "nota": "La fuga propia del híbrido no tiene máximo útil en hoja de datos a 11 V; se acota con el banco (total ≤ 12 µA)."
+ },
+ "energia": {
+  "C_F_uF": 470,
+  "peor_caso": {
+   "tobera_12uA": {
+    "t_s": 40,
+    "Vf": 8.08,
+    "I2t_zener": 4.52,
+    "I2t_divisor": 3.98
+   },
+   "tobera_17uA": {
+    "t_s": 40,
+    "Vf": 7.49,
+    "I2t_zener": 3.86,
+    "I2t_divisor": 3.32
+   },
+   "garganta_12uA": {
+    "t_s": 55,
+    "Vf": 7.55,
+    "I2t_zener": 3.92,
+    "I2t_divisor": 3.38
+   },
+   "garganta_17uA": {
+    "t_s": 55,
+    "Vf": 6.74,
+    "I2t_zener": 3.08,
+    "I2t_divisor": 2.54
+   }
+  },
+  "nominal": {
+   "tobera": {
+    "Vf": 10.52,
+    "I2t_puente_1_5ohm": 15.5,
+    "I2t_puente_2ohm": 11.9
+   },
+   "garganta": {
+    "Vf": 10.26,
+    "I2t_puente_1_5ohm": 14.8,
+    "I2t_puente_2ohm": 11.3
+   }
+  },
+  "R_peor_ohm": 2.35,
+  "prueba_usuario": {
+   "C_uF": 470,
+   "V": 6.0,
+   "E_mJ": 8.46,
+   "I2t_estimado_A2ms": 3.68,
+   "nota": "Funcionó con ese valor: es un techo del all-fire, no el umbral (R del lazo supuesta 2,3 Ω)."
+  }
+ },
+ "montecarlo": {
+  "tobera": {
+   "mediana": 13.92,
+   "p0_1": 7.33,
+   "min": 5.72,
+   "P_menor": {
+    "0.5": 0.0,
+    "0.75": 0.0,
+    "1.0": 0.0,
+    "1.25": 0.0,
+    "1.5": 0.0,
+    "1.75": 0.0,
+    "2.0": 0.0,
+    "2.25": 0.0,
+    "2.5": 0.0,
+    "2.75": 0.0,
+    "3.0": 0.0,
+    "3.25": 0.0,
+    "3.5": 0.0,
+    "3.75": 0.0,
+    "4.0": 0.0,
+    "4.25": 0.0,
+    "4.5": 0.0,
+    "4.75": 0.0,
+    "5.0": 0.0,
+    "5.25": 0.0,
+    "5.5": 0.0,
+    "5.75": 1e-06,
+    "6.0": 7e-06,
+    "6.25": 1.6e-05,
+    "6.5": 5.2e-05,
+    "6.75": 0.000121,
+    "7.0": 0.000323,
+    "7.25": 0.000756,
+    "7.5": 0.0016,
+    "7.75": 0.003117,
+    "8.0": 0.005456
+   },
+   "P_bloqueo_carga": 0.0
+  },
+  "garganta": {
+   "mediana": 12.95,
+   "p0_1": 6.48,
+   "min": 4.76,
+   "P_menor": {
+    "0.5": 0.0,
+    "0.75": 0.0,
+    "1.0": 0.0,
+    "1.25": 0.0,
+    "1.5": 0.0,
+    "1.75": 0.0,
+    "2.0": 0.0,
+    "2.25": 0.0,
+    "2.5": 0.0,
+    "2.75": 0.0,
+    "3.0": 0.0,
+    "3.25": 0.0,
+    "3.5": 0.0,
+    "3.75": 0.0,
+    "4.0": 0.0,
+    "4.25": 0.0,
+    "4.5": 0.0,
+    "4.75": 0.0,
+    "5.0": 4e-06,
+    "5.25": 1.2e-05,
+    "5.5": 2.7e-05,
+    "5.75": 7.8e-05,
+    "6.0": 0.000178,
+    "6.25": 0.000454,
+    "6.5": 0.001037,
+    "6.75": 0.002058,
+    "7.0": 0.003836,
+    "7.25": 0.006493,
+    "7.5": 0.010441,
+    "7.75": 0.015961,
+    "8.0": 0.023476
+   },
+   "P_bloqueo_carga": 0.0
+  }
+ },
+ "confiabilidad": {
+  "sin_medidas": {
+   "P1": 2e-05,
+   "P2": 4.4e-06,
+   "P3": 6.2e-05,
+   "P4": 4.3e-06
+  },
+  "A_2x330": {
+   "P1": 4.7199449564891145e-09,
+   "P2": 2.663247330582323e-06,
+   "P3": 6.529288421145245e-05,
+   "P4": 2.2288846010382235e-06
+  },
+  "A3": {
+   "P1": 4.7199449564891145e-09,
+   "P2": 2.663247330582323e-06,
+   "P3": 6.537260223367467e-05,
+   "P4": 2.2288846010382235e-06
+  },
+  "A3_bajo": {
+   "P1": 1.0361931644437196e-09,
+   "P2": 5.357138330819222e-07,
+   "P3": 1.941977773609689e-05,
+   "P4": 4.5914197282897783e-07
+  },
+  "A3_alto": {
+   "P1": 2.3128764912071438e-08,
+   "P2": 1.4595353109804722e-05,
+   "P3": 0.00037895339860000014,
+   "P4": 2.5380041566666668e-05
+  },
+  "top": {
+   "P1": [
+    [
+     "U4 + U3",
+     "Pin de salida en corto y enclavamiento inoperante",
+     4.269204220741269e-09
+    ],
+    [
+     "PCB",
+     "Corto entre pistas: drain de Q1 a GND",
+     2.5070158172704944e-10
+    ],
+    [
+     "Q1 + Q2",
+     "Q1 y Q2 encendidos por fallas independientes",
+     1.7526029405199538e-10
+    ],
+    [
+     "U2 LDO",
+     "Salida alta (sigue a la entrada)",
+     2.47788599688007e-11
+    ]
+   ],
+   "P2": [
+    [
+     "U4 TPL5010-Q1",
+     "Precisión de tiempo degradada, hacia corto (25 %)",
+     2.1346021103706346e-06
+    ],
+    [
+     "U4 TPL5010-Q1",
+     "Pin de salida en corto al nivel activo",
+     4.269204220741269e-07
+    ],
+    [
+     "Cadena R_T",
+     "Puente cerrado de más (configuración equivocada)",
+     1e-07
+    ],
+    [
+     "U4",
+     "Error de tiempo paramétrico fuera de ±5 % (antes)",
+     1e-09
+    ],
+    [
+     "R_T",
+     "Corto",
+     5.328635149041915e-10
+    ],
+    [
+     "R_T",
+     "Deriva hacia abajo",
+     1.9183086536550893e-10
+    ]
+   ],
+   "P3": [
+    [
+     "Juntas",
+     "Defecto de soldadura que pasa AOI y prueba",
+     5.422176684690384e-06
+    ],
+    [
+     "U_in TL431 (umbral de carga)",
+     "No conduce (abierto)",
+     5.228685974276195e-06
+    ],
+    [
+     "U2 LDO",
+     "Sin salida (VOUT bajo)",
+     4.95577199376014e-06
+    ],
+    [
+     "U2 + D5",
+     "Salida alta con clamp",
+     4.95577199376014e-06
+    ],
+    [
+     "Q_in (llave de carga)",
+     "Abierto o no conduce",
+     4.51262847108689e-06
+    ],
+    [
+     "Q1",
+     "Abierto o no conduce",
+     4.51262847108689e-06
+    ]
+   ],
+   "P4": [
+    [
+     "U4 TPL5010-Q1",
+     "Precisión de tiempo degradada, hacia largo (25 %)",
+     2.1346021103706346e-06
+    ],
+    [
+     "U3, C7",
+     "Retardo fuera de especificación (16 %)",
+     8.365897558841911e-08
+    ],
+    [
+     "Cadena R_T",
+     "Puente de 0 Ω que se abre",
+     9.431684213804187e-09
+    ],
+    [
+     "U4",
+     "Error de tiempo paramétrico fuera de ±5 % (después)",
+     1e-09
+    ],
+    [
+     "R_T",
+     "Deriva hacia arriba",
+     1.9183086536550893e-10
+    ]
+   ]
+  }
+ },
+ "bom": [
+  {
+   "ref": "U4",
+   "desc": "TPL5010QDDCRQ1, temporizador AEC-Q100 (WAKE)",
+   "lcsc": "C1847955",
+   "cant": 1,
+   "usd": 0.52
+  },
+  {
+   "ref": "U3",
+   "desc": "TPS3808G01DBVR, armado por tiempo",
+   "lcsc": "C19653",
+   "cant": 1,
+   "usd": 0.11
+  },
+  {
+   "ref": "U2",
+   "desc": "HT7533S, LDO 3,3 V",
+   "lcsc": "C22466410",
+   "cant": 1,
+   "usd": 0.021
+  },
+  {
+   "ref": "Q1",
+   "desc": "AO3401A, P-MOS lado alto",
+   "lcsc": "C15127",
+   "cant": 1,
+   "usd": 0.045
+  },
+  {
+   "ref": "Q2, Q4",
+   "desc": "AO3400A, N-MOS lado bajo y manejo de Q1",
+   "lcsc": "C20917",
+   "cant": 2,
+   "usd": 0.043
+  },
+  {
+   "ref": "Q_in, U_in",
+   "desc": "AO3401A + TL431: bloqueo de carga < 9,5 V",
+   "lcsc": "C15127 / a elegir",
+   "cant": 1,
+   "usd": 0.075
+  },
+  {
+   "ref": "D1",
+   "desc": "MB10S, puente (polaridad indistinta)",
+   "lcsc": "C2488",
+   "cant": 1,
+   "usd": 0.018
+  },
+  {
+   "ref": "D2",
+   "desc": "BAS116H, fuga de pA",
+   "lcsc": "C74210",
+   "cant": 1,
+   "usd": 0.0212
+  },
+  {
+   "ref": "D3",
+   "desc": "SMBJ15CA, TVS bidireccional 600 W",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.035
+  },
+  {
+   "ref": "D5",
+   "desc": "Zener 4,7 V de baja fuga",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.011
+  },
+  {
+   "ref": "DZ",
+   "desc": "Zener 10 V, gate–source de Q1",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.011
+  },
+  {
+   "ref": "C_F",
+   "desc": "Híbrido Panasonic EEHZK1E471V, 470 µF 25 V, AEC-Q200",
+   "lcsc": "C454344",
+   "cant": 1,
+   "usd": 0.52
+  },
+  {
+   "ref": "C_loc",
+   "desc": "10 µF 25 V",
+   "lcsc": "C15850",
+   "cant": 1,
+   "usd": 0.017
+  },
+  {
+   "ref": "C4",
+   "desc": "1 µF",
+   "lcsc": "C52923",
+   "cant": 1,
+   "usd": 0.003
+  },
+  {
+   "ref": "C7",
+   "desc": "2,2 µF X7R (retardo de U3)",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.008
+  },
+  {
+   "ref": "C5, C_U4",
+   "desc": "100 nF",
+   "lcsc": "C1525",
+   "cant": 2,
+   "usd": 0.002
+  },
+  {
+   "ref": "C8, C9",
+   "desc": "4,7 nF (C_GS)",
+   "lcsc": "básica",
+   "cant": 2,
+   "usd": 0.002
+  },
+  {
+   "ref": "R_s",
+   "desc": "4,7 Ω anti-pulso",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.01
+  },
+  {
+   "ref": "F1",
+   "desc": "PTC reponible 30 V, I_hold ~0,1 A",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.04
+  },
+  {
+   "ref": "R_T",
+   "desc": "16,8 kΩ (tobera) o 20,5 kΩ (garganta), 0,1 %, 25 ppm/°C",
+   "lcsc": "a elegir",
+   "cant": 1,
+   "usd": 0.008
+  },
+  {
+   "ref": "R_L",
+   "desc": "100 Ω, serie del lazo",
+   "lcsc": "básica",
+   "cant": 1,
+   "usd": 0.0012
+  },
+  {
+   "ref": "Resistores",
+   "desc": "R_bleed 10 MΩ, R6–R12, R_D2, umbral de carga (4)",
+   "lcsc": "varios",
+   "cant": 13,
+   "usd": 0.0012
+  }
+ ],
+ "materiales_usd": 1.584,
+ "costo_por_cantidad": {
+  "10": {
+   "materiales": 3.13,
+   "armado": 7.8,
+   "pcb_varios": 1.3,
+   "fob": 12.47,
+   "flete": 3.5,
+   "impuestos_despacho": 3.03,
+   "puesta": 19.01
+  },
+  "100": {
+   "materiales": 1.78,
+   "armado": 0.9,
+   "pcb_varios": 0.25,
+   "fob": 2.99,
+   "flete": 0.45,
+   "impuestos_despacho": 0.65,
+   "puesta": 4.09
+  },
+  "1000": {
+   "materiales": 1.63,
+   "armado": 0.21,
+   "pcb_varios": 0.07,
+   "fob": 1.95,
+   "flete": 0.07,
+   "impuestos_despacho": 0.73,
+   "puesta": 2.76
+  },
+  "5000": {
+   "materiales": 1.63,
+   "armado": 0.15,
+   "pcb_varios": 0.05,
+   "fob": 1.87,
+   "flete": 0.03,
+   "impuestos_despacho": 0.43,
+   "puesta": 2.33
+  }
+ }
+}

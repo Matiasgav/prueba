@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{roboto}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[a4paper,margin=2.2cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,textcomp}
+\usepackage{graphicx,float,booktabs,tabularx,longtable,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{00B5}{\ifmmode\mu\else\textmu\fi}
+\DeclareUnicodeCharacter{00D7}{\ifmmode\times\else\texttimes\fi}
+\DeclareUnicodeCharacter{00B7}{\ifmmode\cdot\else\textperiodcentered\fi}
+\DeclareUnicodeCharacter{00B1}{\ifmmode\pm\else\textpm\fi}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2076}{\textsuperscript{6}}
+\DeclareUnicodeCharacter{2079}{\textsuperscript{9}}
+\DeclareUnicodeCharacter{207B}{\textsuperscript{\ensuremath{-}}}
+\DeclareUnicodeCharacter{2075}{\textsuperscript{5}}
+\DeclareUnicodeCharacter{2074}{\textsuperscript{4}}
+\definecolor{tob}{HTML}{1F6F8B}\definecolor{gar}{HTML}{B0502A}\definecolor{gris}{HTML}{666666}
+\newcommand{\CF}{$C_F$}
+\newcommand{\VCF}{$V_{CF}$}
+\newcommand{\Itt}{I$^2$t}
+\newcommand{\Asms}{A$^2$·ms}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Retardo autoalimentado · diseño A3}\rhead{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{3cm}
+{\Huge\bfseries Retardo autoalimentado\par}
+\vspace{4mm}
+{\LARGE Diseño A3: un capacitor híbrido, armado por tiempo y por la llama\par}
+\vspace{10mm}
+{\large Descripción completa del diseño, cálculos de tiempo y energía, confiabilidad, costo y plan de ensayos\par}
+\vspace{2cm}
+\begin{tabular}{@{}ll}
+Variantes & Tobera 30~s · Garganta 50~s (ventana ±5~s)\\
+Almacenamiento & 2–3 años sin tensión, sin prueba antes del uso\\
+Energía & 1 capacitor híbrido Panasonic de 470~µF 25~V\\
+Armado & U3 (por tiempo) y lazo que corta la llama de la tobera\\
+Fecha & 21/12/2026\\
+\end{tabular}
+\vfill
+{\small Todos los números salen de \texttt{calculo.py} (en esta misma carpeta), que escribe \texttt{resultados.json} y las figuras. Las probabilidades salen del modelo FMEA del informe interactivo \texttt{probabilidad-fallos.html}.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Resultados}
+
+\begin{itemize}
+\item \textbf{La arquitectura queda con dos condiciones independientes para disparar:} el tiempo (temporizador TPL5010-Q1 sobre la llave del lado alto Q1) y el armado (U3 por tiempo \emph{y} el lazo que corta la llama, ambos sobre la llave del lado bajo Q2). Sin encendido del motor el lazo sostiene el gate de Q2 a masa y la placa no puede disparar.
+\item \textbf{Tiempos:} tobera $R_T = 16{,}8$~k$\Omega$ → 30,1~s; garganta $R_T = 20{,}5$~k$\Omega$ → 50,1~s. Error en el peor caso ±3,7\,\% (±1,1~s y ±1,8~s), dentro de la ventana de ±5~s con margen.
+\item \textbf{Armado por tiempo:} U3 libera entre 5,6 y 20,6~s, siempre antes del disparo más temprano posible (25~s).
+\item \textbf{Energía con un solo híbrido de 470~µF:} en el peor caso dentro de especificación entrega 4,5~\Asms{} en la tobera y \textbf{3,9~\Asms{} en la garganta} (pulso de 10,8~V, capacidad −28\,\%, 12~µA de consumo, 55~s). En condiciones nominales entrega 11–15~\Asms{}. Monte Carlo de 10$^6$ casos: mediana 13,9 / 13,0~\Asms{}; no alcanza para 5~\Asms{} con probabilidad 4·10$^{-6}$ en la garganta.
+\item \textbf{El dato que falta es el umbral del iniciador.} La prueba con 470~µF a 6~V funcionó con ≈3,7~\Asms{}: es un techo, no el umbral. Con el doble de margen, 470~µF alcanza si el iniciador funciona con ≤ 2~\Asms{} (≈ 4,4~V con 470~µF). Si el umbral está cerca de 3,7, la garganta necesita 680–1000~µF (sección~\ref{sec:energia}).
+\item \textbf{Consumo en reposo:} 6,7~µA típico; 12,3~µA máximo de hoja de datos sin contar la fuga del capacitor. Criterio de banco: total ≤ 12~µA. Es el parámetro que más pesa en la energía de la garganta.
+\item \textbf{Confiabilidad (modelo FMEA, 3 años controlados):} P1 (antes de t1) 1 en 210 millones; P2 (temprano) 1 en 380 mil; P3 (no activa) 1 en 15 mil; P4 (tarde) 1 en 450 mil. El lazo no está cuantificado: elimina el disparo antes del encendido del motor y agrega el riesgo de que la llama no lo corte.
+\item \textbf{Costo a 1000 unidades:} materiales 1,58~USD; 1,95~USD en fábrica; \textbf{2,76~USD puesta en Argentina} (con el híbrido de 0,52~USD; con la versión de 0,33~USD, ≈2,55). A 100 unidades: 4,1~USD; a 5000: 2,3~USD.
+\item \textbf{Siguiente paso:} (1) medir el umbral del iniciador bajando la tensión con iniciadores nuevos; (2) medir el consumo real de la placa y la fuga del híbrido después de 1000~h a 85~°C sin tensión; (3) ensayar que la llama corte el lazo antes de 25~s.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Resumen del diseño A3.}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Función & Implementación \\\midrule
+Entrada & F1 PTC + $R_s$ 4,7~$\Omega$ + TVS SMBJ15CA + puente MB10S (polaridad indistinta)\\
+Bloqueo de carga & Q\_in AO3401A + TL431: con pulso < 9,5~V no carga ni arranca nada\\
+Almacenamiento & \CF{} híbrido Panasonic 470~µF 25~V AEC-Q200; $R_{bleed}$ 10~M$\Omega$\\
+Alimentación del control & D2 BAS116H + $C_{loc}$ 10~µF + LDO HT7533S 3,3~V + D5 (clamp)\\
+Temporizador & TPL5010-Q1 (AEC-Q100, 4~FIT); $R_T$ 16,8~k$\Omega$ (30~s) / 20,5~k$\Omega$ (50~s)\\
+Armado & U3 TPS3808 (5,6–20,6~s) + lazo J5 que corta la llama, ambos sobre el gate de Q2\\
+Llaves & Q1 AO3401A (P, lado alto, con zener de 10~V gate–source) y Q2 AO3400A (N, lado bajo)\\
+Costo (1000 u) & 2,76~USD puesta en Argentina\\\bottomrule
+\end{tabularx}\end{table}
+
+%=====================================================================
+\section{Requisitos y alcance}
+
+\begin{table}[H]\centering\small
+\caption{Requisitos acordados.}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Requisito & Valor \\\midrule
+Activación & Pulso de 12~V (±10\,\%) durante ~300~ms por dos cables; cualquier polaridad\\
+Variantes & Tobera: 30~s ±5~s. Garganta: 50~s ±5~s\\
+Condición de disparo & Solo si encendió el motor (verificación por la llama)\\
+Almacenamiento & 2–3 años sin tensión; no se puede probar antes del uso\\
+Ambiente & −30 a +70~°C; vibración, choque y caídas de transporte\\
+Sobretensión & Proteger para que no se rompa; no impedir el disparo si funciona\\
+Baja tensión & Con ~9~V o menos no carga ni arranca nada\\
+Fuera de alcance & Cableado y montaje del cliente; confiabilidad propia del iniciador\\
+Prioridad & Calidad de componentes; economizar en el diseño, no en la calidad\\\bottomrule
+\end{tabularx}\end{table}
+
+Modos de falla evaluados, sin ponderar por gravedad: \textbf{P1} activa antes de t1 (≈4~s); \textbf{P2} activa entre t1 y la ventana (temprano); \textbf{P3} no activa; \textbf{P4} activa después de la ventana (tarde).
+
+%=====================================================================
+\section{Arquitectura del sistema}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{sistema.png}
+\caption{Sistema completo. El activador del motor va directo a la línea; cada placa (tobera, garganta) tiene su propio capacitor, temporizador, armado y llaves, y su lazo pasa por la tobera.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{secuencia.png}
+\caption{Secuencia en el tiempo. El lazo y la duración del encendido son supuestos a ensayar.}
+\end{figure}
+
+\subsection{De los bloques del boceto a la implementación}
+El boceto del sistema (diagrama del temporizador y diagrama general) definió estos bloques. Se mantienen todos; varios se resuelven con menos piezas o se unen.
+
+\begin{table}[H]\centering\small
+\caption{Bloques del boceto y cómo quedan en A3.}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.2cm}X}\toprule
+Bloque del boceto & En A3\\\midrule
+Corrección de inversión de fase & Puente D1 MB10S\\
+Bloqueo por tensión menor que la mínima & Q\_in + TL431: decide con la tensión del pulso, no con la de \CF{}\\
+Bloqueo o corrección por tensión mayor & F1 + $R_s$ + TVS: protege sin bloquear. Físicamente va primero\\
+Capacitor & Un híbrido de 470~µF (sección~\ref{sec:cap})\\
+Temporizador de activación & TPL5010-Q1 con un resistor por variante\\
+Control de activación & Q1, lado alto, manejado por WAKE a través de Q4\\
+Temporizador de armado & U3 TPS3808, salida de drenador abierto: puede impedir, nunca provocar\\
+Control de armado & Q2, lado bajo: su gate lo sujetan U3 y el lazo\\
+Verificador de activación del motor & \textbf{Lazo J5}: sin piezas. No se usa la resistencia del activador del motor\\
+Activador del motor desde la placa (T3, T4) & \textbf{Directo a la línea}: la placa limitaría su corriente a ~2,5~A y una falla de la placa lo dejaría sin encender\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{El lazo de armado}
+Un par de alambres sale de la placa (J5), da la vuelta en la tobera y vuelve a masa. Está conectado al gate de Q2 a través de $R_L$ = 100~$\Omega$. Mientras está entero, el gate de Q2 queda a masa y no hay disparo posible, falle lo que falle del lado del temporizador. Cuando la llama lo corta, Q2 queda a cargo de U3 y del temporizador.
+\begin{itemize}
+\item \textbf{Por el lazo no pasa energía.} Su largo y su resistencia no importan y nunca se quema por efecto Joule.
+\item \textbf{Por qué no un corto sobre el iniciador:} si la placa dispara con el corto puesto, C\_F manda 40–55~A por el corto y el iniciador, en paralelo, recibe una fracción que depende de la resistencia del cable (0,2–0,8~\Asms{} con 0,07–0,2~$\Omega$).
+\item \textbf{Por qué no un corto sobre el capacitor:} con un contacto de 300~ms, si la llama corta el cable después, \CF{} nunca carga.
+\item \textbf{Por qué no medir la resistencia del activador del motor:} un activador abierto de fábrica o mal soldado se lee igual que uno que ya funcionó.
+\item \textbf{Si el lazo se corta antes de tiempo} (manipulación), la placa queda como el diseño A con U3: no es peor que hoy. Se controla con un tester al instalar.
+\end{itemize}
+
+%=====================================================================
+\section{Circuito}
+
+El esquemático completo está en la figura~\ref{fig:esq}, en una página apaisada.
+
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{esquema_entrada.png}
+\caption{Etapa de entrada: F1 → $R_s$ → TVS → puente → bloqueo de carga Q\_in.}\label{fig:entrada}
+\end{figure}
+
+\subsection{Subsistemas}
+\textbf{Entrada.} F1 (PTC reponible, 30~V, $I_{hold}$ ≈ 0,1~A) y $R_s$ (4,7~$\Omega$ anti-pulso) limitan la corriente de carga a ~2,5~A. La TVS bidireccional de 600~W va después de ellos, para que ante una sobretensión sostenida se abra F1 y no se queme la TVS. El puente MB10S acepta cualquier polaridad; conducen 2 de los 4 diodos (0,45–0,65~V cada uno).
+
+\textbf{Bloqueo de carga.} El TL431 compara la salida del puente con ~8,4~V (pulso de ~9,5~V) y cierra Q\_in. Con un pulso menor, \CF{} queda descargado y no arranca nada. Después del pulso no consume.
+
+\textbf{Almacenamiento.} \CF{} se carga con $\tau ≈ 5{,}2~\Omega × 470~µF ≈ 2{,}4$~ms: lleno en ~15~ms, muy dentro de los 300~ms. $R_{bleed}$ = 10~M$\Omega$ lo descarga en ~1,3~h (τ) si no hubo disparo.
+
+\textbf{Alimentación del control.} D2 (BAS116H, fuga de pA) separa a $C_{loc}$ de \CF{}: durante la descarga, $C_{loc}$ sostiene VDD ~70~ms. El LDO HT7533S da 3,3~V con ~2~µA de consumo propio. D5 limita VDD si el LDO falla en corto.
+
+\textbf{Temporizador.} TPL5010-Q1: lee $R_T$ al arrancar y da un pulso WAKE de ~20~ms al cumplirse T. Sin la señal DONE no repite. WAKE arranca en bajo (hoja de datos SNAS679, 8.3.1).
+
+\textbf{Armado.} U3 TPS3808 mantiene su salida RESET (drenador abierto) en bajo durante 5,6–20,6~s ($C_7$ = 2,2~µF); el lazo la mantiene en bajo hasta que se corta. Ambos sobre el nodo ARM\_T1 = gate de Q2. SENSE va a VDD (abierto dejaría RESET activo para siempre).
+
+\textbf{Llaves.} Q1 (P-MOS AO3401A, lado alto) se enciende cuando WAKE enciende Q4. El zener de 10~V entre gate y source de Q1 limita $V_{GS}$ sin el divisor anterior: Q1 conduce hasta que \VCF{} baja a ~1,5~V, lo que aprovecha 15–20\,\% más de energía. Q2 (N-MOS AO3400A, lado bajo) se enciende con FIRE\_B solo si U3 y el lazo lo liberaron. C8 y C9 (4,7~nF) evitan que el escalón de carga acople al gate.
+
+
+
+\subsection{Funcionamiento paso a paso}
+\begin{table}[H]\centering\small
+\caption{Secuencia de funcionamiento.}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.4cm}X}\toprule
+Momento & Qué pasa\\\midrule
+t0: llega el pulso & Si supera ~9,5~V, \CF{} carga en ~15~ms a 9,5–12~V. Arrancan U2, U4 (cuenta T) y U3 (cuenta el armado). Q1 y Q2 apagados.\\
+t1: se enciende el motor & El activador del motor, directo en la línea, funciona en ms.\\
+Fin del pulso (~300~ms) & \CF{} queda aislado: D1 y Q\_in no conducen hacia atrás. Empieza la espera.\\
+La llama corta el lazo & El gate de Q2 queda solo bajo U3 y FIRE\_B.\\
+t3: U3 libera (5,6–20,6~s) & Q2 queda habilitado.\\
+t4: T cumplido & WAKE sube 20~ms: Q4 → Q1 y Q2 encendidos; \CF{} se descarga en el iniciador en ~1–2~ms.\\
+Sin disparo (iniciador abierto) & No hay segundo WAKE. \CF{} se descarga por $R_{bleed}$ (τ ≈ 1,3~h). Esperar ≥ 6~h o descargar a mano antes de manipular.\\
+Sin encendido del motor & El lazo sigue entero: Q2 no puede encender. No hay disparo.\\\bottomrule
+\end{tabularx}\end{table}
+
+\begin{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth,height=0.82\textwidth,keepaspectratio]{esquema_A3.png}
+\caption{Esquemático A3. En violeta, lo agregado respecto del diseño original. La entrada se detalla en la figura~\ref{fig:entrada}.}\label{fig:esq}
+\end{figure}
+\end{landscape}
+
+%=====================================================================
+\section{Temporización}
+
+El TPL5010 fija el intervalo con un resistor externo. Para el rango de 10 a 100~s la hoja de datos (SNAS651) da:
+\begin{equation}
+R_T = 100\,\frac{-b+\sqrt{b^2-4a\,(c-100\,T)}}{2a},\qquad a=0{,}1972,\; b=-19{,}3450,\; c=692{,}1201
+\end{equation}
+con $T$ en segundos y $R_T$ en ohm.
+
+\begin{table}[H]\centering\small
+\caption{Resistor de tiempo por variante.}
+\begin{tabular}{lcccc}\toprule
+Variante & T objetivo & $R_T$ ideal & $R_T$ elegido (E192, 0,1\,\%) & T resultante\\\midrule
+Tobera & 30~s & 16,78~k$\Omega$ & 16,8~k$\Omega$ & 30,08~s\\
+Garganta & 50~s & 20,48~k$\Omega$ & 20,5~k$\Omega$ & 50,14~s\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\linewidth]{tiempo_RT.png}
+\caption{Intervalo según $R_T$ con el error de peor caso de cada variante.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Presupuesto de error de tiempo (−30 a +70~°C, 3 años).}
+\begin{tabular}{lcc}\toprule
+Fuente & Tobera & Garganta\\\midrule
+Oscilador a 25~°C (garantizado) & ±0,50\,\% & ±0,50\,\%\\
+Ajuste del intervalo (típico) & ±0,60\,\% & ±0,60\,\%\\
+Resistor 0,1\,\% (sensibilidad 2,6 y 2,5) & ±0,26\,\% & ±0,25\,\%\\
+TCR 25~ppm/°C × 45~°C & ±0,29\,\% & ±0,28\,\%\\
+Deriva térmica 400~ppm/°C × 45~°C (máx. de lo típico) & ±1,80\,\% & ±1,80\,\%\\
+Envejecimiento (típico) & ±0,24\,\% & ±0,24\,\%\\\midrule
+\textbf{Peor caso (suma)} & \textbf{±3,7\,\% = ±1,1~s} & \textbf{±3,7\,\% = ±1,8~s}\\\bottomrule
+\end{tabular}\end{table}
+
+Varios aportes son típicos y no garantizados; aun triplicando la deriva térmica, el error queda dentro de ±5~s. \textbf{U3:} retardo $= C_T[\mathrm{nF}]/175 + 0{,}5$~ms = 12,6~s nominal con 2,2~µF; con ±42\,\% del integrado y ±20\,\% de C7, 5,6–20,6~s. La hoja de datos lo documenta hasta 10~s: se verifica en el banco a −30 y +70~°C.
+
+%=====================================================================
+\section{Energía}\label{sec:energia}
+
+\subsection{Ecuaciones}
+Energía almacenada, tensión al disparar después de esperar $t$, e \Itt{} entregado hasta que Q1 se apaga:
+\begin{equation}
+E = \tfrac12\, C\, V^2 \qquad V_f = V_0 - \frac{I_{rep}\,t}{C} \qquad I^2t = \frac{C\,(V_f^2 - V_{corte}^2)}{2\,R_{tot}}
+\end{equation}
+$V_0$ = pulso − 2 diodos del puente; $I_{rep}$ = consumo en reposo más la fuga de \CF{}; $R_{tot}$ = puente del iniciador + Q1 + Q2 + ESR + pistas; $V_{corte}$ ≈ 1,0–1,6~V con el zener en Q1 (≈3,2~V con el divisor anterior). La energía crece con el cuadrado de la tensión: duplicar la tensión multiplica la energía por 4.
+
+\subsection{Consumo en reposo}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{consumo.png}
+\caption{Consumo desde \CF{} durante la espera. La fuga propia del híbrido a 11~V no tiene máximo útil en la hoja de datos (165~µA a 25~V es el límite de calificación); se acota con el banco.}
+\end{figure}
+
+\subsection{Caída en la espera y peor caso}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{caida_espera.png}
+\caption{Tensión de \CF{} según el consumo. A 12~µA y 55~s cae ~2~V.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Peor caso dentro de especificación: pulso 10,8~V, 2 diodos a 0,65~V, \CF{} −20\,\% y −10\,\% (frío y vida), puente de 2~$\Omega$ con llaves calientes ($R_{tot}$ = 2,35~$\Omega$).}
+\begin{tabular}{lcccc}\toprule
+Caso & Espera & $V_f$ & \Itt{} con zener & \Itt{} con divisor\\\midrule
+Tobera, 12~µA & 40~s & 8,08~V & \textbf{4,52~\Asms} & 3,98~\Asms\\
+Tobera, 17~µA & 40~s & 7,49~V & 3,86~\Asms & 3,32~\Asms\\
+Garganta, 12~µA & 55~s & 7,55~V & \textbf{3,92~\Asms} & 3,38~\Asms\\
+Garganta, 17~µA & 55~s & 6,74~V & 3,08~\Asms & 2,54~\Asms\\\midrule
+Nominal tobera (12~V, 6~µA) & 30~s & 10,52~V & \multicolumn{2}{c}{11,9 (puente 2~$\Omega$) · 15,5 (1,5~$\Omega$)}\\
+Nominal garganta & 50~s & 10,26~V & \multicolumn{2}{c}{11,3 · 14,8}\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{descarga.png}
+\caption{Corriente y \Itt{} acumulado durante la descarga. τ ≈ 0,8–1~ms; el pulso WAKE de 20~ms dura ~20~τ.}
+\end{figure}
+
+\subsection{Monte Carlo}
+Pulso U(10,8; 13,2)~V; diodos U(0,45; 0,65)~V; \CF{} normal ±20\,\% (3σ) × U(0,88; 1); consumo U(4; 12)~µA; puente U(1; 2)~$\Omega$; Q1, Q2, ESR y pistas según hoja de datos; $V_{corte}$ U(1,0; 1,6)~V; bloqueo de carga U(9,25; 9,75)~V. 10$^6$ casos por variante.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{montecarlo.png}
+\caption{Distribución del \Itt{} entregado y probabilidad de que no alcance según el all-fire.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Resultados del Monte Carlo.}
+\begin{tabular}{lcccc}\toprule
+Variante & Mediana & 0,1\,\% peor & P(< 5~\Asms) & P(< 6~\Asms)\\\midrule
+Tobera & 13,9~\Asms & 7,3~\Asms & < 10$^{-6}$ & < 10$^{-6}$\\
+Garganta & 13,0~\Asms & 6,5~\Asms & 4·10$^{-6}$ & 1,8·10$^{-4}$\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Margen frente al iniciador}
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{peor_caso_C.png}
+\caption{Peor caso en la garganta según la capacidad y el consumo.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Prueba disponible:} el iniciador funcionó con 470~µF a 6~V: 8,5~mJ almacenados y ≈3,7~\Asms{} entregados (lazo de ~2,3~$\Omega$, supuesto). Es un techo del all-fire.
+\item \textbf{Con 470~µF y el doble de margen}, el all-fire tiene que ser ≤ 2~\Asms{} (garganta, peor caso 3,9). Si con 470~µF funciona a ≤ 4,4~V, se cumple.
+\item \textbf{Si el umbral real está cerca de 3,7~\Asms{}}, la garganta necesita 680~µF (≈6,7~\Asms{} en el peor caso con 12~µA) o 1000~µF (≈10).
+\item \textbf{La tobera tiene más margen} (espera más corta): 4,5~\Asms{} en el peor caso.
+\end{itemize}
+
+%=====================================================================
+\section{Capacitor de almacenamiento}\label{sec:cap}
+
+Lo importante es que después de 2–3 años sin tensión tenga baja fuga, que no aumente con humedad ni con el almacenamiento, y que no se desgaste. La fuga es una corriente que se pierde dentro del capacitor: vacía la carga durante la espera. Cuanto menor, más tiempo aguanta.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Tecnologías evaluadas para 470–1000~µF a 25~V en una sola pieza.}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.6cm}>{\raggedright}p{2.3cm}>{\raggedright}p{3.4cm}>{\raggedright}p{2.2cm}X}\toprule
+Tecnología & Fuga & Sin tensión / humedad & Falla & Veredicto\\\midrule
+\textbf{Híbrido} (polímero + electrolito) & 0,01·C·V garantizada & Estable: el electrolito repara el óxido & Abierto, pérdida de C & \textbf{Elegido}\\
+Electrolítico de baja fuga & 0,002·C·V & El óxido se debilita: la primera carga pide más corriente & Secado & Respaldo, si pasa la calificación\\
+Electrolítico estándar & 0,01–0,03·C·V & Igual, peor & Secado & No\\
+Polímero sólido & 0,1–0,2·C·V (mA) & Aumenta con humedad & Abierto / corto & No\\
+Tantalio & 0,01·C·V & Estable & Corto (quemado) & No\\
+Óxido de niobio & Baja & Estable & Abierto & No: hasta ~10~V\\
+Cerámico X5R/X7R & Casi nula & Excelente & Fisura → corto & No: máx. ~47~µF a 25~V, −50\,\% a 11~V; harían falta 10–30\\
+Film / C0G & Casi nula & Excelente & Abierto & No: tamaño\\
+Supercapacitor & Media, crece & Envejece & Pierde C & No: 2,7~V por celda, alta ESR\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Elegido:} Panasonic EEHZK1E471V (híbrido, 470~µF 25~V, AEC-Q200; LCSC C454344, ~0,52~USD a 1000 u). La versión EEHZK1E471P (~0,33~USD) es equivalente si hay stock. Si el umbral exige más capacidad, Panasonic tiene 680~µF 25~V en las series ZL, ZU y ZS (AEC-Q200, 135~°C), a cotizar.
+
+\textbf{Respaldo de la elección.} Los módulos de airbag guardan en un electrolítico de aluminio la energía para disparar los iniciadores si se corta la batería; los integrados de airbag cargan esa reserva a 23 o 33~V y la diagnostican en cada arranque. Es el mismo principio con décadas de uso. La diferencia es que acá el capacitor pasa años sin tensión y no se puede diagnosticar antes del uso: por eso se elige el híbrido y se califica el lote.
+
+\textbf{Por qué no subir a 24~V o usar un elevador tipo airbag.} Con 55~s de espera, el consumo en reposo fija la capacidad mínima: a 33~V hacen falta ~100~µF 50~V para no perder la carga, casi el mismo costo que 470~µF 25~V, más un elevador (~0,65~USD) que suma modos de falla. Solo conviene si la misma placa tiene que funcionar con líneas de 12 y de 24~V.
+
+\textbf{Calificación del capacitor (10–20 piezas del lote):}
+\begin{enumerate}
+\item Medir la caída de \VCF{} en 55~s a 11~V, en la primera carga.
+\item Almacenar sin tensión 1000~h a 85~°C (equivale a varios años a temperatura ambiente).
+\item Repetir el punto 1 en la primera carga después del almacenamiento.
+\end{enumerate}
+Criterio: ninguna supera ~25~µA de fuga propia y la media no aumenta más del doble.
+
+%=====================================================================
+\section{Protecciones y condiciones anormales}
+
+\begin{table}[H]\centering\small
+\caption{Condiciones anormales.}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.2cm}X}\toprule
+Condición & Resultado\\\midrule
+Polaridad invertida & Funciona igual (puente)\\
+Pulso de 9~V o menos & No carga ni arranca nada\\
+Sobretensión sostenida & La TVS limita; F1 se abre si dura. Si funciona a esa tensión, dispara normal\\
+Pulso muy corto (< 20~ms) & \CF{} puede quedar a media carga: entrega menos energía\\
+Pulso repetido & U4 ya está contando; un nuevo pulso reinicia la carga pero no adelanta el disparo\\
+Iniciador abierto & No hay disparo; \CF{} se descarga por $R_{bleed}$\\
+Iniciador o cable en corto a masa (lado de Q1) & Q1 en el lado alto lo aísla hasta t4\\
+Motor no enciende & El lazo sujeta Q2: no hay disparo\\
+Lazo cortado antes de tiempo & Queda el armado por tiempo (U3), como en A\\
+Descarga electrostática, ruido & C8, C9, R6, R10 y el lazo sujetan los gates; U3 bloquea hasta ~6–20~s\\
+Frío (−30~°C) & Capacidad del híbrido −10\,\%, ESR ×2–3: incluido en el peor caso\\\bottomrule
+\end{tabularx}\end{table}
+
+%=====================================================================
+\section{Confiabilidad}
+
+Método: cada modo de falla de cada pieza es una fila; $P = λ · 10^{-9} · f · h · c$, con $λ$ la tasa de falla (media geométrica entre el dato del fabricante y MIL-HDBK-217F), $f$ la fracción del modo, $h$ = 1/60 · 3 años · 8760 = 438~h equivalentes (almacenamiento controlado) y $c$ la probabilidad condicional. Detalle completo y fuentes en el informe interactivo.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{confiabilidad.png}
+\caption{P1–P4 con rango por tasas bajas y altas.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Resultados del modelo (valor central y rango).}
+\begin{tabular}{lccc}\toprule
+Modo & Sin medidas & A3 & Rango A3\\\midrule
+P1 antes de t1 & 1 en 50 mil & \textbf{1 en 210 millones} & 1 en 43 millones – 1 en 970 millones\\
+P2 temprano & 1 en 230 mil & \textbf{1 en 380 mil} & 1 en 69 mil – 1 en 1,9 millones\\
+P3 no activa & 1 en 16 mil & \textbf{1 en 15 mil} & 1 en 2600 – 1 en 52 mil\\
+P4 tarde & 1 en 230 mil & \textbf{1 en 450 mil} & 1 en 39 mil – 1 en 2,2 millones\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Qué domina cada modo en A3:}
+\begin{itemize}
+\item \textbf{P1:} salida de U4 en corto con U3 inoperante (90\,\%); cortos de pista.
+\item \textbf{P2 y P4:} precisión degradada del TPL5010 (el 50\,\% de sus fallas según TI).
+\item \textbf{P3:} muchas causas parecidas: soldaduras que escapan a la prueba, TL431 abierto, LDO sin salida, Q\_in o Q1 abiertos. Las fallas propias de \CF{} pesan < 1\,\%: pasar de 2 capacitores a 1 no cambia P3.
+\end{itemize}
+
+\textbf{Límites:}
+\begin{itemize}
+\item \textbf{Lazo sin cuantificar:} reduce a ~0 el disparo antes del encendido del motor y agrega el riesgo de que la llama no lo corte. Se fija con el ensayo.
+\item \textbf{Incertidumbre:} P1 y P3 tienen alrededor de un orden de magnitud. El modelo sirve para comparar y priorizar, no como valor absoluto.
+\item \textbf{Fuga del capacitor después del almacenamiento:} no tiene tasa de falla publicada; se cubre con la calificación del lote.
+\end{itemize}
+
+%=====================================================================
+\section{Fabricación, prueba y costo}
+
+\subsection{Lista de materiales}
+\begin{longtable}{>{\raggedright}p{2.1cm}>{\raggedright}p{7.3cm}>{\raggedright}p{2.4cm}rr}
+\caption{Lista de materiales A3 (precios LCSC a ~1000 u).}\\\toprule
+Ref. & Pieza & LCSC & Cant. & USD c/u\\\midrule\endfirsthead
+\toprule Ref. & Pieza & LCSC & Cant. & USD c/u\\\midrule\endhead
+U4 & TPL5010QDDCRQ1, temporizador AEC-Q100 (WAKE) & C1847955 & 1 & 0,520\\
+U3 & TPS3808G01DBVR, armado por tiempo & C19653 & 1 & 0,110\\
+U2 & HT7533S, LDO 3,3~V & C22466410 & 1 & 0,021\\
+Q1 & AO3401A, P-MOS lado alto & C15127 & 1 & 0,045\\
+Q2, Q4 & AO3400A, N-MOS lado bajo y manejo de Q1 & C20917 & 2 & 0,043\\
+Q\_in, U\_in & AO3401A + TL431, bloqueo de carga & C15127 / a elegir & 1 & 0,075\\
+D1 & MB10S, puente & C2488 & 1 & 0,018\\
+D2 & BAS116H, fuga de pA & C74210 & 1 & 0,021\\
+D3 & SMBJ15CA, TVS 600~W & a elegir & 1 & 0,035\\
+D5 & Zener 4,7~V de baja fuga & a elegir & 1 & 0,011\\
+DZ & Zener 10~V, gate–source de Q1 & a elegir & 1 & 0,011\\
+\CF{} & Híbrido Panasonic EEHZK1E471V, 470~µF 25~V & C454344 & 1 & 0,520\\
+$C_{loc}$ & 10~µF 25~V & C15850 & 1 & 0,017\\
+C4 & 1~µF & C52923 & 1 & 0,003\\
+C7 & 2,2~µF X7R (retardo de U3) & a elegir & 1 & 0,008\\
+C5, C\_U4 & 100~nF & C1525 & 2 & 0,002\\
+C8, C9 & 4,7~nF & básica & 2 & 0,002\\
+$R_s$ & 4,7~$\Omega$ anti-pulso & a elegir & 1 & 0,010\\
+F1 & PTC 30~V, $I_{hold}$ ~0,1~A & a elegir & 1 & 0,040\\
+$R_T$ & 16,8 o 20,5~k$\Omega$, 0,1\,\%, 25~ppm/°C & a elegir & 1 & 0,008\\
+$R_L$ & 100~$\Omega$, serie del lazo & básica & 1 & 0,001\\
+Resistores & $R_{bleed}$ 10~M$\Omega$, R6–R12, $R_{D2}$, umbral de carga (4) & varios & 13 & 0,001\\\midrule
+\multicolumn{3}{l}{\textbf{Total de materiales por placa}} & & \textbf{1,584}\\\bottomrule
+\end{longtable}
+
+\subsection{Costo}
+Modelo: piezas × 1,03 (merma); preparación 25,6~USD, stencil 8,2~USD, 1,53~USD por referencia, 0,0016~USD por soldadura; mínimo de 0,48~USD por panel de 30; comisión de pago 2\,\%; flete; derecho 16\,\% y tasa 3\,\% sobre el CIF; despachante 350~USD (≥ 1000 u). Tobera y garganta van en el mismo panel (una sola preparación).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{costo.png}
+\caption{Costo por placa puesta en Argentina según la cantidad.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Costo por placa (USD).}
+\begin{tabular}{lcccc}\toprule
+Cantidad & Materiales & En fábrica (FOB) & Puesta en Argentina & Comentario\\\midrule
+10 & 3,13 & 12,5 & ~19 & Preparación repartida en pocas placas\\
+100 & 1,78 & 2,99 & 4,09 & Lote piloto\\
+\textbf{1000} & 1,63 & \textbf{1,95} & \textbf{2,76} & Panel de 30\\
+5000 & 1,63 & 1,87 & 2,33 & Dominan los materiales\\\bottomrule
+\end{tabular}\end{table}
+No incluye: banco de prueba (300–1200~USD, una vez), resina, etiqueta, bolsa barrera, mano de obra propia ni la soldadura de los cables.
+
+\subsection{Fabricación y prueba de cada placa}
+\begin{itemize}
+\item \textbf{Panel de ~30 placas} con orificios de ruptura (no V-cut) y bordes de 5~mm; separar con herramienta, nunca doblando.
+\item \textbf{Todo SMD}; cables en agujeros pasantes con alivio de tensión; encapsulado blando (poliuretano o silicona) sin tapar la válvula de \CF{}; placa lavada y bolsa barrera con desecante.
+\item \textbf{Prueba al 100\,\% en banco}: T medido, retardo de U3, consumo en reposo ≤ 12~µA (caída de \VCF{} en 30~s), cada llave por separado, que el lazo entero bloquee el disparo y el cortado lo permita, y disparo real sobre 2~$\Omega$ a 4 hilos con el pulso en el peor caso (10,8~V × 300~ms).
+\end{itemize}
+
+%=====================================================================
+\section{Plan de ensayos y pendientes}
+\begin{table}[H]\centering\small
+\caption{Ensayos pendientes, en orden.}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.4cm}X>{\raggedright\arraybackslash}p{3.3cm}}\toprule
+Ensayo & Cómo & Decide\\\midrule
+Umbral del iniciador & Banco de \Itt{}: 470~µF bajando 6 → 5 → 4,5 → 4 → 3,5~V con iniciadores nuevos; luego 10–20 disparos en escalera & 470, 680 o 1000~µF\\
+Fuga del híbrido después del almacenamiento & 1000~h a 85~°C sin tensión; caída en 55~s en la primera carga & Modelo de capacitor\\
+Consumo real de la placa & Caída de \VCF{} en 55~s, a 25 y 70~°C & Criterio de banco\\
+Corte del lazo por la llama & Encendidos de motor con el lazo montado; tiempo hasta cortarse & Posición y material del lazo\\
+Tiempos en temperatura & T y retardo de U3 a −30 y +70~°C (30 placas) & Confirma ±5~s\\
+Bloqueo de carga & 9~V no carga, 10~V carga completo; TVS con 24~V × 300~ms & Umbral\\
+Línea con el activador del motor & Caída de tensión de la línea mientras el activador conduce & Que la placa cargue\\
+Vibración, choque, caída & IEC 60068-2-6, -27 y -31 sobre la placa encapsulada & Mecánica\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Decisiones tomadas:} un solo capacitor híbrido; U3 se mantiene; lazo de armado; 12~V directo (sin elevador); un resistor de tiempo por variante; temporizador AEC-Q100.
+
+\appendix
+\section{Alternativas evaluadas y descartadas}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright}p{5cm}X}\toprule
+Alternativa & Por qué no\\\midrule
+2 × 330~µF híbrido (diseño A) & Misma confiabilidad, más costo; se reemplaza por uno solo\\
+Elevador a 33~V tipo airbag & +0,65~USD; no achica el capacitor con 55~s de espera; más modos de falla\\
+24~V directo & Solo si la línea es de 24~V; +0,2–0,3~USD por llaves de 60~V y drivers\\
+Cerámicos (incluido 2S2P a 24~V) & ~6~mJ con 4 piezas, menos que la prueba (8,5~mJ); harían falta 12–14\\
+Microcontrolador (PY32, MSP430) & Costo parecido; suma firmware y quita independencia al armado\\
+TPL5010 comercial (sin -Q1) & −0,32~USD, pero sin calificación automotriz\\
+Contador CMOS o RC + comparador & ±10–20\,\% con la temperatura: no entra en 50 ± 5~s\\
+Dos llaves del lado bajo & Un corto a masa del cable del iniciador saltea las dos llaves\\
+Puente Schottky & Fuga de µA en caliente: descarga \CF{}\\
+Verificador por la resistencia del activador del motor & No distingue "funcionó" de "abierto de fábrica"\\
+Retén de las llaves & No mejora ninguna probabilidad; deja las llaves cerradas tras un no-disparo\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Archivos}
+\begin{itemize}
+\item \texttt{calculo.py}: tiempos, energía, Monte Carlo, consumo, costo y figuras; escribe \texttt{resultados.json}.
+\item \texttt{model\_a3.json}: salida del modelo FMEA del informe interactivo con un solo \CF{}.
+\item \texttt{esquema\_a3.py} y \texttt{render\_esquema.js}: generan el esquemático A3 desde el informe interactivo.
+\item \texttt{../probabilidad-fallos.html}: modelo de fallas completo, fuentes y auditoría.
+\item \texttt{../banco-i2t.html} y \texttt{../placa-banco-i2t.html}: banco para medir el umbral del iniciador.
+\end{itemize}
+
+\end{document}

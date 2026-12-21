@@ -1,0 +1,302 @@
+{
+ "A_actual": {
+  "tot": {
+   "P1": 4.7199449564891145e-9,
+   "P2": 0.000002663247330582323,
+   "P3": 0.00006529288421145245,
+   "P4": 0.0000022288846010382235
+  },
+  "top": {
+   "P1": [
+    [
+     "U4 + U3",
+     "Pin de salida en corto y enclavamiento inoperante",
+     4.269204220741269e-9
+    ],
+    [
+     "PCB",
+     "Corto entre pistas: drain de Q1 a GND",
+     2.5070158172704944e-10
+    ],
+    [
+     "Q1 + Q2",
+     "Q1 y Q2 encendidos por fallas independientes",
+     1.7526029405199538e-10
+    ],
+    [
+     "U2 LDO",
+     "Salida alta (sigue a la entrada)",
+     2.47788599688007e-11
+    ]
+   ],
+   "P2": [
+    [
+     "U4 TPL5010-Q1",
+     "Precisión de tiempo degradada, hacia corto (25 %)",
+     0.0000021346021103706346
+    ],
+    [
+     "U4 TPL5010-Q1",
+     "Pin de salida en corto al nivel activo",
+     4.269204220741269e-7
+    ],
+    [
+     "Cadena R_T",
+     "Puente cerrado de más (configuración equivocada)",
+     1e-7
+    ],
+    [
+     "U4",
+     "Error de tiempo paramétrico fuera de ±5 % (antes)",
+     1e-9
+    ],
+    [
+     "R_T",
+     "Corto",
+     5.328635149041915e-10
+    ],
+    [
+     "R_T",
+     "Deriva hacia abajo",
+     1.9183086536550893e-10
+    ],
+    [
+     "Varios",
+     "Causa común que aparece durante la cuenta (t1 a t2)",
+     1.0375729170222487e-13
+    ]
+   ],
+   "P3": [
+    [
+     "Juntas",
+     "Defecto de soldadura que pasa AOI y prueba",
+     0.000005422176684690384
+    ],
+    [
+     "U_in TL431 (umbral de carga)",
+     "No conduce (abierto)",
+     0.000005228685974276195
+    ],
+    [
+     "U2 LDO",
+     "Sin salida (VOUT bajo)",
+     0.00000495577199376014
+    ],
+    [
+     "U2 + D5",
+     "Salida alta con clamp",
+     0.00000495577199376014
+    ],
+    [
+     "Q_in (llave de carga)",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ],
+    [
+     "Q1",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ],
+    [
+     "Q2",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ],
+    [
+     "Q4",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ]
+   ],
+   "P4": [
+    [
+     "U4 TPL5010-Q1",
+     "Precisión de tiempo degradada, hacia largo (25 %)",
+     0.0000021346021103706346
+    ],
+    [
+     "U3, C7",
+     "Retardo fuera de especificación (16 %)",
+     8.365897558841911e-8
+    ],
+    [
+     "Cadena R_T",
+     "Puente de 0 Ω que se abre",
+     9.431684213804187e-9
+    ],
+    [
+     "U4",
+     "Error de tiempo paramétrico fuera de ±5 % (después)",
+     1e-9
+    ],
+    [
+     "R_T",
+     "Deriva hacia arriba",
+     1.9183086536550893e-10
+    ]
+   ]
+  },
+  "lo": {
+   "P1": 1.0361931644437196e-9,
+   "P2": 5.357138330819222e-7,
+   "P3": 0.000019411805933874664,
+   "P4": 4.5914197282897783e-7
+  },
+  "hi": {
+   "P1": 2.3128764912071438e-8,
+   "P2": 0.000014595353109804722,
+   "P3": 0.0003781562183777779,
+   "P4": 0.000025380041566666668
+  }
+ },
+ "A3": {
+  "tot": {
+   "P1": 4.7199449564891145e-9,
+   "P2": 0.000002663247330582323,
+   "P3": 0.00006537260223367467,
+   "P4": 0.0000022288846010382235
+  },
+  "top": {
+   "P1": [
+    [
+     "U4 + U3",
+     "Pin de salida en corto y enclavamiento inoperante",
+     4.269204220741269e-9
+    ],
+    [
+     "PCB",
+     "Corto entre pistas: drain de Q1 a GND",
+     2.5070158172704944e-10
+    ],
+    [
+     "Q1 + Q2",
+     "Q1 y Q2 encendidos por fallas independientes",
+     1.7526029405199538e-10
+    ],
+    [
+     "U2 LDO",
+     "Salida alta (sigue a la entrada)",
+     2.47788599688007e-11
+    ]
+   ],
+   "P2": [
+    [
+     "U4 TPL5010-Q1",
+     "Precisión de tiempo degradada, hacia corto (25 %)",
+     0.0000021346021103706346
+    ],
+    [
+     "U4 TPL5010-Q1",
+     "Pin de salida en corto al nivel activo",
+     4.269204220741269e-7
+    ],
+    [
+     "Cadena R_T",
+     "Puente cerrado de más (configuración equivocada)",
+     1e-7
+    ],
+    [
+     "U4",
+     "Error de tiempo paramétrico fuera de ±5 % (antes)",
+     1e-9
+    ],
+    [
+     "R_T",
+     "Corto",
+     5.328635149041915e-10
+    ],
+    [
+     "R_T",
+     "Deriva hacia abajo",
+     1.9183086536550893e-10
+    ],
+    [
+     "Varios",
+     "Causa común que aparece durante la cuenta (t1 a t2)",
+     1.0375729170222487e-13
+    ]
+   ],
+   "P3": [
+    [
+     "Juntas",
+     "Defecto de soldadura que pasa AOI y prueba",
+     0.000005422176684690384
+    ],
+    [
+     "U_in TL431 (umbral de carga)",
+     "No conduce (abierto)",
+     0.000005228685974276195
+    ],
+    [
+     "U2 LDO",
+     "Sin salida (VOUT bajo)",
+     0.00000495577199376014
+    ],
+    [
+     "U2 + D5",
+     "Salida alta con clamp",
+     0.00000495577199376014
+    ],
+    [
+     "Q_in (llave de carga)",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ],
+    [
+     "Q1",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ],
+    [
+     "Q2",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ],
+    [
+     "Q4",
+     "Abierto o no conduce",
+     0.00000451262847108689
+    ]
+   ],
+   "P4": [
+    [
+     "U4 TPL5010-Q1",
+     "Precisión de tiempo degradada, hacia largo (25 %)",
+     0.0000021346021103706346
+    ],
+    [
+     "U3, C7",
+     "Retardo fuera de especificación (16 %)",
+     8.365897558841911e-8
+    ],
+    [
+     "Cadena R_T",
+     "Puente de 0 Ω que se abre",
+     9.431684213804187e-9
+    ],
+    [
+     "U4",
+     "Error de tiempo paramétrico fuera de ±5 % (después)",
+     1e-9
+    ],
+    [
+     "R_T",
+     "Deriva hacia arriba",
+     1.9183086536550893e-10
+    ]
+   ]
+  },
+  "lo": {
+   "P1": 1.0361931644437196e-9,
+   "P2": 5.357138330819222e-7,
+   "P3": 0.00001941977773609689,
+   "P4": 4.5914197282897783e-7
+  },
+  "hi": {
+   "P1": 2.3128764912071438e-8,
+   "P2": 0.000014595353109804722,
+   "P3": 0.00037895339860000014,
+   "P4": 0.000025380041566666668
+  }
+ }
+}
