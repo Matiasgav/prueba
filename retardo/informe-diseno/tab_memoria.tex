@@ -1,0 +1,103 @@
+{\scriptsize\begin{longtable}{>{\raggedright}p{2.2cm}>{\raggedright}p{4.0cm}>{\raggedright}p{4.6cm}r r>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Memoria de cálculo de P1 (activa antes de t1).}\label{tab:p1}\\\toprule
+Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endfirsthead\toprule Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endhead
+U4 + U3 & Pin de salida en corto y enclavamiento inoperante & 19,49 FIT × 0,05 × 438 h × 0,01 × 10⁻⁹ & 4,3·10$^{-9}$ & 90,5 & \cite{ti5110,mil217} supuesto\\
+PCB & Corto entre pistas: drain de Q1 a GND & 4,77 FIT × 0,24 × 438 h × 0,05 × 0,01 × 10⁻⁹ & 2,5·10$^{-10}$ & 5,3 & \cite{ptc,mil217}\\
+Q1 + Q2 & Q1 y Q2 encendidos por fallas independientes & P(Q1) × P(Q2) = 1,9 × 10⁻⁵ × 9,4 × 10⁻⁶ & 1,8·10$^{-10}$ & 3,7 & cálculo\\
+U2 LDO & Salida alta (sigue a la entrada) & 32,33 FIT × 0,35 × 438 h × 0,05 × 0,01 × 10⁻⁹ & 2,5·10$^{-11}$ & 0,5 & \cite{ti7a16,mil217}\\
+\midrule\multicolumn{3}{l}{\textbf{Total P1}} & \textbf{4,7·10$^{-9}$} & 100 & \\
+\bottomrule\end{longtable}}
+{\scriptsize\begin{longtable}{>{\raggedright}p{2.2cm}>{\raggedright}p{4.0cm}>{\raggedright}p{4.6cm}r r>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Modos latentes: no disparan solos; se combinan en P1 (fila Q1 + Q2).}\label{tab:lat}\\\toprule
+Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endfirsthead\toprule Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endhead
+Q4 & Corto drain-source & 38,16 FIT × 0,56 × 438 h × 10⁻⁹ & 9,4·10$^{-6}$ & — & \cite{ptc,aos,mil217}\\
+Q1 & Corto drain-source & 38,16 FIT × 0,51 × 438 h × 10⁻⁹ & 8,5·10$^{-6}$ & — & \cite{ptc,aos,mil217}\\
+Q2 & Corto drain-source & 38,16 FIT × 0,51 × 438 h × 10⁻⁹ & 8,5·10$^{-6}$ & — & \cite{ptc,aos,mil217}\\
+U3 & RESET no se activa (22 \%) & 23,87 FIT × 0,22 × 438 h × 10⁻⁹ & 2,3·10$^{-6}$ & — & \cite{ti3808,mil217}\\
+D3 & Abierto & 7,27 FIT × 0,45 × 438 h × 10⁻⁹ & 1,4·10$^{-6}$ & — & \cite{ptc,mil217} supuesto\\
+D5 & Abierto & 7,27 FIT × 0,45 × 438 h × 10⁻⁹ & 1,4·10$^{-6}$ & — & \cite{ptc,mil217} supuesto\\
+Q1 & Conduce (salida alta) & 38,16 FIT × 0,05 × 438 h × 10⁻⁹ & 8,4·10$^{-7}$ & — & \cite{ptc,aos,mil217}\\
+Q2 & Conduce (salida alta) & 38,16 FIT × 0,05 × 438 h × 10⁻⁹ & 8,4·10$^{-7}$ & — & \cite{ptc,aos,mil217}\\
+C7 & Corto & 0,67 FIT × 0,49 × 438 h × 10⁻⁹ & 1,4·10$^{-7}$ & — & \cite{dsiac,vmlcc,mil217}\\
+C7 & Abierto & 0,67 FIT × 0,22 × 438 h × 10⁻⁹ & 6,5·10$^{-8}$ & — & \cite{dsiac,vmlcc,mil217}\\
+R6 & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & — & \cite{dsiac,panares,mil217}\\
+R7 & Abierto & 0,02 FIT × 0,59 × 438 h × 0,5 × 10⁻⁹ & 3,1·10$^{-9}$ & — & \cite{dsiac,panares,mil217}\\
+R10 & Abierto & 0,02 FIT × 0,59 × 438 h × 0,5 × 10⁻⁹ & 3,1·10$^{-9}$ & — & \cite{dsiac,panares,mil217}\\
+R12 & Corto & 0,02 FIT × 0,05 × 438 h × 10⁻⁹ & 5,3·10$^{-10}$ & — & \cite{dsiac,panares,mil217}\\
+\bottomrule\end{longtable}}
+{\scriptsize\begin{longtable}{>{\raggedright}p{2.2cm}>{\raggedright}p{4.0cm}>{\raggedright}p{4.6cm}r r>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Memoria de cálculo de P2 (activa temprano).}\label{tab:p2}\\\toprule
+Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endfirsthead\toprule Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endhead
+U4 TPL5010-Q1 & Precisión de tiempo degradada, hacia corto (25 \%) & 19,49 FIT × 0,25 × 438 h × 10⁻⁹ & 2,1·10$^{-6}$ & 80,2 & \cite{ti5110,mil217}\\
+U4 TPL5010-Q1 & Pin de salida en corto al nivel activo & 19,49 FIT × 0,05 × 438 h × 10⁻⁹ & 4,3·10$^{-7}$ & 16,0 & \cite{ti5110,mil217} supuesto\\
+R\_T (variante) & Resistor de la otra variante (pieza equivocada) & P directa √(10⁻⁸ × 10⁻⁶) & 1,0·10$^{-7}$ & 3,8 & supuesto\\
+U4 & Error de tiempo paramétrico fuera de ±5 \% (antes) & P directa √(10⁻⁸ × 10⁻⁶) & 1,0·10$^{-9}$ & 0,0 & supuesto\\
+R\_T & Corto & 0,02 FIT × 0,05 × 438 h × 10⁻⁹ & 5,3·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R\_T & Deriva hacia abajo & 0,02 FIT × 0,18 × 438 h × 0,3 × 10⁻⁹ & 1,9·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+Varios & Causa común que aparece durante la cuenta (t1 a t2) & Σ λ·f·c de P1 (10⁻¹¹ /h) × 0,01 h & 1,0·10$^{-13}$ & 0,0 & cálculo\\
+\midrule\multicolumn{3}{l}{\textbf{Total P2}} & \textbf{2,7·10$^{-6}$} & 100 & \\
+\bottomrule\end{longtable}}
+{\scriptsize\begin{longtable}{>{\raggedright}p{2.2cm}>{\raggedright}p{4.0cm}>{\raggedright}p{4.6cm}r r>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Memoria de cálculo de P3 (no activa).}\label{tab:p3}\\\toprule
+Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endfirsthead\toprule Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endhead
+Juntas & Defecto de soldadura que pasa AOI y prueba & P directa √(1,4 × 10⁻⁵ × 2,1 × 10⁻⁴) × 0,1 & 5,4·10$^{-6}$ & 8,3 & \cite{ipc}\\
+U\_in TL431 (umbral de carga) & No conduce (abierto) & 23,87 FIT × 0,5 × 438 h × 10⁻⁹ & 5,2·10$^{-6}$ & 8,0 & \cite{ti3808,mil217} supuesto\\
+U2 LDO & Sin salida (VOUT bajo) & 32,33 FIT × 0,35 × 438 h × 10⁻⁹ & 5,0·10$^{-6}$ & 7,6 & \cite{ti7a16,mil217}\\
+U2 + D5 & Salida alta con clamp & 32,33 FIT × 0,35 × 438 h × 10⁻⁹ & 5,0·10$^{-6}$ & 7,6 & \cite{ti7a16,mil217}\\
+Q\_in (llave de carga) & Abierto o no conduce & 38,16 FIT × 0,27 × 438 h × 10⁻⁹ & 4,5·10$^{-6}$ & 6,9 & \cite{ptc,aos,mil217}\\
+Q1 & Abierto o no conduce & 38,16 FIT × 0,27 × 438 h × 10⁻⁹ & 4,5·10$^{-6}$ & 6,9 & \cite{ptc,aos,mil217}\\
+Q2 & Abierto o no conduce & 38,16 FIT × 0,27 × 438 h × 10⁻⁹ & 4,5·10$^{-6}$ & 6,9 & \cite{ptc,aos,mil217}\\
+Q4 & Abierto o no conduce & 38,16 FIT × 0,27 × 438 h × 10⁻⁹ & 4,5·10$^{-6}$ & 6,9 & \cite{ptc,aos,mil217}\\
+U4 TPL5010-Q1 & Sin salida (50 \%) & 19,49 FIT × 0,5 × 438 h × 10⁻⁹ & 4,3·10$^{-6}$ & 6,5 & \cite{ti5110,mil217}\\
+U3 & Disparo falso de RESET (40 \%) & 23,87 FIT × 0,4 × 438 h × 10⁻⁹ & 4,2·10$^{-6}$ & 6,4 & \cite{ti3808,mil217}\\
+BOM & Pieza o valor equivocado & P directa √(10⁻⁶ × 10⁻⁵) & 3,2·10$^{-6}$ & 4,8 & supuesto\\
+U2 LDO & Salida fuera de especificación & 32,33 FIT × 0,15 × 438 h × 10⁻⁹ & 2,1·10$^{-6}$ & 3,2 & \cite{ti7a16,mil217}\\
+D1 puente & Un diodo del puente abierto & 12,72 FIT × 0,6 × 438 h × 0,5 × 10⁻⁹ & 1,7·10$^{-6}$ & 2,6 & \cite{ptc,nexp,mil217}\\
+D1 puente & Un diodo del puente en corto & 12,72 FIT × 0,4 × 438 h × 0,75 × 10⁻⁹ & 1,7·10$^{-6}$ & 2,6 & \cite{ptc,nexp,mil217}\\
+PCB & Pista abierta & 4,77 FIT × 0,76 × 438 h × 10⁻⁹ & 1,6·10$^{-6}$ & 2,4 & \cite{ptc,mil217}\\
+J1 & Junta de cable abierta o intermitente & 3,04 FIT × 0,9 × 438 h × 10⁻⁹ & 1,2·10$^{-6}$ & 1,8 & \cite{mil217} supuesto\\
+F1 PTC & Abierto & 3,16 FIT × 0,8 × 438 h × 10⁻⁹ & 1,1·10$^{-6}$ & 1,7 & \cite{mil217} supuesto\\
+U2 LDO & Corto entre dos pines & 32,33 FIT × 0,05 × 438 h × 10⁻⁹ & 7,1·10$^{-7}$ & 1,1 & \cite{ti7a16,mil217}\\
+D3 & Corto & 7,27 FIT × 0,2 × 438 h × 10⁻⁹ & 6,4·10$^{-7}$ & 1,0 & \cite{ptc,mil217} supuesto\\
+D5 & Corto & 7,27 FIT × 0,2 × 438 h × 10⁻⁹ & 6,4·10$^{-7}$ & 1,0 & \cite{ptc,mil217} supuesto\\
+Q1 & Deriva: V\_th o R\_DS(on) altos & 38,16 FIT × 0,17 × 438 h × 0,2 × 10⁻⁹ & 5,7·10$^{-7}$ & 0,9 & \cite{ptc,aos,mil217}\\
+Q2 & Deriva: V\_th o R\_DS(on) altos & 38,16 FIT × 0,17 × 438 h × 0,2 × 10⁻⁹ & 5,7·10$^{-7}$ & 0,9 & \cite{ptc,aos,mil217}\\
+U\_in TL431 (umbral de carga) & Conduce siempre o umbral corrido & 23,87 FIT × 0,5 × 438 h × 0,1 × 10⁻⁹ & 5,2·10$^{-7}$ & 0,8 & \cite{ti3808,mil217} supuesto\\
+C4, C5 & Corto & 1,35 FIT × 0,49 × 438 h × 10⁻⁹ & 2,9·10$^{-7}$ & 0,4 & \cite{dsiac,vmlcc,mil217}\\
+C8, C9 & Corto & 1,35 FIT × 0,49 × 438 h × 10⁻⁹ & 2,9·10$^{-7}$ & 0,4 & \cite{dsiac,vmlcc,mil217}\\
+C\_F & Abierto & 1,30 FIT × 0,5 × 438 h × 10⁻⁹ & 2,8·10$^{-7}$ & 0,4 & \cite{vish,pana,mil217}\\
+PCB & Corto entre pistas: otras redes & 4,77 FIT × 0,24 × 438 h × 0,5 × 10⁻⁹ & 2,5·10$^{-7}$ & 0,4 & \cite{ptc,mil217}\\
+D2 & Abierto & 1,86 FIT × 0,24 × 438 h × 10⁻⁹ & 2,0·10$^{-7}$ & 0,3 & \cite{ptc,nexp,mil217}\\
+C\_F & Corto & 1,30 FIT × 0,3 × 438 h × 10⁻⁹ & 1,7·10$^{-7}$ & 0,3 & \cite{mur,pana,mil217}\\
+C\_loc & Corto & 0,67 FIT × 0,49 × 438 h × 10⁻⁹ & 1,4·10$^{-7}$ & 0,2 & \cite{dsiac,vmlcc,mil217}\\
+C\_U4 & Corto & 0,67 FIT × 0,49 × 438 h × 10⁻⁹ & 1,4·10$^{-7}$ & 0,2 & \cite{dsiac,vmlcc,mil217}\\
+J1 & Puente de soldadura entre cables vecinos & 3,04 FIT × 0,1 × 438 h × 10⁻⁹ & 1,3·10$^{-7}$ & 0,2 & \cite{mil217} supuesto\\
+D3 & Deriva: fuga alta o V\_BR baja & 7,27 FIT × 0,35 × 438 h × 0,1 × 10⁻⁹ & 1,1·10$^{-7}$ & 0,2 & \cite{ptc,mil217} supuesto\\
+C\_F & Pérdida de capacidad o ESR alta & 1,30 FIT × 0,2 × 438 h × 0,3 × 10⁻⁹ & 3,4·10$^{-8}$ & 0,1 & \cite{pana,mil217} supuesto\\
+D2 & Corto & 1,86 FIT × 0,16 × 438 h × 0,1 × 10⁻⁹ & 1,3·10$^{-8}$ & 0,0 & \cite{ptc,nexp,mil217}\\
+Divisor y gate de Q\_in & Resistor abierto que deja Q\_in sin mando & 0,05 FIT × 0,59 × 438 h × 10⁻⁹ & 1,3·10$^{-8}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R\_T (variante) & Resistor de la otra variante (pieza equivocada) & 0,07 FIT × 0,59 × 438 h × 0,5 × 10⁻⁹ & 9,4·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+C\_loc & Abierto & 0,67 FIT × 0,22 × 438 h × 0,1 × 10⁻⁹ & 6,5·10$^{-9}$ & 0,0 & \cite{dsiac,vmlcc,mil217}\\
+C4, C5 & Abierto & 1,35 FIT × 0,22 × 438 h × 0,05 × 10⁻⁹ & 6,5·10$^{-9}$ & 0,0 & \cite{dsiac,vmlcc,mil217}\\
+R\_s & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R11 & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R12 & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R\_D2 & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R\_T & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R8 & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R9 & Abierto & 0,02 FIT × 0,59 × 438 h × 10⁻⁹ & 6,3·10$^{-9}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R\_bleed & Corto & 0,02 FIT × 0,05 × 438 h × 10⁻⁹ & 5,3·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R7 & Corto & 0,02 FIT × 0,05 × 438 h × 10⁻⁹ & 5,3·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R10 & Corto & 0,02 FIT × 0,05 × 438 h × 10⁻⁹ & 5,3·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+R6 & Corto & 0,02 FIT × 0,05 × 438 h × 10⁻⁹ & 5,3·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+\midrule\multicolumn{3}{l}{\textbf{Total P3}} & \textbf{6,5·10$^{-5}$} & 100 & \\
+\bottomrule\end{longtable}}
+{\scriptsize\begin{longtable}{>{\raggedright}p{2.2cm}>{\raggedright}p{4.0cm}>{\raggedright}p{4.6cm}r r>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Memoria de cálculo de P4 (activa tarde).}\label{tab:p4}\\\toprule
+Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endfirsthead\toprule Pieza & Modo & Cálculo & P & \% & Ref.\\\midrule\endhead
+U4 TPL5010-Q1 & Precisión de tiempo degradada, hacia largo (25 \%) & 19,49 FIT × 0,25 × 438 h × 10⁻⁹ & 2,1·10$^{-6}$ & 96,2 & \cite{ti5110,mil217}\\
+U3, C7 & Retardo fuera de especificación (16 \%) & 23,87 FIT × 0,16 × 438 h × 0,5 × 10⁻⁹ & 8,4·10$^{-8}$ & 3,8 & \cite{ti3808,mil217}\\
+U4 & Error de tiempo paramétrico fuera de ±5 \% (después) & P directa √(10⁻⁸ × 10⁻⁶) & 1,0·10$^{-9}$ & 0,0 & supuesto\\
+R\_T & Deriva hacia arriba & 0,02 FIT × 0,18 × 438 h × 0,3 × 10⁻⁹ & 1,9·10$^{-10}$ & 0,0 & \cite{dsiac,panares,mil217}\\
+\midrule\multicolumn{3}{l}{\textbf{Total P4}} & \textbf{2,2·10$^{-6}$} & 100 & \\
+\bottomrule\end{longtable}}

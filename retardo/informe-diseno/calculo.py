@@ -29,7 +29,7 @@ from matplotlib.patches import FancyBboxPatch
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "figuras")
 os.makedirs(FIG, exist_ok=True)
-plt.rcParams.update({"font.size": 10, "axes.grid": True, "grid.alpha": 0.3, "figure.dpi": 150,
+plt.rcParams.update({"font.size": 11, "legend.fontsize": 9, "axes.titlesize": 11, "axes.grid": True, "grid.alpha": 0.3, "figure.dpi": 150,
                      "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans"})
 C_T, C_G, C_A, C_N = "#1f6f8b", "#b0502a", "#6b4fa0", "#666666"
 R = {}
@@ -77,7 +77,7 @@ for k, col in (("tobera", C_T), ("garganta", C_G)):
                  label=f"{k}: R_T = {Rs/1e3:.1f} kΩ → {T_of_R(Rs):.1f} s ± {tol:.1f} s")
 plt.xlabel("R_T (kΩ)"); plt.ylabel("Intervalo T (s)")
 plt.title("TPL5010-Q1: intervalo según R_T (bandas: ventana ±5 s)")
-plt.legend(loc="upper left", fontsize=8); save("tiempo_RT.png")
+plt.legend(loc="upper left", fontsize=9); save("tiempo_RT.png")
 
 # ---------------------------------------------------------------- 2. consumo en reposo
 cons = [  # nombre, típico µA, máximo µA
@@ -95,7 +95,7 @@ y = np.arange(len(names))
 plt.barh(y + 0.2, tv, 0.4, color=C_T, label=f"típico (total {typ:.1f} µA)")
 plt.barh(y - 0.2, mv, 0.4, color=C_G, label=f"máximo (total {mx_sin_cf:.1f} µA sin C_F)")
 plt.yticks(y, names); plt.xlabel("µA desde C_F durante la espera"); plt.gca().invert_yaxis()
-plt.legend(fontsize=8, loc="lower right"); plt.title("Consumo en reposo (criterio de banco: total ≤ 12 µA)")
+plt.legend(fontsize=9, loc="lower right"); plt.title("Consumo en reposo (criterio de banco: total ≤ 12 µA)")
 save("consumo.png")
 
 # ---------------------------------------------------------------- 3. energía
@@ -127,11 +127,11 @@ for I, ls in ((4e-6, "-"), (8e-6, "--"), (12e-6, "-."), (17e-6, ":")):
     plt.plot(t, V0_w - I * t / Ce_w, ls, color=C_N, label=f"{I*1e6:.0f} µA")
 plt.plot(t, (12 - 1.1) - 6e-6 * t / CF, color=C_A, label="nominal (12 V, 6 µA, 470 µF)")
 plt.axvspan(25, 35, color=C_T, alpha=0.12); plt.axvspan(45, 55, color=C_G, alpha=0.12)
-plt.text(30, 4.3, "tobera\n25–35 s", ha="center", color=C_T, fontsize=8)
-plt.text(50, 4.3, "garganta\n45–55 s", ha="center", color=C_G, fontsize=8)
+plt.text(30, 4.3, "tobera\n25–35 s", ha="center", color=C_T, fontsize=9)
+plt.text(50, 4.3, "garganta\n45–55 s", ha="center", color=C_G, fontsize=9)
 plt.ylim(4, 11.5); plt.xlabel("tiempo desde el pulso (s)"); plt.ylabel("V_CF (V)")
 plt.title("Tensión de C_F en la espera (peor caso: pulso 10,8 V, 338 µF)")
-plt.legend(fontsize=7, ncol=2, loc="lower left"); save("caida_espera.png")
+plt.legend(fontsize=9, ncol=2, loc="lower left"); save("caida_espera.png")
 
 # figura: descarga
 tt = np.linspace(0, 8e-3, 800)
@@ -141,12 +141,12 @@ for lab, Vf, C_, Rt, Vc, col in (("nominal tobera", nom["tobera"]["Vf"], CF, 2.1
     tau = Rt * C_
     v = Vf * np.exp(-tt / tau); i = np.where(v > Vc, v / Rt, 0)
     cum = np.cumsum(i ** 2) * (tt[1] - tt[0]) * 1e3
-    ax[0].plot(tt * 1e3, i, color=col, label=f"{lab} (τ = {tau*1e3:.2f} ms)")
-    ax[1].plot(tt * 1e3, cum, color=col, label=f"{lab}: {cum[-1]:.1f} A²·ms")
-ax[0].set_xlabel("ms"); ax[0].set_ylabel("corriente en el puente (A)"); ax[0].legend(fontsize=7)
-ax[1].set_xlabel("ms"); ax[1].set_ylabel("I²t acumulado (A²·ms)"); ax[1].legend(fontsize=7)
-ax[1].axhline(3.68, color="k", lw=0.8, ls="--"); ax[1].text(7.9, 3.8, "tu prueba ≈ 3,7", ha="right", fontsize=7)
-fig.suptitle("Descarga sobre el iniciador (el pulso WAKE de 20 ms dura ~20 τ)", fontsize=10)
+    ax[0].plot(tt * 1e3, i, color=col, label=f"{lab} (τ = {tau*1e3:.2f} ms)".replace(".", ","))
+    ax[1].plot(tt * 1e3, cum, color=col, label=f"{lab}: {cum[-1]:.1f} A²·ms".replace(".", ","))
+ax[0].set_xlabel("ms"); ax[0].set_ylabel("corriente en el puente (A)"); ax[0].legend(fontsize=9)
+ax[1].set_xlabel("ms"); ax[1].set_ylabel("I²t acumulado (A²·ms)"); ax[1].legend(fontsize=9, loc="center right")
+ax[1].axhline(3.68, color="k", lw=0.8, ls="--"); ax[1].text(7.9, 3.45, "tu prueba ≈ 3,7 A²·ms", ha="right", va="top", fontsize=9)
+fig.suptitle("Descarga sobre el iniciador (el pulso WAKE de 20 ms dura ~20 τ)", fontsize=11)
 save("descarga.png")
 
 # Monte Carlo
@@ -169,12 +169,12 @@ for k, col in (("tobera", C_T), ("garganta", C_G)):
              "P_bloqueo_carga": float(np.mean(uv))}
     ax[0].hist(E, bins=200, density=True, color=col, alpha=0.55, label=f"{k}: mediana {np.median(E):.1f}")
     ax[1].semilogy(reqs, np.maximum(p, 1e-7), color=col, label=k)
-ax[0].set_xlabel("I²t entregado (A²·ms)"); ax[0].set_ylabel("densidad"); ax[0].legend(fontsize=7)
+ax[0].set_xlabel("I²t entregado (A²·ms)"); ax[0].set_ylabel("densidad"); ax[0].legend(fontsize=9)
 ax[1].axhline(1e-6, color="k", lw=0.6, ls=":"); ax[1].set_ylim(1e-7, 1)
 ax[1].set_xlabel("all-fire del iniciador (A²·ms)"); ax[1].set_ylabel("P(no alcanza)")
-ax[1].axvline(3.68, color="k", lw=0.8, ls="--"); ax[1].text(3.75, 2e-7, "prueba 6 V", fontsize=7)
-ax[1].legend(fontsize=7, loc="upper left")
-fig.suptitle("Monte Carlo de 10⁶ casos (470 µF, consumo 4–12 µA, zener en Q1)", fontsize=10)
+ax[1].axvline(3.68, color="k", lw=0.8, ls="--"); ax[1].text(3.75, 2e-7, "prueba 6 V", fontsize=9)
+ax[1].legend(fontsize=9, loc="upper left")
+fig.suptitle("Monte Carlo de 10⁶ casos (470 µF, consumo 4–12 µA, zener en Q1)", fontsize=11)
 save("montecarlo.png")
 R["montecarlo"] = mc
 
@@ -186,10 +186,10 @@ for I, col in ((6e-6, C_T), (12e-6, C_A), (17e-6, C_G)):
     for Cn in Cs:
         Ce = Cn * 1e-6 * 0.72; Vf = V0_w - I * 55 / Ce; vals.append(float(i2t(Vf, Ce, Rw, 1.6)))
     plt.plot(Cs, vals, "o-", color=col, label=f"{I*1e6:.0f} µA en reposo")
-plt.axhline(2 * 1.6, color="k", lw=0.7, ls="--"); plt.text(1000, 3.3, "2 × 1,6 A²·ms (umbral si funciona a ~4 V)", ha="right", fontsize=7)
+plt.axhline(2 * 1.6, color="k", lw=0.7, ls="--"); plt.text(1000, 3.0, "2 × 1,6 A²·ms (umbral si funciona a ~4 V)", ha="right", va="top", fontsize=9)
 plt.axvline(470, color=C_N, lw=0.6); plt.xlabel("C_F nominal (µF)"); plt.ylabel("I²t peor caso, garganta 55 s (A²·ms)")
 plt.title("Peor caso dentro de especificación según capacidad y consumo")
-plt.legend(fontsize=8); save("peor_caso_C.png")
+plt.legend(fontsize=9, loc="upper left"); save("peor_caso_C.png")
 
 # ---------------------------------------------------------------- 4. confiabilidad
 m = json.load(open(os.path.join(HERE, "model_a3.json")))
@@ -205,7 +205,7 @@ a3 = [m["A3"]["tot"][p] for p in Ps]; lo = [m["A3"]["lo"][p] for p in Ps]; hi = 
 plt.bar(x + 0.27, a3, 0.27, color=C_G, label="A3 (470 µF + lazo)",
         yerr=[np.array(a3) - lo, np.array(hi) - a3], capsize=3)
 plt.yscale("log"); plt.xticks(x, ["P1 antes de t1", "P2 temprano", "P3 no activa", "P4 tarde"])
-plt.ylabel("probabilidad por uso"); plt.legend(fontsize=8)
+plt.ylabel("probabilidad por uso"); plt.legend(fontsize=9)
 plt.title("Modelo FMEA (3 años controlados). El lazo no está cuantificado")
 save("confiabilidad.png")
 
@@ -249,17 +249,17 @@ costos = {N: precio(N, mat) for N in (10, 100, 1000, 5000)}
 R["bom"] = [{"ref": r, "desc": d, "lcsc": l, "cant": q, "usd": p} for r, d, l, q, p in bom]
 R["materiales_usd"] = round(mat, 3)
 R["costo_por_cantidad"] = {N: {k: round(v, 2) for k, v in c_.items()} for N, c_ in costos.items()}
-plt.figure(figsize=(6.4, 3.2))
+plt.figure(figsize=(7.2, 3.2))
 Ns = [100, 1000, 5000]; bottom = np.zeros(3)
 for key, lab, col in (("materiales", "materiales", C_T), ("armado", "armado JLCPCB", C_A),
                       ("pcb_varios", "PCB y varios", C_N), ("flete", "flete", "#999999"),
                       ("impuestos_despacho", "derechos y despacho", C_G)):
     v = np.array([costos[n][key] for n in Ns]); plt.bar([str(n) for n in Ns], v, bottom=bottom, color=col, label=lab); bottom += v
 for i, n in enumerate(Ns):
-    plt.text(i, bottom[i] + 0.05, f"{costos[n]['puesta']:.2f} USD", ha="center", fontsize=8)
+    plt.text(i, bottom[i] + 0.05, f"{costos[n]['puesta']:.2f} USD".replace(".", ","), ha="center", fontsize=9)
 plt.ylabel("USD por placa puesta en Argentina"); plt.xlabel("cantidad del pedido")
 plt.title("Costo por placa (10 unidades: ~%.0f USD, fuera de escala)" % costos[10]["puesta"])
-plt.legend(fontsize=7, loc="upper right"); save("costo.png")
+plt.ylim(0, 4.6); plt.legend(fontsize=9, loc="upper left", bbox_to_anchor=(1.01, 1)); save("costo.png")
 
 # ---------------------------------------------------------------- figuras de sistema
 fig, ax = plt.subplots(figsize=(7.2, 3.0))
@@ -269,7 +269,7 @@ rows = [("Pulso 12 V (300 ms)", 0, 0.3, C_N), ("Carga de C_F (~20 ms)", 0, 0.05,
         ("Ventana garganta 45–55 s", 45, 55, C_G)]
 for i, (lab, t0, t1, col) in enumerate(rows):
     ax.barh(i, t1 - t0 if t1 - t0 > 0.4 else 0.4, left=t0, color=col, alpha=0.8)
-    ax.text(max(t1, t0 + 0.4) + 0.6, i, lab, va="center", fontsize=8)
+    ax.text(max(t1, t0 + 0.4) + 0.6, i, lab, va="center", fontsize=9)
 ax.axvline(30, color=C_T, lw=1); ax.axvline(50, color=C_G, lw=1)
 ax.set_yticks([]); ax.invert_yaxis(); ax.set_xlim(-1, 75); ax.set_xlabel("tiempo desde el pulso de activación (s)")
 ax.set_title("Secuencia: t0 pulso · t1 motor · t3 armado (U3 y lazo) · t4 disparo")
@@ -278,7 +278,7 @@ save("secuencia.png")
 fig, ax = plt.subplots(figsize=(7.2, 3.0)); ax.axis("off"); ax.set_xlim(0, 100); ax.set_ylim(0, 40)
 def box(x, y, w, h, t, col):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4", fc=col, ec="k", lw=0.8, alpha=0.9))
-    ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=8)
+    ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=9)
 box(1, 15, 13, 10, "Línea de\nactivación\n12 V, 300 ms", "#eeeeee")
 box(26, 29, 20, 8, "Activador del motor", "#dddddd")
 box(26, 15, 20, 9, "Placa A3 — tobera\nR_T 16,8 kΩ (30 s)", "#d6e9f0")
@@ -291,8 +291,8 @@ ax.annotate("", xy=(61.5, 19.5), xytext=(46.5, 19.5), arrowprops=dict(arrowstyle
 ax.annotate("", xy=(61.5, 5.5), xytext=(46.5, 5.5), arrowprops=dict(arrowstyle="->", lw=0.9))
 ax.plot([46.5, 55, 55, 84], [22, 22, 28, 28], "--", color="#b3261e", lw=0.9)
 ax.plot([46.5, 57, 57, 84], [8, 8, 26, 26], "--", color="#b3261e", lw=0.9)
-ax.text(55, 30, "lazo J5", color="#b3261e", fontsize=7)
-ax.text(10, 36, "Cada placa: su capacitor, su temporizador, su armado (U3 + lazo) y sus dos llaves", fontsize=8)
+ax.text(55, 30, "lazo J5", color="#b3261e", fontsize=9)
+ax.text(10, 36, "Cada placa: su capacitor, su temporizador, su armado (U3 + lazo) y sus dos llaves", fontsize=9)
 save("sistema.png")
 
 json.dump(R, open(os.path.join(HERE, "resultados.json"), "w"), indent=1, ensure_ascii=False)
