@@ -102,7 +102,7 @@ COMPONENTES = [
          pkg="SOT-23-6", juntas=6, crit=2, mano=False,
          red="VDD; GND; SENSE: VDD; MR sin conexión; CT: C7a ∥ C7b; RESET: ARM",
          por_que="SENSE abierto deja RESET activo (no dispara); GND abierto se toma como P3. VDD, CT o RESET abiertos liberan el armado antes (latente)."),
-    dict(ref="C7a", desc="1,5 µF X7R 25 V 10 % (CT de U3)", lcsc="a elegir", cant=1, usd=0.008, usd_src="A3",
+    dict(ref="C7a", desc="1,5 µF X7R 25 V 10 % (CT de U3; precio de C7 de A3, 2,2 µF, como estimación)", lcsc="a elegir", cant=1, usd=0.008, usd_src="sup",
          pkg="0805", juntas=2, crit=0, mano=False, red="CT – GND", por_que="Abierto acorta el retardo (latente)."),
     dict(ref="C7b", desc="220 nF X7R 25 V 10 % (CT de U3)", lcsc="a elegir", cant=1, usd=0.002, usd_src="sup",
          pkg="0603", juntas=2, crit=0, mano=False, red="CT – GND", por_que="Abierto acorta el retardo 13 % (latente)."),

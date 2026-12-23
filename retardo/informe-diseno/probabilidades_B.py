@@ -199,7 +199,7 @@ MEJ.append(("Revisión B, caso base (sin cribado)", base_j, base_t["P3"]))
 t, j = tot_with({"E": 0.9}); MEJ.append(("+ ESS (ciclado térmico y vibración) con eficacia 0,9 (supuesto)", j, t["P3"]))
 t, j = tot_with({"E": 0.9, "dpmo_mano": 1100}); MEJ.append(("+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)", j, t["P3"]))
 t, j = tot_with({"E": 0.9, "dpmo_mano": 1100, "dpmo_smd": 250})
-MEJ.append(("+ lote piloto con DPMO medido ≤ 250 (0 defectos en 12 000 oportunidades)", j, t["P3"]))
+MEJ.append(("+ lote piloto con DPMO medido ≤ 250 (83 placas sin defectos; 145 oportunidades por placa)", j, t["P3"]))
 t, j = tot_with({"E": 0.0, "dpmo_smd": 1100, "f_marg": 0.5, "f_campo": 1e-2}); MEJ.append(("Sensibilidad: f_campo = 0,01 (extremo alto)", j, t["P3"]))
 t, j = tot_with({"f_campo": 1e-3}); MEJ.append(("Sensibilidad: f_campo = 0,001 (extremo bajo)", j, t["P3"]))
 # DPMO medida con lote piloto: oportunidades por placa = juntas + piezas
@@ -220,7 +220,7 @@ for i, v in enumerate(val):
     ax.text(v, i, f" {v/G['tot']['P3']*100:.0f} %", va="center", fontsize=8)
 ax.set_xlabel("probabilidad por uso"); ax.set_xlim(0, max(val) * 1.15)
 ax.ticklabel_format(axis="x", style="sci", scilimits=(0, 0))
-ax.set_title(f"Aportes a P3, revisión B (total {G['tot']['P3']:.2e}; naranja: juntas)".replace("e-0", "·10⁻").replace(".", ","))
+ax.set_title(f"Aportes a P3 (total {G['tot']['P3']:.2e})".replace("e-0", "·10⁻").replace(".", ","), loc="left")
 plt.tight_layout(); plt.savefig(os.path.join(FIG, "B_pareto_p3.png"), dpi=200); plt.close()
 
 fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.2))
@@ -277,10 +277,17 @@ def num(v):
         return sci(v)
     return f"{v:.3g}".replace(".", "{,}")
 BLK = {"ent": "Entrada y bloqueo de carga", "alm": "Almacenamiento", "cnt": "Control (alimentación, temporizador, armado)",
-       "drv": "Llaves y su manejo", "ini": "Interfaz del iniciador (placa)", "fab": "Fabricación", "hum": "Operación"}
+       "drv": "Llaves y su manejo", "ini": "Interfaz del iniciador (placa)", "fab": "Fabricación", "hum": "Operación",
+       "amb": "Ambiente (sin cuantificar)", "sis": "Sistema y línea (sin cuantificar)"}
 
+def pfmt(r):
+    if r["ef"] == "S" or r["p"] is None:
+        return "S"
+    if r["ref"] == "Iniciador":
+        return "excl."
+    return sci(r["p"])
 out = []
-for blk in ("ent", "alm", "cnt", "drv", "ini", "fab", "hum"):
+for blk in ("ent", "alm", "cnt", "drv", "ini", "fab", "hum", "amb", "sis"):
     rr = [r for r in G["rows"] if r["blk"] == blk]
     if not rr:
         continue
@@ -292,7 +299,7 @@ for blk in ("ent", "alm", "cnt", "drv", "ini", "fab", "hum"):
         lam = num(r["lam"]) if r["lam"] is not None else (sci(r["p_dir"]) if r["p_dir"] is not None else "—")
         out.append(f"{tex(r['ref'])}{mark} & {tex(r['modo'])} & {r['ef']} & {lam} & {r['n'] if r['lam'] is not None else '—'} & "
                    f"{num(r['frac'])} & {num(r['cond_ef'])} & {num(r['mitF'])} & {num(r['wf'])} & {num(r['extraF'])} & "
-                   f"{sci(r['p']) if r['p'] is not None else 'S'}\\\\")
+                   f"{pfmt(r)}\\\\")
     out.append(r"\bottomrule\end{longtable}}")
 out.append(r"\subsubsection*{Combinaciones y filas calculadas}")
 out.append(r"{\scriptsize\begin{longtable}{>{\raggedright}p{2.0cm}>{\raggedright}p{5.2cm}c>{\raggedright}p{4.6cm}r}")
@@ -344,7 +351,51 @@ for n_, j_, p_ in MEJ:
 out.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_mejoras.tex"), "w").write("\n".join(out))
 
-res = {"verificacion_export": verif, "cambios": CAMBIOS, "placa": pl, "juntas": JUNTAS,
+# ---- conteo de filas por etiqueta (filas del FMEA y filas calculadas por separado)
+EF_ALL = ("P1", "P2", "P3", "P4", "L", "N", "S")
+cnt = {e: {"pos": 0, "cero": 0, "S": 0, "calc_pos": 0, "calc_cero": 0} for e in EF_ALL}
+for r in G["rows"]:
+    k = "S" if (r["ef"] == "S" or r["p"] is None) else ("pos" if r["p"] > 0 else "cero")
+    cnt[r["ef"]][k] += 1
+for c_ in G["calc"]:
+    cnt[c_["ef"]]["calc_pos" if c_["p"] > 0 else "calc_cero"] += 1
+out = [r"{\small\begin{tabular}{lrrrrrr}", r"\toprule Etiqueta & FMEA $p>0$ & FMEA $p=0$ & FMEA S & Calc. $p>0$ & Calc. $p=0$ & Total\\\midrule"]
+for e in EF_ALL:
+    c_ = cnt[e]; t = sum(c_.values())
+    out.append(f"{e} & {c_['pos']} & {c_['cero']} & {c_['S']} & {c_['calc_pos']} & {c_['calc_cero']} & {t}\\\\")
+tt = {k: sum(cnt[e][k] for e in EF_ALL) for k in ("pos", "cero", "S", "calc_pos", "calc_cero")}
+out.append(r"\midrule Total & " + " & ".join(str(tt[k]) for k in ("pos", "cero", "S", "calc_pos", "calc_cero")) + f" & {sum(tt.values())}\\\\")
+out.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_conteo.tex"), "w").write("\n".join(out))
+ceros = [tag(r) for r in G["rows"] if r["ef"] in EFS and r["p"] == 0]
+# ---- filas S
+NECESITA = {"Más sensible": "dato de no-fuego del iniciador (fuera de alcance)",
+            "fisura": "vibración y choque del perfil real; lote piloto con ESS",
+            "RF inducida": "ensayo de inmunidad conducida y radiada con los cables",
+            "ESD o EOS": "ensayos IEC 61000-4-2 y 61000-4-5",
+            "Pulso ausente": "especificación del pulso del cliente (fuera de alcance)",
+            "Rebote": "ensayo con doble pulso y cortes",
+            "Polaridad invertida": "ensayo de sobretensión sostenida",
+            "Fuga alta al primer uso": "ensayo de estante acelerado de C_F (sección Capacitor)"}
+out = [r"{\small\begin{tabular}{>{\raggedright}p{2.2cm}>{\raggedright}p{5.6cm}>{\raggedright\arraybackslash}p{6.4cm}}", r"\toprule Pieza & Situación & Qué falta para cuantificarla\\\midrule"]
+for r in G["rows"]:
+    if r["ef"] == "S":
+        nec = next((v for k, v in NECESITA.items() if k in r["modo"]), "—")
+        out.append(f"{tex(r['ref'])} & {tex(r['modo'])} & {tex(nec)}\\\\")
+out.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_S.tex"), "w").write("\n".join(out))
+# ---- lote piloto: cota según qué se cuenta como oportunidad
+pil = []
+for lab, per in (("Juntas críticas (SMD + a mano)", pl["criticas_smd"] + pl["criticas_mano"]),
+                 ("Todas las juntas (SMD + a mano)", pl["juntas_smd"] + pl["juntas_mano"]),
+                 ("Piezas SMD + juntas SMD (definición de Prasad)", pl["piezas_smd"] + pl["juntas_smd"])):
+    n_ = 83 * per; pil.append((lab, per, n_, (1 - 0.05 ** (1 / n_)) * 1e6))
+out = [r"{\small\begin{tabular}{>{\raggedright}p{6.6cm}rrr}", r"\toprule Oportunidad que se cuenta & Por placa & 83 placas & DPMO máx. (95~\%)\\\midrule"]
+for lab, per, n_, u in pil:
+    out.append(f"{tex(lab)} & {per} & {n_:,}".replace(",", ".") + f" & {u:.0f}\\\\")
+out.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_piloto.tex"), "w").write("\n".join(out))
+res = {"verificacion_export": verif, "conteo": cnt, "ceros": ceros, "piloto": pil, "cambios": CAMBIOS, "placa": pl, "juntas": JUNTAS,
        "tot": {c: OUT[c]["tot"] for c in OUT}, "A3_tot": {c: EX["cases"][c]["tot"] for c in EX["cases"]},
        "PQ": G["PQ"], "juntas_p": {c: [r for r in OUT[c]["rows"] if r["ref"] == "Juntas"][0]["p"] for c in OUT},
        "juntas_frac_P3": base_j / G["tot"]["P3"], "mejoras": MEJ, "piloto_placas_para_DPMO_250": n_boards_piloto,

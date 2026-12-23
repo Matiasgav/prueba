@@ -12,8 +12,8 @@
 \bibitem{vmlcc} Vishay, Reliability of Lead-Bearing MLCCs (doc. 45261): 0402 X7R 0,013 FIT a 25 °C y 50 \% de tensión. \url{https://www.vishay.com/docs/45261/relofpbbearingvisagmlccs.pdf}
 \bibitem{ti7a16} Texas Instruments SFFS504, TPS7A16-Q1 (LDO): 11 FIT (IEC TR 62380), 40 FIT de referencia SN 29500-2, reparto de modos de falla. \url{https://www.ti.com/lit/pdf/sffs504}
 \bibitem{ti5110} Texas Instruments SNAA343A, TPL5110-Q1: 4 FIT (IEC TR 62380), reparto de modos (precisión 50 \%, sin salida 50 \%) y análisis de fallas por pin. \url{https://www.ti.com/lit/pdf/snaa343}
-\bibitem{oresjo} R. Prasad, «SMT Solver: Benchmarking Defect Levels in Your Products», SMT007 Magazine, junio 2019 (I-Connect007), que resume el estudio de S. Oresjo: 325\,000 placas, inspección por rayos X; 650 a 10\,000 PPM por oportunidad (oportunidades = terminales + piezas), media 1100; agujero pasante por ola 4000, gull-wing 1400, BGA 600. \url{https://iconnect007.com/article/117848/smt-solver-benchmarking-defect-levels-in-your-products/117851/smt}
-\bibitem{harris} M. Carchia, «Non-Operating Reliability», Carnegie Mellon University, curso 18-849b (1999), citando a Harris (1980): relación de tasas operación/reposo 30:1 a 60:1. Autoría corregida según la auditoría \cite{audit}; la página no abrió en esta revisión. \url{https://users.ece.cmu.edu/~koopman/des_s99/non_operating/}
+\bibitem{oresjo} R. Prasad, «SMT Solver: Benchmarking Defect Levels in Your Products», SMT007 Magazine, junio 2019 (I-Connect007), que resume el estudio de S. Oresjo (1999, publicado en 2000). Las cifras que usa este informe son las de Prasad: 325\,000 placas, inspección por rayos X; 650 a 10\,000 PPM por oportunidad (oportunidades = terminales + piezas), media 1100; agujero pasante por ola 4000, gull-wing 1400, BGA 600. \url{https://iconnect007.com/article/117848/smt-solver-benchmarking-defect-levels-in-your-products/117851/smt}
+\bibitem{harris} M. Carchia, «Non-Operating Reliability», Carnegie Mellon University, curso 18-849b (1999), citando a Harris (1980): relación de tasas operación/reposo 30:1 a 60:1. Presenta dos ejemplos históricos (30:1 y 60:1) atribuidos a Harris y advierte que la aproximación puede fallar si cambian las condiciones; no definen un intervalo. La elección de 60:1 es del modelo. Pasaje verificado por la auditoría ampliada \cite{audit2}; la página no abrió desde este entorno. \url{https://users.ece.cmu.edu/~koopman/des_s99/non_operating/}
 \bibitem{nasa} NASA Preferred Practice PD-ED-2207, Designing for Dormant Reliability: en reposo dominan los defectos latentes. \url{https://extapps.ksc.nasa.gov/Reliability/Documents/Preferred_Practices/2207.pdf}
 \bibitem{rac} RAC Nonoperating Reliability Databook (NONOP-1) y RADC-TR-85-91: tasas en almacenamiento por familia. \url{https://users.ece.cmu.edu/~koopman/depend/data/nrd87.htm}
 \bibitem{tpl5110ds} TI, hoja de datos TPL5110-Q1: oscilador ±0,5 \% a 25 °C (mín./máx.), 150 ppm/°C, ±0,24 \% en la vida útil, ajuste ±0,6 \%, 35 nA. \url{https://www.ti.com/lit/ds/symlink/tpl5110-q1.pdf}
@@ -41,7 +41,7 @@
 \bibitem{pat2} Patente US 5.995.891: sistema de retención con circuito de reserva de energía. \url{https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5995891}
 \bibitem{jlc} JLCPCB, precio del armado (preparación, alimentadores, soldaduras, mínimo por placa). \url{https://jlcpcb.com/help/article/pcb-assembly-price}
 \bibitem{jlcfaq} JLCPCB, preguntas frecuentes de armado (paneles, separación). \url{https://jlcpcb.com/help/article/PCB-Assembly-FAQs}
-\bibitem{iec} IEC 60068-2-6, -2-27 y -2-31: ensayos ambientales de vibración, choque y caída.
+\bibitem{iec} IEC 60068-2-6 (vibración senoidal), 60068-2-27 (choque) y 60068-2-31 (golpes por manipulación brusca): ensayos mecánicos. No cubren ESD, sobretensiones ni RF.
 \bibitem{docdis} Documento de diseño del sistema (sistema-retardo-autoalimentado.md): requisitos, supuestos de importación (×1,19) y precios LCSC al 04/11/2026.
 \bibitem{prueba} Ensayo propio (12/2026): el iniciador funcionó con 470 µF cargado a 6 V.
 \bibitem{informe} Informe interactivo probabilidad-fallos.html (este proyecto): modelo FMEA completo, revisión de hojas de datos y auditoría.
@@ -50,4 +50,11 @@
 \bibitem{ao3401soa} Alpha \& Omega Semiconductor, AO3401A rev. 3.1: R\_DS(on) < 50 / 60 / 85 mΩ a V\_GS −10 / −4,5 / −2,5 V; I\_DSS ≤ 1 µA a −30 V; figuras 9 (área de operación segura) y 10 (potencia de pulso único). \url{https://www.aosmd.com/res/datasheets/AO3401A.pdf}
 \bibitem{audit} Auditoría técnica del dispositivo A3, revisión 03 (23/12/2026), documento recibido del usuario.
 \bibitem{ipca610} IPC-A-610 y J-STD-001, clase 3: criterios de aceptación y requisitos de soldadura para productos de alta confiabilidad.
+\bibitem{harris80} A. P. Harris, «Reliability in the dormant condition», \emph{Microelectronics and Reliability}, vol.~20, pp.~33–44, 1980. Cita identificada por la auditoría ampliada \cite{audit2}; el texto completo no se consultó.
+\bibitem{oresjo06} S. Oresjo, IPC APEX 2006, sección «Defect levels»: según la auditoría ampliada \cite{audit2}, describe la media del mismo estudio como «entre 650 y 1100». No consultado; por eso la cifra 1100 se atribuye a Prasad \cite{oresjo}.
+\bibitem{mil344} MIL-HDBK-344A, Environmental Stress Screening of Electronic Equipment, 16/08/1993 (aviso de validación 3, 23/02/2026): método de cribado; el procedimiento C advierte que las estimaciones iniciales deben contrastarse con datos propios. No da la eficacia de 0,9 usada aquí.
+\bibitem{iec4-2} IEC 61000-4-2:2025, inmunidad a descargas electrostáticas.
+\bibitem{iec4-5} IEC 61000-4-5:2014 + AMD1:2017, inmunidad a ondas de choque (sobretensiones) de tensión o corriente.
+\bibitem{iec4-3} IEC 61000-4-3 (inmunidad a campos de RF radiados) e IEC 61000-4-6 (perturbaciones conducidas inducidas por campos de RF). Propuestas como referencia; el nivel de ensayo depende de la instalación del cliente.
+\bibitem{audit2} Auditoría documental ampliada de A3B, revisión 02 (23/12/2026), documento recibido del usuario.
 \end{thebibliography}

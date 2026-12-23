@@ -39,3 +39,21 @@ o.append(r"Primer WAKE, peor caso (s) & " + "–".join(c(v, 1) for v in bt["rang
 o.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_tiempo.tex"), "w").write("\n".join(o).replace("–", "--"))
 print("ok")
+
+# ---- costo por placa, desde resultados_B.json (columnas que suman el total)
+C = R["costo_por_cantidad"]
+Ns = ["10", "100", "1000", "5000"]
+def f2(x): return f"{x:.3f}".replace(".", ",")
+filas = [("Materiales (con 3~\\% de merma)", "materiales"), ("Armado", "armado"), ("PCB y varios", "pcb_varios"),
+         ("Comisión 2~\\% sobre lo anterior", "comision_2"), ("Flete", "flete")]
+out = [r"{\small\begin{tabular}{lrrrr}", r"\toprule & 10 u & 100 u & 1000 u & 5000 u\\\midrule"]
+for lab, k in filas:
+    out.append(lab + " & " + " & ".join(f2(C[n][k]) for n in Ns) + r"\\")
+desp = {n: (350 / int(n) if int(n) >= 1000 else 0.0) for n in Ns}
+out.append("Derechos (19~\\% sobre CIF) & " + " & ".join(f2(C[n]["impuestos_despacho"] - desp[n]) for n in Ns) + r"\\")
+out.append("Despachante (350~USD por envío) & " + " & ".join(f2(desp[n]) if desp[n] else "—" for n in Ns) + r"\\\midrule")
+out.append(r"\textbf{Puesta} & " + " & ".join(r"\textbf{" + f2(C[n]["puesta"]) + "}" for n in Ns) + r"\\")
+out.append("Puesta sin despachante & " + " & ".join(f2(C[n]["puesta"] - desp[n]) for n in Ns) + r"\\")
+out.append("Por placa buena, 3~\\% de rechazo final & " + " & ".join(f2(C[n]["puesta"] / 0.97) for n in Ns) + r"\\")
+out.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_costo.tex"), "w").write("\n".join(out))

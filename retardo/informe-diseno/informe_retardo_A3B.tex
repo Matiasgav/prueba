@@ -83,6 +83,7 @@ Fecha & 23/12/2026\\
 \toprule Rev. & Fecha & Cambios\\\midrule
 A3 & 21/12/2026 & Primera edición: un capacitor híbrido de 470~µF, U3, lazo J5.\\
 A3B & 23/12/2026 & Responde la auditoría \cite{audit} punto por punto (anexo~\ref{sec:auditoria}). Corrige dos defectos de diseño encontrados al revisarla: el primer WAKE del TPL5010-Q1 puede no salir con DONE a masa, y el bloqueo de carga quedaba alimentado desde $C_F$. Rehace el modelo de juntas de soldadura sin el dato mal atribuido. Agrega esquemático completo y lista de conexiones. Quita el encapsulado por potting y la descarga manual.\\
+A3B.1 & 23/12/2026 & Responde la auditoría ampliada \cite{audit2} (anexo~\ref{sec:auditoria2}): atribución del 200~\% y de 105~°C en el catálogo de $C_F$, normas de inmunidad, cota unilateral de Monte Carlo, oportunidades del lote piloto, filas S impresas en el anexo~C, recuento de filas, costo desglosado.\\
 \bottomrule
 \end{tabular}
 
@@ -122,7 +123,8 @@ Placa puesta en Argentina, 1000~u & 2,82~USD (2,47 sin despachante) & estimado; 
 \item \textbf{A3 tenía dos defectos que podían impedir el disparo, y la revisión B los corrige.} (1) Con DONE a masa, el TPL5010-Q1 no garantiza el primer WAKE: la hoja de datos dice que el WAKE no sale si en el intervalo anterior no se recibió DONE \cite{snas679}. La revisión B da un único flanco de DONE con un RC (1~MΩ, 4,7~µF), entre 1,0 y 6,3~s después del arranque. (2) En A3, después del pulso, $C_F$ seguía alimentando el divisor y el TL431 por el diodo de cuerpo de Q\_in: estimado, cae de 11 a 8,4~V en 1~s y sigue perdiendo unos 25~µA. La revisión B sensa el umbral desde los nodos de alterna con un BAV70: después del pulso el TL431 queda sin tensión.
 \item \textbf{Los tiempos cumplen la ventana con margen.} El peor caso suma 5,0~\% (tobera) y 5,9~\% (garganta) con 55~°C de excursión térmica; la ventana admite 16,7~\% y 10~\%. El primer WAKE sale 0,42~s más tarde que el intervalo programado (lectura de $R_{EXT}$ y pulso de RSTn); $R_T$ se recalculó por eso.
 \item \textbf{La energía alcanza con el consumo de catálogo, no con cualquier fuga de $C_F$.} En el peor caso (pulso de 10,8~V, 338~µF efectivos, 2,33~Ω, 55~s) la corriente total admisible es 22~µA para 2~\Asms{} y 11,4~µA para 3,7~\Asms{}. Las piezas suman 13,8~µA como máximo de catálogo. El catálogo de $C_F$ no da la fuga al primer uso tras almacenamiento y advierte que aumenta \cite{zk}: es el riesgo físico de P3 sin cuantificar.
-\item \textbf{Las juntas de soldadura son el 68~\% de P3 y su cálculo de A3 no estaba justificado.} La cifra «200–600 por millón de juntas» no está en la fuente citada, y el factor de fabricación ×0,1 no tenía respaldo. Con el modelo nuevo (62 juntas SMD y 4 a mano que impiden el disparo, 1100 defectos por millón de oportunidades \cite{oresjo}, dos factores supuestos), P3 sube de $6{,}5\cdot10^{-5}$ a $2{,}0\cdot10^{-4}$. Con cribado ambiental y un lote piloto que mida los defectos, baja a $6{,}6\cdot10^{-5}$ (sección~\ref{sec:juntas}).
+\item \textbf{Las juntas de soldadura son el 68~\% de P3 y su cálculo de A3 no estaba justificado.} La cifra «200–600 por millón de juntas» no está en la fuente citada, y el factor de fabricación ×0,1 no tenía respaldo. Con el modelo nuevo (62 juntas SMD y 4 a mano que impiden el disparo, 1100 defectos por millón de oportunidades \cite{oresjo}, dos factores supuestos), P3 sube de $6{,}5\cdot10^{-5}$ a $2{,}0\cdot10^{-4}$. Si un cribado ambiental eliminara el 90~\% de los defectos que pasan la prueba (eficacia \emph{supuesta}, sin dato propio), P3 bajaría a $7{,}6\cdot10^{-5}$; con terminales en J1 y J4, a $7{,}4\cdot10^{-5}$; y con un lote piloto que mida menos de 250 defectos por millón, a $6{,}6\cdot10^{-5}$ (tabla~\ref{tab:mejoras}).
+
 \item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010-Q1 con el RC de DONE (sección~\ref{sec:pendientes}).
 \end{itemize}
 
@@ -328,7 +330,7 @@ $10^6$ casos (semilla 11): pulso 10,8–13,2~V, diodos 0,45–0,65~V, $C$ ±20~\
 \caption{Distribución del \Itt{} entregado y efecto de una fuga adicional de $C_F$.}\label{fig:mc}
 \end{figure}
 
-Medianas: 13,5~\Asms{} (tobera) y 12,3~\Asms{} (garganta); mínimos 5,25 y 4,13. Ningún caso queda bajo 3,7~\Asms: con 0 casos en $10^6$, la cota superior de Clopper–Pearson al 95~\% es $3{,}0\cdot10^{-6}$, no «$< 10^{-6}$» como decía A3. Bajo 5~\Asms{} hay 181 casos en garganta ($2{,}1\cdot10^{-4}$).
+Medianas: 13,5~\Asms{} (tobera) y 12,3~\Asms{} (garganta); mínimos 5,25 y 4,13. Ningún caso queda bajo 3,7~\Asms: con 0 casos en $10^6$, la cota superior de Clopper–Pearson al 95~\% es $3{,}0\cdot10^{-6}$, no «$< 10^{-6}$» como decía A3. Bajo 5~\Asms{} hay 181 casos en $10^6$ en garganta: frecuencia $1{,}81\cdot10^{-4}$; bajo las hipótesis simuladas, la cota superior unilateral exacta al 95~\% es $2{,}05\cdot10^{-4}$.
 
 % =====================================================================
 \section{Capacitor de almacenamiento}\label{sec:cap}
@@ -336,15 +338,15 @@ Medianas: 13,5~\Asms{} (tobera) y 12,3~\Asms{} (garganta); mínimos 5,25 y 4,13.
 Datos del catálogo ZK, edición 01/09/2025 \cite{zk}:
 \begin{itemize}
 \item \textbf{Fuga:} ≤ 0,01·C·V a los 2 minutos a tensión nominal y 20~°C: 117,5~µA para 470~µF 25~V (A3 decía 165~µA, valor que correspondía a 660~µF).
-\item \textbf{Vida en estante:} después de 1000~h a 125~°C sin tensión, y \emph{después de 30 minutos a tensión nominal}, la fuga debe quedar bajo el 200~\% del límite inicial. El ensayo reacondiciona el óxido antes de medir: no acota la fuga al primer uso.
+\item \textbf{Vida en estante:} después de 1000~h a 125 ± 2~°C sin tensión, 2~h de estabilización y \emph{30 minutos a tensión nominal} con 1000~Ω en serie, el capacitor debe cumplir los límites del ensayo de duración: fuga dentro del límite inicial (117,5~µA); el «≤ 200~\%» de esa tabla es para el factor de disipación y la ESR, no para la fuga (A3B lo atribuía mal \cite{audit2}). El ensayo reacondiciona el óxido antes de medir: no acota la fuga al primer uso, que queda \textbf{desconocida}.
 \item \textbf{Tras almacenamiento prolongado} la fuga aumenta y, al aplicar tensión, aparece una corriente de recuperación del óxido «que puede causar una falla del circuito». El catálogo no da valores. En este equipo el primer uso \emph{es} el disparo: la corriente de recuperación cae en los 30–55~s de la cuenta. Es el riesgo físico principal de P3 y no está cuantificado (fila B8).
-\item \textbf{Almacenamiento:} 42 meses desde la inspección de despacho, a 5–35~°C y 45–85~\% de humedad. Tres años de almacenamiento de la placa caben solo si $C_F$ se monta dentro de los 6 meses de su despacho. Regla: registrar el código de fecha de $C_F$ por lote y no usar placas pasados 42 meses desde esa fecha.
+\item \textbf{Almacenamiento del componente:} 42 meses desde la inspección de despacho de Panasonic, a 5–35~°C y 45–85~\% de humedad. Es el plazo de almacenamiento del capacitor suelto, sujeto a esas condiciones; \emph{no} es una vida garantizada de la placa armada. El catálogo marca un número de lote en el capacitor pero no explica cómo leer de él la fecha de inspección de despacho: hay que pedir esa fecha a Panasonic o al distribuidor con cada lote. Regla del proyecto: con la fecha documentada, montar $C_F$ dentro de los 6 meses y no usar placas pasados 42 meses desde esa fecha. La vida de la placa almacenada la tiene que demostrar el ensayo de estante, no este plazo.
 \item \textbf{Versiones:} EEHZK1E471V tiene terminales de soporte y ensayo de vibración senoidal de 5 a 2000~Hz, 30~G, 2~h por eje; EEHZK1E471P (estándar) se ensaya a 10–55~Hz, 9,1~G. No son equivalentes \cite{zkp}. La vibración aleatoria no está garantizada en ninguna.
 \item \textbf{Montaje:} no usar potting ni moldeo. Se admite adhesivo o barniz con solvente sin halógenos, sin cloropreno, dejando libre al menos 1/3 del sello.
 \item \textbf{Aplicaciones de seguridad:} el catálogo pide una especificación firmada con Panasonic. Hay que gestionarla antes de producción.
 \end{itemize}
 
-\textbf{Ensayo necesario:} 30 capacitores del lote, envejecidos sin tensión (p. ej. 1000~h a 105~°C, que el catálogo usa como ensayo de estante), cargados con un pulso de 12~V y 300~ms, midiendo $V_{CF}$ a 35 y 55~s. Criterio: corriente equivalente total (con la placa) bajo 11~µA, o bajo 22~µA si se confirma un all-fire de 2~\Asms.
+\textbf{Ensayo necesario:} 30 capacitores del lote, envejecidos sin tensión (el catálogo usa 1000~h a 125~°C como ensayo de estante; la equivalencia con 3 años a temperatura ambiente es un supuesto a fijar), \emph{sin} el reacondicionamiento de 30 minutos, cargados con un pulso de 12~V y 300~ms, midiendo $V_{CF}$ a 35 y 55~s. Criterio: corriente equivalente total (con la placa) bajo 11~µA, o bajo 22~µA si se confirma un all-fire de 2~\Asms.
 
 % =====================================================================
 \section{Confiabilidad: cálculo de las probabilidades}\label{sec:prob}
@@ -354,7 +356,7 @@ Se parte del modelo FMEA de A3, exportado fila por fila con todos sus factores (
 \[
 p = \lambda\,10^{-9}\, f\, c\, m\, w\, h \qquad\text{o}\qquad p = p_{dir}\, m\, w\, e
 \]
-$\lambda$: tasa en FIT del conjunto de $n$ piezas (media geométrica del rango de la familia, tabla~\ref{tab:fams}); $f$: fracción del modo; $c$: probabilidad de que el modo produzca el efecto; $m$: mitigación (0,01 por medida); $w$: factor de escenario (0,01 para errores paramétricos); $e$: factor de fabricación; $h$ = 3 años × 8760~h / 60 + 40~s = 438,01~h (almacenamiento con relación operación/reposo 60:1 \cite{harris}).
+$\lambda$: tasa en FIT del conjunto de $n$ piezas (media geométrica del rango de la familia, tabla~\ref{tab:fams}); $f$: fracción del modo; $c$: probabilidad de que el modo produzca el efecto; $m$: mitigación (0,01 por medida); $w$: factor de escenario (0,01 para errores paramétricos); $e$: factor de fabricación; $h$ = 3 años × 8760~h / 60 + 40~s = 438,01~h (almacenamiento con relación operación/reposo 60:1 \cite{harris,harris80}).
 
 \textbf{Las seis discrepancias de la auditoría} \cite{audit} venían de factores que la tabla de A3 no imprimía: la segunda mitigación de «U2 salida alta» (1e-4, no 0,01); $c$ = 0,05 en «U3, C7» y 0,1 en las derivas de $R_T$ (escenario de 3 años con prueba de fábrica); $w$ = 0,01 en los errores paramétricos de U4. Los totales eran correctos. La revisión B imprime todas las columnas (anexo~\ref{sec:memoria}).
 
@@ -386,8 +388,13 @@ $\lambda$: tasa en FIT del conjunto de $n$ piezas (media geométrica del rango d
 \item \textbf{P1} lo dominan U4 con la salida en corto y U3 inoperante ($4{,}3\cdot10^{-9}$). La combinación Q1 y Q2 encendidos por fallas independientes da $1{,}9\cdot10^{-5} \times 9{,}7\cdot10^{-6} = 1{,}8\cdot10^{-10}$. El lazo no se acredita.
 \item \textbf{P2 y P4} los dominan los modos «precisión degradada» de U4, tomados del análisis del TPL5110-Q1 \cite{ti5110} por analogía (4~FIT): es una suposición de familia.
 \item \textbf{P3} lo dominan las juntas (68~\%); el resto se reparte entre llaves, LDO, TL431 y temporizador, de 4 a $5\cdot10^{-6}$ cada uno.
-\item \textbf{Filas no cuantificadas (S):} fuga de $C_F$ tras almacenamiento, fisura de juntas por choque o vibración, RF en los cables, ESD o EOS por la línea, pulso anómalo, iniciador más sensible. Ninguna tiene riesgo nulo: no tienen dato.
+\item \textbf{Filas no cuantificadas (S):} son ocho y están en la tabla~\ref{tab:filasS}, cada una con lo que falta para cuantificarla. El anexo~C ahora las imprime todas (antes faltaban las seis de ambiente y sistema). Ninguna tiene riesgo nulo: no tienen dato.
 \end{itemize}
+\begin{table}[H]\centering
+\caption{Situaciones sin cuantificar (marca S). No suman a P1–P4.}\label{tab:filasS}
+\input{tab_B_S.tex}
+\end{table}
+
 
 % =====================================================================
 \section{Juntas de soldadura}\label{sec:juntas}
@@ -395,7 +402,7 @@ $\lambda$: tasa en FIT del conjunto de $n$ piezas (media geométrica del rango d
 \subsection{Cómo se calculaba en A3 y por qué no estaba justificado}
 A3 usaba una sola fila: «200–600 defectos por millón de juntas × ~70 juntas, cobertura de prueba 99,5–99,9~\%», es decir $p$ entre $1{,}4\cdot10^{-5}$ y $2{,}1\cdot10^{-4}$ (geo $5{,}4\cdot10^{-5}$), multiplicada por un factor de fabricación de 0,1: $5{,}4\cdot10^{-6}$, el 8,3~\% de P3. Tenía tres problemas:
 \begin{enumerate}
-\item \textbf{La fuente no tiene ese dato.} El artículo citado \cite{oresjo} resume un estudio de 325\,000 placas inspeccionadas por rayos X: 650 a 10\,000 defectos por millón de \emph{oportunidades} (terminales + piezas), media 1100. Los 600 son de BGA. No dice nada de 200–600 por junta ni de la fracción que escapa a la prueba.
+\item \textbf{La fuente no tiene ese dato.} El artículo citado \cite{oresjo} resume un estudio de 325\,000 placas inspeccionadas por rayos X: 650 a 10\,000 defectos por millón de \emph{oportunidades} (terminales + piezas), según Prasad (2019) media 1100. Los 600 son de BGA. No dice nada de 200–600 por junta ni de la fracción que escapa a la prueba.
 \item \textbf{El factor ×0,1 no tenía respaldo.}
 \item \textbf{Las ~70 juntas no estaban contadas} ni distinguían cuáles impiden el disparo.
 \end{enumerate}
@@ -433,12 +440,17 @@ Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL
 \end{table}
 
 \begin{enumerate}
-\item \textbf{Cribado ambiental (ESS) antes de la prueba final:} ciclado térmico (p. ej. 10 ciclos de −40 a +85~°C) y vibración aleatoria dentro de lo que admite $C_F$. Convierte juntas marginales en aperturas francas, que la prueba final detecta. La eficacia 0,9 es supuesta: no se pudo obtener MIL-HDBK-344A para respaldarla. Se mide con el lote piloto (cuántas fallas aparecen en el ESS y cuántas después).
-\item \textbf{Medir el lote piloto:} con 83 placas sin defectos (12\,000 oportunidades) se demuestra DPMO < 250 al 95~\% y se reemplaza el dato publicado por uno propio.
+\item \textbf{Cribado ambiental (ESS) antes de la prueba final \cite{mil344}:} ciclado térmico (p. ej. 10 ciclos de −40 a +85~°C) y vibración aleatoria dentro de lo que admite $C_F$. Convierte juntas marginales en aperturas francas, que la prueba final detecta. La eficacia 0,9 es supuesta: no se pudo obtener MIL-HDBK-344A para respaldarla. Se mide con el lote piloto (cuántas fallas aparecen en el ESS y cuántas después).
+\item \textbf{Medir el lote piloto:} con 83 placas sin defectos se reemplaza el dato publicado por uno propio. La cota depende de qué se cuente como oportunidad (tabla~\ref{tab:piloto}): 249 por millón con la definición de Prasad (42 piezas + 103 juntas SMD = 145 por placa, 12\,035 en total), 331 con todas las juntas y 547 con solo las críticas. Supone defectos independientes; en una misma placa varias oportunidades pueden compartir causa (pasta, perfil de horno), y entonces la cota real es más alta. Por eso el piloto debe salir de varios paneles y, si se puede, de más de una tanda.
 \item \textbf{Terminales en lugar de cables soldados a mano en J1 y J4} (borne SMD o a presión): las 4 juntas a mano pesan como 15 SMD.
 \item \textbf{Medición de 4 hilos del camino de disparo} (LOAD+ a LOAD− con Q1 y Q2 encendidos, y $C_F$ a las llaves): detecta juntas de alta resistencia en las 10 juntas del camino de potencia, que la prueba funcional no ve.
 \item \textbf{IPC-A-610 y J-STD-001 clase 3} \cite{ipca610} con inspección óptica al 100~\%; encapsulados con filete visible (0805 en lugar de 0603 donde haya lugar); adhesivo en $C_F$ y alivio de tensión en los cables.
 \end{enumerate}
+\begin{table}[H]\centering
+\caption{Cota de DPMO que demuestra un lote piloto de 83 placas sin defectos, según qué se cuente como oportunidad (Clopper–Pearson unilateral, 95~\%: $1-0{,}05^{1/n}$).}\label{tab:piloto}
+\input{tab_B_piloto.tex}
+\end{table}
+
 
 % =====================================================================
 \section{Fabricación, prueba y costo}\label{sec:fab}
@@ -453,26 +465,18 @@ Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL
 \end{enumerate}
 
 \subsection{Lista de materiales}
-La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref{tab:bom}. Suma 1,598~USD a 1000~u: los precios de las piezas que ya estaban en A3 son los de LCSC de noviembre de 2026; cinco piezas nuevas (D6, R\_DN, C\_DN, C7b y el reparto de C7) están sin cotizar (marcadas «sup»). La auditoría sumó 1,63~USD con el 3~\% de recargo; aquí da 1,646.
+La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref{tab:bom}. Suma 1,598~USD a 1000~u: los precios de las piezas que ya estaban en A3 son los de LCSC de noviembre de 2026; cinco posiciones están sin cotizar (marcadas «sup», 0,0222~USD en total): D6, R\_DN, C\_DN y C7b son piezas nuevas; C7a (1,5~µF) lleva el precio de C7 de A3 (2,2~µF, 0,008~USD) como estimación. Con el 3~\% de merma da 1,646~USD.
 
 \subsection{Costo}
 Mismo modelo de precio que A3 \cite{jlc,docdis}, con 103 juntas SMD y 32 tipos de pieza:
-\begin{table}[H]\centering\small
-\caption{Costo por placa puesta en Argentina, USD. El banco de prueba es una inversión aparte.}
-\begin{tabular}{lrrrr}
-\toprule & 10 u & 100 u & 1000 u & 5000 u\\\midrule
-Materiales & 3,15 & 1,80 & 1,65 & 1,65\\
-Armado & 8,44 & 0,99 & 0,25 & 0,18\\
-PCB y varios & 1,30 & 0,25 & 0,08 & 0,05\\
-Flete & 3,50 & 0,45 & 0,07 & 0,03\\
-Derechos y despacho & 3,16 & 0,67 & 0,75 & 0,44\\\midrule
-\textbf{Puesta} & \textbf{19,81} & \textbf{4,22} & \textbf{2,82} & \textbf{2,39}\\
-Sin despachante (350~USD por envío) & & & 2,47 & 2,32\\
-Por placa buena con 3~\% de rechazo & & & 2,91 & \\
-\bottomrule
-\end{tabular}
+\begin{table}[H]\centering
+\caption{Costo por placa puesta en Argentina, USD (generada desde \texttt{resultados\_B.json}; las filas suman el total). El banco de prueba, los tiempos de prueba y el cribado no están incluidos.}\label{tab:costo}
+\input{tab_B_costo.tex}
 \end{table}
-Los costos de fábrica e importación son estimaciones preliminares: falta una cotización de JLCPCB y de importación. El ESS y la prueba suman tiempo de banco que no está en la tabla.
+Cálculo, igual que A3 \cite{docdis}: la comisión del 2~\% se aplica a materiales, armado y PCB; se suma el flete (CIF); los derechos son el 19~\% del CIF; desde 1000~u se suman 350~USD de despachante por envío. Para 1000~u: $(1{,}646 + 0{,}248 + 0{,}075)\times1{,}02 + 0{,}070 = 2{,}078$; $\times 1{,}19 + 0{,}35 = 2{,}82$. La auditoría reconstruyó la misma fórmula con decimales supuestos \cite{audit2}; aquí sale del script.
+
+\textbf{Merma y rechazo son cosas distintas:} el 3~\% sobre materiales cubre piezas perdidas en el armado; el 3~\% de rechazo final (placas que no pasan la prueba y no se recuperan) da 2,82 / 0,97 = 2,91~USD por placa buena. El banco propio se cuenta una sola vez, por sus componentes.
+Los costos de fábrica e importación son estimaciones: falta una cotización de JLCPCB y de importación.
 
 % =====================================================================
 \section{Pendientes y ensayos}\label{sec:pendientes}
@@ -485,10 +489,12 @@ Fuga de $C_F$ tras estante acelerado (30 u) & La energía alcanza tras 3 años &
 All-fire del iniciador (Bruceton o similar) & Qué corriente es admisible & define 2 o 3,7~\Asms\\
 Arranque del TPL5010-Q1 con RC de DONE & El primer WAKE sale & 100/100 a −20, 25, 60~°C\\
 Forma de onda de carga & El bloqueo no oscila y carga en 300~ms & $V_{CF}$ final ≥ $V_{\text{línea}}$ − 1,5~V\\
-Lote piloto (83 placas) & DPMO del proceso & 0 defectos → DPMO < 250\\
+Lote piloto (83 placas, varios paneles) & DPMO del proceso & 0 defectos → DPMO < 249 contando piezas + juntas SMD (tabla~\ref{tab:piloto})\\
 Ciclado y vibración del lote piloto & Eficacia del ESS; $f_{campo}$ & registrar fallas por etapa\\
 Lazo J5 con llama real & El lazo se abre con la llama & a definir con el cliente\\
-Inmunidad (ESD, EOS, RF en cables) & Filas S del modelo & IEC 61000-4-2 y 4-5 \cite{iec}\\
+Inmunidad ESD y sobretensiones & Filas S de ESD/EOS & IEC 61000-4-2 \cite{iec4-2} y 61000-4-5 \cite{iec4-5}\\
+Inmunidad a RF en los cables & Fila S de RF & a definir con el cliente (p.~ej. IEC 61000-4-3 y -4-6 \cite{iec4-3}); hoy sin criterio\\
+Vibración y choque & Fila S de fisura de juntas & IEC 60068-2-6, -2-27, -2-31 \cite{iec}\\
 Especificación firmada con Panasonic & Uso de $C_F$ en aplicación de seguridad & documento firmado\\
 \bottomrule
 \end{tabular}
@@ -529,6 +535,33 @@ F26 & TPL5010-Q1 §8.3–8.5 & Llevó a encontrar el defecto de DONE & corregido
 \bottomrule
 \end{longtable}}
 
+
+% =====================================================================
+\section{Respuesta a la auditoría ampliada}\label{sec:auditoria2}
+Cada punto se contrastó con la fuente antes de aceptarlo (catálogo ZK, salida de los scripts). Los que dependen de documentos que no se pudieron abrir desde este entorno se marcan «según la auditoría».
+
+{\small\begin{longtable}{>{\raggedright}p{0.9cm}>{\raggedright}p{4.6cm}>{\raggedright}p{6.6cm}>{\raggedright\arraybackslash}p{1.6cm}}
+\toprule Pág. & Observación & Respuesta & Estado\\\midrule\endhead
+2 & La eficacia de cribado 0,9 se omite en la síntesis & La síntesis (sección~1) dice que es supuesta y da los tres pasos de la tabla~\ref{tab:mejoras}; se cita MIL-HDBK-344A \cite{mil344} como método, no como fuente del 0,9 & corregido\\
+2 & Carchia: 30:1 y 60:1 son ejemplos, no intervalo & Referencia reescrita; 60:1 es elección del modelo; se agrega Harris (1980) \cite{harris80} sin haber leído el texto completo & corregido\\
+2 & Prasad y Oresjo describen la media distinto & Los 1100 se atribuyen a Prasad \cite{oresjo}; Oresjo 2006 queda citado según la auditoría \cite{oresjo06}; el dato de ola para juntas a mano es analogía declarada & corregido\\
+3 & 200~\% de fuga & Verificado en el catálogo: el 200~\% es de tan\,$\delta$ y ESR; la fuga debe quedar dentro del límite inicial & corregido\\
+3 & 105~°C frente a 125~°C & Verificado: el ensayo de estante es a 125 ± 2~°C. Se retira 105~°C & corregido\\
+3 & Fuga al primer uso & Queda desconocida; el ensayo propio se hace sin el reacondicionamiento de 30 min & corregido\\
+3 & 42 meses: componente frente a placa & Se separan; la fecha de despacho se pide al proveedor por lote; la vida de la placa depende del ensayo de estante & corregido\\
+3 & [43] es mecánica; ESD, EOS y RF sin cita & Entradas propias para IEC 61000-4-2 y -4-5; RF con 61000-4-3/-4-6 como propuesta y criterio a definir; [43] solo para vibración y choque & corregido\\
+4 & 181 casos: frecuencia y cota & Se informa $1{,}81\cdot10^{-4}$ y cota unilateral $2{,}05\cdot10^{-4}$ (el script ahora guarda las dos) & corregido\\
+4 & 12\,000 oportunidades & Eran 42 piezas + 103 juntas SMD = 145 por placa (12\,035). Tabla~\ref{tab:piloto} con las tres definiciones y advertencia de independencia & corregido\\
+5 & 25 respuestas frente a 9 pendientes & «Corregido» en el anexo~A significa que cambió el diseño o el texto; la evidencia pendiente sigue en la tabla de pendientes. No se contradicen & aclarado\\
+5 & Solo 2 filas S impresas para 6 situaciones & Era un error del script: el anexo~C omitía los bloques de ambiente y sistema. Ahora imprime las 8 filas S (tabla~\ref{tab:filasS}) & corregido\\
+5 & Recuento de filas y ceros & Tabla~\ref{tab:conteo}: 107 filas del FMEA + 6 calculadas; se explica el origen de cada cero & corregido\\
+5 & Archivos del anexo D no localizados & Están en el repositorio (anexo~D); los registros internos se identifican como tales & aclarado\\
+6 & Diferencias entre rubros y total & La tabla~\ref{tab:costo} sale del script con comisión, derechos y despachante separados; las filas suman el total & corregido\\
+6 & Origen del precio de C7a & Precio de C7 de A3 como estimación; ahora marcado «sup» (son cinco posiciones, 0,0222~USD) & corregido\\
+6 & Merma y rechazo & Separados en el texto de costos & corregido\\
+\bottomrule
+\end{longtable}}
+
 % =====================================================================
 \section{Lista de materiales y conexiones}\label{sec:bom}
 \input{tab_B_bom.tex}
@@ -536,6 +569,10 @@ F26 & TPL5010-Q1 §8.3–8.5 & Llevó a encontrar el defecto de DONE & corregido
 % =====================================================================
 \section{Memoria de cálculo de probabilidades}\label{sec:memoria}
 Escenario geo. $\star$: fila nueva o cambiada en la revisión B. «S»: no cuantificada. Columnas como en la sección~\ref{sec:prob}; $\lambda$ en FIT es la del conjunto de $n$ piezas.
+\textbf{Recuento de filas.} La tabla siguiente cuenta por etiqueta las filas del FMEA (107) y las filas calculadas aparte al final (6: combinaciones, Monte Carlo, error de variante). «$p=0$» son filas que el modelo pone en cero a propósito: el iniciador sin funcionar con estímulo suficiente (fuera de alcance) y $T$ mal cargado (no aplica: $T$ es fijo por $R_T$). Sumar las columnas mezcla categorías: solo las filas P1–P4 con $p>0$ suman a los totales.
+
+\begin{table}[H]\centering\caption{Filas del anexo por etiqueta.}\label{tab:conteo}\input{tab_B_conteo.tex}\end{table}
+
 \input{tab_B_memoria.tex}
 
 % =====================================================================
@@ -548,6 +585,8 @@ Escenario geo. $\star$: fila nueva o cambiada en la revisión B. «S»: no cuant
 \texttt{esquema\_B.py}, \texttt{tablas\_B.py} & esquemático y tablas\\
 \texttt{calculo\_A3.py}, \texttt{probabilidades\_A3.py} & scripts de A3 (historia)\\
 \end{tabular}
+
+Todos están en el repositorio del proyecto, carpeta \texttt{retardo/informe-diseno/}, rama \path{claude/gracious-gates-saqie1}; la auditoría ampliada no los recibió \cite{audit2}. Para reproducir: correr en orden \texttt{calculo\_B.py}, \texttt{probabilidades\_B.py} y \texttt{tablas\_B.py}. Las referencias \cite{docdis}, \cite{prueba} y \cite{informe} son registros internos que acompañan al informe.
 
 \input{referencias_B.tex}
 \end{document}

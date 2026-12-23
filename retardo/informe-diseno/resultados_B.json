@@ -271,34 +271,38 @@
     "P_menor_2.0": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_3.0": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_3.7": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_5.0": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     }
    },
    "garganta": {
@@ -308,34 +312,38 @@
     "P_menor_2.0": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_3.0": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_3.7": {
      "casos": 0,
      "estimado": 0.0,
-     "IC95": [
+     "IC95_bilateral": [
       0.0,
       2.9957277863923437e-06
-     ]
+     ],
+     "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_5.0": {
      "casos": 181,
      "estimado": 0.000181,
-     "IC95": [
+     "IC95_bilateral": [
       0.0001555928240257134,
       0.00020937243451946635
-     ]
+     ],
+     "cota_sup_unilateral_95": 0.00020474166418363055
     }
    }
   },
@@ -356,7 +364,7 @@
   "I_lineal_max_A": 0.56,
   "P_Qin_pico_W": 5.43,
   "E_Qin_mJ": 29.3,
-  "nota": "Con 10,8 V y el umbral alto la carga lineal no completa en 300 ms: ver informe."
+  "nota": "Peor caso de tiempo (10,8 V, umbral 10,2 V, 19,7 Ω): fase lineal 0,18 s + 5τ ≈ 0,06 s, dentro de 300 ms. Potencia pico en Q_in contra figuras 9–10 de AO3401A."
  },
  "bom": [
   {
@@ -685,11 +693,11 @@
   },
   {
    "ref": "C7a",
-   "desc": "1,5 µF X7R 25 V 10 % (CT de U3)",
+   "desc": "1,5 µF X7R 25 V 10 % (CT de U3; precio de C7 de A3, 2,2 µF, como estimación)",
    "lcsc": "a elegir",
    "cant": 1,
    "usd": 0.008,
-   "usd_src": "A3",
+   "usd_src": "sup",
    "pkg": "0805",
    "juntas": 2,
    "crit": 0,
@@ -913,36 +921,40 @@
  "materiales_usd": 1.5982,
  "costo_por_cantidad": {
   "10": {
-   "materiales": 3.146,
-   "armado": 8.441,
+   "materiales": 3.146146,
+   "armado": 8.4408,
    "pcb_varios": 1.3,
+   "comision_2": 0.257739,
    "flete": 3.5,
-   "impuestos_despacho": 3.162,
-   "puesta": 19.807
+   "impuestos_despacho": 3.16249,
+   "puesta": 19.807175
   },
   "100": {
-   "materiales": 1.796,
-   "armado": 0.992,
+   "materiales": 1.796146,
+   "armado": 0.9924,
    "pcb_varios": 0.25,
+   "comision_2": 0.060771,
    "flete": 0.45,
-   "impuestos_despacho": 0.674,
-   "puesta": 4.224
+   "impuestos_despacho": 0.67437,
+   "puesta": 4.223687
   },
   "1000": {
-   "materiales": 1.646,
-   "armado": 0.248,
+   "materiales": 1.646146,
+   "armado": 0.24756,
    "pcb_varios": 0.075,
+   "comision_2": 0.039374,
    "flete": 0.07,
-   "impuestos_despacho": 0.745,
-   "puesta": 2.823
+   "impuestos_despacho": 0.744835,
+   "puesta": 2.822915
   },
   "5000": {
-   "materiales": 1.646,
-   "armado": 0.181,
+   "materiales": 1.646146,
+   "armado": 0.181352,
    "pcb_varios": 0.053,
+   "comision_2": 0.03761,
    "flete": 0.03,
-   "impuestos_despacho": 0.44,
-   "puesta": 2.388
+   "impuestos_despacho": 0.440141,
+   "puesta": 2.388248
   }
  },
  "costo_sin_despachante": {

@@ -49,6 +49,82 @@
    "cierra": true
   }
  },
+ "conteo": {
+  "P1": {
+   "pos": 3,
+   "cero": 0,
+   "S": 0,
+   "calc_pos": 1,
+   "calc_cero": 3
+  },
+  "P2": {
+   "pos": 6,
+   "cero": 1,
+   "S": 0,
+   "calc_pos": 1,
+   "calc_cero": 0
+  },
+  "P3": {
+   "pos": 57,
+   "cero": 1,
+   "S": 0,
+   "calc_pos": 0,
+   "calc_cero": 1
+  },
+  "P4": {
+   "pos": 5,
+   "cero": 1,
+   "S": 0,
+   "calc_pos": 0,
+   "calc_cero": 0
+  },
+  "L": {
+   "pos": 16,
+   "cero": 0,
+   "S": 0,
+   "calc_pos": 0,
+   "calc_cero": 0
+  },
+  "N": {
+   "pos": 9,
+   "cero": 0,
+   "S": 0,
+   "calc_pos": 0,
+   "calc_cero": 0
+  },
+  "S": {
+   "pos": 0,
+   "cero": 0,
+   "S": 8,
+   "calc_pos": 0,
+   "calc_cero": 0
+  }
+ },
+ "ceros": [
+  "Iniciador: No funciona con estímulo ≥ all-fire",
+  "T: T mal cargado (más corto)",
+  "T: T mal cargado (más largo)"
+ ],
+ "piloto": [
+  [
+   "Juntas críticas (SMD + a mano)",
+   66,
+   5478,
+   546.71655544003
+  ],
+  [
+   "Todas las juntas (SMD + a mano)",
+   109,
+   9047,
+   331.07509008722946
+  ],
+  [
+   "Piezas SMD + juntas SMD (definición de Prasad)",
+   145,
+   12035,
+   248.88736669126388
+  ]
+ ],
  "cambios": [
   [
    "B1",
@@ -190,7 +266,7 @@
    7.431140226425709e-05
   ],
   [
-   "+ lote piloto con DPMO medido ≤ 250 (0 defectos en 12 000 oportunidades)",
+   "+ lote piloto con DPMO medido ≤ 250 (83 placas sin defectos; 145 oportunidades por placa)",
    3.1464662718675362e-06,
    6.597880062971342e-05
   ],

@@ -108,7 +108,7 @@ C8, C9 & Corto & P3 & 1{,}35 & 2 & 0{,}49 & 1 & 1 & 1 & 1 & $2{,}9\cdot10^{-7}$\
 PCB & Pista abierta & P3 & 4{,}77 & 1 & 0{,}76 & 1 & 1 & 1 & 1 & $1{,}6\cdot10^{-6}$\\
 PCB & Corto entre pistas: drain de Q1 a GND & P1 & 4{,}77 & 1 & 0{,}24 & 0{,}05 & 0{,}01 & 1 & 1 & $2{,}5\cdot10^{-10}$\\
 PCB & Corto entre pistas: otras redes & P3 & 4{,}77 & 1 & 0{,}24 & 0{,}5 & 1 & 1 & 1 & $2{,}5\cdot10^{-7}$\\
-Iniciador & No funciona con estímulo $\ge$ all-fire & P3 & $3{,}2\cdot10^{-5}$ & — & — & — & 1 & 1 & 1 & 0\\
+Iniciador & No funciona con estímulo $\ge$ all-fire & P3 & $3{,}2\cdot10^{-5}$ & — & — & — & 1 & 1 & 1 & excl.\\
 Iniciador & Más sensible que su especificación & S & — & — & — & — & 1 & 1 & 1 & S\\
 \bottomrule\end{longtable}}
 \subsubsection*{Fabricación}
@@ -126,6 +126,20 @@ R\_T (variante)$^\star$ & Resistor de la otra variante (garganta en tobera) & P4
 \toprule Pieza & Modo & Ef. & $\lambda=n\lambda_1$ o $p_{dir}$ & $n$ & $f$ & $c$ & $m$ & $w$ & $e$ & $p$\\\midrule\endhead
 T & T mal cargado (más corto) & P2 & — & — & — & — & 1 & 1 & 1 & 0\\
 T & T mal cargado (más largo) & P4 & — & — & — & — & 1 & 1 & 1 & 0\\
+\bottomrule\end{longtable}}
+\subsubsection*{Ambiente (sin cuantificar)}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{>{\raggedright}p{2.1cm}>{\raggedright}p{3.5cm}c r r r r r r r r}
+\toprule Pieza & Modo & Ef. & $\lambda=n\lambda_1$ o $p_{dir}$ & $n$ & $f$ & $c$ & $m$ & $w$ & $e$ & $p$\\\midrule\endhead
+Juntas, C\_F & Choque o vibración: fisura de juntas & S & — & — & — & — & 1 & 1 & 1 & S\\
+Cables & RF inducida en los cables del iniciador & S & — & — & — & — & 1 & 1 & 1 & S\\
+Línea & ESD o EOS por la línea o por el iniciador & S & — & — & — & — & 1 & 1 & 1 & S\\
+\bottomrule\end{longtable}}
+\subsubsection*{Sistema y línea (sin cuantificar)}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{>{\raggedright}p{2.1cm}>{\raggedright}p{3.5cm}c r r r r r r r r}
+\toprule Pieza & Modo & Ef. & $\lambda=n\lambda_1$ o $p_{dir}$ & $n$ & $f$ & $c$ & $m$ & $w$ & $e$ & $p$\\\midrule\endhead
+Pulso & Pulso ausente, corto o de baja tensión & S & — & — & — & — & 1 & 1 & 1 & S\\
+Pulso & Rebote o segundo pulso con reinicio del micro & S & — & — & — & — & 1 & 1 & 1 & S\\
+Pulso & Polaridad invertida o sobretensión sostenida & S & — & — & — & — & 1 & 1 & 1 & S\\
 \bottomrule\end{longtable}}
 \subsubsection*{Combinaciones y filas calculadas}
 {\scriptsize\begin{longtable}{>{\raggedright}p{2.0cm}>{\raggedright}p{5.2cm}c>{\raggedright}p{4.6cm}r}

@@ -220,7 +220,8 @@ for k, col in (("tobera", C_T), ("garganta", C_G)):
     d = {"mediana": round(float(np.median(E)), 2), "p0_1": round(float(np.percentile(E, 0.1)), 2), "min": round(float(E.min()), 2)}
     for r in reqs:
         kk = int(np.sum(E < r)); lo, hi = cp(kk, N)
-        d[f"P_menor_{r}"] = {"casos": kk, "estimado": kk / N, "IC95": [lo, hi]}
+        sup1 = float(beta.ppf(0.95, kk + 1, N - kk)) if kk > 0 else float(1 - 0.05 ** (1 / N))
+        d[f"P_menor_{r}"] = {"casos": kk, "estimado": kk / N, "IC95_bilateral": [lo, hi], "cota_sup_unilateral_95": sup1}
     mc[k] = d
     ax[0].hist(E, bins=200, density=True, color=col, alpha=0.55, label=f"{k}: mediana {np.median(E):.1f}".replace(".", ","))
 ax[0].set_xlabel("I²t entregado (A²·ms)"); ax[0].set_ylabel("densidad"); ax[0].legend(fontsize=9)
@@ -269,13 +270,16 @@ def precio(N, mat, j, feed, broker=350):
     fob = (parts + setup + sten + fe + jo + misc + pcb + minimo) * 1.02; cif = fob + flete
     land = cif * 1.19 + (broker if N >= 1000 else 0)
     return {"materiales": parts / N, "armado": (setup + sten + fe + jo + minimo) / N, "pcb_varios": (pcb + misc) / N,
+            "comision_2": (fob - fob / 1.02) / N,
             "flete": flete / N, "impuestos_despacho": (land - cif) / N, "puesta": land / N}
 costos = {N: precio(N, mat, res["juntas_smd"], len(tipos)) for N in (10, 100, 1000, 5000)}
 costos_sin_broker = {N: precio(N, mat, res["juntas_smd"], len(tipos), broker=0)["puesta"] for N in (1000, 5000)}
 R["bom"] = [{k: c[k] for k in ("ref", "desc", "lcsc", "cant", "usd", "usd_src", "pkg", "juntas", "crit", "mano")} for c in COMPONENTES]
 R["placa"] = dict(res, tipos_smd=len(tipos))
 R["materiales_usd"] = round(mat, 4)
-R["costo_por_cantidad"] = {N: {k: round(v, 3) for k, v in c_.items()} for N, c_ in costos.items()}
+R["costo_por_cantidad"] = {N: {k: round(v, 6) for k, v in c_.items()} for N, c_ in costos.items()}
+for N, c_ in costos.items():
+    assert abs(sum(v for k, v in c_.items() if k != "puesta") - c_["puesta"]) < 1e-9, N
 R["costo_sin_despachante"] = {N: round(v, 3) for N, v in costos_sin_broker.items()}
 # rechazo en la prueba al 100 %: costo por placa buena
 R["costo_por_placa_buena_1000"] = {f"{r}": round(costos[1000]["puesta"] / (1 - r), 3) for r in (0.0, 0.01, 0.03, 0.05)}
@@ -283,7 +287,7 @@ R["costo_por_placa_buena_1000"] = {f"{r}": round(costos[1000]["puesta"] / (1 - r
 json.dump(R, open(os.path.join(HERE, "resultados_B.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps({"tiempos": R["tiempos"], "budget": {k: (v["peor_caso_pct"], v["rango_peor_caso_s"]) for k, v in budget.items()},
                   "U3": R["U3"], "DONE": R["DONE"], "cons": (typ, mx, mx_sin_puente), "adm": adm, "wc": wc, "nom": nom,
-                  "mc": {k: {kk: (v if not isinstance(v, dict) else (v["casos"], v["IC95"][1])) for kk, v in d.items()} for k, d in mc.items()},
+                  "mc": {k: {kk: (v if not isinstance(v, dict) else (v["casos"], v["cota_sup_unilateral_95"])) for kk, v in d.items()} for k, d in mc.items()},
                   "carga": R["carga"], "A3fb": R["A3_retroalimentacion"], "mat": mat, "placa": R["placa"],
                   "costo": {N: v["puesta"] for N, v in R["costo_por_cantidad"].items()}, "sinbroker": R["costo_sin_despachante"]},
                  indent=1, ensure_ascii=False))
