@@ -88,3 +88,14 @@ for (lab, _, p3), (_, _, p3prev) in zip(M[1:4], M[0:3]):
     o.append(f"{tex(lab)} & {sci2(d)} & " + " & ".join(f"{d*k:.3f}".replace(".", ",") for k in KS) + r"\\")
 o.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_conviene.tex"), "w").write("\n".join(o))
+
+# ---- rango de retardos de la aplicación (30–60 s)
+RA = R["rango_aplicacion"]
+o = [r"{\small\begin{tabular}{rrrrrrr}",
+     r"\toprule Retardo & $R_T$ (E192) & Primer WAKE & Espera peor & \multicolumn{2}{c}{Corriente admisible (µA)} & $I^2t$ peor caso\\",
+     r"objetivo (s) & (kΩ) & nominal (s) & caso (s) & 2~\Asms & 3,7~\Asms & con 13,8~µA (\Asms)\\\midrule"]
+for r_ in RA:
+    o.append(f"{r_['T_s']} & {r_['R_E192_ohm']/1e3:.1f} & {r_['primer_WAKE_nominal_s']:.2f} & {r_['espera_peor_s']:.0f} & "
+             f"{r_['I_adm_uA']['2.0']:.1f} & {r_['I_adm_uA']['3.7']:.1f} & {r_['I2t_peor_consumo_max_A2ms']:.2f}\\\\".replace(".", ","))
+o.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_rango.tex"), "w").write("\n".join(o))

@@ -189,6 +189,15 @@ for k, T in var.items():
 R["energia"] = {"V0_peor_V": V0_w, "Ce_peor_uF": round(Ce_w * 1e6), "R_peor_ohm": round(Rw, 3),
                 "V_corte_spec_V": round(Vcut_spec, 2), "corriente_admisible_uA": adm, "peor_caso": wc, "nominal": nom,
                 "prueba_usuario": {"C_uF": 470, "V": 6.0, "I2t_estimado_A2ms": round(36 * 470e-6 / (2 * 2.3) * 1e3, 2)}}
+# rango de retardos de la aplicación (30–60 s según la profundidad): R_T, primer WAKE y energía en el peor caso
+rango = []
+for T in (30, 35, 40, 45, 50, 55, 60):
+    Ri = float(R_of_T(T - off_nom)); Rs = float(E192_k[np.argmin(abs(E192_k - Ri))]); tw = T + 5.0
+    Vf = V0_w - mx_sin_puente * 1e-6 * tw / Ce_w
+    rango.append({"T_s": T, "R_E192_ohm": Rs, "primer_WAKE_nominal_s": round(T_of_R(Rs) + off_nom, 2), "espera_peor_s": tw,
+                  "I_adm_uA": {f"{q}": round(float(Imax_adm(q, tw)) * 1e6, 1) for q in (2.0, 3.0, 3.7)},
+                  "I2t_peor_consumo_max_A2ms": round(float(i2t(Vf, Ce_w, Rw, Vcut_spec)), 2)})
+R["rango_aplicacion"] = rango
 # figura: corriente de reposo admisible
 Is = np.linspace(0, 40e-6, 200)
 plt.figure(figsize=(6.6, 3.4))
