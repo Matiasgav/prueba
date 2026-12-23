@@ -57,7 +57,7 @@ E192_k = np.array([v * 100 for v in E192] + [v * 1000 for v in E192])     # 10,0
 # leer R_EXT (t_R_EXT = 100 ms) y del pulso de RSTn (t_RSTn = 320 ms). Son valores típicos sin mín./máx.;
 # se les da ±10 % (supuesto). t_VDD: desde el inicio del pulso hasta que VDD supera 1,8 V (2–20 ms, estimado).
 off_nom, off_lo, off_hi = 0.010 + 0.42, 0.002 + 0.9 * 0.42, 0.020 + 1.1 * 0.42
-var = {"tobera": 30.0, "garganta": 50.0}
+var = {"V30": 30.0, "V50": 50.0}
 tiempos = {}
 for k, T in var.items():
     Tip = T - off_nom
@@ -66,8 +66,8 @@ for k, T in var.items():
     tiempos[k] = {"T_objetivo_s": T, "T_IP_objetivo_s": round(Tip, 3), "R_ideal_ohm": round(Ri, 1),
                   "R_E192_ohm": Rs, "T_IP_con_R_s": round(T_of_R(Rs), 3),
                   "primer_WAKE_nominal_s": round(T_of_R(Rs) + off_nom, 3), "sensibilidad_dT_dR": round(sens, 3),
-                  "R_A3_ohm": {"tobera": 16.8e3, "garganta": 20.5e3}[k],
-                  "primer_WAKE_A3_si_saliera_s": round(T_of_R({"tobera": 16.8e3, "garganta": 20.5e3}[k]) + off_nom, 2)}
+                  "R_A3_ohm": {"V30": 16.8e3, "V50": 20.5e3}[k],
+                  "primer_WAKE_A3_si_saliera_s": round(T_of_R({"V30": 16.8e3, "V50": 20.5e3}[k]) + off_nom, 2)}
 R["tiempos"] = tiempos
 budget = {}
 for k, T in var.items():
@@ -87,7 +87,7 @@ for k, T in var.items():
                  "rango_peor_caso_s": [round(T * (1 - tot / 100), 2), round(T * (1 + tot / 100), 2)]}
 R["presupuesto_tiempo"] = budget
 
-# U3: retardo de armado, C_T = 1,5 µF + 220 nF
+# U3: retardo de habilitación, C_T = 1,5 µF + 220 nF
 CT_nF = 1500 + 220
 td_nom = CT_nF / 175 + 0.5e-3
 # Tolerancia del integrado: tabla de SBVS050N con C_T = 180 nF: 0,62 / 1,03 / 1,44 s (−40 % / +40 %).
@@ -100,8 +100,8 @@ R["U3"] = {"C_T_nF": CT_nF, "retardo_nominal_s": round(td_nom, 2), "factor_C": [
            "rango_s": [round(td_lo, 2), round(td_hi, 2)],
            "C7b_abierto_rango_s": [round(td_lo * 1500 / 1720, 2), round(td_hi * 1500 / 1720, 2)],
            "A3": {"C_T_nF": 2200, "nominal_s": round(2200 / 175, 2), "fuera_del_rango_documentado": True},
-           "requisitos": {"t_lim_s": 4.0, "primer_disparo_min_s": None}}
-R["U3"]["requisitos"]["primer_disparo_min_s"] = budget["tobera"]["rango_peor_caso_s"][0]
+           "requisitos": {"t_lim_s": 4.0, "primer_accionamiento_min_s": None}}
+R["U3"]["requisitos"]["primer_accionamiento_min_s"] = budget["V30"]["rango_peor_caso_s"][0]
 
 # DONE: RC desde VDD. La entrada DONE lee alto sobre 0,7·VDD y bajo debajo de 0,3·VDD (tabla 7.5).
 # El cruce real está entre esos dos niveles: t = τ·ln(1/(1−u)), u = 0,3 … 0,7.
@@ -111,7 +111,7 @@ tau_hi = RDN * 1.01 * CDN * 1.1 * 0.95 * 1.05      # +10 %, −5 % polarización
 t_dn = [tau_lo * np.log(1 / 0.7), tau_hi * np.log(1 / 0.3)]
 R["DONE"] = {"R_DN_ohm": RDN, "C_DN_uF": 4.7, "tau_s": [round(tau_lo, 2), round(tau_hi, 2)],
              "flanco_s": [round(t_dn[0], 2), round(t_dn[1], 2)],
-             "ventana_valida_s": [round(off_hi, 2), round(min(T_of_R(tiempos['tobera']['R_E192_ohm']), 25.0), 1)],
+             "ventana_valida_s": [round(off_hi, 2), round(min(T_of_R(tiempos['V30']['R_E192_ohm']), 25.0), 1)],
              "carga_C_DN_uC": round(4.7 * 3.3, 1),
              "caida_VCF_por_C_DN_V": round(4.7e-6 * 3.3 / 470e-6, 3),
              "corriente_DONE_10nA_caida_V": round(10e-9 * RDN, 3),
@@ -123,8 +123,8 @@ rows = [("Pulso de línea 12 V (300 ms)", 0, 0.3, C_N),
         ("t_R_EXT + t_RSTn (0,42 s típ.)", 0.01, 0.43, "#999999"),
         (f"Flanco de DONE ({t_dn[0]:.1f}–{t_dn[1]:.1f} s)".replace(".", ","), t_dn[0], t_dn[1], C_A),
         (f"U3 libera ({td_lo:.1f}–{td_hi:.1f} s)".replace(".", ","), td_lo, td_hi, "#b3261e"),
-        ("Primer WAKE tobera (peor caso)", *budget["tobera"]["rango_peor_caso_s"], C_T),
-        ("Primer WAKE garganta (peor caso)", *budget["garganta"]["rango_peor_caso_s"], C_G)]
+        ("Primer WAKE V30 (peor caso)", *budget["V30"]["rango_peor_caso_s"], C_T),
+        ("Primer WAKE V50 (peor caso)", *budget["V50"]["rango_peor_caso_s"], C_G)]
 for i, (lab, t0, t1, col) in enumerate(rows):
     ax.barh(i, max(t1 - t0, 0.5), left=t0, color=col, alpha=0.85)
     ax.text(max(t1, t0 + 0.5) + 0.8, i, lab, va="center", fontsize=9)
@@ -169,8 +169,8 @@ Vcut_spec = 2.5 * 110 / 100
 Vcut_typ = 1.6
 Ce_w = CF * 0.8 * 0.9                    # −20 % de tolerancia y −10 % por frío y envejecimiento (supuesto)
 V0_w = 10.8 - 2 * 0.65                   # pulso mínimo 10,8 V y dos diodos del puente a baja corriente
-Rw = 2.0 + 0.085 + 0.048 + 0.08 + 0.02 + 0.10    # iniciador máx. + Q1 + Q2 + pistas/juntas + C_F ESR + reserva
-waits = {"tobera": 35.0, "garganta": 55.0}
+Rw = 2.0 + 0.085 + 0.048 + 0.08 + 0.02 + 0.10    # elemento calefactor máx. + Q1 + Q2 + pistas/juntas + C_F ESR + reserva
+waits = {"V30": 35.0, "V50": 55.0}
 def Imax_adm(req, t, Vcut=Vcut_spec, C=Ce_w, V0=V0_w, Rt=Rw):
     Vf = np.sqrt(req * 1e-3 * 2 * Rt / C + Vcut ** 2)
     return (V0 - Vf) * C / t
@@ -192,7 +192,7 @@ R["energia"] = {"V0_peor_V": V0_w, "Ce_peor_uF": round(Ce_w * 1e6), "R_peor_ohm"
 # figura: corriente de reposo admisible
 Is = np.linspace(0, 40e-6, 200)
 plt.figure(figsize=(6.6, 3.4))
-for k, col in (("tobera", C_T), ("garganta", C_G)):
+for k, col in (("V30", C_T), ("V50", C_G)):
     Vf = V0_w - Is * waits[k] / Ce_w
     plt.plot(Is * 1e6, i2t(Vf, Ce_w, Rw, Vcut_spec), color=col, label=f"{k}, espera {waits[k]:.0f} s")
 for req, ls in ((2.0, ":"), (3.7, "--")):
@@ -211,11 +211,11 @@ C = CF * rng.uniform(0.8, 1.2, N) * rng.uniform(0.9, 1.0, N)
 Ist = rng.uniform(typ, mx_sin_puente, N) * 1e-6
 Rt = rng.uniform(1.0, 2.0, N) + rng.uniform(0.04, 0.085, N) + rng.uniform(0.02, 0.048, N) + rng.uniform(0.02, 0.10, N)
 Vc = rng.uniform(Vcut_typ, Vcut_spec, N)
-Tt = {"tobera": rng.uniform(25, 35, N), "garganta": rng.uniform(45, 55, N)}
+Tt = {"V30": rng.uniform(25, 35, N), "V50": rng.uniform(45, 55, N)}
 reqs = [2.0, 3.0, 3.7, 5.0]
 mc = {}
 fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1))
-for k, col in (("tobera", C_T), ("garganta", C_G)):
+for k, col in (("V30", C_T), ("V50", C_G)):
     E = i2t(V0 - Ist * Tt[k] / C, C, Rt, Vc)
     d = {"mediana": round(float(np.median(E)), 2), "p0_1": round(float(np.percentile(E, 0.1)), 2), "min": round(float(E.min()), 2)}
     for r in reqs:
@@ -228,7 +228,7 @@ ax[0].set_xlabel("I²t entregado (A²·ms)"); ax[0].set_ylabel("densidad"); ax[0
 ax[0].axvline(3.7, color="k", lw=0.8, ls="--")
 # sensibilidad: corriente de C_F agregada
 extra = np.array([0, 5, 10, 15, 20, 30]) * 1e-6
-for k, col in (("tobera", C_T), ("garganta", C_G)):
+for k, col in (("V30", C_T), ("V50", C_G)):
     pp = []
     for I in extra:
         E = i2t(V0 - (Ist + I) * Tt[k] / C, C, Rt, Vc); pp.append(max(float(np.mean(E < 3.7)), 0.5 / N))
@@ -269,7 +269,7 @@ def precio(N, mat, j, feed, broker=350):
     proc = setup + fe + jo; minimo = max(0, 0.48 * panels - proc)
     fob = (parts + setup + sten + fe + jo + misc + pcb + minimo) * 1.02; cif = fob + flete
     land = cif * 1.19 + (broker if N >= 1000 else 0)
-    return {"materiales": parts / N, "armado": (setup + sten + fe + jo + minimo) / N, "pcb_varios": (pcb + misc) / N,
+    return {"materiales": parts / N, "ensamblado": (setup + sten + fe + jo + minimo) / N, "pcb_varios": (pcb + misc) / N,
             "comision_2": (fob - fob / 1.02) / N,
             "flete": flete / N, "impuestos_despacho": (land - cif) / N, "puesta": land / N}
 costos = {N: precio(N, mat, res["juntas_smd"], len(tipos)) for N in (10, 100, 1000, 5000)}

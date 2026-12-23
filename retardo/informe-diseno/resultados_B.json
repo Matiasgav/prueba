@@ -1,6 +1,6 @@
 {
  "tiempos": {
-  "tobera": {
+  "V30": {
    "T_objetivo_s": 30.0,
    "T_IP_objetivo_s": 29.57,
    "R_ideal_ohm": 16690.9,
@@ -11,7 +11,7 @@
    "R_A3_ohm": 16800.0,
    "primer_WAKE_A3_si_saliera_s": 30.51
   },
-  "garganta": {
+  "V50": {
    "T_objetivo_s": 50.0,
    "T_IP_objetivo_s": 49.57,
    "R_ideal_ohm": 20407.5,
@@ -24,7 +24,7 @@
   }
  },
  "presupuesto_tiempo": {
-  "tobera": {
+  "V30": {
    "items_pct": {
     "oscilador a 25 °C, VDD 2,5 V (garantizado, ±0,5 %)": 0.5,
     "ajuste del intervalo (típico, ±0,6 %)": 0.6,
@@ -45,7 +45,7 @@
     31.49
    ]
   },
-  "garganta": {
+  "V50": {
    "items_pct": {
     "oscilador a 25 °C, VDD 2,5 V (garantizado, ±0,5 %)": 0.5,
     "ajuste del intervalo (típico, ±0,6 %)": 0.6,
@@ -89,7 +89,7 @@
   },
   "requisitos": {
    "t_lim_s": 4.0,
-   "primer_disparo_min_s": 28.51
+   "primer_accionamiento_min_s": 28.51
   }
  },
  "DONE": {
@@ -193,49 +193,49 @@
   "R_peor_ohm": 2.333,
   "V_corte_spec_V": 2.75,
   "corriente_admisible_uA": {
-   "tobera": {
+   "V30": {
     "2.0": 34.5,
     "3.0": 24.2,
     "3.7": 17.9
    },
-   "garganta": {
+   "V50": {
     "2.0": 22.0,
     "3.0": 15.4,
     "3.7": 11.4
    }
   },
   "peor_caso": {
-   "tobera_5.8uA": {
+   "V30_5.8uA": {
     "t_s": 35.0,
     "Vf": 8.9,
     "I2t_corte_spec": 5.2,
     "I2t_corte_1_6": 5.56
    },
-   "tobera_13.8uA": {
+   "V30_13.8uA": {
     "t_s": 35.0,
     "Vf": 8.07,
     "I2t_corte_spec": 4.18,
     "I2t_corte_1_6": 4.54
    },
-   "tobera_20.0uA": {
+   "V30_20.0uA": {
     "t_s": 35.0,
     "Vf": 7.43,
     "I2t_corte_spec": 3.46,
     "I2t_corte_1_6": 3.82
    },
-   "garganta_5.8uA": {
+   "V50_5.8uA": {
     "t_s": 55.0,
     "Vf": 8.56,
     "I2t_corte_spec": 4.77,
     "I2t_corte_1_6": 5.13
    },
-   "garganta_13.8uA": {
+   "V50_13.8uA": {
     "t_s": 55.0,
     "Vf": 7.26,
     "I2t_corte_spec": 3.27,
     "I2t_corte_1_6": 3.64
    },
-   "garganta_20.0uA": {
+   "V50_20.0uA": {
     "t_s": 55.0,
     "Vf": 6.25,
     "I2t_corte_spec": 2.28,
@@ -243,12 +243,12 @@
    }
   },
   "nominal": {
-   "tobera": {
+   "V30": {
     "Vf": 10.53,
     "I2t_1_5ohm": 15.4,
     "I2t_2ohm": 11.8
    },
-   "garganta": {
+   "V50": {
     "Vf": 10.29,
     "I2t_1_5ohm": 14.7,
     "I2t_2ohm": 11.3
@@ -264,7 +264,7 @@
   "N": 1000000,
   "semilla": 11,
   "resultados": {
-   "tobera": {
+   "V30": {
     "mediana": 13.49,
     "p0_1": 6.42,
     "min": 5.25,
@@ -305,7 +305,7 @@
      "cota_sup_unilateral_95": 2.9957277863923437e-06
     }
    },
-   "garganta": {
+   "V50": {
     "mediana": 12.3,
     "p0_1": 5.43,
     "min": 4.13,
@@ -681,7 +681,7 @@
   },
   {
    "ref": "U3",
-   "desc": "Supervisor TPS3808G01 (retardo de armado)",
+   "desc": "Supervisor TPS3808G01 (retardo de habilitación)",
    "lcsc": "C19653",
    "cant": 1,
    "usd": 0.11,
@@ -717,7 +717,7 @@
   },
   {
    "ref": "J5",
-   "desc": "Lazo de armado: dos cables soldados en agujero pasante",
+   "desc": "Lazo de habilitación: dos cables soldados en agujero pasante",
    "lcsc": "—",
    "cant": 1,
    "usd": 0.0,
@@ -861,7 +861,7 @@
   },
   {
    "ref": "R12",
-   "desc": "10 kΩ (WAKE hacia FIRE_B)",
+   "desc": "10 kΩ (WAKE hacia ACT_B)",
    "lcsc": "básica",
    "cant": 1,
    "usd": 0.0012,
@@ -873,7 +873,7 @@
   },
   {
    "ref": "R9",
-   "desc": "1 kΩ (FIRE_B a la gate de Q2)",
+   "desc": "1 kΩ (ACT_B a la gate de Q2)",
    "lcsc": "básica",
    "cant": 1,
    "usd": 0.0012,
@@ -897,7 +897,7 @@
   },
   {
    "ref": "J4",
-   "desc": "Cables del iniciador soldados en agujero pasante",
+   "desc": "Cables del elemento calefactor soldados en agujero pasante",
    "lcsc": "—",
    "cant": 1,
    "usd": 0.0,
@@ -922,7 +922,7 @@
  "costo_por_cantidad": {
   "10": {
    "materiales": 3.146146,
-   "armado": 8.4408,
+   "ensamblado": 8.4408,
    "pcb_varios": 1.3,
    "comision_2": 0.257739,
    "flete": 3.5,
@@ -931,7 +931,7 @@
   },
   "100": {
    "materiales": 1.796146,
-   "armado": 0.9924,
+   "ensamblado": 0.9924,
    "pcb_varios": 0.25,
    "comision_2": 0.060771,
    "flete": 0.45,
@@ -940,7 +940,7 @@
   },
   "1000": {
    "materiales": 1.646146,
-   "armado": 0.24756,
+   "ensamblado": 0.24756,
    "pcb_varios": 0.075,
    "comision_2": 0.039374,
    "flete": 0.07,
@@ -949,7 +949,7 @@
   },
   "5000": {
    "materiales": 1.646146,
-   "armado": 0.181352,
+   "ensamblado": 0.181352,
    "pcb_varios": 0.053,
    "comision_2": 0.03761,
    "flete": 0.03,

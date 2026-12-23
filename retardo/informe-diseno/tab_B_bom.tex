@@ -28,13 +28,13 @@ C\_U4 & 100 nF X7R (desacople de U4) & 0603 & 1 & 0,0020 & 2 & 0 & VDD -- GND\\
 R\_T & Resistor de tiempo, 0,1 \%, 25 ppm/°C (valor por variante) & 0603 & 1 & 0,0080 & 2 & 2 & DELAY -- GND\\
 R\_DN & 1 MΩ 1 \% (flanco único de DONE) & 0603 & 1 & 0,0012 sup & 2 & 2 & VDD -- N\_DN\\
 C\_DN & 4,7 µF X7R 16 V 10 \% (flanco único de DONE) & 0805 & 1 & 0,0060 sup & 2 & 2 & N\_DN -- GND\\
-U3 & Supervisor TPS3808G01 (retardo de armado) & SOT-23-6 & 1 & 0,1100 & 6 & 2 & VDD; GND; SENSE: VDD; MR sin conexión; CT: C7a $\parallel$ C7b; RESET: ARM\\
+U3 & Supervisor TPS3808G01 (retardo de habilitación) & SOT-23-6 & 1 & 0,1100 & 6 & 2 & VDD; GND; SENSE: VDD; MR sin conexión; CT: C7a $\parallel$ C7b; RESET: HAB\\
 C7a & 1,5 µF X7R 25 V 10 \% (CT de U3; precio de C7 de A3, 2,2 µF, como estimación) & 0805 & 1 & 0,0080 sup & 2 & 0 & CT -- GND\\
 C7b & 220 nF X7R 25 V 10 \% (CT de U3) & 0603 & 1 & 0,0020 sup & 2 & 0 & CT -- GND\\
-J5 & Lazo de armado: dos cables soldados en agujero pasante & 2 agujeros & 1 & 0,0000 & 2* & 0 & N\_L, GND\\
-R\_L & 100 Ω (serie del lazo) & 0603 & 1 & 0,0012 & 2 & 0 & ARM -- N\_L\\
-R6 & 100 kΩ (pull-down de la gate de Q2) & 0603 & 1 & 0,0012 & 2 & 0 & ARM -- GND\\
-C9 & 4,7 nF X7R (gate--source de Q2) & 0603 & 1 & 0,0020 & 2 & 0 & ARM -- GND\\
+J5 & Lazo de habilitación: dos cables soldados en agujero pasante & 2 agujeros & 1 & 0,0000 & 2* & 0 & N\_L, GND\\
+R\_L & 100 Ω (serie del lazo) & 0603 & 1 & 0,0012 & 2 & 0 & HAB -- N\_L\\
+R6 & 100 kΩ (pull-down de la gate de Q2) & 0603 & 1 & 0,0012 & 2 & 0 & HAB -- GND\\
+C9 & 4,7 nF X7R (gate--source de Q2) & 0603 & 1 & 0,0020 & 2 & 0 & HAB -- GND\\
 R11 & 1 kΩ (WAKE a la gate de Q4) & 0603 & 1 & 0,0012 & 2 & 2 & WAKE $\to$ G4\\
 R10 & 100 kΩ (pull-down de la gate de Q4) & 0603 & 1 & 0,0012 & 2 & 0 & G4 -- GND\\
 Q4 & N-MOS AO3400A (mando de Q1) & SOT-23 & 1 & 0,0430 & 3 & 3 & G: G4; D: N\_8; S: GND\\
@@ -43,9 +43,9 @@ R7 & 100 kΩ (gate--source de Q1, en paralelo con DZ y C8) & 0603 & 1 & 0,0012 &
 DZ & Zener 10 V (limita V\_GS de Q1) & SOD-323 & 1 & 0,0110 & 2 & 0 & K: V\_CF; A: G1\\
 C8 & 4,7 nF X7R (gate--source de Q1) & 0603 & 1 & 0,0020 & 2 & 0 & V\_CF -- G1\\
 Q1 & P-MOS AO3401A, llave del lado alto & SOT-23 & 1 & 0,0450 & 3 & 3 & S: V\_CF; D: LOAD+; G: G1\\
-R12 & 10 kΩ (WAKE hacia FIRE\_B) & 0603 & 1 & 0,0012 & 2 & 2 & WAKE $\to$ FIRE\_B\\
-R9 & 1 kΩ (FIRE\_B a la gate de Q2) & 0603 & 1 & 0,0012 & 2 & 2 & FIRE\_B $\to$ ARM\\
-Q2 & N-MOS AO3400A, llave del lado bajo & SOT-23 & 1 & 0,0430 & 3 & 3 & G: ARM; D: LOAD−; S: GND\\
-J4 & Cables del iniciador soldados en agujero pasante & 2 agujeros & 1 & 0,0000 & 2* & 2 & LOAD+, LOAD−\\
+R12 & 10 kΩ (WAKE hacia ACT\_B) & 0603 & 1 & 0,0012 & 2 & 2 & WAKE $\to$ ACT\_B\\
+R9 & 1 kΩ (ACT\_B a la gate de Q2) & 0603 & 1 & 0,0012 & 2 & 2 & ACT\_B $\to$ HAB\\
+Q2 & N-MOS AO3400A, llave del lado bajo & SOT-23 & 1 & 0,0430 & 3 & 3 & G: HAB; D: LOAD−; S: GND\\
+J4 & Cables del elemento calefactor soldados en agujero pasante & 2 agujeros & 1 & 0,0000 & 2* & 2 & LOAD+, LOAD−\\
 \midrule \multicolumn{4}{l}{Total (* = a mano)} & 1,5982 & 103+6* & 62+4* & \\
 \bottomrule\end{longtable}}

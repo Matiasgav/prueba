@@ -101,7 +101,7 @@
   }
  },
  "ceros": [
-  "Iniciador: No funciona con estímulo ≥ all-fire",
+  "Elemento calefactor: No funciona con estímulo ≥ mínimo de activación",
   "T: T mal cargado (más corto)",
   "T: T mal cargado (más largo)"
  ],
@@ -283,7 +283,7 @@
  ],
  "piloto_placas_para_DPMO_250": 83,
  "oportunidades_por_placa": 145,
- "juntas_camino_disparo": 10,
+ "juntas_camino_potencia": 10,
  "top_P3": [
   [
    "Juntas: Defecto de soldadura que pasa AOI y prueba",
@@ -322,7 +322,7 @@
    4.269204220741269e-06
   ],
   [
-   "U3: Disparo falso de RESET (40 %)",
+   "U3: Accionamiento falso de RESET (40 %)",
    4.182948779420956e-06
   ],
   [
@@ -371,7 +371,7 @@
     4.269204220741269e-07
    ],
    [
-    "R_T (variante): Resistor de la otra variante (tobera en garganta)",
+    "R_T (variante): Resistor de la otra variante (V30 en V50)",
     5e-08
    ],
    [
@@ -423,7 +423,7 @@
     8.365897558841911e-08
    ],
    [
-    "R_T (variante): Resistor de la otra variante (garganta en tobera)",
+    "R_T (variante): Resistor de la otra variante (V50 en V30)",
     5e-08
    ],
    [
@@ -437,10 +437,10 @@
   ]
  },
  "S": [
-  "Iniciador: Más sensible que su especificación",
+  "Elemento calefactor: Más sensible que su especificación",
   "Juntas, C_F: Choque o vibración: fisura de juntas",
-  "Cables: RF inducida en los cables del iniciador",
-  "Línea: ESD o EOS por la línea o por el iniciador",
+  "Cables: RF inducida en los cables del elemento calefactor",
+  "Línea: ESD o EOS por la línea o por el elemento calefactor",
   "Pulso: Pulso ausente, corto o de baja tensión",
   "Pulso: Rebote o segundo pulso con reinicio del micro",
   "Pulso: Polaridad invertida o sobretensión sostenida",

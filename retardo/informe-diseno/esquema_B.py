@@ -1,7 +1,7 @@
 """Esquemático completo de la revisión B, en tres hojas.
 
 Hoja 1: entrada, bloqueo de carga y almacenamiento. Hoja 2: alimentación del control, temporizador, DONE,
-armado (U3 y lazo J5). Hoja 3: llaves e iniciador. Las redes con el mismo nombre (V_CF, VDD, WAKE, ARM,
+habilitación (U3 y lazo J5). Hoja 3: llaves y elemento calefactor. Las redes con el mismo nombre (V_CF, VDD, WAKE, HAB,
 AC_A, IN_B, K) están unidas. Las conexiones coinciden con la columna «red» de datos_placa.py.
 En violeta: piezas nuevas o con valor cambiado respecto de A3.
 Escribe figuras/B_esq_entrada.png, figuras/B_esq_control.png, figuras/B_esq_llaves.png.
@@ -148,7 +148,7 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, sho
     part(d, elm.Capacitor(), (cx, cy), (cx, cy - 3), "C7a\n1,5 µF", "right", NEW); gnd(d, (cx, cy - 3), 0.3)
     part(d, elm.Capacitor(), (cx - 2.4, cy), (cx - 2.4, cy - 3), "C7b\n220 nF", "left", NEW); gnd(d, (cx - 2.4, cy - 3), 0.3)
     ax_ = (u3.RESET[0] + 1.6, u3.RESET[1]); W(d, u3.RESET, ax_); dot(d, ax_)
-    W(d, ax_, (ax_[0], ax_[1] + 2.0)); tag(d, (ax_[0], ax_[1] + 2.0), "ARM (gate de Q2)")
+    W(d, ax_, (ax_[0], ax_[1] + 2.0)); tag(d, (ax_[0], ax_[1] + 2.0), "HAB (gate de Q2)")
     part(d, elm.Resistor(), ax_, (ax_[0] + 3, ax_[1]), "R_L 100 Ω", "bottom")
     j5 = (ax_[0] + 3, ax_[1])
     d += elm.Dot(open=True).at(j5).label("J5", loc="top", fontsize=9)
@@ -157,7 +157,7 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, sho
         d += elm.Line().endpoints(a, b).linestyle("--").color(rd)
     d += elm.Dot(open=True).at((j5[0], j5[1] - 3))
     gnd(d, (j5[0], j5[1] - 3), 0.4)
-    d += elm.Label().at((j5[0] + 1.0, j5[1] - 4.9)).label("lazo de armado:\nlo corta la llama", fontsize=8, color=rd)
+    d += elm.Label().at((j5[0] + 1.0, j5[1] - 4.9)).label("lazo de habilitación:\nse abre por la\ncondición externa", fontsize=8, color=rd)
 
 # ================================================================ hoja 3
 with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_llaves.png"), dpi=220, show=False) as d:
@@ -180,11 +180,11 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_llaves.png"), dpi=220, show
     g4 = (9, q4.gate[1]); W(d, q4.gate, g4); dot(d, g4)
     part(d, elm.Resistor(), (5.5, g4[1]), g4, "R11 1 kΩ", "top"); tag(d, (5.5, g4[1]), "WAKE", "left")
     part(d, elm.Resistor(), g4, (9, g4[1] - 2.6), "R10\n100 kΩ", "left"); gnd(d, (9, g4[1] - 2.6), 0.3)
-    # iniciador y Q2
+    # elemento calefactor y Q2
     lp = (16, q1.drain[1] - 0.6); W(d, q1.drain, lp)
     d += elm.Dot(open=True).at(lp).label("J4 LOAD+", loc="right", fontsize=9)
     lm = (16, lp[1] - 3.2)
-    part(d, elm.Resistor(), lp, lm, "R_E\niniciador\n1–2 Ω", "left", "#b3261e")
+    part(d, elm.Resistor(), lp, lm, "R_E\nelemento\ncalefactor\n1–2 Ω", "left", "#b3261e")
     d += elm.Dot(open=True).at(lm).label("J4 LOAD−", loc="right", fontsize=9)
     W(d, lm, (16, 2.5))
     q2 = elm.NFet().right().reverse().anchor("drain").at((16, 2.5)); d += q2
@@ -196,4 +196,4 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_llaves.png"), dpi=220, show
     part(d, elm.Resistor(), (6, ya), (9, ya), "R12 10 kΩ", "top"); tag(d, (6, ya), "WAKE", "left")
     part(d, elm.Resistor(), (12, ya), (12, ya - 3), "R6\n100 kΩ", "left"); gnd(d, (12, ya - 3), 0.3)
     part(d, elm.Capacitor(), (13.5, ya), (13.5, ya - 3), "C9\n4,7 nF", "right"); gnd(d, (13.5, ya - 3), 0.3)
-    W(d, (13.5, ya), (13.5, ya + 1.4)); tag(d, (13.5, ya + 1.4), "ARM (a RESET de U3 y R_L)", "left")
+    W(d, (13.5, ya), (13.5, ya + 1.4)); tag(d, (13.5, ya + 1.4), "HAB (a RESET de U3 y R_L)", "left")

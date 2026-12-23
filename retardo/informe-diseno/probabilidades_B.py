@@ -15,7 +15,7 @@ Fórmula por fila (igual que el modelo de A3):
 
 Juntas de soldadura (reemplaza la fila de A3, cuyo origen citado no contenía el dato):
     P_juntas = (N_smd·DPMO_smd + N_mano·DPMO_mano) · f_marg · f_campo · (1 − E_ESS)
-  N: juntas cuya apertura impide el disparo (datos_placa.py); DPMO: defectos por millón de oportunidades
+  N: juntas cuya apertura impide el accionamiento (datos_placa.py); DPMO: defectos por millón de oportunidades
   (Oresjo, I-Connect007: 650–10 000, media 1100; agujero pasante por ola 4000); f_marg: fracción de los defectos
   que pasan la prueba funcional (supuesto); f_campo: probabilidad de que un defecto marginal se abra en 3 años
   y en el uso (supuesto); E_ESS: eficacia del cribado ambiental (0 en el caso base).
@@ -33,7 +33,8 @@ from datos_placa import COMPONENTES, resumen
 HERE = os.path.dirname(os.path.abspath(__file__)); FIG = os.path.join(HERE, "figuras")
 plt.rcParams.update({"font.size": 11, "legend.fontsize": 9, "font.family": "DejaVu Sans", "axes.grid": True, "grid.alpha": 0.3,
                      "axes.spines.top": False, "axes.spines.right": False})
-EX = json.load(open(os.path.join(HERE, "modelo_fmea_A3_export.json")))
+from lenguaje import neutro_obj
+EX = neutro_obj(json.load(open(os.path.join(HERE, "modelo_fmea_A3_export.json"))))  # vocabulario del informe; números sin cambio
 H = 3 * 8760 / 60 + 40 / 3600
 EFS = ("P1", "P2", "P3", "P4")
 
@@ -48,7 +49,7 @@ verif = {}
 for case, g in EX["cases"].items():
     bad = 0
     for r in g["rows"]:
-        if r["p"] and r["ef"] in EFS and r["ref"] != "Iniciador":
+        if r["p"] and r["ef"] in EFS and r["ref"] != "Elemento calefactor":
             if abs(p_row(r) / r["p"] - 1) > 1e-9:
                 bad += 1
     tot = {e: sum(r["p"] for r in g["rows"] if r["ef"] == e and r["p"]) + sum(c["p"] for c in g["calc"] if c["ef"] == e)
@@ -98,7 +99,7 @@ def aplicar(case):
     for q in ("Q1", "Q2"):
         r = find(q, "ESD"); r.update(mitF=0.1, mit=["key(0,1)"])
     log.append("B2")
-    # B3: C7 en corto: CT a masa → RESET de U3 no se libera nunca → no dispara (P3). Dos capacitores en paralelo.
+    # B3: C7 en corto: CT a masa → RESET de U3 no se libera nunca → no acciona (P3). Dos capacitores en paralelo.
     r = find("C7", "Corto"); r.update(ef="P3", n=2, lam=2 * r["lam"], ref="C7a, C7b", lat=None,
                                      mec="CT a masa: el capacitor no llega a 1,23 V y RESET queda activo (SBVS050N §7.3.2): Q2 no enciende.")
     r = find("C7", "Abierto"); r.update(ref="C7a", mec="Queda C7b (220 nF): retardo ≈ 1,3 s, se pierde el enclavamiento.")
@@ -121,18 +122,18 @@ def aplicar(case):
     rows.append(nueva(g, "cnt", "R_DN", "Abierto", "P3", "res", 1, 0.59, 1.0,
                       "DONE queda en 0: sin flanco, sin primer WAKE (SNAS679 §8.3.1)."))
     rows.append(nueva(g, "cnt", "R_DN", "Corto", "P3", "res", 1, 0.05, 0.5,
-                      "DONE alto desde el arranque: comportamiento no documentado; se toma la mitad como no disparo."))
+                      "DONE alto desde el arranque: comportamiento no documentado; se toma la mitad como no accionamiento."))
     rows.append(nueva(g, "cnt", "C_DN", "Corto", "P3", "mlcc", 1, 0.49, 1.0,
                       "DONE a masa: sin primer WAKE; además 3,3 µA por R_DN."))
     rows.append(nueva(g, "cnt", "C_DN", "Abierto", "P3", "mlcc", 1, 0.22, 0.5,
-                      "Flanco durante la lectura de R_EXT: no documentado; se toma la mitad como no disparo."))
+                      "Flanco durante la lectura de R_EXT: no documentado; se toma la mitad como no accionamiento."))
     log.append("B6")
     # B7: variante equivocada (en A3 era la cadena de R_T): se reparte P2 / P4
     rr = [x for x in rows if x["ref"] == "Cadena R_T"]
     for x in rr:
         rows.remove(x)
     for ef in ("P2", "P4"):
-        rows.append(dict(blk="fab", ref="R_T (variante)", modo=f"Resistor de la otra variante ({'tobera en garganta' if ef=='P2' else 'garganta en tobera'})",
+        rows.append(dict(blk="fab", ref="R_T (variante)", modo=f"Resistor de la otra variante ({'V30 en V50' if ef=='P2' else 'V50 en V30'})",
                          mec="El banco compara el T medido con la etiqueta; queda el error de rotulado.", ef=ef, lat=None, fam=None,
                          n=1, lam=None, frac=None, cond_dato=None, cond_ef=None, mit=[], mitF=1, extraF=1, wf=1,
                          p_dir=0.5e-7 if case == "geo" else (0.5e-8 if case == "lo" else 0.5e-6), p_rango=[0.5e-8, 0.5e-6],
@@ -148,7 +149,7 @@ def aplicar(case):
     # recálculo
     for r in rows:
         if r["ef"] in EFS:
-            if r["ref"] == "Iniciador":
+            if r["ref"] == "Elemento calefactor":
                 r["p"] = 0.0
             else:
                 r["p"] = p_row(r) if (r["lam"] is not None or r["p_dir"] is not None) else 0.0
@@ -276,14 +277,14 @@ def num(v):
     if abs(v) < 0.01:
         return sci(v)
     return f"{v:.3g}".replace(".", "{,}")
-BLK = {"ent": "Entrada y bloqueo de carga", "alm": "Almacenamiento", "cnt": "Control (alimentación, temporizador, armado)",
-       "drv": "Llaves y su manejo", "ini": "Interfaz del iniciador (placa)", "fab": "Fabricación", "hum": "Operación",
+BLK = {"ent": "Entrada y bloqueo de carga", "alm": "Almacenamiento", "cnt": "Control (alimentación, temporizador, habilitación)",
+       "drv": "Llaves y su manejo", "ini": "Interfaz del elemento calefactor (placa)", "fab": "Fabricación", "hum": "Operación",
        "amb": "Ambiente (sin cuantificar)", "sis": "Sistema y línea (sin cuantificar)"}
 
 def pfmt(r):
     if r["ef"] == "S" or r["p"] is None:
         return "S"
-    if r["ref"] == "Iniciador":
+    if r["ref"] == "Elemento calefactor":
         return "excl."
     return sci(r["p"])
 out = []
@@ -369,7 +370,7 @@ out.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_conteo.tex"), "w").write("\n".join(out))
 ceros = [tag(r) for r in G["rows"] if r["ef"] in EFS and r["p"] == 0]
 # ---- filas S
-NECESITA = {"Más sensible": "dato de no-fuego del iniciador (fuera de alcance)",
+NECESITA = {"Más sensible": "dato de no activación del elemento calefactor (fuera de alcance)",
             "fisura": "vibración y choque del perfil real; lote piloto con ESS",
             "RF inducida": "ensayo de inmunidad conducida y radiada con los cables",
             "ESD o EOS": "ensayos IEC 61000-4-2 y 61000-4-5",
@@ -399,7 +400,7 @@ res = {"verificacion_export": verif, "conteo": cnt, "ceros": ceros, "piloto": pi
        "tot": {c: OUT[c]["tot"] for c in OUT}, "A3_tot": {c: EX["cases"][c]["tot"] for c in EX["cases"]},
        "PQ": G["PQ"], "juntas_p": {c: [r for r in OUT[c]["rows"] if r["ref"] == "Juntas"][0]["p"] for c in OUT},
        "juntas_frac_P3": base_j / G["tot"]["P3"], "mejoras": MEJ, "piloto_placas_para_DPMO_250": n_boards_piloto,
-       "oportunidades_por_placa": opp, "juntas_camino_disparo": j_firing,
+       "oportunidades_por_placa": opp, "juntas_camino_potencia": j_firing,
        "top_P3": [(tag(r), r["p"]) for r in p3[:15]],
        "top": {e: [(tag(r), r["p"]) for r in sorted([r for r in G["rows"] if r["ef"] == e and r["p"]], key=lambda r: -r["p"])[:6]] for e in EFS},
        "S": [tag(r) for r in G["rows"] if r["ef"] == "S"],

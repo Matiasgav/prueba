@@ -12,8 +12,8 @@ La usan calculo.py (lista de materiales, costo, juntas por placa) y probabilidad
            "sup" = supuesto sin cotización (pieza nueva en la revisión B)
   pkg      encapsulado previsto
   juntas   juntas de soldadura por pieza (pads soldados, incluidos los de soporte)
-  crit     juntas por pieza cuya apertura impide el disparo (P3); 0 si la apertura
-           no impide el disparo. Criterio en `por_que`.
+  crit     juntas por pieza cuya apertura impide el accionamiento (P3); 0 si la apertura
+           no impide el accionamiento. Criterio en `por_que`.
   mano     True si la junta es soldada a mano (cables en agujero pasante)
   red      conexiones (red: terminal)
   por_que  justificación del conteo de juntas críticas
@@ -47,7 +47,7 @@ COMPONENTES = [
          red="V_SEN → REF", por_que="Abierto: REF en 0, Q_in no cierra."),
     dict(ref="R_U2", desc="100 kΩ 1 % (divisor del umbral, inferior)", lcsc="básica", cant=1, usd=0.0012,
          usd_src="A3", pkg="0603", juntas=2, crit=0, mano=False,
-         red="REF → GND", por_que="Abierto: carga con cualquier tensión (pierde el bloqueo, dispara)."),
+         red="REF → GND", por_que="Abierto: carga con cualquier tensión (pierde el bloqueo, acciona)."),
     dict(ref="U_in", desc="Referencia TL431B (±0,5 %), umbral de carga", lcsc="a elegir", cant=1, usd=0.03,
          usd_src="A3", pkg="SOT-23", juntas=3, crit=3, mano=False,
          red="K: G_Q; A: GND; REF: REF", por_que="Cualquier terminal abierto deja Q_in sin mando."),
@@ -66,7 +66,7 @@ COMPONENTES = [
          red="+: V_CF; −: GND; 2 terminales de soporte a pads sin conexión",
          por_que="Los dos terminales eléctricos; los de soporte son mecánicos."),
     dict(ref="R_bleed", desc="10 MΩ", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603", juntas=2, crit=0,
-         mano=False, red="V_CF – GND", por_que="Abierto no impide el disparo."),
+         mano=False, red="V_CF – GND", por_que="Abierto no impide el accionamiento."),
     # ---- alimentación del control -----------------------------------------------------------
     dict(ref="R_D2", desc="100 Ω (limita la corriente de carga de C_loc)", lcsc="básica", cant=1, usd=0.0012,
          usd_src="A3", pkg="0603", juntas=2, crit=2, mano=False,
@@ -97,27 +97,27 @@ COMPONENTES = [
          pkg="0603", juntas=2, crit=2, mano=False, red="VDD – N_DN", por_que="Sin flanco de DONE puede no haber WAKE."),
     dict(ref="C_DN", desc="4,7 µF X7R 16 V 10 % (flanco único de DONE)", lcsc="a elegir", cant=1, usd=0.006, usd_src="sup", pkg="0805",
          juntas=2, crit=2, mano=False, red="N_DN – GND", por_que="Abierto: el flanco llega durante la lectura de R_T."),
-    # ---- armado -------------------------------------------------------------------------------
-    dict(ref="U3", desc="Supervisor TPS3808G01 (retardo de armado)", lcsc="C19653", cant=1, usd=0.11, usd_src="A3",
+    # ---- habilitación -------------------------------------------------------------------------------
+    dict(ref="U3", desc="Supervisor TPS3808G01 (retardo de habilitación)", lcsc="C19653", cant=1, usd=0.11, usd_src="A3",
          pkg="SOT-23-6", juntas=6, crit=2, mano=False,
-         red="VDD; GND; SENSE: VDD; MR sin conexión; CT: C7a ∥ C7b; RESET: ARM",
-         por_que="SENSE abierto deja RESET activo (no dispara); GND abierto se toma como P3. VDD, CT o RESET abiertos liberan el armado antes (latente)."),
+         red="VDD; GND; SENSE: VDD; MR sin conexión; CT: C7a ∥ C7b; RESET: HAB",
+         por_que="SENSE abierto deja RESET activo (no acciona); GND abierto se toma como P3. VDD, CT o RESET abiertos liberan la habilitación antes (latente)."),
     dict(ref="C7a", desc="1,5 µF X7R 25 V 10 % (CT de U3; precio de C7 de A3, 2,2 µF, como estimación)", lcsc="a elegir", cant=1, usd=0.008, usd_src="sup",
          pkg="0805", juntas=2, crit=0, mano=False, red="CT – GND", por_que="Abierto acorta el retardo (latente)."),
     dict(ref="C7b", desc="220 nF X7R 25 V 10 % (CT de U3)", lcsc="a elegir", cant=1, usd=0.002, usd_src="sup",
          pkg="0603", juntas=2, crit=0, mano=False, red="CT – GND", por_que="Abierto acorta el retardo 13 % (latente)."),
-    dict(ref="J5", desc="Lazo de armado: dos cables soldados en agujero pasante", lcsc="—", cant=1, usd=0.0,
+    dict(ref="J5", desc="Lazo de habilitación: dos cables soldados en agujero pasante", lcsc="—", cant=1, usd=0.0,
          usd_src="A3", pkg="2 agujeros", juntas=2, crit=0, mano=True, red="N_L, GND",
-         por_que="Abierto equivale a lazo cortado (arma antes: latente)."),
+         por_que="Abierto equivale a lazo cortado (habilita antes: latente)."),
     dict(ref="R_L", desc="100 Ω (serie del lazo)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
-         juntas=2, crit=0, mano=False, red="ARM – N_L", por_que="Abierto equivale a lazo cortado (latente)."),
+         juntas=2, crit=0, mano=False, red="HAB – N_L", por_que="Abierto equivale a lazo cortado (latente)."),
     dict(ref="R6", desc="100 kΩ (pull-down de la gate de Q2)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3",
-         pkg="0603", juntas=2, crit=0, mano=False, red="ARM – GND", por_que="Abierto: gate sin pull-down (latente)."),
+         pkg="0603", juntas=2, crit=0, mano=False, red="HAB – GND", por_que="Abierto: gate sin pull-down (latente)."),
     dict(ref="C9", desc="4,7 nF X7R (gate–source de Q2)", lcsc="básica", cant=1, usd=0.002, usd_src="A3", pkg="0603",
-         juntas=2, crit=0, mano=False, red="ARM – GND", por_que="Abierto: pierde inmunidad a dV/dt."),
+         juntas=2, crit=0, mano=False, red="HAB – GND", por_que="Abierto: pierde inmunidad a dV/dt."),
     # ---- llaves y salida ----------------------------------------------------------------------
     dict(ref="R11", desc="1 kΩ (WAKE a la gate de Q4)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
-         juntas=2, crit=2, mano=False, red="WAKE → G4", por_que="Serie de la orden de disparo."),
+         juntas=2, crit=2, mano=False, red="WAKE → G4", por_que="Serie de la orden de accionamiento."),
     dict(ref="R10", desc="100 kΩ (pull-down de la gate de Q4)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3",
          pkg="0603", juntas=2, crit=0, mano=False, red="G4 – GND", por_que="Abierto: gate sin pull-down (latente)."),
     dict(ref="Q4", desc="N-MOS AO3400A (mando de Q1)", lcsc="C20917", cant=1, usd=0.043, usd_src="A3", pkg="SOT-23",
@@ -131,15 +131,15 @@ COMPONENTES = [
     dict(ref="C8", desc="4,7 nF X7R (gate–source de Q1)", lcsc="básica", cant=1, usd=0.002, usd_src="A3", pkg="0603",
          juntas=2, crit=0, mano=False, red="V_CF – G1", por_que="Abierto: pierde inmunidad a dV/dt."),
     dict(ref="Q1", desc="P-MOS AO3401A, llave del lado alto", lcsc="C15127", cant=1, usd=0.045, usd_src="A3",
-         pkg="SOT-23", juntas=3, crit=3, mano=False, red="S: V_CF; D: LOAD+; G: G1", por_que="Serie con el iniciador."),
-    dict(ref="R12", desc="10 kΩ (WAKE hacia FIRE_B)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
-         juntas=2, crit=2, mano=False, red="WAKE → FIRE_B", por_que="Serie de la orden de disparo de Q2."),
-    dict(ref="R9", desc="1 kΩ (FIRE_B a la gate de Q2)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
-         juntas=2, crit=2, mano=False, red="FIRE_B → ARM", por_que="Serie de la orden de disparo de Q2."),
+         pkg="SOT-23", juntas=3, crit=3, mano=False, red="S: V_CF; D: LOAD+; G: G1", por_que="Serie con el elemento calefactor."),
+    dict(ref="R12", desc="10 kΩ (WAKE hacia ACT_B)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
+         juntas=2, crit=2, mano=False, red="WAKE → ACT_B", por_que="Serie de la orden de accionamiento de Q2."),
+    dict(ref="R9", desc="1 kΩ (ACT_B a la gate de Q2)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
+         juntas=2, crit=2, mano=False, red="ACT_B → HAB", por_que="Serie de la orden de accionamiento de Q2."),
     dict(ref="Q2", desc="N-MOS AO3400A, llave del lado bajo", lcsc="C20917", cant=1, usd=0.043, usd_src="A3",
-         pkg="SOT-23", juntas=3, crit=3, mano=False, red="G: ARM; D: LOAD−; S: GND", por_que="Serie con el iniciador."),
-    dict(ref="J4", desc="Cables del iniciador soldados en agujero pasante", lcsc="—", cant=1, usd=0.0, usd_src="A3",
-         pkg="2 agujeros", juntas=2, crit=2, mano=True, red="LOAD+, LOAD−", por_que="Serie con el iniciador."),
+         pkg="SOT-23", juntas=3, crit=3, mano=False, red="G: HAB; D: LOAD−; S: GND", por_que="Serie con el elemento calefactor."),
+    dict(ref="J4", desc="Cables del elemento calefactor soldados en agujero pasante", lcsc="—", cant=1, usd=0.0, usd_src="A3",
+         pkg="2 agujeros", juntas=2, crit=2, mano=True, red="LOAD+, LOAD−", por_que="Serie con el elemento calefactor."),
 ]
 
 # Resistores agrupados en la tabla 15 de A3 como "Resistores (13)": R_bleed, R6–R12, R_D2 y los

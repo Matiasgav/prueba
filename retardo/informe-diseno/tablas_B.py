@@ -22,15 +22,19 @@ o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + c(R["materiales
 o.append(r"\bottomrule\end{longtable}}")
 open(os.path.join(HERE, "tab_B_bom.tex"), "w").write("\n".join(o))
 o = [r"{\small\begin{tabular}{>{\raggedright}p{6.2cm}rr>{\raggedright\arraybackslash}p{5.2cm}}", r"\toprule Consumo desde $C_F$ & Típ. µA & Máx. µA & Origen\\\midrule"]
+CITA = {"U3": "tps3808ds", "U2": "ht7533", "Q1 + Q2": "aos,ao3401ds", "Q4": "aos", "U\\_in": "tl431", "U_in": "tl431",
+        "D1": "mb10s", "U4": "snas679", "D2": "bas116,bav70"}
 for it in R["consumo_uA"]["items"]:
-    o.append(f"{tex(it['pieza'])} & {c(it['tipico'],3)} & {c(it['maximo'],2)} & {tex(it['origen'])}\\\\")
+    k = next((v for p, v in CITA.items() if it["pieza"].startswith(p)), None)
+    ci = f" \\cite{{{k}}}" if k else ""
+    o.append(f"{tex(it['pieza'])} & {c(it['tipico'],3)} & {c(it['maximo'],2)} & {tex(it['origen'])}{ci}\\\\")
 cu = R["consumo_uA"]
 o.append(r"\midrule Total & " + c(cu["tipico_total"]) + " & " + c(cu["maximo_total_hoja_de_datos"]) + r" & con la cota del puente a 1000 V\\")
 o.append(r"Total con el puente acotado a 0,5 µA (criterio de banco) & & " + c(cu["maximo_con_puente_0_5uA"]) + r" & usado en el peor caso\\")
 o.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_consumo.tex"), "w").write("\n".join(o))
-o = [r"{\small\begin{tabular}{>{\raggedright}p{9.6cm}rr}", r"\toprule Término (\%) & Tobera & Garganta\\\midrule"]
-bt, bg = R["presupuesto_tiempo"]["tobera"], R["presupuesto_tiempo"]["garganta"]
+o = [r"{\small\begin{tabular}{>{\raggedright}p{9.6cm}rr}", r"\toprule Término (\%) & V30 & V50\\\midrule"]
+bt, bg = R["presupuesto_tiempo"]["V30"], R["presupuesto_tiempo"]["V50"]
 for k in bt["items_pct"]:
     o.append(f"{tex(k)} & {c(bt['items_pct'][k])} & {c(bg['items_pct'][k])}\\\\")
 o.append(r"\midrule Suma (peor caso) & " + c(bt["peor_caso_pct"]) + " & " + c(bg["peor_caso_pct"]) + r"\\")
@@ -44,7 +48,7 @@ print("ok")
 C = R["costo_por_cantidad"]
 Ns = ["10", "100", "1000", "5000"]
 def f2(x): return f"{x:.3f}".replace(".", ",")
-filas = [("Materiales (con 3~\\% de merma)", "materiales"), ("Armado", "armado"), ("PCB y varios", "pcb_varios"),
+filas = [("Materiales (con 3~\\% de merma)", "materiales"), ("Ensamblado", "ensamblado"), ("PCB y varios", "pcb_varios"),
          ("Comisión 2~\\% sobre lo anterior", "comision_2"), ("Flete", "flete")]
 out = [r"{\small\begin{tabular}{lrrrr}", r"\toprule & 10 u & 100 u & 1000 u & 5000 u\\\midrule"]
 for lab, k in filas:
