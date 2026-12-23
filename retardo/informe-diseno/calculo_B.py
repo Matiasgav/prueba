@@ -1,0 +1,289 @@
+"""Cálculos del retardo autoalimentado, revisión B (A3B). Escribe resultados_B.json y figuras/B_*.png.
+
+Revisión B = A3 con las correcciones de la auditoría y de la revisión propia (ver informe, anexo A):
+  * DONE del TPL5010-Q1 con un RC desde VDD (R_DN 1 MΩ, C_DN 4,7 µF): un único flanco en el primer
+    intervalo. Con DONE a masa (A3) el primer WAKE puede no salir (SNAS679 §8.3.1 y figuras 8–9).
+  * R_T recalculado para que el primer WAKE (t_R_EXT + t_RSTn + t_IP) caiga en 30 s y 50 s.
+  * C_T de U3 = 1,5 µF + 220 nF (9,83 s nominal, dentro del rango documentado de 1,25 ms a 10 s).
+  * Sensado del umbral de carga desde los nodos de alterna por un BAV70: el TL431 no queda
+    alimentado desde C_F después del pulso (en A3 sí, por el diodo de cuerpo de Q_in).
+  * Gate de Q1: R7 100 kΩ G–S ∥ DZ 10 V, R8 10 kΩ serie (corte a V_CF más bajo).
+  * Presupuesto térmico con 55 °C de excursión; tensión de corte de Q1 con R_DS(on) especificado.
+
+Fuentes (numeración del informe): TPL5010-Q1 SNAS679 [snas679]; TPS3808 SBVS050N [sbvs050];
+TL431 [tl431]; AO3401A / AO3400A [ao3401, ao3400]; MB10S onsemi [mb10s]; BAV70 onsemi [bav70];
+catálogo Panasonic ZK ABA0000C1229 [zk]. Valores supuestos marcados como "supuesto".
+"""
+import json, os
+import numpy as np
+from scipy.stats import beta
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from datos_placa import COMPONENTES, resumen
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIG = os.path.join(HERE, "figuras")
+plt.rcParams.update({"font.size": 11, "legend.fontsize": 9, "axes.titlesize": 11, "axes.grid": True, "grid.alpha": 0.3,
+                     "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans"})
+C_T, C_G, C_A, C_N = "#1f6f8b", "#b0502a", "#6b4fa0", "#666666"
+R = {}
+def save(name):
+    plt.tight_layout(); plt.savefig(os.path.join(FIG, name), dpi=200); plt.close()
+def cp(k, n, conf=0.95):
+    """Intervalo de Clopper–Pearson bilateral; para k = 0 devuelve la cota superior unilateral."""
+    a = 1 - conf
+    if k == 0:
+        return 0.0, float(1 - a ** (1 / n))
+    return float(beta.ppf(a / 2, k, n - k + 1)), float(beta.ppf(1 - a / 2, k + 1, n - k))
+
+# ============================================================ 1. tiempos (TPL5010-Q1)
+a, b, c = 0.1972, -19.3450, 692.1201          # SNAS679 tabla 2, rango 10 < T ≤ 100 s
+def T_of_R(Rohm):
+    x = Rohm / 100.0
+    return (a * x * x + b * x + c) / 100.0
+def R_of_T(T):
+    return 100 * (-b + np.sqrt(b * b - 4 * a * (c - 100 * T))) / (2 * a)
+E192 = [100,101,102,104,105,106,107,109,110,111,113,114,115,117,118,120,121,123,124,126,127,129,130,132,133,135,137,138,
+        140,142,143,145,147,149,150,152,154,156,158,160,162,164,165,167,169,172,174,176,178,180,182,184,187,189,191,193,
+        196,198,200,203,205,208,210,213,215,218,221,223,226,229,232,234,237,240,243,246,249,252,255,258,261,264,267,271,
+        274,277,280,284,287,291,294,298,301,305,309,312,316,320,324,328,332,336,340,344,348,352,357,361,365,370,374,379,
+        383,388,392,397,402,407,412,417,422,427,432,437,442,448,453,459,464,470,475,481,487,493,499,505,511,517,523,530,
+        536,542,549,556,562,569,576,583,590,597,604,612,619,626,634,642,649,657,665,673,681,690,698,706,715,723,732,741,
+        750,759,768,777,787,796,806,816,825,835,845,856,866,876,887,898,909,920,931,942,953,965,976,988]
+assert len(E192) == 192
+E192_k = np.array([v * 100 for v in E192] + [v * 1000 for v in E192])     # 10,0 kΩ … 98,8 kΩ
+# Arranque (SNAS679 figura 9): el primer WAKE sale al final del primer intervalo, que empieza después de
+# leer R_EXT (t_R_EXT = 100 ms) y del pulso de RSTn (t_RSTn = 320 ms). Son valores típicos sin mín./máx.;
+# se les da ±10 % (supuesto). t_VDD: desde el inicio del pulso hasta que VDD supera 1,8 V (2–20 ms, estimado).
+off_nom, off_lo, off_hi = 0.010 + 0.42, 0.002 + 0.9 * 0.42, 0.020 + 1.1 * 0.42
+var = {"tobera": 30.0, "garganta": 50.0}
+tiempos = {}
+for k, T in var.items():
+    Tip = T - off_nom
+    Ri = float(R_of_T(Tip)); Rs = float(E192_k[np.argmin(abs(E192_k - Ri))])
+    x = Rs / 100; sens = (2 * a * x * x + b * x) / (a * x * x + b * x + c)
+    tiempos[k] = {"T_objetivo_s": T, "T_IP_objetivo_s": round(Tip, 3), "R_ideal_ohm": round(Ri, 1),
+                  "R_E192_ohm": Rs, "T_IP_con_R_s": round(T_of_R(Rs), 3),
+                  "primer_WAKE_nominal_s": round(T_of_R(Rs) + off_nom, 3), "sensibilidad_dT_dR": round(sens, 3),
+                  "R_A3_ohm": {"tobera": 16.8e3, "garganta": 20.5e3}[k],
+                  "primer_WAKE_A3_si_saliera_s": round(T_of_R({"tobera": 16.8e3, "garganta": 20.5e3}[k]) + off_nom, 2)}
+R["tiempos"] = tiempos
+budget = {}
+for k, T in var.items():
+    s = tiempos[k]["sensibilidad_dT_dR"]
+    e = {"oscilador a 25 °C, VDD 2,5 V (garantizado, ±0,5 %)": 0.5,
+         "ajuste del intervalo (típico, ±0,6 %)": 0.6,
+         "VDD 3,3 V frente a 2,5 V de la prueba (figuras 4–5, típico)": 0.5,
+         "temperatura: 400 ppm/°C × 55 °C (supuesto, 2,7 × el típico de 150)": 400e-6 * 55 * 100,
+         "envejecimiento (0,24 %, típico)": 0.24,
+         "R_T 0,1 % × sensibilidad": 0.1 * s,
+         "TCR de R_T 25 ppm/°C × 55 °C × sensibilidad": 25e-6 * 55 * 100 * s,
+         "redondeo E192 (determinístico)": abs(tiempos[k]["primer_WAKE_nominal_s"] - T) / T * 100,
+         "arranque t_VDD + t_R_EXT + t_RSTn (±10 %, supuesto)": max(off_hi - off_nom, off_nom - off_lo) / T * 100}
+    tot = sum(e.values()); rss = float(np.sqrt(sum(v * v for v in e.values())))
+    budget[k] = {"items_pct": {kk: round(v, 3) for kk, v in e.items()}, "peor_caso_pct": round(tot, 2),
+                 "rss_pct": round(rss, 2), "peor_caso_s": round(T * tot / 100, 2), "rss_s": round(T * rss / 100, 2),
+                 "rango_peor_caso_s": [round(T * (1 - tot / 100), 2), round(T * (1 + tot / 100), 2)]}
+R["presupuesto_tiempo"] = budget
+
+# U3: retardo de armado, C_T = 1,5 µF + 220 nF
+CT_nF = 1500 + 220
+td_nom = CT_nF / 175 + 0.5e-3
+# Tolerancia del integrado: tabla de SBVS050N con C_T = 180 nF: 0,62 / 1,03 / 1,44 s (−40 % / +40 %).
+# Se aplica la misma proporción a 1,72 µF (supuesto: la fuente de 220 nA y el umbral de 1,23 V fijan la proporción).
+# C_T: X7R ±10 %, ±10 % por temperatura en el rango de uso, −5 % de polarización a 1,23 V, −10 % de envejecimiento
+# en 3 años (supuestos de catálogo genérico X7R) → factor 0,765–1,265 (producto de extremos, redondeado).
+fC_lo, fC_hi = 0.9 * 0.9 * 0.95 * 0.995, 1.1 * 1.1 * 1.0 * 1.045
+td_lo, td_hi = td_nom * 0.60 * fC_lo, td_nom * 1.40 * fC_hi
+R["U3"] = {"C_T_nF": CT_nF, "retardo_nominal_s": round(td_nom, 2), "factor_C": [round(fC_lo, 3), round(fC_hi, 3)],
+           "rango_s": [round(td_lo, 2), round(td_hi, 2)],
+           "C7b_abierto_rango_s": [round(td_lo * 1500 / 1720, 2), round(td_hi * 1500 / 1720, 2)],
+           "A3": {"C_T_nF": 2200, "nominal_s": round(2200 / 175, 2), "fuera_del_rango_documentado": True},
+           "requisitos": {"t_lim_s": 4.0, "primer_disparo_min_s": None}}
+R["U3"]["requisitos"]["primer_disparo_min_s"] = budget["tobera"]["rango_peor_caso_s"][0]
+
+# DONE: RC desde VDD. La entrada DONE lee alto sobre 0,7·VDD y bajo debajo de 0,3·VDD (tabla 7.5).
+# El cruce real está entre esos dos niveles: t = τ·ln(1/(1−u)), u = 0,3 … 0,7.
+RDN, CDN = 1.0e6, 4.7e-6
+tau_lo = RDN * 0.99 * CDN * 0.9 * 0.70 * 0.95     # −10 % tolerancia, −30 % polarización a 3,3 V en 16 V 0805, −5 % temp.
+tau_hi = RDN * 1.01 * CDN * 1.1 * 0.95 * 1.05      # +10 %, −5 % polarización mínima, +5 % temp.
+t_dn = [tau_lo * np.log(1 / 0.7), tau_hi * np.log(1 / 0.3)]
+R["DONE"] = {"R_DN_ohm": RDN, "C_DN_uF": 4.7, "tau_s": [round(tau_lo, 2), round(tau_hi, 2)],
+             "flanco_s": [round(t_dn[0], 2), round(t_dn[1], 2)],
+             "ventana_valida_s": [round(off_hi, 2), round(min(T_of_R(tiempos['tobera']['R_E192_ohm']), 25.0), 1)],
+             "carga_C_DN_uC": round(4.7 * 3.3, 1),
+             "caida_VCF_por_C_DN_V": round(4.7e-6 * 3.3 / 470e-6, 3),
+             "corriente_DONE_10nA_caida_V": round(10e-9 * RDN, 3),
+             "nota": "La hoja de datos no da la corriente de entrada de DONE; con 1 MΩ, 100 nA de fuga bajarían el nivel final 0,1 V."}
+
+# figura: secuencia de arranque y ventanas
+fig, ax = plt.subplots(figsize=(7.2, 3.2))
+rows = [("Pulso de línea 12 V (300 ms)", 0, 0.3, C_N),
+        ("t_R_EXT + t_RSTn (0,42 s típ.)", 0.01, 0.43, "#999999"),
+        (f"Flanco de DONE ({t_dn[0]:.1f}–{t_dn[1]:.1f} s)".replace(".", ","), t_dn[0], t_dn[1], C_A),
+        (f"U3 libera ({td_lo:.1f}–{td_hi:.1f} s)".replace(".", ","), td_lo, td_hi, "#b3261e"),
+        ("Primer WAKE tobera (peor caso)", *budget["tobera"]["rango_peor_caso_s"], C_T),
+        ("Primer WAKE garganta (peor caso)", *budget["garganta"]["rango_peor_caso_s"], C_G)]
+for i, (lab, t0, t1, col) in enumerate(rows):
+    ax.barh(i, max(t1 - t0, 0.5), left=t0, color=col, alpha=0.85)
+    ax.text(max(t1, t0 + 0.5) + 0.8, i, lab, va="center", fontsize=9)
+for T, col in ((30, C_T), (50, C_G)):
+    ax.axvspan(T - 5, T + 5, color=col, alpha=0.08)
+ax.axvline(4, color="k", lw=0.8, ls="--"); ax.text(4.3, 5.6, "t_lím = 4 s", fontsize=8)
+ax.set_yticks([]); ax.invert_yaxis(); ax.set_xlim(-1, 80); ax.set_xlabel("tiempo desde el inicio del pulso (s)")
+ax.set_title("Revisión B: orden de eventos con tolerancias (bandas: ventanas ±5 s)")
+save("B_secuencia.png")
+
+# ============================================================ 2. consumo en reposo (desde C_F, después del pulso)
+cons = [  # nombre, típico µA, máximo µA (None = sin máximo útil en hoja de datos), origen
+    ("U3 TPS3808 (VDD 3,3 V)", 2.4, 5.0, "SBVS050N, I_DD a 3,3 V"),
+    ("U2 HT7533S (I_q)", 2.0, 3.0, "valor de A3; hoja de datos no re-verificada en esta revisión"),
+    ("R_bleed 10 MΩ a 11–12,2 V", 1.1, 1.23, "ley de Ohm, ±1 %"),
+    ("D5 zener 4,7 V a 3,3 V", 0.1, 1.0, "criterio de compra: I_R ≤ 1 µA a 3,6 V"),
+    ("Q1 + Q2 en serie (I_DSS)", 0.01, 1.0, "AO3401A/AO3400A: 1 µA a 30 V, 25 °C"),
+    ("Q4 (I_DSS, V_DS = V_CF)", 0.01, 1.0, "AO3400A: 1 µA a 30 V, 25 °C"),
+    ("U_in TL431 apagado (I_off)", 0.1, 1.0, "TL431: I_off 0,1 típ., 1 µA máx. a 36 V"),
+    ("D1: diodos superiores en inversa → BAV70 → divisor", 0.01, 10.0, "MB10S: 5 µA por diodo a 1000 V; a 11 V, sin dato"),
+    ("U4 TPL5010-Q1", 0.035, 0.05, "SNAS679 tabla 7.5"),
+    ("D2 BAS116H, D6 BAV70 (inversa)", 0.001, 0.01, "pA a nA; despreciable"),
+]
+typ = sum(x[1] for x in cons); mx = sum(x[2] for x in cons)
+mx_sin_puente = mx - 10.0 + 0.5
+R["consumo_uA"] = {"items": [{"pieza": n, "tipico": t, "maximo": m, "origen": o} for n, t, m, o in cons],
+                   "tipico_total": round(typ, 2), "maximo_total_hoja_de_datos": round(mx, 2),
+                   "maximo_con_puente_0_5uA": round(mx_sin_puente, 2),
+                   "C_F": "sin máximo aplicable: el catálogo da ≤ 0,01·C·V = 117,5 µA a 25 V después de 2 min, y avisa una corriente de recuperación mayor al primer uso tras almacenamiento",
+                   "A3_camino_omitido": "En A3 el TL431 y su divisor quedaban alimentados desde C_F por el diodo de cuerpo de Q_in: ~32 µA del divisor + ~1,4 mA del TL431 mientras V_CF > 8,4 V."}
+# A3: back-feed
+R["A3_retroalimentacion"] = {"divisor_uA_a_11V": round(11 / 337e3 * 1e6, 1), "TL431_mA": round((11 - 2.5) / 6.6e3 * 1e3, 2),
+                             "V_CF_de_apagado_V": round(2.495 * 337 / 100, 2),
+                             "tiempo_para_caer_de_11_a_8_4_V_s": round(470e-6 * (11 - 8.41) / ((11 - 2.5) / 6.6e3 + 32e-6), 2)}
+
+# ============================================================ 3. energía
+CF = 470e-6
+def i2t(Vf, C, Rt, Vcut):
+    return np.maximum(Vf ** 2 - Vcut ** 2, 0) * C / (2 * Rt) * 1e3     # A²·ms
+# Corte: Q1 tiene R_DS(on) especificado hasta V_GS = −2,5 V (≤ 85 mΩ). V_GS = −V_CF·100/(100+10).
+Vcut_spec = 2.5 * 110 / 100
+Vcut_typ = 1.6
+Ce_w = CF * 0.8 * 0.9                    # −20 % de tolerancia y −10 % por frío y envejecimiento (supuesto)
+V0_w = 10.8 - 2 * 0.65                   # pulso mínimo 10,8 V y dos diodos del puente a baja corriente
+Rw = 2.0 + 0.085 + 0.048 + 0.08 + 0.02 + 0.10    # iniciador máx. + Q1 + Q2 + pistas/juntas + C_F ESR + reserva
+waits = {"tobera": 35.0, "garganta": 55.0}
+def Imax_adm(req, t, Vcut=Vcut_spec, C=Ce_w, V0=V0_w, Rt=Rw):
+    Vf = np.sqrt(req * 1e-3 * 2 * Rt / C + Vcut ** 2)
+    return (V0 - Vf) * C / t
+adm = {k: {f"{req}": round(float(Imax_adm(req, t)) * 1e6, 1) for req in (2.0, 3.0, 3.7)} for k, t in waits.items()}
+wc = {}
+for k, t in waits.items():
+    for I in (typ * 1e-6, mx_sin_puente * 1e-6, 20e-6):
+        Vf = V0_w - I * t / Ce_w
+        wc[f"{k}_{I*1e6:.1f}uA"] = {"t_s": t, "Vf": round(Vf, 2), "I2t_corte_spec": round(float(i2t(Vf, Ce_w, Rw, Vcut_spec)), 2),
+                                     "I2t_corte_1_6": round(float(i2t(Vf, Ce_w, Rw, 1.6)), 2)}
+nom = {}
+for k, T in var.items():
+    V0 = 12 - 2 * 0.55; Vf = V0 - typ * 1e-6 * T / CF
+    nom[k] = {"Vf": round(Vf, 2), "I2t_1_5ohm": round(float(i2t(Vf, CF, 1.5 + 0.15, Vcut_typ)), 1),
+              "I2t_2ohm": round(float(i2t(Vf, CF, 2.0 + 0.15, Vcut_typ)), 1)}
+R["energia"] = {"V0_peor_V": V0_w, "Ce_peor_uF": round(Ce_w * 1e6), "R_peor_ohm": round(Rw, 3),
+                "V_corte_spec_V": round(Vcut_spec, 2), "corriente_admisible_uA": adm, "peor_caso": wc, "nominal": nom,
+                "prueba_usuario": {"C_uF": 470, "V": 6.0, "I2t_estimado_A2ms": round(36 * 470e-6 / (2 * 2.3) * 1e3, 2)}}
+# figura: corriente de reposo admisible
+Is = np.linspace(0, 40e-6, 200)
+plt.figure(figsize=(6.6, 3.4))
+for k, col in (("tobera", C_T), ("garganta", C_G)):
+    Vf = V0_w - Is * waits[k] / Ce_w
+    plt.plot(Is * 1e6, i2t(Vf, Ce_w, Rw, Vcut_spec), color=col, label=f"{k}, espera {waits[k]:.0f} s")
+for req, ls in ((2.0, ":"), (3.7, "--")):
+    plt.axhline(req, color="k", lw=0.8, ls=ls)
+    plt.text(39.5, req + 0.25, f"{req:.1f} A²·ms".replace(".", ","), ha="right", fontsize=9)
+plt.axvspan(typ, mx_sin_puente, color=C_N, alpha=0.12)
+plt.text((typ + mx_sin_puente) / 2, 0.6, "piezas sin C_F:\ntípico–máximo", ha="center", fontsize=8)
+plt.xlabel("corriente total de reposo desde C_F (µA)"); plt.ylabel("I²t peor caso (A²·ms)")
+plt.title("Peor caso (10,8 V, 338 µF, 2,33 Ω, corte 2,75 V) según el consumo")
+plt.ylim(0, 16); plt.legend(loc="upper right"); save("B_admisible.png")
+
+# Monte Carlo
+rng = np.random.default_rng(11); N = 1_000_000
+Vp = rng.uniform(10.8, 13.2, N); V0 = Vp - 2 * rng.uniform(0.45, 0.65, N)
+C = CF * rng.uniform(0.8, 1.2, N) * rng.uniform(0.9, 1.0, N)
+Ist = rng.uniform(typ, mx_sin_puente, N) * 1e-6
+Rt = rng.uniform(1.0, 2.0, N) + rng.uniform(0.04, 0.085, N) + rng.uniform(0.02, 0.048, N) + rng.uniform(0.02, 0.10, N)
+Vc = rng.uniform(Vcut_typ, Vcut_spec, N)
+Tt = {"tobera": rng.uniform(25, 35, N), "garganta": rng.uniform(45, 55, N)}
+reqs = [2.0, 3.0, 3.7, 5.0]
+mc = {}
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.1))
+for k, col in (("tobera", C_T), ("garganta", C_G)):
+    E = i2t(V0 - Ist * Tt[k] / C, C, Rt, Vc)
+    d = {"mediana": round(float(np.median(E)), 2), "p0_1": round(float(np.percentile(E, 0.1)), 2), "min": round(float(E.min()), 2)}
+    for r in reqs:
+        kk = int(np.sum(E < r)); lo, hi = cp(kk, N)
+        d[f"P_menor_{r}"] = {"casos": kk, "estimado": kk / N, "IC95": [lo, hi]}
+    mc[k] = d
+    ax[0].hist(E, bins=200, density=True, color=col, alpha=0.55, label=f"{k}: mediana {np.median(E):.1f}".replace(".", ","))
+ax[0].set_xlabel("I²t entregado (A²·ms)"); ax[0].set_ylabel("densidad"); ax[0].legend(fontsize=9)
+ax[0].axvline(3.7, color="k", lw=0.8, ls="--")
+# sensibilidad: corriente de C_F agregada
+extra = np.array([0, 5, 10, 15, 20, 30]) * 1e-6
+for k, col in (("tobera", C_T), ("garganta", C_G)):
+    pp = []
+    for I in extra:
+        E = i2t(V0 - (Ist + I) * Tt[k] / C, C, Rt, Vc); pp.append(max(float(np.mean(E < 3.7)), 0.5 / N))
+    ax[1].semilogy(extra * 1e6, pp, "o-", color=col, label=k)
+ax[1].set_xlabel("fuga adicional de C_F (µA)"); ax[1].set_ylabel("P(I²t < 3,7 A²·ms)"); ax[1].legend(fontsize=9)
+ax[1].set_ylim(1e-7, 1)
+fig.suptitle("Monte Carlo de 10⁶ casos (consumo de piezas típico–máximo; fuga de C_F aparte)", fontsize=11)
+save("B_montecarlo.png")
+R["montecarlo"] = {"N": N, "semilla": 11, "resultados": mc,
+                   "nota": "0 casos en 10⁶ → cota superior unilateral 95 % = 3,0 × 10⁻⁶ (Clopper–Pearson)."}
+
+# ============================================================ 4. carga por Q_in (lineal)
+# Mientras V_CF es bajo, la caída en R_s + F1 baja el nodo de sensado y el TL431 regula: Q_in trabaja en zona lineal.
+# Corriente ≈ (V_línea − V_umbral_línea)/R_serie. Peor caso para el tiempo: 10,8 V, umbral 10,2 V, R_serie 4,7 + 15 Ω.
+Rser = {"min": 4.7 + 2.5, "max": 4.7 + 15.0}         # F1: PTC 1206 de 0,1 A, 2,5–15 Ω (rango típico de catálogo, supuesto)
+Vth = {"min": 9.15, "nom": 9.66, "max": 10.2}
+I_lin_min = (10.8 - Vth["max"]) / Rser["max"]
+t_carga_max = CF * 1.2 * (10.8 - 1.3) / I_lin_min
+I_lin_max = (13.2 - Vth["min"]) / Rser["min"]
+E_Qin = 0.5 * CF * 1.2 * Vth["max"] ** 2
+R["carga"] = {"umbral_linea_V": Vth, "R_serie_ohm": Rser, "I_lineal_min_A": round(I_lin_min, 3),
+              "t_carga_peor_s": round(t_carga_max, 3), "I_lineal_max_A": round(I_lin_max, 2),
+              "P_Qin_pico_W": round(Vth["nom"] * I_lin_max, 2), "E_Qin_mJ": round(E_Qin * 1e3, 1),
+              "nota": "Peor caso de tiempo (10,8 V, umbral 10,2 V, 19,7 Ω): fase lineal 0,18 s + 5τ ≈ 0,06 s, dentro de 300 ms. Potencia pico en Q_in contra figuras 9–10 de AO3401A."}
+
+# ============================================================ 5. lista de materiales y costo
+def tipo(c):
+    return c["desc"].split(" (")[0].split(", ")[0]
+smd = [c for c in COMPONENTES if not c["mano"]]
+tipos = sorted({tipo(c) for c in smd})
+res = resumen()
+mat = res["materiales_usd"]
+def precio(N, mat, j, feed, broker=350):
+    panels = int(np.ceil(N / 30)); parts = mat * N * 1.03 + (15 if N <= 100 else 0)
+    setup, sten, fe = 25.6, 8.2, feed * 1.53
+    jo = j * N * 0.0016; misc = 5 if N <= 100 else 15
+    pcb = {10: 8, 100: 20, 1000: 60, 5000: 250}[N]; flete = {10: 35, 100: 45, 1000: 70, 5000: 150}[N]
+    proc = setup + fe + jo; minimo = max(0, 0.48 * panels - proc)
+    fob = (parts + setup + sten + fe + jo + misc + pcb + minimo) * 1.02; cif = fob + flete
+    land = cif * 1.19 + (broker if N >= 1000 else 0)
+    return {"materiales": parts / N, "armado": (setup + sten + fe + jo + minimo) / N, "pcb_varios": (pcb + misc) / N,
+            "flete": flete / N, "impuestos_despacho": (land - cif) / N, "puesta": land / N}
+costos = {N: precio(N, mat, res["juntas_smd"], len(tipos)) for N in (10, 100, 1000, 5000)}
+costos_sin_broker = {N: precio(N, mat, res["juntas_smd"], len(tipos), broker=0)["puesta"] for N in (1000, 5000)}
+R["bom"] = [{k: c[k] for k in ("ref", "desc", "lcsc", "cant", "usd", "usd_src", "pkg", "juntas", "crit", "mano")} for c in COMPONENTES]
+R["placa"] = dict(res, tipos_smd=len(tipos))
+R["materiales_usd"] = round(mat, 4)
+R["costo_por_cantidad"] = {N: {k: round(v, 3) for k, v in c_.items()} for N, c_ in costos.items()}
+R["costo_sin_despachante"] = {N: round(v, 3) for N, v in costos_sin_broker.items()}
+# rechazo en la prueba al 100 %: costo por placa buena
+R["costo_por_placa_buena_1000"] = {f"{r}": round(costos[1000]["puesta"] / (1 - r), 3) for r in (0.0, 0.01, 0.03, 0.05)}
+
+json.dump(R, open(os.path.join(HERE, "resultados_B.json"), "w"), indent=1, ensure_ascii=False)
+print(json.dumps({"tiempos": R["tiempos"], "budget": {k: (v["peor_caso_pct"], v["rango_peor_caso_s"]) for k, v in budget.items()},
+                  "U3": R["U3"], "DONE": R["DONE"], "cons": (typ, mx, mx_sin_puente), "adm": adm, "wc": wc, "nom": nom,
+                  "mc": {k: {kk: (v if not isinstance(v, dict) else (v["casos"], v["IC95"][1])) for kk, v in d.items()} for k, d in mc.items()},
+                  "carga": R["carga"], "A3fb": R["A3_retroalimentacion"], "mat": mat, "placa": R["placa"],
+                  "costo": {N: v["puesta"] for N, v in R["costo_por_cantidad"].items()}, "sinbroker": R["costo_sin_despachante"]},
+                 indent=1, ensure_ascii=False))

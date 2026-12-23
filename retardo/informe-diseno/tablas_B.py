@@ -1,0 +1,41 @@
+"""Tablas LaTeX de la revisión B generadas desde datos_placa.py y resultados_B.json (sin redondeos a mano)."""
+import json, os
+from datos_placa import COMPONENTES
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = json.load(open(os.path.join(HERE, "resultados_B.json")))
+def tex(s):
+    s = str(s)
+    for a, b in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("→", r"$\to$"), ("–", "--"), ("∥", r"$\parallel$")):
+        s = s.replace(a, b)
+    return s
+def c(v, d=2):
+    return f"{v:.{d}f}".replace(".", ",")
+o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.1cm}>{\raggedright}p{5.0cm}>{\raggedright}p{1.4cm}rrrr>{\raggedright\arraybackslash}p{3.6cm}}",
+     r"\caption{Lista de materiales y conexiones de la revisión B (de \texttt{datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u; «sup» = sin cotización.}\label{tab:bom}\\",
+     r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead",
+     r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead"]
+for x in COMPONENTES:
+    usd = c(x["usd"], 4) + (" sup" if x["usd_src"] == "sup" else "")
+    o.append(f"{tex(x['ref'])} & {tex(x['desc'])} & {tex(x['pkg'])} & {x['cant']} & {usd} & {x['juntas']}{'*' if x['mano'] else ''} & {x['crit']} & {tex(x['red'])}\\\\")
+p = R["placa"]
+o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + c(R["materiales_usd"], 4) + f" & {p['juntas_smd']}+{p['juntas_mano']}* & {p['criticas_smd']}+{p['criticas_mano']}* & \\\\")
+o.append(r"\bottomrule\end{longtable}}")
+open(os.path.join(HERE, "tab_B_bom.tex"), "w").write("\n".join(o))
+o = [r"{\small\begin{tabular}{>{\raggedright}p{6.2cm}rr>{\raggedright\arraybackslash}p{5.2cm}}", r"\toprule Consumo desde $C_F$ & Típ. µA & Máx. µA & Origen\\\midrule"]
+for it in R["consumo_uA"]["items"]:
+    o.append(f"{tex(it['pieza'])} & {c(it['tipico'],3)} & {c(it['maximo'],2)} & {tex(it['origen'])}\\\\")
+cu = R["consumo_uA"]
+o.append(r"\midrule Total & " + c(cu["tipico_total"]) + " & " + c(cu["maximo_total_hoja_de_datos"]) + r" & con la cota del puente a 1000 V\\")
+o.append(r"Total con el puente acotado a 0,5 µA (criterio de banco) & & " + c(cu["maximo_con_puente_0_5uA"]) + r" & usado en el peor caso\\")
+o.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_consumo.tex"), "w").write("\n".join(o))
+o = [r"{\small\begin{tabular}{>{\raggedright}p{9.6cm}rr}", r"\toprule Término (\%) & Tobera & Garganta\\\midrule"]
+bt, bg = R["presupuesto_tiempo"]["tobera"], R["presupuesto_tiempo"]["garganta"]
+for k in bt["items_pct"]:
+    o.append(f"{tex(k)} & {c(bt['items_pct'][k])} & {c(bg['items_pct'][k])}\\\\")
+o.append(r"\midrule Suma (peor caso) & " + c(bt["peor_caso_pct"]) + " & " + c(bg["peor_caso_pct"]) + r"\\")
+o.append(r"Raíz de suma de cuadrados & " + c(bt["rss_pct"]) + " & " + c(bg["rss_pct"]) + r"\\")
+o.append(r"Primer WAKE, peor caso (s) & " + "–".join(c(v, 1) for v in bt["rango_peor_caso_s"]) + " & " + "–".join(c(v, 1) for v in bg["rango_peor_caso_s"]) + r"\\")
+o.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_tiempo.tex"), "w").write("\n".join(o).replace("–", "--"))
+print("ok")
