@@ -282,7 +282,7 @@ Estas barreras se cuantifican en la sección~\ref{sec:prob}: la probabilidad de 
 \toprule Requisito & Valor\\\midrule
 Entrada & pulso de 12~V ±10~\%, unos 300~ms, polaridad indistinta\\
 No carga & con 9~V o menos la placa no debe cargarse\\
-Accionamiento & V30 30~s ±5~s; V50 50~s ±5~s, desde el inicio del pulso\\
+Accionamiento & retardo elegible de 30 a 60~s según la profundidad, ±5~s, desde el inicio del pulso (calculado en detalle: V30 y V50)\\
 Sin accionamiento temprano & nunca antes de $t_{\text{lím}}$ = 4~s (P1)\\
 Almacenamiento & 2–3 años sin tensión; sin prueba antes del uso\\
 Protección & la protección contra sobretensión protege, nunca bloquea el accionamiento\\
@@ -629,7 +629,7 @@ Los costos de fábrica e importación son estimaciones: falta una cotización de
 \caption{Cada pendiente con la afirmación que condiciona.}
 \begin{tabular}{>{\raggedright}p{5.2cm}>{\raggedright}p{5.0cm}>{\raggedright\arraybackslash}p{4.4cm}}
 \toprule Ensayo & Afirmación que condiciona & Criterio\\\midrule
-Corte del hilo sumergido, a 4–15~°C & Energía mínima de activación bajo agua & corte con el $I^2t$ del peor caso del retardo elegido\\
+Corte del hilo sumergido, a 4–15~°C (en curso) & Retardos de 45 a 60~s; energía mínima bajo agua & corte seguro con ≤ 2,86~\Asms{} (peor caso a 60~s), idealmente con margen: 2~\Asms\\
 Costo de cada falla ($k_1$–$k_4$) o límites de P1–P4 & Objetivo de diseño: comparación de alternativas & definido por el responsable del producto\\
 Fuga de $C_F$ tras estante acelerado (30 u) & La energía alcanza tras 3 años & < 11~µA equivalentes con la placa\\
 Energía mínima de activación del elemento calefactor (ensayo escalonado de umbral) & Qué corriente es admisible & define 2 o 3,7~\Asms\\
