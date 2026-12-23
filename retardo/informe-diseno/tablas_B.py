@@ -61,3 +61,30 @@ out.append("Puesta sin despachante & " + " & ".join(f2(C[n]["puesta"] - desp[n])
 out.append("Por placa buena, 3~\\% de rechazo final & " + " & ".join(f2(C[n]["puesta"] / 0.97) for n in Ns) + r"\\")
 out.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_costo.tex"), "w").write("\n".join(out))
+
+# ---- objetivo de diseño: estado de las cinco magnitudes y umbral de conveniencia de mejoras
+PB = json.load(open(os.path.join(HERE, "resultados_prob_B.json")))
+def sci2(x):
+    m, e = f"{x:.1e}".split("e")
+    return f"${m.replace('.', '{,}')}\\cdot10^{{{int(e)}}}$"
+T = PB["tot"]
+o = [r"{\small\begin{tabular}{>{\raggedright}p{3.0cm}lll>{\raggedright\arraybackslash}p{3.4cm}}",
+     r"\toprule Magnitud & Revisión B (geo) & Rango (lo–hi) & A3 (geo) & Qué la domina\\\midrule"]
+DOM = {"P1": "U4 con salida en corto y U3 inoperante", "P2": "precisión degradada de U4 (tasa por analogía)",
+       "P3": "juntas de soldadura (68~\\%)", "P4": "precisión degradada de U4 (tasa por analogía)"}
+o.append(r"Costo por placa, 1000~u & " + f"{C['1000']['puesta']:.2f}".replace(".", ",") + r"~USD & — & — & derechos y materiales\\")
+for k in ("P1", "P2", "P3", "P4"):
+    o.append(f"{k} & {sci2(T['geo'][k])} & {sci2(T['lo'][k])}–{sci2(T['hi'][k])} & {sci2(PB['A3_tot']['geo'][k])} & {DOM[k]}\\\\")
+o.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_objetivo.tex"), "w").write("\n".join(o))
+
+M = PB["mejoras"]
+KS = (1e3, 1e4, 1e5)
+o = [r"{\small\begin{tabular}{>{\raggedright}p{6.4cm}r" + "r" * len(KS) + "}",
+     r"\toprule & & \multicolumn{" + str(len(KS)) + r"}{c}{Costo máximo que se justifica, USD por placa}\\",
+     r"Mejora (acumulada) & $\Delta P_3$ & " + " & ".join(f"$k_3$ = {int(k):,}".replace(",", ".") for k in KS) + r"\\\midrule"]
+for (lab, _, p3), (_, _, p3prev) in zip(M[1:4], M[0:3]):
+    d = p3prev - p3
+    o.append(f"{tex(lab)} & {sci2(d)} & " + " & ".join(f"{d*k:.3f}".replace(".", ",") for k in KS) + r"\\")
+o.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_conviene.tex"), "w").write("\n".join(o))

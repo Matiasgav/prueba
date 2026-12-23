@@ -87,6 +87,7 @@ A3 & 21/12/2026 & Primera edición: un capacitor híbrido de 470~µF, U3, lazo J
 A3B & 23/12/2026 & Responde la auditoría \cite{audit} punto por punto (anexo~\ref{sec:auditoria}). Corrige dos defectos de diseño encontrados al revisarla: el primer WAKE del TPL5010-Q1 puede no salir con DONE a masa, y el bloqueo de carga quedaba alimentado desde $C_F$. Rehace el modelo de juntas de soldadura sin el dato mal atribuido. Agrega esquemático completo y lista de conexiones. Quita el encapsulado por potting y la descarga manual.\\
 A3B.1 & 23/12/2026 & Responde la auditoría ampliada \cite{audit2} (anexo~\ref{sec:auditoria2}): atribución del 200~\% y de 105~°C en el catálogo de $C_F$, normas de inmunidad, cota unilateral de Monte Carlo, oportunidades del lote piloto, filas S impresas en el anexo~C, recuento de filas, costo desglosado.\\
 A3B.2 & 24/12/2026 & Redacción centrada en el sistema: descripción funcional (sección~\ref{sec:sistema}), vocabulario unificado (variantes V30 y V50, habilitación, accionamiento, elemento calefactor). Se retiran referencias no citadas. Sin cambios de diseño ni de resultados.\\
+A3B.3 & 24/12/2026 & Agrega el objetivo de diseño (sección~\ref{sec:objetivo}): minimizar costo y P1–P4, con el costo total esperado como criterio de comparación.\\
 \bottomrule
 \end{tabular}
 
@@ -123,6 +124,7 @@ Placa puesta en Argentina, 1000~u & 2,82~USD (2,47 sin despachante) & estimado; 
 \end{table}
 
 \begin{itemize}
+\item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy: 2,82~USD por placa a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $2{,}0\cdot10^{-4}$, P4 $2{,}3\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$; falta fijar el costo de cada falla ($k_i$) o un límite para cada $P_i$.
 \item \textbf{A3 tenía dos defectos que podían impedir el accionamiento, y la revisión B los corrige.} (1) Con DONE a masa, el TPL5010-Q1 no garantiza el primer WAKE: la hoja de datos dice que el WAKE no sale si en el intervalo anterior no se recibió DONE \cite{snas679}. La revisión B da un único flanco de DONE con un RC (1~MΩ, 4,7~µF), entre 1,0 y 6,3~s después del arranque. (2) En A3, después del pulso, $C_F$ seguía alimentando el divisor y el TL431 por el diodo de cuerpo de Q\_in: estimado, cae de 11 a 8,4~V en 1~s y sigue perdiendo unos 25~µA. La revisión B sensa el umbral desde los nodos de alterna con un BAV70: después del pulso el TL431 queda sin tensión.
 \item \textbf{Los tiempos cumplen la ventana con margen.} El peor caso suma 5,0~\% (V30) y 5,9~\% (V50) con 55~°C de excursión térmica; la ventana admite 16,7~\% y 10~\%. El primer WAKE sale 0,42~s más tarde que el intervalo programado (lectura de $R_{EXT}$ y pulso de RSTn); $R_T$ se recalculó por eso.
 \item \textbf{La energía alcanza con el consumo de catálogo, no con cualquier fuga de $C_F$.} En el peor caso (pulso de 10,8~V, 338~µF efectivos, 2,33~Ω, 55~s) la corriente total admisible es 22~µA para 2~\Asms{} y 11,4~µA para 3,7~\Asms{}. Las piezas suman 13,8~µA como máximo de catálogo. El catálogo de $C_F$ no da la fuga al primer uso tras almacenamiento y advierte que aumenta \cite{zk}: es el riesgo físico de P3 sin cuantificar.
@@ -130,6 +132,54 @@ Placa puesta en Argentina, 1000~u & 2,82~USD (2,47 sin despachante) & estimado; 
 
 \item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010-Q1 con el RC de DONE (sección~\ref{sec:pendientes}).
 \end{itemize}
+
+% =====================================================================
+\section{Objetivo de diseño}\label{sec:objetivo}
+\textbf{El objetivo es minimizar a la vez el costo de producción y las cuatro probabilidades de falla.} La calidad del diseño la definen cinco magnitudes y ninguna otra:
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{11.6cm}}
+\toprule Magnitud & Definición\\\midrule
+$C$ & costo por placa puesta en destino, a la cantidad de producción (sección~\ref{sec:costo})\\
+$P_1$ & accionamiento antes de $t_{\text{lím}}$ = 4~s\\
+$P_2$ & accionamiento entre $t_{\text{lím}}$ y el inicio de la ventana\\
+$P_3$ & no hay accionamiento\\
+$P_4$ & accionamiento después de la ventana\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las $P_i$ son por placa y por uso, con los supuestos de la sección~\ref{sec:prob}. Los requisitos de la sección~\ref{sec:requisitos} (tensión, ventana, almacenamiento) son condiciones que todo diseño debe cumplir. Entre los diseños que las cumplen, el mejor es el que tiene mejor combinación de estas cinco magnitudes.
+
+\subsection{Criterio para comparar diseños}
+Las cinco magnitudes compiten: casi toda reducción de una $P_i$ cuesta dinero, y un cambio puede bajar una $P_i$ y subir otra. Para ordenar dos diseños se usa el costo total esperado por placa:
+\[
+J = C + k_1 P_1 + k_2 P_2 + k_3 P_3 + k_4 P_4
+\]
+donde $k_i$ es el costo, en USD, de que la falla $i$ ocurra una vez. Se elige el diseño con menor $J$. Un cambio conviene si su costo por placa es menor que lo que ahorra en fallas:
+\[
+\Delta C < \sum_i k_i\,\Delta P_i
+\]
+Un costo único (herramental, lote piloto) se reparte entre las placas de la producción. Si alguna falla no admite un valor en dinero, se le fija en cambio un \textbf{límite máximo} (por ejemplo $P_1 < 10^{-8}$), y $J$ se minimiza entre los diseños que lo cumplen.
+
+\textbf{Pendiente:} los valores de $k_1$ a $k_4$, o los límites, todavía no están definidos. Hasta entonces el informe da las cinco magnitudes por separado y la condición de conveniencia de cada mejora en función de $k_3$.
+
+\subsection{Estado actual}
+\begin{table}[H]\centering
+\caption{Las cinco magnitudes del objetivo en la revisión B. El aumento de $P_3$ respecto de A3 no es un empeoramiento del diseño: es la corrección del modelo de juntas (sección~\ref{sec:juntas}).}\label{tab:objetivo}
+\input{tab_B_objetivo.tex}
+\end{table}
+Dónde está el margen:
+\begin{itemize}
+\item \textbf{$P_3$} es la de mayor valor y la domina el proceso de soldadura, no el costo de las piezas: es la más barata de bajar (sección~\ref{sec:juntas}).
+\item \textbf{$P_2$ y $P_4$} dependen de la precisión de U4. Bajarlas exige redundancia de temporización, que suma piezas y juntas (y con ellas $C$ y $P_3$).
+\item \textbf{$P_1$} ya está en $10^{-9}$; reducirla más cambia poco $J$ salvo que $k_1$ sea muy grande.
+\item \textbf{$C$}: el mayor rubro a 1000~u son los derechos y el despacho; en el diseño, cada pieza que no aporta a una barrera ni a la energía suma costo y juntas.
+\end{itemize}
+
+\begin{table}[H]\centering
+\caption{Mejoras de $P_3$: costo máximo por placa que justifica cada una según $k_3$ (ejemplo con tres valores; $\Delta P_3$ de la tabla~\ref{tab:mejoras}).}\label{tab:conviene}
+\input{tab_B_conviene.tex}
+\end{table}
+Ejemplo: con $k_3$ = 10\,000~USD, el cribado ambiental conviene si cuesta menos de 1,20~USD por placa; los terminales en J1 y J4, solo si cuestan menos de 0,02~USD. El costo de cada mejora todavía no está cotizado.
 
 % =====================================================================
 \section{El sistema}\label{sec:sistema}
@@ -171,7 +221,7 @@ El elemento calefactor recibe energía solo si se cumplen a la vez condiciones i
 Estas barreras se cuantifican en la sección~\ref{sec:prob}: la probabilidad de accionar antes de 4~s (P1) es $4{,}7\cdot10^{-9}$ por uso. El lazo J5 no se cuantifica.
 
 % =====================================================================
-\section{Requisitos, alcance y definiciones}
+\section{Requisitos, alcance y definiciones}\label{sec:requisitos}
 
 \begin{table}[H]\centering\small
 \caption{Requisitos.}
@@ -508,7 +558,7 @@ Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL
 \subsection{Lista de materiales}
 La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref{tab:bom}. Suma 1,598~USD a 1000~u: los precios de las piezas que ya estaban en A3 son los de LCSC de noviembre de 2026; cinco posiciones están sin cotizar (marcadas «sup», 0,0222~USD en total): D6, R\_DN, C\_DN y C7b son piezas nuevas; C7a (1,5~µF) lleva el precio de C7 de A3 (2,2~µF, 0,008~USD) como estimación. Con el 3~\% de merma da 1,646~USD.
 
-\subsection{Costo}
+\subsection{Costo}\label{sec:costo}
 Mismo modelo de precio que A3 \cite{jlc,docdis}, con 103 juntas SMD y 32 tipos de pieza:
 \begin{table}[H]\centering
 \caption{Costo por placa puesta en Argentina, USD (generada desde \texttt{resultados\_B.json}; las filas suman el total). El banco de prueba, los tiempos de prueba y el cribado no están incluidos.}\label{tab:costo}
@@ -526,6 +576,7 @@ Los costos de fábrica e importación son estimaciones: falta una cotización de
 \caption{Cada pendiente con la afirmación que condiciona.}
 \begin{tabular}{>{\raggedright}p{5.2cm}>{\raggedright}p{5.0cm}>{\raggedright\arraybackslash}p{4.4cm}}
 \toprule Ensayo & Afirmación que condiciona & Criterio\\\midrule
+Costo de cada falla ($k_1$–$k_4$) o límites de P1–P4 & Objetivo de diseño: comparación de alternativas & definido por el responsable del producto\\
 Fuga de $C_F$ tras estante acelerado (30 u) & La energía alcanza tras 3 años & < 11~µA equivalentes con la placa\\
 Energía mínima de activación del elemento calefactor (ensayo escalonado de umbral) & Qué corriente es admisible & define 2 o 3,7~\Asms\\
 Arranque del TPL5010-Q1 con RC de DONE & El primer WAKE sale & 100/100 a −20, 25, 60~°C\\
