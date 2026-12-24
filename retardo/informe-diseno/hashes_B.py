@@ -18,6 +18,7 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("simulacion_B.py", "simulación eléctrica (ngspice)"), ("simulacion_tablas_B.py", "figuras y tablas de la simulación y la comparación de diseños"),
         ("simulacion_B.json", "salida de la simulación"), ("simulacion_B_casos.jsonl", "cada caso simulado"),
         ("simulacion_B_formas.json", "formas de onda del caso nominal"),
+        ("optimizacion_B.py", "búsqueda exhaustiva de combinaciones de diseño"), ("optimizacion_B.json", "salida de la búsqueda"),
         ("LEEME_auditor.txt", "instrucciones para reproducir")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
 EMB = [f for f, _ in ARCH] + ["referencias_B.tex", "VARIANTES.md"]

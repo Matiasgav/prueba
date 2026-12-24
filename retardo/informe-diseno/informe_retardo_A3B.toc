@@ -70,20 +70,21 @@
 \contentsline {subsection}{\numberline {16.8}Dependencias comunes e hipótesis de independencia por configuración}{44}{subsection.16.8}%
 \contentsline {subsection}{\numberline {16.9}Costo parcial}{44}{subsection.16.9}%
 \contentsline {subsection}{\numberline {16.10}¿La más barata falla menos? Comparación de probabilidades}{45}{subsection.16.10}%
-\contentsline {subsection}{\numberline {16.11}Lectura}{46}{subsection.16.11}%
-\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{46}{section.17}%
-\contentsline {subsection}{\numberline {17.1}Método}{46}{subsection.17.1}%
-\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{47}{subsection.17.2}%
-\contentsline {subsection}{\numberline {17.3}Resultados}{48}{subsection.17.3}%
-\contentsline {subsection}{\numberline {17.4}Lectura}{49}{subsection.17.4}%
-\contentsline {subsection}{\numberline {17.5}Limitaciones}{50}{subsection.17.5}%
-\contentsline {section}{\numberline {18}Pendientes y ensayos}{50}{section.18}%
-\contentsline {section}{\numberline {A}Respuesta a la auditoría}{52}{appendix.Alph1}%
-\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{53}{appendix.Alph2}%
-\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{54}{appendix.Alph3}%
-\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{57}{appendix.Alph4}%
-\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{58}{appendix.Alph5}%
-\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{59}{appendix.Alph6}%
-\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{61}{appendix.Alph7}%
-\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{62}{appendix.Alph8}%
-\contentsline {section}{\numberline {I}Archivos}{66}{appendix.Alph9}%
+\contentsline {subsection}{\numberline {16.11}¿Son óptimos? Búsqueda exhaustiva y variantes nuevas}{46}{subsection.16.11}%
+\contentsline {subsection}{\numberline {16.12}Lectura}{47}{subsection.16.12}%
+\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{47}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Método}{47}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{48}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Resultados}{49}{subsection.17.3}%
+\contentsline {subsection}{\numberline {17.4}Lectura}{50}{subsection.17.4}%
+\contentsline {subsection}{\numberline {17.5}Limitaciones}{51}{subsection.17.5}%
+\contentsline {section}{\numberline {18}Pendientes y ensayos}{51}{section.18}%
+\contentsline {section}{\numberline {A}Respuesta a la auditoría}{53}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{54}{appendix.Alph2}%
+\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{55}{appendix.Alph3}%
+\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{58}{appendix.Alph4}%
+\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{59}{appendix.Alph5}%
+\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{60}{appendix.Alph6}%
+\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{62}{appendix.Alph7}%
+\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{63}{appendix.Alph8}%
+\contentsline {section}{\numberline {I}Archivos}{67}{appendix.Alph9}%
