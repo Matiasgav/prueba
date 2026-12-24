@@ -71,7 +71,7 @@ T = PB["tot"]
 o = [r"{\small\begin{tabular}{>{\raggedright}p{3.0cm}lll>{\raggedright\arraybackslash}p{3.4cm}}",
      r"\toprule Magnitud & Revisión B (geo) & Rango (lo–hi) & A3 (geo) & Qué la domina\\\midrule"]
 DOM = {"P1": "U4 con salida en corto y retardo Q5 inoperante", "P2": "precisión degradada de U4 (tasa por analogía)",
-       "P3": "juntas de soldadura (68~\\%)", "P4": "precisión degradada de U4 (tasa por analogía)"}
+       "P3": f"juntas de soldadura ({PB['juntas_frac_P3']*100:.0f}~\\%)", "P4": "precisión degradada de U4 (tasa por analogía)"}
 o.append(r"Costo por placa, 1000~u & " + f"{C['1000']['puesta']:.2f}".replace(".", ",") + r"~USD & — & — & derechos y materiales\\")
 for k in ("P1", "P2", "P3", "P4"):
     o.append(f"{k} & {sci2(T['geo'][k])} & {sci2(T['lo'][k])}–{sci2(T['hi'][k])} & {sci2(PB['A3_tot']['geo'][k])} & {DOM[k]}\\\\")

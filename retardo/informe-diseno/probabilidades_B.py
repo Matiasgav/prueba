@@ -16,8 +16,12 @@ Fórmula por fila (igual que el modelo de A3):
 Juntas de soldadura (reemplaza la fila de A3, cuyo origen citado no contenía el dato):
     P_juntas = (N_smd·DPMO_smd + N_mano·DPMO_mano) · f_marg · f_campo · (1 − E_ESS)
   N: juntas cuya apertura impide el accionamiento (datos_placa.py); DPMO: defectos por millón de oportunidades
-  (Oresjo, I-Connect007: 650–10 000, media 1100; agujero pasante por ola 4000); f_marg: fracción de los defectos
-  que pasan la prueba funcional (supuesto); f_campo: probabilidad de que un defecto marginal se abra en 3 años
+  SMD: 572 por millón de juntas (Oresjo 2007, IPC: 14 empresas, 3700 millones de juntas, rayos X 3D después de
+  AOI o inspección visual; 327 reparados + 245 indicadores de proceso); 300 como escenario de proceso actual
+  (lazo cerrado de pasta e inspección óptica; estimación, no dato publicado); 10 000 el peor sitio de 1999.
+  A mano: 4000 (agujero pasante por ola, Prasad/Oresjo 1999; aproximación). f_marg: fracción de los defectos
+  que pasan la prueba funcional: 0,5 (0,3–0,6), de la tabla 3 de Oresjo 2007 (poco estaño 31,1 %, pieza
+  desalineada 23,4 %, levantada 6,3 %: 61 % «muy probablemente pasan la prueba eléctrica»; 31 % solo poco estaño); f_campo: probabilidad de que un defecto marginal se abra en 3 años
   y en el uso (supuesto); E_ESS: eficacia del cribado ambiental (0 en el caso base).
 
 Escribe: resultados_prob_B.json, tab_B_memoria.tex, tab_B_cambios.tex, tab_B_juntas.tex, tab_B_subsis.tex,
@@ -62,9 +66,9 @@ assert all(v["filas_que_no_cierran"] == 0 and v["cierra"] for v in verif.values(
 # ------------------------------------------------------------------ modelo de juntas
 pl = resumen()
 JUNTAS = {
-    "geo": dict(dpmo_smd=1100, dpmo_mano=4000, f_marg=0.5, f_campo=10 ** -2.5, E=0.0),
-    "lo": dict(dpmo_smd=650, dpmo_mano=1400, f_marg=0.3, f_campo=1e-3, E=0.0),
-    "hi": dict(dpmo_smd=10000, dpmo_mano=10000, f_marg=0.7, f_campo=1e-2, E=0.0),
+    "geo": dict(dpmo_smd=572, dpmo_mano=4000, f_marg=0.5, f_campo=10 ** -2.5, E=0.0),
+    "lo": dict(dpmo_smd=300, dpmo_mano=1400, f_marg=0.3, f_campo=1e-3, E=0.0),
+    "hi": dict(dpmo_smd=10000, dpmo_mano=10000, f_marg=0.6, f_campo=1e-2, E=0.0),
 }
 def p_juntas(prm, n_smd=pl["criticas_smd"], n_mano=pl["criticas_mano"]):
     return (n_smd * prm["dpmo_smd"] + n_mano * prm["dpmo_mano"]) * 1e-6 * prm["f_marg"] * prm["f_campo"] * (1 - prm["E"])
@@ -91,7 +95,7 @@ def aplicar(case):
     # B1: juntas
     r = find("Juntas", "Defecto de soldadura")
     prm = JUNTAS[case]
-    r.update(p_dir=p_juntas(prm), extraF=1, psrc="oresjo",
+    r.update(p_dir=p_juntas(prm), extraF=1, psrc="oresjo07",
              mec=f"{pl['criticas_smd']} juntas SMD críticas × {prm['dpmo_smd']} DPMO + {pl['criticas_mano']} a mano × "
                  f"{prm['dpmo_mano']} DPMO; f_marg {prm['f_marg']}; f_campo {prm['f_campo']:.2g}")
     log.append("B1")
@@ -258,11 +262,13 @@ MEJ = []
 base_t, base_j = tot_with()
 MEJ.append(("Revisión B, caso base (sin cribado)", base_j, base_t["P3"]))
 t, j = tot_with({"E": 0.9}); MEJ.append(("+ ESS (ciclado térmico y vibración) con eficacia 0,9 (supuesto)", j, t["P3"]))
-t, j = tot_with({"E": 0.9, "dpmo_mano": 1100}); MEJ.append(("+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)", j, t["P3"]))
-t, j = tot_with({"E": 0.9, "dpmo_mano": 1100, "dpmo_smd": 250})
+t, j = tot_with({"E": 0.9, "dpmo_mano": JUNTAS["geo"]["dpmo_smd"]}); MEJ.append(("+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)", j, t["P3"]))
+t, j = tot_with({"E": 0.9, "dpmo_mano": JUNTAS["geo"]["dpmo_smd"], "dpmo_smd": 250})
 MEJ.append((f"+ lote piloto con DPMO medido ≤ 250 ({NPIL} placas sin defectos; {pl['juntas_smd'] + pl['piezas_smd']} oportunidades por placa)", j, t["P3"]))
-t, j = tot_with({"E": 0.0, "dpmo_smd": 1100, "f_marg": 0.5, "f_campo": 1e-2}); MEJ.append(("Sensibilidad: f_campo = 0,01 (extremo alto)", j, t["P3"]))
+t, j = tot_with({"E": 0.0, "f_campo": 1e-2}); MEJ.append(("Sensibilidad: f_campo = 0,01 (extremo alto)", j, t["P3"]))
 t, j = tot_with({"f_campo": 1e-3}); MEJ.append(("Sensibilidad: f_campo = 0,001 (extremo bajo)", j, t["P3"]))
+t, j = tot_with({"dpmo_smd": 300}); MEJ.append(("Escenario: proceso actual con DPMO SMD 300 (estimación; sin cribado)", j, t["P3"]))
+t, j = tot_with({"dpmo_smd": 1100}); MEJ.append(("Sensibilidad: DPMO SMD 1100 (estudio de 1999, A3B.6)", j, t["P3"]))
 # DPMO medida con lote piloto: oportunidades por placa = juntas + piezas
 opp = pl["juntas_smd"] + pl["piezas_smd"]
 n_boards_piloto = int(math.ceil(-math.log(0.05) / (250e-6) / opp))
@@ -286,7 +292,7 @@ plt.tight_layout(); plt.savefig(os.path.join(FIG, "B_pareto_p3.png"), dpi=200); 
 
 fig, ax = plt.subplots(1, 2, figsize=(7.4, 3.2))
 fc = np.logspace(-3, -2, 50)
-for dp, ls in ((650, ":"), (1100, "-"), (10000, "--")):
+for dp, ls in ((300, ":"), (572, "-"), (10000, "--")):
     pj = [p_juntas(dict(JUNTAS["geo"], dpmo_smd=dp, f_campo=f)) for f in fc]
     ax[0].loglog(fc, pj, ls, color="#b0502a", label=f"DPMO SMD {dp}")
 ax[0].axhline(G["tot"]["P3"] - [r for r in G["rows"] if r["ref"] == "Juntas"][0]["p"], color="#1f6f8b", lw=1)
@@ -380,9 +386,9 @@ out = [r"{\small\begin{tabular}{>{\raggedright}p{4.6cm}rrr>{\raggedright\arrayba
        r"\toprule Parámetro & lo & geo & hi & Origen\\\midrule"]
 rowsj = [("Juntas SMD críticas, $N_{smd}$", pl["criticas_smd"], pl["criticas_smd"], pl["criticas_smd"], "conteo pieza por pieza (tabla \\ref{tab:bom})"),
          ("Juntas a mano críticas, $N_{mano}$", pl["criticas_mano"], pl["criticas_mano"], pl["criticas_mano"], "J1 y J4"),
-         ("DPMO SMD", 650, 1100, 10000, "rango y media publicados \\cite{oresjo}"),
+         ("DPMO SMD", 300, 572, 10000, "572: estudio 2007 \\cite{oresjo07}; 300: proceso actual (estimación); 10\\,000: peor sitio de 1999 \\cite{oresjo}"),
          ("DPMO a mano", 1400, 4000, 10000, "ola en agujero pasante 4000 \\cite{oresjo}; supuesto para mano"),
-         ("$f_{marg}$: defecto que pasa la prueba", 0.3, 0.5, 0.7, "supuesto"),
+         ("$f_{marg}$: defecto que pasa la prueba", 0.3, 0.5, 0.6, "tabla 3 de \\cite{oresjo07}: 31~\\% poco estaño; 61~\\% con desalineada y levantada"),
          ("$f_{campo}$: marginal que se abre", "$10^{-3}$", "$3{,}2\\cdot10^{-3}$", "$10^{-2}$", "supuesto"),
          ("$E_{ESS}$", 0, 0, 0, "sin crédito en el caso base"),
          ("$P_{juntas}$", sci(OUT["lo"]["rows"][[r["ref"] for r in OUT["lo"]["rows"]].index("Juntas")]["p"]), sci(base_j),
