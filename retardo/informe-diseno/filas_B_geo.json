@@ -6,30 +6,33 @@
    "dpmo_mano": 4000,
    "f_marg": 0.5,
    "f_campo": 0.0031622776601683794,
-   "E": 0.0
+   "E": 0.0,
+   "f_term": 0.05384615384615384
   },
   "lo": {
    "dpmo_smd": 300,
    "dpmo_mano": 1400,
    "f_marg": 0.3,
    "f_campo": 0.001,
-   "E": 0.0
+   "E": 0.0,
+   "f_term": 0.05384615384615384
   },
   "hi": {
    "dpmo_smd": 10000,
    "dpmo_mano": 10000,
    "f_marg": 0.6,
    "f_campo": 0.01,
-   "E": 0.0
+   "E": 0.0,
+   "f_term": 0.05384615384615384
   }
  },
  "placa": {
-  "juntas_smd": 100,
+  "juntas_smd": 103,
   "juntas_mano": 6,
-  "criticas_smd": 63,
+  "criticas_smd": 62,
   "criticas_mano": 4,
-  "piezas_smd": 42,
-  "materiales_usd": 1.2031,
+  "piezas_smd": 43,
+  "materiales_usd": 1.2498,
   "tipos_de_pieza": 31
  },
  "PQ": {
@@ -39,7 +42,7 @@
  "tot": {
   "P1": 4.731679377252094e-09,
   "P2": 2.6132473305823226e-06,
-  "P3": 0.0001514197093632785,
+  "P3": 0.00011750397892847523,
   "P4": 2.185793941236e-06
  },
  "rows": [
@@ -977,7 +980,7 @@
    "lam": null,
    "frac": null,
    "cond_ef": null,
-   "p": 8.227614016226089e-05
+   "p": 5.743571938525515e-05
   },
   {
    "blk": "fab",
@@ -1113,51 +1116,51 @@
   },
   {
    "blk": "cnt",
-   "ref": "Q5",
-   "modo": "Corto drain-source",
-   "ef": "P3",
+   "ref": "Q5A o Q5B",
+   "modo": "Corto drain-source o conduce siempre (uno)",
+   "ef": "N",
    "lat": null,
    "fam": "fet",
-   "lam": 38.157568056677825,
-   "frac": 0.51,
+   "lam": 76.31513611335565,
+   "frac": 0.56,
    "cond_ef": 1.0,
-   "p": 8.52385377871968e-06
+   "p": null
   },
   {
    "blk": "cnt",
-   "ref": "Q5",
-   "modo": "Conduce (gate trabada en alto)",
-   "ef": "P3",
-   "lat": null,
-   "fam": "fet",
-   "lam": 38.157568056677825,
-   "frac": 0.05,
-   "cond_ef": 1.0,
-   "p": 8.356719390901647e-07
-  },
-  {
-   "blk": "cnt",
-   "ref": "Q5",
+   "ref": "Q5A o Q5B",
    "modo": "Abierto o no conduce",
    "ef": "L",
    "lat": null,
    "fam": "fet",
-   "lam": 38.157568056677825,
+   "lam": 76.31513611335565,
    "frac": 0.27,
    "cond_ef": 1.0,
-   "p": 4.51262847108689e-06
+   "p": 9.02525694217378e-06
   },
   {
    "blk": "cnt",
-   "ref": "Q5",
+   "ref": "Q5A o Q5B",
    "modo": "Deriva de V_th",
    "ef": "P3",
    "lat": null,
    "fam": "fet",
-   "lam": 38.157568056677825,
+   "lam": 76.31513611335565,
    "frac": 0.17,
    "cond_ef": 0.1,
-   "p": 2.8412845929065603e-07
+   "p": 5.682569185813121e-07
+  },
+  {
+   "blk": "cnt",
+   "ref": "Q5A y Q5B",
+   "modo": "Los dos en corto o conduciendo",
+   "ef": "P3",
+   "lat": null,
+   "fam": "fet",
+   "lam": null,
+   "frac": 1.0,
+   "cond_ef": 1.0,
+   "p": 8.760072166234391e-11
   },
   {
    "blk": "cnt",

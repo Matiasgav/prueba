@@ -65,7 +65,7 @@
    "calc_cero": 0
   },
   "P3": {
-   "pos": 60,
+   "pos": 59,
    "cero": 1,
    "S": 0,
    "calc_pos": 0,
@@ -88,7 +88,7 @@
   "N": {
    "pos": 7,
    "cero": 0,
-   "S": 0,
+   "S": 1,
    "calc_pos": 0,
    "calc_cero": 0
   },
@@ -108,21 +108,21 @@
  "piloto": [
   [
    "Juntas críticas (SMD + a mano)",
-   67,
-   5695,
-   525.8901653071301
+   66,
+   5478,
+   546.71655544003
   ],
   [
    "Todas las juntas (SMD + a mano)",
-   106,
-   9010,
-   332.4344399190382
+   109,
+   9047,
+   331.07509008722946
   ],
   [
    "Piezas SMD + juntas SMD (definición de Prasad)",
-   142,
-   12070,
-   248.16574474828545
+   146,
+   12118,
+   247.18286940494937
   ]
  ],
  "cambios": [
@@ -183,12 +183,12 @@
   ]
  ],
  "placa": {
-  "juntas_smd": 100,
+  "juntas_smd": 103,
   "juntas_mano": 6,
-  "criticas_smd": 63,
+  "criticas_smd": 62,
   "criticas_mano": 4,
-  "piezas_smd": 42,
-  "materiales_usd": 1.2031,
+  "piezas_smd": 43,
+  "materiales_usd": 1.2498,
   "tipos_de_pieza": 31
  },
  "juntas": {
@@ -197,40 +197,43 @@
    "dpmo_mano": 4000,
    "f_marg": 0.5,
    "f_campo": 0.0031622776601683794,
-   "E": 0.0
+   "E": 0.0,
+   "f_term": 0.05384615384615384
   },
   "lo": {
    "dpmo_smd": 300,
    "dpmo_mano": 1400,
    "f_marg": 0.3,
    "f_campo": 0.001,
-   "E": 0.0
+   "E": 0.0,
+   "f_term": 0.05384615384615384
   },
   "hi": {
    "dpmo_smd": 10000,
    "dpmo_mano": 10000,
    "f_marg": 0.6,
    "f_campo": 0.01,
-   "E": 0.0
+   "E": 0.0,
+   "f_term": 0.05384615384615384
   }
  },
  "tot": {
   "geo": {
    "P1": 4.731679377252094e-09,
    "P2": 2.6132473305823226e-06,
-   "P3": 0.0001514197093632785,
+   "P3": 0.00011750397892847523,
    "P4": 2.185793941236e-06
   },
   "lo": {
    "P1": 1.0380966382226344e-09,
    "P2": 5.307138330819222e-07,
-   "P3": 2.8610699352531556e-05,
+   "P3": 2.383925062560067e-05,
    "P4": 4.4311123725831116e-07
   },
   "hi": {
    "P1": 2.3229833903873907e-08,
    "P2": 1.4095353109804723e-05,
-   "P3": 0.0044248486202,
+   "P3": 0.004111134368103652,
    "P4": 1.120447928888889e-05
   }
  },
@@ -259,64 +262,60 @@
   "Q2": 9.675753483826683e-06
  },
  "juntas_p": {
-  "geo": 8.227614016226089e-05,
-  "lo": 7.349999999999999e-06,
-  "hi": 0.00402
+  "geo": 5.743571938525515e-05,
+  "lo": 5.6704615384615374e-06,
+  "hi": 0.0037329230769230764
  },
- "juntas_frac_P3": 0.5433648004492476,
+ "juntas_frac_P3": 0.488798080788535,
  "mejoras": [
   [
    "Revisión B, caso base (sin cribado)",
-   8.227614016226089e-05,
-   0.0001514197093632785
+   5.743571938525515e-05,
+   0.00011750397892847523
   ],
   [
    "+ ESS (ciclado térmico y vibración) con eficacia 0,9 (supuesto)",
-   8.227614016226087e-06,
-   7.73711832172437e-05
+   5.743571938525514e-06,
+   6.58118314817456e-05
   ],
   [
    "+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)",
-   6.059556452414647e-06,
-   7.520312565343226e-05
+   5.6268303773972056e-06,
+   6.569508992061729e-05
   ],
   [
-   "+ lote piloto con DPMO medido ≤ 250 (85 placas sin defectos; 142 oportunidades por placa)",
-   2.8520582217058602e-06,
-   7.199562742272348e-05
+   "+ lote piloto con DPMO medido ≤ 250 (83 placas sin defectos; 146 oportunidades por placa)",
+   2.4702448170171307e-06,
+   6.253850436023721e-05
   ],
   [
    "Sensibilidad: f_campo = 0,01 (extremo alto)",
-   0.00026018,
-   0.0003293235692010176
+   0.00018162769230769228,
+   0.00024169595185091238
   ],
   [
    "Sensibilidad: f_campo = 0,001 (extremo bajo)",
-   2.6018e-05,
-   9.516156920101761e-05
+   1.816276923076923e-05,
+   7.823102877398931e-05
   ],
   [
    "Escenario: proceso actual con DPMO SMD 300 (estimación; sin cribado)",
-   5.518174516993822e-05,
-   0.00012432531437095583
+   3.0771394154715384e-05,
+   9.083965369793547e-05
   ],
   [
    "Sensibilidad: DPMO SMD 1100 (estudio de 1999, A3B.6)",
-   0.00013487114220618138,
-   0.000204014711407199
+   0.0001091958801268912,
+   0.00016926413967011128
   ]
  ],
- "piloto_placas_para_DPMO_250": 85,
- "oportunidades_por_placa": 142,
+ "piloto_placas_para_DPMO_250": 83,
+ "oportunidades_por_placa": 146,
  "juntas_camino_potencia": 10,
  "top_P3": [
   [
    "Juntas: Defecto de soldadura que pasa AOI y prueba",
-   8.227614016226089e-05
-  ],
-  [
-   "Q5: Corto drain-source",
-   8.52385377871968e-06
+   5.743571938525515e-05
   ],
   [
    "U2 LDO: Sin salida (VOUT bajo)",
@@ -369,6 +368,10 @@
   [
    "D1 puente: Un diodo del puente en corto",
    1.6720783734380133e-06
+  ],
+  [
+   "PCB: Pista abierta",
+   1.5877766842713131e-06
   ]
  ],
  "top": {
@@ -415,11 +418,7 @@
   "P3": [
    [
     "Juntas: Defecto de soldadura que pasa AOI y prueba",
-    8.227614016226089e-05
-   ],
-   [
-    "Q5: Corto drain-source",
-    8.52385377871968e-06
+    5.743571938525515e-05
    ],
    [
     "U2 LDO: Sin salida (VOUT bajo)",
@@ -435,6 +434,10 @@
    ],
    [
     "Q_in (llave de carga): Abierto o no conduce",
+    4.51262847108689e-06
+   ],
+   [
+    "Q1: Abierto o no conduce",
     4.51262847108689e-06
    ]
   ],
@@ -471,10 +474,10 @@
  "n_por_efecto": {
   "P1": 3,
   "P2": 7,
-  "P3": 61,
+  "P3": 60,
   "P4": 5,
   "L": 16,
-  "N": 7,
+  "N": 8,
   "S": 8
  }
 }

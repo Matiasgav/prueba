@@ -72,9 +72,9 @@ Variantes & V30: 30~s · V50: 50~s (ventana ±5~s)\\
 Carga & elemento calefactor resistivo, 1–2~Ω\\
 Almacenamiento & hasta 3 años sin tensión, sin prueba antes del uso\\
 Energía & 1 capacitor híbrido Panasonic EEHZK1E471P, 470~µF 25~V\\
-Habilitación & retardo discreto Q5 y lazo externo J5 (lo abre una condición externa)\\
+Habilitación & retardo Q5A–Q5B y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 24/12/2026 (revisión A3B.9)\\
+Fecha & 24/12/2026 (revisión A3B.10)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
@@ -92,8 +92,9 @@ A3B.4 & 24/12/2026 & Agrega la aplicación (sección~\ref{sec:aplicacion}): proc
 A3B.5 & 24/12/2026 & Responde la revisión independiente de A3B.4 \cite{rev4} (anexo~\ref{sec:rev4}). Corrige el código y la ficha de U2 (Holtek HT7533-1, LCSC C14289) y la longitud de $C_F$; cotiza en LCSC las piezas con código (los integrados de TI cuestan más que lo heredado de A3: el costo sube a 4,88~USD). Rediseña el divisor del umbral (24,9~k/10,0~k) para que la corriente de REF del TL431 no lo corra. Documenta el cálculo del intervalo de U3 y fija su criterio de fábrica. Endurece la aceptación de $V_{CF}$ y extiende los criterios de estante a 60~s. Corrige el reparto de modos de U4 y U2 y los textos heredados de A3 en el FMEA. Define accionamiento, rango ambiental y estados de evidencia.\\
 A3B.6 & 24/12/2026 & Baja el costo a 2,32~USD por placa puesta (1,97 sin despachante): U4 pasa a TPL5010DDCR (sin calificación automotriz, 0,19~USD); el retardo de habilitación U3 (TPS3808, 1,12~USD) se reemplaza por un RC discreto con un MOSFET (Q5, $R_H$, $C_H$); $C_F$ pasa a la versión estándar EEHZK1E471P. Al quitar U3 el consumo máximo baja de 14,8 a 9,9~µA. Rastrea el origen de los precios de A3 (sección~\ref{sec:costo}).\\
 A3B.7 & 24/12/2026 & Modelo de juntas con el estudio de 2007 \cite{oresjo07} (572 defectos por millón de juntas en lugar de 1100 de 1999; 300 como escenario de proceso actual) y $f_{marg}$ respaldado por su tabla de tipos de defecto (0,3–0,6). P3 pasa de $2{,}0\cdot10^{-4}$ a $1{,}5\cdot10^{-4}$.\\
-A3B.8 & 24/12/2026 & Optimización por versiones (sección~\ref{sec:versiones}, \texttt{variantes\_B.py}): V1 sin despachante (courier, RG 5608), elegida; V2a conectores en J1 y J4, descartada; V2b soldadura con terminación mecánica; V3 Q5 doble en serie; V4 y V5 llaves dobles. Tasas de conectores y conexiones de MIL-HDBK-217F.\\
+A3B.8 & 24/12/2026 & Optimización por versiones (sección~\ref{sec:versiones}); tasas de conectores de MIL-HDBK-217F.\\
 A3B.9 & 24/12/2026 & $k_1 = 10^6$, $k_2 = k_3 = k_4 = 10^4$~USD; V6; propuesta V3; courier 100~USD por envío.\\
+A3B.10 & 24/12/2026 & Implementa V3: Q5A–Q5B en serie, $R_H$ 1,3~MΩ, cables con terminación mecánica, courier.\\
 \bottomrule
 \end{tabular}
 
@@ -103,7 +104,7 @@ A3B.9 & 24/12/2026 & $k_1 = 10^6$, $k_2 = k_3 = k_4 = 10^4$~USD; V6; propuesta V
 % =====================================================================
 \section{Resultados}\label{sec:resultados}
 
-Las probabilidades son \textbf{por placa y por uso} (una variante, un elemento calefactor conectado), excluyen el elemento calefactor y no acreditan el lazo J5 (no está cuantificado). Son un \textbf{modelo parcial de la placa}: no cubren el corte real del hilo, el mecanismo de liberación, el cableado ni el regreso del vehículo, ni las situaciones sin cuantificar (filas S). P3 = $1{,}5\cdot10^{-4}$ no es la frecuencia de vehículos a recuperar. No se calcula la probabilidad de un conjunto de varias placas: requeriría justificar la independencia entre placas que comparten línea, ambiente y lote.
+Las probabilidades son \textbf{por placa y por uso} (una variante, un elemento calefactor conectado), excluyen el elemento calefactor y no acreditan el lazo J5 (no está cuantificado). Son un \textbf{modelo parcial de la placa}: no cubren el corte real del hilo, el mecanismo de liberación, el cableado ni el regreso del vehículo, ni las situaciones sin cuantificar (filas S). P3 = $1{,}2\cdot10^{-4}$ no es la frecuencia de vehículos a recuperar. No se calcula la probabilidad de un conjunto de varias placas: requeriría justificar la independencia entre placas que comparten línea, ambiente y lote.
 
 \begin{table}[H]\centering\small
 \caption{Resumen con el estado de cada número. «Calculado»: sale del modelo con datos de catálogo; «catálogo»: valor de hoja de datos; «supuesto»: sin respaldo publicado; «observado»: medido.}\label{tab:resumen}
@@ -111,7 +112,7 @@ Las probabilidades son \textbf{por placa y por uso} (una variante, un elemento c
 \toprule Magnitud & Valor & Estado\\\midrule
 Primer accionamiento, V30 & 30,04~s nominal; 28,5–31,5~s peor caso & calculado (catálogo + supuesto térmico)\\
 Primer accionamiento, V50 & 50,57~s nominal; 47,1–52,9~s peor caso & calculado\\
-Liberación de la habilitación (Q5) & 13,7~s nominal; mantiene ≥ 4,48~s, libera ≤ 25,0~s & calculado; supuestos de $V_{th}$ y de $C_H$\\
+Liberación de la habilitación (Q5A–Q5B) & 14,9~s nominal; mantiene ≥ 4,20~s, libera ≤ 27,0~s & calculado; supuestos de $V_{th}$, de $C_H$ y de $V_{DS}$ de Q5B\\
 Umbral de carga (línea) & 9,23–10,22~V (incluye $I_{REF}$) & calculado\\
 Consumo en reposo sin $C_F$ & 3,9~µA típ.; 9,9~µA máx. & catálogo a 25~°C (puente acotado por banco)\\
 Corriente total admisible, V50 & 22~µA (2~\Asms); 11,4~µA (3,7~\Asms) & calculado\\
@@ -120,26 +121,26 @@ Fuga de $C_F$ al primer uso tras 3 años & sin dato & \textbf{pendiente de ensay
 Activación con 470~µF a 6~V (8,46~mJ) & el elemento calefactor alcanzó su condición de activación; fuera del agua; circuito y forma de onda sin registrar & observado (1 ensayo \cite{prueba})\\
 P1 (antes de $t_{\text{lím}}$ = 4~s) & $4{,}7\cdot10^{-9}$ (\unoen{211 millones}) & calculado\\
 P2 (antes de la ventana) & $2{,}6\cdot10^{-6}$ (\unoen{383\,000}) & calculado\\
-P3 (no acciona) & $1{,}5\cdot10^{-4}$ (\unoen{6600}); rango $2{,}9\cdot10^{-5}$–$4{,}4\cdot10^{-3}$; con 300 por millón, $1{,}2\cdot10^{-4}$ (\unoen{8000}) & calculado; 54~\% por juntas ($f_{campo}$ supuesto)\\
-P3 con cribado ambiental (ESS) & $7{,}7\cdot10^{-5}$ (\unoen{12\,900}) & calculado; eficacia supuesta 0,9\\
+P3 (no acciona) & $1{,}2\cdot10^{-4}$ (\unoen{8500}); rango $2{,}4\cdot10^{-5}$–$4{,}1\cdot10^{-3}$; con 300 por millón, $9{,}1\cdot10^{-5}$ (\unoen{11\,000}) & calculado; 49~\% por juntas ($f_{campo}$ supuesto)\\
+P3 con cribado ambiental (ESS) & $6{,}6\cdot10^{-5}$ (\unoen{15\,200}) & calculado; eficacia supuesta 0,9\\
 P4 (después de la ventana) & $2{,}2\cdot10^{-6}$ (\unoen{458\,000}) & calculado\\
-Materiales & 1,203~USD (1,239 con 3~\% de merma) & LCSC 24/12/2026 en 14 posiciones; resto heredado de A3 o sin cotizar\\
-Placa puesta en Argentina, 1000~u & 2,07~USD por courier, sin despachante (V1; gestión 100~USD por envío); 2,32 con despachante & estimado; sin prueba, cribado ni cables\\
-Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 + Q5 doble en serie: 2,14~USD, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}); costo esperado 3,36~USD con $k_1 = 10^6$ y $k_2 = k_3 = k_4 = 10^4$ (V0: 3,89) & calculado (sección~\ref{sec:versiones}); a implementar en el esquemático\\
+Materiales & 1,250~USD (1,287 con 3~\% de merma) & LCSC 24/12/2026 en 14 posiciones; resto heredado de A3 o sin cotizar\\
+Placa puesta en Argentina, 1000~u & 2,14~USD por courier, sin despachante (gestión 100~USD por envío \cite{dhl26}); 2,39 con despachante & estimado; sin prueba, cribado ni cables\\
+Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 + Q5 doble en serie: 2,14~USD, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}); costo esperado 3,36~USD con $k_1 = 10^6$ y $k_2 = k_3 = k_4 = 10^4$ (V0: 3,89) & calculado (sección~\ref{sec:versiones}); \textbf{es el diseño de este informe} desde A3B.10\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
 \item \textbf{Aplicación:} liberación de lastre por tiempo en un vehículo sumergible de observación para lagos (sección~\ref{sec:aplicacion}). La falla cara es P3 (el lastre no se suelta y hay que buscar el vehículo con un buzo). El mismo diseño cubre retardos de 30 a 60~s cambiando solo $R_T$; el peor caso entrega más de 3,7~\Asms{} hasta 55~s y 3,65 a 60~s. El corte sumergido no está ensayado en ningún punto del rango.
-\item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy: 2,32~USD por placa puesta a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $1{,}5\cdot10^{-4}$, P4 $2{,}2\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$; falta fijar el costo de cada falla ($k_i$) o un límite para cada $P_i$.
+\item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy (versión V3): 2,14~USD por placa puesta a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $1{,}2\cdot10^{-4}$, P4 $2{,}2\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$, con los costos por falla fijados por el usuario: $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD; $J$ = 3,36~USD por placa (sección~\ref{sec:versiones}).
 \item \textbf{A3 tenía dos defectos que podían impedir el accionamiento, y la revisión B los corrige.} (1) Con DONE a masa, el TPL5010-Q1 no garantiza el primer WAKE: la hoja de datos dice que el WAKE no sale si en el intervalo anterior no se recibió DONE \cite{snas679}. La revisión B da un único flanco de DONE con un RC (1~MΩ, 4,7~µF), entre 1,0 y 6,3~s después del arranque. (2) En A3, después del pulso, $C_F$ seguía alimentando el divisor y el TL431 por el diodo de cuerpo de Q\_in: estimado, cae de 11 a 8,4~V en 1~s y sigue perdiendo unos 25~µA. La revisión B sensa el umbral desde los nodos de alterna con un BAV70: después del pulso el TL431 queda sin tensión.
 \item \textbf{Los tiempos cumplen la ventana con margen.} El peor caso suma 5,0~\% (V30) y 5,9~\% (V50) con 55~°C de excursión térmica; la ventana admite 16,7~\% y 10~\%. El primer WAKE sale 0,42~s más tarde que el intervalo programado (lectura de $R_{EXT}$ y pulso de RSTn); $R_T$ se recalculó por eso.
 \item \textbf{La energía alcanza con el consumo de catálogo, no con cualquier fuga de $C_F$.} En el peor caso (pulso de 10,8~V, 338~µF efectivos, 2,33~Ω, 55~s) la corriente total admisible es 22~µA para 2~\Asms{} y 11,4~µA para 3,7~\Asms{}. Las piezas suman 9,9~µA como máximo de catálogo a 25~°C. El catálogo de $C_F$ no da la fuga al primer uso tras almacenamiento y advierte que aumenta \cite{zk}: es el riesgo físico de P3 sin cuantificar.
-\item \textbf{Las juntas de soldadura son el 54~\% de P3 y su cálculo de A3 no estaba justificado.} La cifra «200–600 por millón de juntas» no está en la fuente citada, y el factor de fabricación ×0,1 no tenía respaldo. Con el modelo nuevo (63 juntas SMD y 4 a mano que impiden el accionamiento, 572 defectos por millón de juntas, del estudio de 2007 sobre 3700 millones de juntas \cite{oresjo07}; la fracción que pasa la prueba, de su tabla de tipos de defecto; y la fracción que se abre en campo, supuesta), P3 sube de $6{,}5\cdot10^{-5}$ a $1{,}5\cdot10^{-4}$. Con 300 por millón, un proceso actual con control de pasta e inspección óptica (estimación, no dato publicado), sería $1{,}2\cdot10^{-4}$. Si un cribado ambiental eliminara el 90~\% de los defectos que pasan la prueba (eficacia \emph{supuesta}, sin dato propio), P3 bajaría a $7{,}7\cdot10^{-5}$; con terminales en J1 y J4, a $7{,}5\cdot10^{-5}$; y con un lote piloto que mida menos de 250 defectos por millón, a $7{,}2\cdot10^{-5}$ (tabla~\ref{tab:mejoras}). El lote piloto no elimina defectos: reemplaza un dato publicado por uno medido.
+\item \textbf{Las juntas de soldadura son el 49~\% de P3 y su cálculo de A3 no estaba justificado.} La cifra «200–600 por millón de juntas» no está en la fuente citada, y el factor de fabricación ×0,1 no tenía respaldo. Con el modelo nuevo (62 juntas SMD y 4 a mano que impiden el accionamiento, 572 defectos por millón de juntas, del estudio de 2007 sobre 3700 millones de juntas \cite{oresjo07}; la fracción que pasa la prueba, de su tabla de tipos de defecto; y la fracción que se abre en campo, supuesta; J1 y J4 con terminación mecánica \cite{mil217n1}), P3 queda en $1{,}2\cdot10^{-4}$ (A3: $6{,}5\cdot10^{-5}$). Con 300 por millón, un proceso actual con control de pasta e inspección óptica (estimación, no dato publicado), sería $9{,}1\cdot10^{-5}$. Si un cribado ambiental eliminara el 90~\% de los defectos que pasan la prueba (eficacia \emph{supuesta}, sin dato propio), P3 bajaría a $6{,}6\cdot10^{-5}$; y con un lote piloto que mida menos de 250 defectos por millón, a $6{,}3\cdot10^{-5}$ (tabla~\ref{tab:mejoras}). El lote piloto no elimina defectos: reemplaza un dato publicado por uno medido.
 
-\item \textbf{Costo: 2,32~USD por placa puesta a 1000~u.} Al cotizar en LCSC (A3B.5), U3 (TPS3808G01, 1,12~USD), U4 (TPL5010-Q1, 0,81) y $C_F$ (0,78) llevaban la placa a 4,88~USD; TI directo tampoco es más barato (0,84 y 0,73 \cite{tiprecio}). A3B.6 cambia las tres: U4 por el TPL5010DDCR (0,19~USD, misma hoja de datos sin calificación automotriz \cite{snas651}), U3 por un retardo discreto (Q5, $R_H$, $C_H$: 0,09~USD) y $C_F$ por la versión estándar (0,39). El retardo discreto tiene más margen sobre 4~s que U3 (0,48 frente a 0,1~s, sección~\ref{sec:tiempo}) y quita 2,4–5~µA de consumo.
-\item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010 con el RC de DONE y del retardo de Q5 (sección~\ref{sec:pendientes}).
+\item \textbf{Costo: 2,14~USD por placa puesta a 1000~u (V3).} Al cotizar en LCSC (A3B.5), U3 (TPS3808G01, 1,12~USD), U4 (TPL5010-Q1, 0,81) y $C_F$ (0,78) llevaban la placa a 4,88~USD; TI directo tampoco es más barato (0,84 y 0,73 \cite{tiprecio}). A3B.6 cambia las tres: U4 por el TPL5010DDCR (0,19~USD, misma hoja de datos sin calificación automotriz \cite{snas651}), U3 por un retardo discreto (Q5, $R_H$, $C_H$: 0,09~USD) y $C_F$ por la versión estándar (0,39). A3B.10 implementa la versión V3 (sección~\ref{sec:versiones}): importación por courier sin despachante \cite{rg5608,dhl26}, J1 y J4 con terminación mecánica \cite{mil217n1} y el retardo como par en serie Q5A–Q5B (0,05~USD más). El retardo discreto tiene más margen sobre 4~s que U3 (0,20 frente a 0,1~s, sección~\ref{sec:tiempo}) y quita 2,4–5~µA de consumo.
+\item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010 con el RC de DONE y del retardo de Q5A–Q5B, en especial la $V_{DS}$ de Q5B (sección~\ref{sec:pendientes}).
 \end{itemize}
 
 % =====================================================================
@@ -233,15 +234,15 @@ Dónde está el margen:
 \item \textbf{$P_3$} es la de mayor valor y la domina el proceso de soldadura, no el costo de las piezas: es la más barata de bajar (sección~\ref{sec:juntas}).
 \item \textbf{$P_2$ y $P_4$} dependen de la precisión de U4. Bajarlas exige redundancia de temporización, que suma piezas y juntas (y con ellas $C$ y $P_3$).
 \item \textbf{$P_1$} ya está en $10^{-9}$; reducirla más cambia poco $J$ salvo que $k_1$ sea muy grande.
-\item \textbf{$C$}: a 1000~u los materiales son 1,24~USD con merma, y los derechos y el despachante 0,66. $C_F$ (0,39) es ahora la pieza más cara. Si el envío entra en el régimen courier, el despachante (0,35 por placa) puede no aplicar. Cada pieza que no aporta a una barrera ni a la energía suma costo y juntas.
-\item \textbf{Base común:} $C$ y las $P_i$ se refieren a la misma unidad, la placa aceptada en la prueba final y puesta en uso; por eso $C$ en $J$ es el costo por placa aceptada (2,39~USD a 1000~u con 3~\% de rechazo).
+\item \textbf{$C$}: a 1000~u los materiales son 1,29~USD con merma, y los derechos y la gestión del courier 0,42 \cite{rg5608,dhl26}. $C_F$ (0,39) es la pieza más cara. Cada pieza que no aporta a una barrera ni a la energía suma costo y juntas.
+\item \textbf{Base común:} $C$ y las $P_i$ se refieren a la misma unidad, la placa aceptada en la prueba final y puesta en uso; por eso $C$ en $J$ es el costo por placa aceptada (2,20~USD a 1000~u con 3~\% de rechazo).
 \end{itemize}
 
 \begin{table}[H]\centering
 \caption{Mejoras de $P_3$: costo máximo por placa que justifica cada una según $k_3$ (ejemplo con tres valores; $\Delta P_3$ de la tabla~\ref{tab:mejoras}).}\label{tab:conviene}
 \input{tab_B_conviene.tex}
 \end{table}
-Ejemplo: con $k_3$ = 10\,000~USD, el cribado ambiental conviene si cuesta menos de 0,74~USD por placa, \emph{si} su eficacia es la supuesta (0,9); los terminales en J1 y J4, solo si cuestan menos de 0,02~USD. Los umbrales son incrementales (cada mejora sobre la anterior). El costo de cada mejora todavía no está cotizado.
+Ejemplo: con $k_3$ = 10\,000~USD, el cribado ambiental conviene si cuesta menos de 0,52~USD por placa, \emph{si} su eficacia es la supuesta (0,9); los terminales SMD en J1 y J4 ya no se justifican (0,001~USD), porque la terminación mecánica dejó casi sin peso a esas juntas. Los umbrales son incrementales (cada mejora sobre la anterior). El costo de cada mejora todavía no está cotizado.
 
 % =====================================================================
 \section{El sistema}\label{sec:sistema}
@@ -252,7 +253,7 @@ El sistema es un temporizador autónomo de un solo uso. No tiene batería: toma 
 \begin{enumerate}
 \item \textbf{Entrada y bloqueo de carga:} fusible reponible, supresor de transitorios, puente rectificador y una llave P-MOS (Q\_in) mandada por un TL431. La llave solo conduce si la línea supera 9,23–10,22~V: un pulso de 9~V o menos no carga el capacitor.
 \item \textbf{Almacenamiento:} un capacitor híbrido de 470~µF 25~V ($C_F$) y un resistor de descarga de 10~MΩ.
-\item \textbf{Control:} regulador de 3,3~V (U2), temporizador de bajo consumo TPL5010 (U4) que fija el retardo con $R_T$, y un retardo discreto (Q5 con $R_H$ y $C_H$) que fija un tiempo mínimo de habilitación.
+\item \textbf{Control:} regulador de 3,3~V (U2), temporizador de bajo consumo TPL5010 (U4) que fija el retardo con $R_T$, y un retardo discreto (par en serie Q5A–Q5B con $R_H$ y $C_H$) que fija un tiempo mínimo de habilitación.
 \item \textbf{Llaves de potencia:} Q1 (P-MOS, lado alto, mandado por Q4) y Q2 (N-MOS, lado bajo). La corriente pasa por el elemento solo si las dos conducen a la vez.
 \end{enumerate}
 
@@ -262,8 +263,8 @@ El sistema es un temporizador autónomo de un solo uso. No tiene batería: toma 
 \toprule Estado & Cuándo & Qué pasa\\\midrule
 Reposo & almacenamiento & $C_F$ descargado; no hay energía en la placa\\
 Carga & durante el pulso (≈ 0,3~s) & solo si la línea supera el umbral; $C_F$ llega a ≈ 10,5~V\\
-Cuenta & desde que VDD es válido (≈ 10~ms después de $t_0$) & U4 lee $R_T$ (0,1~s), emite RSTn (0,32~s) y cuenta el intervalo; Q5 y el lazo J5 mantienen Q2 abierta\\
-Habilitado & Q5 liberado (4,48–25,0~s desde $t_0$) y J5 abierto & Q2 puede conducir cuando llegue la orden\\
+Cuenta & desde que VDD es válido (≈ 10~ms después de $t_0$) & U4 lee $R_T$ (0,1~s), emite RSTn (0,32~s) y cuenta el intervalo; Q5A–Q5B y el lazo J5 mantienen Q2 abierta\\
+Habilitado & Q5A–Q5B liberado (4,20–27,0~s desde $t_0$) y J5 abierto & Q2 puede conducir cuando llegue la orden\\
 Accionamiento & $T$ ±5~s desde $t_0$ & WAKE cierra Q1 y Q2; $C_F$ se descarga sobre el elemento\\
 Fin & tras la descarga & $V_{CF}$ por debajo del corte de Q1; el sistema queda inerte\\
 \bottomrule
@@ -274,7 +275,7 @@ Fin & tras la descarga & $V_{CF}$ por debajo del corte de Q1; el sistema queda i
 El elemento calefactor recibe energía solo si se cumplen a la vez condiciones independientes:
 \begin{itemize}
 \item \textbf{Energía presente:} sin un pulso de entrada por encima de 9,23–10,22~V no hay carga. La energía almacenada está acotada por el capacitor: con la entrada máxima de 13,2~V, ½·$C$·(11,9~V)² da 33~mJ con la capacidad nominal y 40~mJ con +20~\% de tolerancia. No es un máximo físico demostrado.
-\item \textbf{Tiempo mínimo:} Q5 mantiene Q2 abierta durante al menos 4,48~s desde $t_0$ (cálculo con tolerancias y supuestos de la sección~\ref{sec:tiempo}), aunque U4 o Q1 fallen. Es un circuito pasivo, de otra tecnología que U4.
+\item \textbf{Tiempo mínimo:} Q5A–Q5B mantienen Q2 abierta durante al menos 4,20~s desde $t_0$ (cálculo con tolerancias y supuestos de la sección~\ref{sec:tiempo}), aunque U4 o Q1 fallen. Es un circuito pasivo, de otra tecnología que U4.
 \item \textbf{Condición externa:} mientras el lazo J5 está cerrado, la gate de Q2 queda a masa por 100~Ω.
 \item \textbf{Dos llaves en serie} con mandos distintos: Q1 desde Q4 y Q2 desde la red HAB. Una sola llave en corto no alcanza para energizar el elemento. Las dos ramas comparten la orden WAKE: una falla de U4 que la fuerza está en el modelo como modo propio, no como dos fallas independientes.
 \item \textbf{Descarga pasiva:} si no hay accionamiento, el resistor de 10~MΩ descarga $C_F$ (constante de tiempo de 78~min).
@@ -323,7 +324,9 @@ Fuera de alcance & cableado externo; el elemento calefactor (se excluye de P1–
 \toprule Elemento & Revisión B & Motivo y fuente\\\midrule
 DONE del TPL5010 & RC desde VDD: $R_{DN}$ 1~MΩ, $C_{DN}$ 4,7~µF & Sin DONE en el primer intervalo, el WAKE no sale (§8.3.1 y figuras 8–9 de \cite{snas679})\\
 $R_T$ & V30 16,7~kΩ (antes 16,8); V50 20,5~kΩ & El primer WAKE sale a $t_{R\_EXT} + t_{RSTn} + T$ \cite{snas679}\\
-Retardo de habilitación & Q5 AO3400A con $C_H$ 10~µF de VDD a la gate y $R_H$ 1,2~MΩ a masa (A3B.5: U3 TPS3808 con 1,72~µF) & Costo (1,12~USD de U3 en LCSC); más margen sobre 4~s; 2,4–5~µA menos de consumo\\
+Retardo de habilitación & par en serie Q5A–Q5B AO3400A con $C_H$ 10~µF de VDD a las gates y $R_H$ 1,3~MΩ a masa (A3B.5: U3 TPS3808 con 1,72~µF) & Costo (1,12~USD de U3 en LCSC); más margen sobre 4~s; 2,4–5~µA menos de consumo\\
+Cables J1, J4 y J5 & pasados y doblados en el agujero antes de soldar (terminación mecánica, A3B.10) & 217F: la junta a mano con envoltura falla 18 veces menos \cite{mil217n1}; sin costo de materiales\\
+Importación & courier (PSP), sin despachante; gestión 100~USD por envío (A3B.10) & RG 5608/2024 \cite{rg5608}; guía DHL 2026 \cite{dhl26}; −0,25~USD por placa\\
 U4 & TPL5010DDCR (A3B.5: TPL5010QDDCRQ1) & Misma función y ecuación \cite{snas651}; 0,19 frente a 0,81~USD; especifica 400~ppm/°C máximo\\
 Sensado del umbral & BAV70 desde los nodos de alterna; divisor 24,9~k/10,0~k (A3B.4: 249~k/100~k) & En A3 el divisor y el TL431 quedaban alimentados desde $C_F$ por el diodo de cuerpo de Q\_in. El divisor de 249~k corría el umbral hasta 1~V por la corriente de REF \cite{rev4}\\
 U2 & Holtek HT7533-1, SOT-89 (LCSC C14289) & El código C22466410 de A3B.4 era otra pieza (TDSEMIC HT7525S, 2,5~V, SOT-23-3) \cite{rev4}\\
@@ -348,8 +351,8 @@ El esquemático completo está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:
 \item \textbf{Bloqueo de carga.} D6 (BAV70) toma la tensión de los nodos de alterna y la lleva a $V_{SEN}$. Si $V_{SEN}$·10,0/34,9 supera 2,495~V, el TL431 conduce, lleva la gate de Q\_in a $V_{GS} = -(V_R - 2{,}5)/2$ y Q\_in carga $C_F$. El umbral de línea queda en 9,23–10,22~V (sección~\ref{sec:entrada}).
 \item \textbf{Fin del pulso.} Los nodos de alterna quedan sin excitación, el divisor lleva $V_{SEN}$ a 0 y el TL431 se apaga. $C_F$ retiene la carga; solo alimenta el control y las fugas.
 \item \textbf{Control.} $C_F$ alimenta U2 por $R_{D2}$ y D2; $C_{loc}$ sostiene VDD durante la descarga. U4 lee $R_T$ (100~ms), emite RSTn (320~ms) y empieza el primer intervalo. $C_{DN}$ se carga por $R_{DN}$ y da un único flanco de DONE entre 1,0 y 6,3~s.
-\item \textbf{Habilitación.} Al subir VDD, $C_H$ lleva la gate de Q5 a VDD; Q5 conduce y mantiene HAB, la gate de Q2, a masa. La gate se descarga por $R_H$ ($\tau$ = 12~s) y Q5 libera HAB entre 4,48 y 25,0~s desde $t_0$. El lazo J5 la mantiene a masa por $R_L$ hasta que la condición externa lo abre.
-\item \textbf{Accionamiento.} Al final del primer intervalo U4 emite WAKE (20~ms). WAKE enciende Q4, que enciende Q1, y por R12 y R9 enciende Q2 si Q5 y el lazo ya la liberaron. $C_F$ se descarga sobre el elemento calefactor.
+\item \textbf{Habilitación.} Al subir VDD, $C_H$ lleva las gates de Q5A y Q5B a VDD; los dos conducen y mantienen HAB, la gate de Q2, a masa. Las gates se descargan por $R_H$ ($\tau$ = 13~s) y el par libera HAB entre 4,20 y 27,0~s desde $t_0$. El lazo J5 la mantiene a masa por $R_L$ hasta que la condición externa lo abre.
+\item \textbf{Accionamiento.} Al final del primer intervalo U4 emite WAKE (20~ms). WAKE enciende Q4, que enciende Q1, y por R12 y R9 enciende Q2 si Q5A–Q5B y el lazo ya la liberaron. $C_F$ se descarga sobre el elemento calefactor.
 \end{enumerate}
 
 \begin{sidewaysfigure}\centering
@@ -357,7 +360,7 @@ El esquemático completo está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:
 \caption{Hoja 1: entrada, bloqueo de carga y almacenamiento.}\label{fig:esq1}
 \vspace{8mm}
 \includegraphics[width=\linewidth]{B_esq_control.png}
-\caption{Hoja 2: alimentación del control, temporizador U4 con el RC de DONE, retardo de habilitación Q5 y lazo J5.}\label{fig:esq2}
+\caption{Hoja 2: alimentación del control, temporizador U4 con el RC de DONE, retardo de habilitación Q5A–Q5B (par en serie, V3) y lazo J5.}\label{fig:esq2}
 \end{sidewaysfigure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.55\linewidth]{B_esq_llaves.png}
@@ -413,28 +416,28 @@ La auditoría pidió 55~°C de excursión en lugar de 45~°C \cite{audit}. La ta
 \caption{Orden de eventos con sus tolerancias.}\label{fig:secuencia}
 \end{figure}
 
-\subsection{Retardo de habilitación (Q5)}
-Hasta A3B.5 el tiempo mínimo lo daba U3 (TPS3808G01 con 1,72~µF): 4,10–16,6~s, con 0,1~s de margen sobre 4~s, y 1,12~USD en LCSC. A3B.6 lo reemplaza por un circuito discreto (figura~\ref{fig:esq2}): $C_H$ de VDD a la gate de Q5, $R_H$ de la gate a masa y Q5 (AO3400A) con el drain en HAB. Al subir VDD la gate sigue a VDD por $C_H$ y Q5 mantiene HAB a masa; después la gate decae con $\tau = R_H C_H$ = 12~s:
+\subsection{Retardo de habilitación (Q5A–Q5B)}
+Hasta A3B.5 el tiempo mínimo lo daba U3 (TPS3808G01 con 1,72~µF): 4,10–16,6~s, con 0,1~s de margen sobre 4~s, y 1,12~USD en LCSC. A3B.6 lo reemplaza por un circuito discreto (figura~\ref{fig:esq2}): $C_H$ de VDD a la gate de Q5, $R_H$ de la gate a masa y Q5 (AO3400A) con el drain en HAB. Desde A3B.10 (versión V3, sección~\ref{sec:versiones}) Q5 es un par en serie: Q5A con el drain en HAB y el source en N\_S5, Q5B del N\_S5 a masa, las dos gates en N\_H. Un corto de un solo transistor ya no deja HAB a masa. Al subir VDD las gates siguen a VDD por $C_H$ y el par mantiene HAB a masa; después decaen con $\tau = R_H C_H$ = 13~s:
 \[
 V_G(t) = V_{DD}\,e^{-t/\tau}, \qquad t = \tau\,\ln\frac{V_{DD}}{V_G}
 \]
 \begin{itemize}
-\item \textbf{Mantiene} mientras $V_G \ge V_{th} + 0{,}15$~V: Q5 hunde los 0,3~mA que entrega un WAKE de 3,3~V por R12 + R9 (11~kΩ) con HAB < 0,5~V, por debajo del umbral de Q2 (supuesto, a verificar en el prototipo).
-\item \textbf{Libera} cuando $V_G \le V_{th} - 0{,}10$~V: Q5 conduce menos de 80~µA y el WAKE sube la gate de Q2 sobre 2,5~V (supuesto).
+\item \textbf{Mantiene} mientras $V_G \ge V_{th} + 0{,}15~\text{V} + V_{DS}(\text{Q5B})$: el par hunde los 0,3~mA que entrega un WAKE de 3,3~V por R12 + R9 (11~kΩ) con HAB < 0,5~V, por debajo del umbral de Q2 (supuesto, a verificar en el prototipo). La gate de Q5A está referida a N\_S5, que queda a la $V_{DS}$ de Q5B sobre masa: eso le resta excitación. Se toma $V_{DS}(\text{Q5B}) \le 0{,}15$~V con 0,3~mA (supuesto; Q5B tiene 0,30~V de sobre-excitación; a medir en banco). $R_{DS(on)}$ del AO3400A es ≤ 48~mΩ recién con $V_{GS}$ = 2,5~V \cite{aods}: cerca del umbral la hoja de datos no da el valor.
+\item \textbf{Libera} cuando $V_G \le V_{th} - 0{,}10$~V en cualquiera de los dos: basta que uno corte. El último en liberar es el de $V_{th}$ más bajo, como con un solo transistor; conduce menos de 80~µA y el WAKE sube la gate de Q2 sobre 2,5~V (supuesto).
 \item $V_{th}$ de 0,65 a 1,45~V a 25~°C \cite{aods}, con −3~mV/°C (supuesto) entre −20 y +35~°C: 1,59~V en frío y 0,62~V en caliente. VDD de 3,201 a 3,399~V \cite{ht7533}.
-\item $\tau$: $R_H$ 1~\%; $C_H$ X5R ±10~\%, ±5~\% por temperatura, −5 a −20~\% por polarización a 3,3~V y 0 a −10~\% por envejecimiento en 3 años (supuestos de catálogo): factor 0,609–1,108. La corriente de gate se toma despreciable (≤ 20~nA a 3,3~V, supuesto; la hoja de datos solo da ≤ 100~nA a ±12~V).
+\item $\tau$: $R_H$ 1~\%; $C_H$ X5R ±10~\%, ±5~\% por temperatura, −5 a −20~\% por polarización a 3,3~V y 0 a −10~\% por envejecimiento en 3 años (supuestos de catálogo): factor 0,609–1,108. La corriente de gate se toma despreciable (≤ 20~nA por gate a 3,3~V, 52~mV sobre 1,3~MΩ con las dos; supuesto; la hoja de datos solo da ≤ 100~nA a ±12~V \cite{aods}).
 \end{itemize}
 \[
-t_{min} = 12 \times 0{,}609 \times \ln\frac{3{,}201}{1{,}735} = 4{,}48~\text{s},\qquad
-t_{max} = 12 \times 1{,}108 \times \ln\frac{3{,}399}{0{,}52} = 25{,}0~\text{s}
+t_{min} = 13 \times 0{,}609 \times \ln\frac{3{,}201}{1{,}885} = 4{,}20~\text{s},\qquad
+t_{max} = 13 \times 1{,}108 \times \ln\frac{3{,}399}{0{,}52} = 27{,}0~\text{s}
 \]
-\textbf{Margen:} 0,48~s sobre $t_{\text{lím}}$ = 4~s y 3,5~s antes del primer WAKE más temprano (28,5~s). Si Q5 no liberara a tiempo, el WAKE encontraría HAB a masa y no habría accionamiento (P3): ese es el riesgo del lado largo, cubierto por la prueba de fábrica.
+con $V_{hold}$ = 1,59 + 0,15 + 0,15 = 1,885~V. Con el $R_H$ de 1,2~MΩ de A3B.9, el tiempo mínimo habría bajado a 3,87~s, debajo de 4~s: por eso $R_H$ pasa a 1,3~MΩ. \textbf{Margen:} 0,20~s sobre $t_{\text{lím}}$ = 4~s y 1,5~s antes del primer WAKE más temprano (28,5~s). Los dos márgenes son chicos y dependen de supuestos ($V_{DS}$ de Q5B, deriva térmica de $V_{th}$, $C_H$ por polarización): son lo primero a medir en el prototipo. Si Q5 no liberara a tiempo, el WAKE encontraría HAB a masa y no habría accionamiento (P3): ese es el riesgo del lado largo, cubierto por la prueba de fábrica.
 
-\textbf{Criterio de fábrica} (25~°C, pieza nueva): con un WAKE simulado, HAB debe subir entre 7,0 y 22,0~s desde $t_0$. El rango esperado es 7,3–21,6~s. Una placa en el límite de 7,0~s con $V_{th}$ máximo mantiene al menos 4,27~s en el uso, y una en 22,0~s con $V_{th}$ mínimo libera antes de 25,4~s. El criterio detecta $C_H$ o $R_H$ de valor equivocado.
+\textbf{Criterio de fábrica} (25~°C, pieza nueva): con un WAKE simulado, HAB debe subir entre 7,6 y 24,0~s desde $t_0$. El rango esperado es 7,9–23,4~s. Una placa en el límite de 7,6~s con $V_{th}$ máximo mantiene al menos 4,01~s en el uso, y una en 24,0~s con $V_{th}$ mínimo libera antes de 27,8~s. El criterio detecta $C_H$ o $R_H$ de valor equivocado.
 
 \textbf{Energía:} cargar $C_H$ toma 33~µC (0,07~V de $C_F$). Una vez cargado no consume, salvo la fuga de aislamiento del capacitor (< 0,07~µA, supuesto).
 
-\textbf{Fallas:} Q5 en corto, $R_H$ abierto o $C_H$ en corto dejan HAB a masa (P3); Q5 abierto, $R_H$ en corto o $C_H$ abierto pierden el tiempo mínimo (latentes). Están en el modelo (cambio B3).
+\textbf{Fallas:} los dos transistores en corto ($8{,}8\cdot10^{-11}$), la deriva de $V_{th}$ de cualquiera, $R_H$ abierto o $C_H$ en corto dejan HAB a masa (P3); un solo transistor en corto no tiene efecto (pierde la redundancia); un transistor abierto, $R_H$ en corto o $C_H$ abierto pierden el tiempo mínimo (latentes). Están en el modelo (cambio B3, actualizado en A3B.10).
 
 % =====================================================================
 \section{Entrada y bloqueo de carga}\label{sec:entrada}
@@ -572,7 +575,7 @@ $\lambda$: tasa en FIT del conjunto de $n$ piezas (media geométrica del rango d
 \begin{itemize}
 \item \textbf{P1} lo dominan U4 con la salida en corto y el retardo discreto (Q5) inoperante ($4{,}3\cdot10^{-9}$). Ese valor lleva una mitigación de 0,01 por Q5 que es un \emph{supuesto} (la probabilidad de que el retardo esté inoperante a la vez), no una medición. Q5 es pasivo y de otra tecnología que U4, lo que sostiene la independencia. La combinación Q1 y Q2 encendidos por fallas independientes da $1{,}9\cdot10^{-5} \times 9{,}7\cdot10^{-6} = 1{,}8\cdot10^{-10}$; la independencia supone que se excluyen las causas comunes (ESD por la línea, sobretensión), que están en filas propias. El lazo no se acredita.
 \item \textbf{P2 y P4} los dominan los modos «precisión degradada» de U4. El reparto de modos sale del análisis del TPL5110-Q1 \cite{ti5110}, que da 4~FIT (2 del chip y 2 del encapsulado) y reparte solo los del chip. El modelo usa la tasa de la familia (19,5~FIT, media geométrica, tabla~\ref{tab:fams}) y le aplica ese reparto a toda la tasa: es una suposición de analogía. En A3 las fracciones de U4 sumaban 105~\%; ahora «sin salida» es 45~\% (cambio B9). Lo mismo vale para U2 (TPS7A16-Q1 \cite{ti7a16}); a U2 se le quitó el modo de power-good, que el HT7533-1 no tiene (B10).
-\item \textbf{P3} lo dominan las juntas (54~\%); el resto se reparte entre llaves, LDO, TL431 y temporizador, de 4 a $5\cdot10^{-6}$ cada uno.
+\item \textbf{P3} lo dominan las juntas (49~\%); el resto se reparte entre llaves, LDO, TL431 y temporizador, de 4 a $5{,}5\cdot10^{-6}$ cada uno.
 \item \textbf{Filas no cuantificadas (S):} son ocho y están en la tabla~\ref{tab:filasS}, cada una con lo que falta para cuantificarla. El anexo~\ref{sec:memoria} las imprime todas. Ninguna tiene riesgo nulo: no tienen dato. Las filas con $p = 0$ son exclusiones de alcance o casos que no aplican, no eventos imposibles (tabla~\ref{tab:conteo}).
 \end{itemize}
 \begin{table}[H]\centering
@@ -594,13 +597,14 @@ A3 usaba una sola fila: «200–600 defectos por millón de juntas × ~70 juntas
 
 \subsection{Modelo de la revisión B}
 \[
-P_{juntas} = \left(N_{smd}\,\mathrm{DPMO}_{smd} + N_{mano}\,\mathrm{DPMO}_{mano}\right)10^{-6}\; f_{marg}\; f_{campo}\;(1 - E_{ESS})
+P_{juntas} = \left(N_{smd}\,\mathrm{DPMO}_{smd} + N_{mano}\,\mathrm{DPMO}_{mano}\,f_{term}\right)10^{-6}\; f_{marg}\; f_{campo}\;(1 - E_{ESS})
 \]
 \begin{itemize}
-\item $N$: juntas cuya apertura impide el accionamiento, contadas pieza por pieza en la tabla~\ref{tab:bom} (columna «Crít.», con el criterio de cada una). De 100 juntas SMD, 63 son críticas; de 6 a mano, 4 (J1 y J4). Las juntas de J5, de los pull-down y de los capacitores de desacople no impiden el accionamiento.
+\item $N$: juntas cuya apertura impide el accionamiento, contadas pieza por pieza en la tabla~\ref{tab:bom} (columna «Crít.», con el criterio de cada una). De 103 juntas SMD, 62 son críticas; de 6 a mano, 4 (J1 y J4). Las 6 juntas de Q5A y Q5B no son críticas: un transistor abierto o en corto no impide el accionamiento, porque el otro libera HAB. Las juntas de J5, de los pull-down y de los capacitores de desacople no impiden el accionamiento.
 \item $\mathrm{DPMO}$ SMD: \textbf{572} por millón de juntas, del estudio de 2007 \cite{oresjo07}: 14 empresas de Asia, Europa y América, unos 3700 millones de juntas inspeccionadas con rayos X 3D después de la inspección óptica o visual (327 reparados + 245 juntas en el límite). Es el último estudio de varias empresas publicado: la búsqueda (24/12/2026) no encontró uno posterior, solo casos de una fábrica con mejoras relativas, como un 38~\% menos de poco estaño con control de la pasta en lazo cerrado. \textbf{300} es el escenario de un proceso actual (extremo bajo; estimación, no dato publicado); \textbf{10\,000} el peor sitio del estudio de 1999 \cite{oresjo}, que daba 1100 de media. Juntas a mano: 4000 (dato de soldadura por ola en agujero pasante, tomado como aproximación). La auditoría advierte que la cifra media no debe sustituir la del proyecto: cambian la población, el denominador y la cobertura de inspección \cite{audit}. Se usa como orden de magnitud hasta tener el dato del lote piloto.
 \item $f_{marg}$ = 0,5 (0,3–0,6): fracción de esos defectos que pasa la prueba funcional. La tabla 3 de \cite{oresjo07} da poco estaño 31,1~\%, pieza desalineada 23,4~\%, faltante 14,2~\%, abierta 13,0~\%, corto 9,6~\%, levantada 6,3~\%; según el autor, poco estaño, desalineada y levantada (61~\%) «es muy probable que pasen la prueba eléctrica». La cota baja (0,3) cuenta solo el poco estaño, el único de esos tipos que deja una junta débil que conduce.
 \item $f_{campo}$ = $3{,}2\cdot10^{-3}$ ($10^{-3}$–$10^{-2}$): probabilidad de que una junta marginal se abra en 3 años y en el uso (supuesto).
+\item $f_{term}$ = 0,054 (A3B.10, versión V2b): los cables de J1, J4 y J5 se pasan y se doblan en el agujero antes de soldar. MIL-HDBK-217F da, en ambiente terrestre benigno, 0,00014 fallas por $10^6$~h para la conexión soldada a mano con envoltura y 0,0026 sin ella \cite{mil217n1}: la razón 0,054 se aplica al término a mano. Supuesto: que el cable doblado en el agujero equivalga a «con envoltura».
 \item $E_{ESS}$ = 0 en el caso base.
 \end{itemize}
 
@@ -609,7 +613,7 @@ P_{juntas} = \left(N_{smd}\,\mathrm{DPMO}_{smd} + N_{mano}\,\mathrm{DPMO}_{mano}
 \input{tab_B_juntas.tex}
 \end{table}
 
-\textbf{Peso en P3:} $P_{juntas} = 8{,}2\cdot10^{-5}$, el 54~\% de P3. P3 pasa de $6{,}5\cdot10^{-5}$ (A3) a $1{,}5\cdot10^{-4}$ (\unoen{6600}). El rango lo–hi es enorme ($7{,}3\cdot10^{-6}$ a $4{,}0\cdot10^{-3}$) porque $f_{campo}$ y el DPMO real del fabricante no se conocen. Las juntas no son el término más incierto por ser malas: lo son porque es el único que depende del proceso de ensamblado, y ese proceso no está medido.
+\textbf{Peso en P3:} $P_{juntas} = 5{,}7\cdot10^{-5}$, el 49~\% de P3. P3 pasa de $6{,}5\cdot10^{-5}$ (A3) a $1{,}2\cdot10^{-4}$ (\unoen{8500}). El rango lo–hi del término de juntas es enorme porque $f_{campo}$ y el DPMO real del fabricante no se conocen. Las juntas no son el término más incierto por ser malas: lo son porque es el único que depende del proceso de ensamblado, y ese proceso no está medido.
 
 Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL-HDBK-217 \cite{mil217} (desgaste en servicio); la fila de juntas cubre defectos de fabricación. Son mecanismos distintos y se suman.
 
@@ -626,13 +630,13 @@ Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL
 
 \begin{enumerate}
 \item \textbf{Cribado ambiental (ESS) antes de la prueba final \cite{mil344}:} ciclado térmico (p. ej. 10 ciclos de −40 a +85~°C) y vibración aleatoria dentro de lo que admite $C_F$. La secuencia de fabricación lo incluye, pero el caso base de P3 no le da crédito: se acredita recién cuando el lote piloto mida su eficacia. Convierte juntas marginales en aperturas francas, que la prueba final detecta. La eficacia 0,9 es supuesta: no se pudo obtener MIL-HDBK-344A para respaldarla. Se mide con el lote piloto (cuántas fallas aparecen en el ESS y cuántas después).
-\item \textbf{Medir el lote piloto:} con 85 placas sin defectos se reemplaza el dato publicado por uno propio. El último escalón de la tabla~\ref{tab:mejoras} usa 250 por millón para las 63 juntas SMD críticas y deja las 4 de J1 y J4 en 572 (ya pasadas a terminales en el escalón anterior): $(63 \times 250 + 4 \times 572)\cdot10^{-6} \times 0{,}5 \times 3{,}16\cdot10^{-3} \times 0{,}1 = 2{,}9\cdot10^{-6}$. La cota de 248 por millón es por oportunidad (piezas + juntas SMD) y se aplica a las juntas críticas como supuesto: no se transfiere automáticamente. El piloto no reduce defectos por sí mismo, y con cero fallas no puede estimar la eficacia del cribado. La cota depende de qué se cuente como oportunidad (tabla~\ref{tab:piloto}): 248 por millón con la definición de Prasad (42 piezas + 100 juntas SMD = 142 por placa, 12\,070 en total), 332 con todas las juntas y 526 con solo las críticas. Supone defectos independientes; en una misma placa varias oportunidades pueden compartir causa (pasta, perfil de horno), y entonces la cota real es más alta. Por eso el piloto debe salir de varios paneles y, si se puede, de más de una tanda.
-\item \textbf{Terminales en lugar de cables soldados a mano en J1 y J4} (borne SMD o a presión): las 4 juntas a mano pesan como 15 SMD.
+\item \textbf{Medir el lote piloto:} con 83 placas sin defectos se reemplaza el dato publicado por uno propio. El último escalón de la tabla~\ref{tab:mejoras} usa 250 por millón para las 62 juntas SMD críticas y deja las 4 de J1 y J4 en 572 con $f_{term}$ (ya pasadas a terminales en el escalón anterior): $(62 \times 250 + 4 \times 572 \times 0{,}054)\cdot10^{-6} \times 0{,}5 \times 3{,}16\cdot10^{-3} \times 0{,}1 = 2{,}5\cdot10^{-6}$. La cota de 248 por millón es por oportunidad (piezas + juntas SMD) y se aplica a las juntas críticas como supuesto: no se transfiere automáticamente. El piloto no reduce defectos por sí mismo, y con cero fallas no puede estimar la eficacia del cribado. La cota depende de qué se cuente como oportunidad (tabla~\ref{tab:piloto}): 247 por millón con la definición de Prasad (43 piezas + 103 juntas SMD = 146 por placa, 12\,118 en total), 331 con todas las juntas y 547 con solo las críticas. Supone defectos independientes; en una misma placa varias oportunidades pueden compartir causa (pasta, perfil de horno), y entonces la cota real es más alta. Por eso el piloto debe salir de varios paneles y, si se puede, de más de una tanda.
+\item \textbf{Terminales en lugar de cables soldados a mano en J1 y J4} (borne SMD o a presión): sin terminación mecánica las 4 juntas a mano pesaban como 28 SMD; con ella (V2b, adoptada), como 1,5. Los conectores se estudiaron y se descartaron (V2a, sección~\ref{sec:versiones}).
 \item \textbf{Medición de 4 hilos del camino de potencia} (LOAD+ a LOAD− con Q1 y Q2 encendidos, y $C_F$ a las llaves): detecta juntas de alta resistencia en las 10 juntas del camino de potencia, que la prueba funcional no ve.
 \item \textbf{IPC-A-610 y J-STD-001 clase 3} \cite{ipca610}, acordados por escrito con el fabricante (la inspección óptica al 100~\% sola no acredita clase 3); encapsulados con filete visible (0805 en lugar de 0603 donde haya lugar); adhesivo en $C_F$ y alivio de tensión en los cables.
 \end{enumerate}
 \begin{table}[H]\centering
-\caption{Cota de DPMO que demuestra un lote piloto de 85 placas sin defectos, según qué se cuente como oportunidad (Clopper–Pearson unilateral, 95~\%: $1-0{,}05^{1/n}$).}\label{tab:piloto}
+\caption{Cota de DPMO que demuestra un lote piloto de 83 placas sin defectos, según qué se cuente como oportunidad (Clopper–Pearson unilateral, 95~\%: $1-0{,}05^{1/n}$).}\label{tab:piloto}
 \input{tab_B_piloto.tex}
 \end{table}
 
@@ -652,7 +656,7 @@ Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL
 \subsection{Lista de materiales}
 La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref{tab:bom}. Suma 1,203~USD a 1000~u. Hay tres clases de precio:
 \begin{itemize}
-\item \textbf{Verificado} (sin marca, 14 posiciones): código, fabricante, modelo, encapsulado y precio a 1000~u leídos en la página de LCSC el 24/12/2026 \cite{lcsc24}. Reemplazan los de A3. Q5 y $C_H$ son nuevos en A3B.6; U4 es el TPL5010DDCR (0,195~USD) y $C_F$ la versión P (0,385). C4, C5 y C\_U4 pasan a 0603 de 50~V con código propio (los códigos de A3 eran 0402).
+\item \textbf{Verificado} (sin marca, 16 posiciones): código, fabricante, modelo, encapsulado y precio a 1000~u leídos en la página de LCSC el 24/12/2026 \cite{lcsc24}. Reemplazan los de A3. Q5 (hoy Q5A y Q5B) y $C_H$ son nuevos en A3B.6; U4 es el TPL5010DDCR (0,195~USD) y $C_F$ la versión P (0,385). C4, C5 y C\_U4 pasan a 0603 de 50~V con código propio (los códigos de A3 eran 0402).
 \item \textbf{Heredado} («A3»): precio de la tabla 15 de A3, sin re-verificar; son resistores básicos, F1, $R_s$, D3, el TL431, zeners y $R_T$, con código «a elegir» o «básica».
 \item \textbf{Sin cotizar} («sup», 3 posiciones): D6, R\_DN y C\_DN.
 \end{itemize}
@@ -674,16 +678,16 @@ EEHZK1E471V ($C_F$) & 0,52 & 0,781 & no se puede confirmar (la versión P figura
 \end{table}
 Las piezas genéricas coinciden, así que las consultas fueron reales. El costo de 2,82~USD de A3 se apoyaba en un precio de U3 (0,11~USD) que LCSC no ofrece. A3B.6 baja el costo cambiando U3, U4 y $C_F$ (tabla~\ref{tab:cambios_dis}), no por los precios.
 
-Mismo modelo de precio que A3 \cite{jlc,docdis}, con 100 juntas SMD y 31 tipos de pieza. No incluye el tiempo de prueba ni el cribado (costo recurrente por placa, aparte del banco), ni cables, adhesivo, barniz y etiquetas:
+Mismo modelo de precio que A3 \cite{jlc,docdis}, con 103 juntas SMD y 31 tipos de pieza. No incluye el tiempo de prueba ni el cribado (costo recurrente por placa, aparte del banco), ni cables, adhesivo, barniz y etiquetas:
 \begin{table}[H]\centering
 \caption{Costo por placa puesta en Argentina, USD (generada desde \texttt{resultados\_B.json}; las filas suman el total). El banco de prueba, los tiempos de prueba y el cribado no están incluidos.}\label{tab:costo}
 \input{tab_B_costo.tex}
 \end{table}
-Cálculo, igual que A3 \cite{docdis}: la comisión del 2~\% se aplica a materiales, ensamblado y PCB; se suma el flete (CIF); los derechos son el 19~\% del CIF; desde 1000~u se suman 350~USD de despachante por envío. Para 1000~u: $(1{,}239 + 0{,}241 + 0{,}075)\times1{,}02 + 0{,}070 = 1{,}656$; $\times 1{,}19 + 0{,}35 = 2{,}32$. La auditoría reconstruyó la misma fórmula con decimales supuestos \cite{audit2}; aquí sale del script.
+Cálculo, igual que A3 \cite{docdis}: la comisión del 2~\% se aplica a materiales, ensamblado y PCB; se suma el flete (CIF); los derechos son el 19~\% del CIF; desde 1000~u se suman 100~USD de gestión del courier por envío (A3 sumaba 350~USD de despachante). Para 1000~u: $(1{,}287 + 0{,}246 + 0{,}075)\times1{,}02 + 0{,}070 = 1{,}710$; $\times 1{,}19 + 0{,}10 = 2{,}14$. La auditoría reconstruyó la misma fórmula con decimales supuestos \cite{audit2}; aquí sale del script.
 
-\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,241~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante, con 100~USD de gestión del courier por envío (estimación del usuario, entre 50 y 100), el costo es 2,07~USD (versión V1, elegida). El 19~\% de derechos es un supuesto.
+\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,246~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante, con 100~USD de gestión del courier por envío (estimación del usuario, entre 50 y 100), el costo de V1 es 2,07~USD y el de V3, el diseño de este informe, 2,14. El 19~\% de derechos es un supuesto.
 
-\textbf{Merma y rechazo son cosas distintas:} el 3~\% sobre materiales cubre piezas perdidas en el ensamblado; el 3~\% de rechazo final (placas que no pasan la prueba y no se recuperan) da 2,32 / 0,97 = 2,39~USD por placa aceptada. El banco propio se cuenta una sola vez, por sus componentes.
+\textbf{Merma y rechazo son cosas distintas:} el 3~\% sobre materiales cubre piezas perdidas en el ensamblado; el 3~\% de rechazo final (placas que no pasan la prueba y no se recuperan) da 2,14 / 0,97 = 2,20~USD por placa aceptada. El banco propio se cuenta una sola vez, por sus componentes.
 Los costos de fábrica e importación son estimaciones: falta una cotización de JLCPCB y de importación.
 
 % =====================================================================
@@ -722,7 +726,7 @@ V2b, soldadura con terminación mecánica & $-2{,}4\cdot10^{-5}$ & $-4{,}3\cdot1
 \textbf{Se sigue con V2b.} V2a queda registrada y descartada mientras $k_3 < 31\,000$~USD.
 
 \subsection{V3: Q5 doble en serie}
-Un corto de Q5 deja HAB a masa (P3, $9{,}4\cdot10^{-6}$ con el modo «conduce»). Con dos Q5 en serie, hacen falta dos cortos. La deriva de $V_{th}$ de cualquiera de los dos puede alargar la liberación, y esa fila se duplica. Neto: $\Delta$P3 = $-1{,}0\cdot10^{-5}$ por 0,064~USD. Conviene si $k_3 > 6400$~USD. El tiempo mínimo no cambia, porque lo fija el $V_{th}$ más alto, ya tomado en el peor caso. Hay que verificar en banco que las dos $V_{DS}$ en serie, con 0,3~mA, sigan debajo del umbral de Q2.
+Un corto de Q5 deja HAB a masa (P3, $9{,}4\cdot10^{-6}$ con el modo «conduce»). Con dos Q5 en serie, hacen falta dos cortos. La deriva de $V_{th}$ de cualquiera de los dos puede alargar la liberación, y esa fila se duplica. Neto: $\Delta$P3 = $-1{,}0\cdot10^{-5}$ por 0,064~USD. Conviene si $k_3 > 6400$~USD. \textbf{Corrección en A3B.10:} al implementarla se vio que el tiempo mínimo sí cambia. La gate de Q5A queda referida al source, a la $V_{DS}$ de Q5B sobre masa, y pierde excitación: con 0,15~V de $V_{DS}$ (supuesto) y el $R_H$ de 1,2~MΩ, el mínimo bajaba a 3,87~s. Con $R_H$ = 1,3~MΩ queda en 4,20~s y la liberación máxima en 27,0~s (sección~\ref{sec:tiempo}), sin cambio de costo. El modelo completo da para V3 el mismo P3 que el registro de versiones ($1{,}1750\cdot10^{-4}$; la diferencia, $9\cdot10^{-11}$, es la fila de los dos cortos).
 
 \subsection{V4 y V5: llaves dobles en paralelo}
 Con dos piezas en paralelo, el abierto o la deriva de una no impide el accionamiento, y sus juntas dejan de ser críticas. Sus cortos son latentes y suben la combinación Q1 + Q2 de P1, que queda en $5{,}1\cdot10^{-9}$ (antes $4{,}7\cdot10^{-9}$). Cada pieza agrega unos 0,065~USD y baja P3 en $7{,}2$ a $7{,}8\cdot10^{-6}$: conviene si $k_3$ supera 8300 a 8900~USD. V6 aplica lo mismo a la llave de carga Q\_in (su corto no tiene efecto en el modelo): $-7{,}2\cdot10^{-6}$ por 0,065~USD. Con dos llaves en paralelo hay que verificar que el pulso se reparta sin que una sola lleve toda la corriente.
@@ -757,14 +761,14 @@ Cada afirmación del informe tiene uno de cuatro estados de evidencia, que no se
 Corte del hilo sumergido, a 4–15~°C (en curso) & El hilo se corta en todo el rango de 30 a 60~s & corte en $n$ muestras con ≤ 2,67~\Asms{} (peor caso a 60~s), idealmente 2~\Asms; registrar circuito, forma de onda, $R$ del elemento y temperatura del agua & cálculo reproducido\\
 Liberación del mecanismo y regreso & El vehículo vuelve a la superficie & ensayo del conjunto en agua; resultados por muestra & sin evidencia\\
 Registro del ensayo propio \cite{prueba} & 8,46~mJ alcanzaron una vez & circuito, $V_{CF}$ inicial y final, forma de onda, elemento & ensayo realizado, sin registro\\
-Costo de cada falla ($k_1$–$k_4$) o límites de P1–P4 & Objetivo de diseño: comparación de alternativas & definido por el responsable del producto & sin definir\\
+Costo de cada falla ($k_1$–$k_4$) & Objetivo de diseño: comparación de alternativas & definido por el responsable del producto & definido por el usuario el 24/12/2026\\
 Fuga de $C_F$ tras estante acelerado (30 u), prueba de primer uso & La energía alcanza tras 3 años & < 9,6~µA equivalentes con la placa a 65~s (18,6 si se confirma 2~\Asms); equivalencia temporal justificada & cálculo reproducido\\
 Energía mínima de activación del elemento (ensayo escalonado) & Qué corriente es admisible & define 2 o 3,7~\Asms & sin evidencia\\
 Arranque del TPL5010 con RC de DONE & El primer WAKE sale & 100/100 arranques en varias placas a −20, 25, 60~°C (100 arranques de una placa no muestrean 100 placas) & cálculo reproducido\\
 Umbral de carga con $I_{REF}$ real & No carga con 9,0~V; carga con 10,8~V & prueba de fábrica al 100~\%, más 30 placas a −20 y +35~°C & cálculo reproducido\\
-Retardo de Q5 & mantiene ≥ 4~s y libera antes del primer WAKE en todo el rango y tras 3 años & 7,0–22,0~s en fábrica a 25~°C; caracterizar 30 placas a −20 y +35~°C; medir $V_{th}$ de Q5 y la corriente que hunde & cálculo con supuestos (margen 0,48~s)\\
+Retardo de Q5A–Q5B & mantiene ≥ 4~s y libera antes del primer WAKE en todo el rango y tras 3 años & 7,6–24,0~s en fábrica a 25~°C; caracterizar 30 placas a −20 y +35~°C; medir $V_{th}$ de Q5A y Q5B, la $V_{DS}$ de Q5B con 0,3~mA (≤ 0,15~V supuesto) y la corriente que hunde el par & cálculo con supuestos (margen 0,20~s)\\
 Forma de onda de carga & El bloqueo no oscila y carga en 300~ms & $V_{CF}$ final ≥ $V_{\text{línea}}$ − 1,3~V & cálculo reproducido\\
-Lote piloto (85 placas, varios paneles) & DPMO del proceso & 0 defectos → DPMO < 248 contando piezas + juntas SMD (tabla~\ref{tab:piloto}) & supuesto (dato publicado)\\
+Lote piloto (83 placas, varios paneles) & DPMO del proceso & 0 defectos → DPMO < 247 contando piezas + juntas SMD (tabla~\ref{tab:piloto}) & supuesto (dato publicado)\\
 Ciclado y vibración del lote piloto & Eficacia del ESS; $f_{campo}$ & registrar fallas por etapa; el perfil aleatorio no lo cubre el ensayo senoidal de $C_F$ & supuesto\\
 Lazo J5 con la condición externa real & El lazo se abre cuando corresponde & a definir con el cliente & sin evidencia\\
 Inmunidad ESD y sobretensiones & Filas S de ESD/EOS & IEC 61000-4-2 \cite{iec4-2} y 61000-4-5 \cite{iec4-5} & sin evidencia\\

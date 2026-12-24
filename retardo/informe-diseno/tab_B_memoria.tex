@@ -63,10 +63,10 @@ R\_T & Deriva hacia abajo & P2 & 0{,}0243 & 1 & 0{,}18 & 0{,}1 & 1 & 1 & 1 & $1{
 R\_T & Deriva hacia arriba & P4 & 0{,}0243 & 1 & 0{,}18 & 0{,}1 & 1 & 1 & 1 & $1{,}9\cdot10^{-10}$\\
 U4 & Error de tiempo paramétrico fuera de $\pm$5 \% (antes) & P2 & $1{,}0\cdot10^{-7}$ & — & — & — & 1 & 0{,}01 & 1 & $1{,}0\cdot10^{-9}$\\
 U4 & Error de tiempo paramétrico fuera de $\pm$5 \% (después) & P4 & $1{,}0\cdot10^{-7}$ & — & — & — & 1 & 0{,}01 & 1 & $1{,}0\cdot10^{-9}$\\
-Q5$^\star$ & Corto drain-source & P3 & 38{,}2 & 1 & 0{,}51 & 1 & 1 & 1 & 1 & $8{,}5\cdot10^{-6}$\\
-Q5$^\star$ & Conduce (gate trabada en alto) & P3 & 38{,}2 & 1 & 0{,}05 & 1 & 1 & 1 & 1 & $8{,}4\cdot10^{-7}$\\
-Q5$^\star$ & Abierto o no conduce & L & 38{,}2 & 1 & 0{,}27 & 1 & 1 & 1 & 1 & $4{,}5\cdot10^{-6}$\\
-Q5$^\star$ & Deriva de V\_th & P3 & 38{,}2 & 1 & 0{,}17 & 0{,}1 & 1 & 1 & 1 & $2{,}8\cdot10^{-7}$\\
+Q5A o Q5B$^\star$ & Corto drain-source o conduce siempre (uno) & N & 76{,}3 & 2 & 0{,}56 & 1 & 1 & 1 & 1 & S\\
+Q5A o Q5B$^\star$ & Abierto o no conduce & L & 76{,}3 & 2 & 0{,}27 & 1 & 1 & 1 & 1 & $9{,}0\cdot10^{-6}$\\
+Q5A o Q5B$^\star$ & Deriva de V\_th & P3 & 76{,}3 & 2 & 0{,}17 & 0{,}1 & 1 & 1 & 1 & $5{,}7\cdot10^{-7}$\\
+Q5A y Q5B$^\star$ & Los dos en corto o conduciendo & P3 & $8{,}8\cdot10^{-11}$ & — & 1 & 1 & 1 & 1 & 1 & $8{,}8\cdot10^{-11}$\\
 R\_H$^\star$ & Abierto & P3 & 0{,}0243 & 1 & 0{,}59 & 1 & 1 & 1 & 1 & $6{,}3\cdot10^{-9}$\\
 R\_H$^\star$ & Corto & L & 0{,}0243 & 1 & 0{,}05 & 1 & 1 & 1 & 1 & $5{,}3\cdot10^{-10}$\\
 C\_H$^\star$ & Corto & P3 & 0{,}675 & 1 & 0{,}49 & 1 & 1 & 1 & 1 & $1{,}4\cdot10^{-7}$\\
@@ -114,7 +114,7 @@ Elemento calefactor & Más sensible que su especificación & S & — & — & —
 \subsubsection*{Fabricación}
 {\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{>{\raggedright}p{2.1cm}>{\raggedright}p{3.5cm}c r r r r r r r r}
 \toprule Pieza & Modo & Ef. & $\lambda=n\lambda_1$ o $p_{dir}$ & $n$ & $f$ & $c$ & $m$ & $w$ & $e$ & $p$\\\midrule\endhead
-Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $8{,}2\cdot10^{-5}$ & — & — & — & 1 & 1 & 1 & $8{,}2\cdot10^{-5}$\\
+Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $5{,}7\cdot10^{-5}$ & — & — & — & 1 & 1 & 1 & $5{,}7\cdot10^{-5}$\\
 Q1 & Dañado por ESD en el ensamblado (corto latente) & L & $3{,}2\cdot10^{-6}$ & — & — & — & 0{,}1 & 1 & 1 & $3{,}2\cdot10^{-7}$\\
 Q2 & Dañado por ESD en el ensamblado (corto latente) & L & $3{,}2\cdot10^{-6}$ & — & — & — & 0{,}1 & 1 & 1 & $3{,}2\cdot10^{-7}$\\
 BOM & Pieza o valor equivocado & P3 & $3{,}2\cdot10^{-6}$ & — & — & — & 1 & 1 & 1 & $3{,}2\cdot10^{-6}$\\

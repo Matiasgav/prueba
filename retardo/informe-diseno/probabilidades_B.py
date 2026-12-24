@@ -65,13 +65,18 @@ assert all(v["filas_que_no_cierran"] == 0 and v["cierra"] for v in verif.values(
 
 # ------------------------------------------------------------------ modelo de juntas
 pl = resumen()
+# V2b (A3B.10): cables pasados y doblados en el agujero antes de soldar (terminación mecánica). MIL-HDBK-217F N1,
+# pág. A-10, G_B: soldadura a mano con envoltura 0,00014 / sin envoltura 0,0026 fallas por 10^6 h. Se aplica esa razón
+# al término de juntas a mano (supuesto: el cable doblado equivale a «con envoltura»).
+F_TERM = 0.00014 / 0.0026
 JUNTAS = {
-    "geo": dict(dpmo_smd=572, dpmo_mano=4000, f_marg=0.5, f_campo=10 ** -2.5, E=0.0),
-    "lo": dict(dpmo_smd=300, dpmo_mano=1400, f_marg=0.3, f_campo=1e-3, E=0.0),
-    "hi": dict(dpmo_smd=10000, dpmo_mano=10000, f_marg=0.6, f_campo=1e-2, E=0.0),
+    "geo": dict(dpmo_smd=572, dpmo_mano=4000, f_marg=0.5, f_campo=10 ** -2.5, E=0.0, f_term=F_TERM),
+    "lo": dict(dpmo_smd=300, dpmo_mano=1400, f_marg=0.3, f_campo=1e-3, E=0.0, f_term=F_TERM),
+    "hi": dict(dpmo_smd=10000, dpmo_mano=10000, f_marg=0.6, f_campo=1e-2, E=0.0, f_term=F_TERM),
 }
 def p_juntas(prm, n_smd=pl["criticas_smd"], n_mano=pl["criticas_mano"]):
-    return (n_smd * prm["dpmo_smd"] + n_mano * prm["dpmo_mano"]) * 1e-6 * prm["f_marg"] * prm["f_campo"] * (1 - prm["E"])
+    return ((n_smd * prm["dpmo_smd"] + n_mano * prm["dpmo_mano"] * prm.get("f_term", 1.0))
+            * 1e-6 * prm["f_marg"] * prm["f_campo"] * (1 - prm["E"]))
 
 # ------------------------------------------------------------------ cambios de la revisión B
 def fam_lam(g, fam):
@@ -106,14 +111,17 @@ def aplicar(case):
     # B3 (A3B.6): el retardo de habilitación pasa de U3 TPS3808 + C7 a un RC discreto (C_H, R_H) sobre la gate de Q5
     for x in [x for x in rows if x["ref"] in ("U3", "U3, C7", "C7")]:
         rows.remove(x)
-    rows.append(nueva(g, "cnt", "Q5", "Corto drain-source", "P3", "fet", 1, 0.51, 1.0,
-                      "HAB queda a masa: Q2 no enciende con el WAKE."))
-    rows.append(nueva(g, "cnt", "Q5", "Conduce (gate trabada en alto)", "P3", "fet", 1, 0.05, 1.0,
-                      "Igual que el corto: HAB a masa."))
-    rows.append(nueva(g, "cnt", "Q5", "Abierto o no conduce", "L", "fet", 1, 0.27, 1.0,
+    # V3 (A3B.10): Q5 pasa a ser un par en serie (Q5A, Q5B) con las gates juntas en N_H
+    rows.append(nueva(g, "cnt", "Q5A o Q5B", "Corto drain-source o conduce siempre (uno)", "N", "fet", 2, 0.56, 1.0,
+                      "El otro transistor del par libera HAB: sin efecto (se pierde la redundancia)."))
+    rows.append(nueva(g, "cnt", "Q5A o Q5B", "Abierto o no conduce", "L", "fet", 2, 0.27, 1.0,
                       "Libera HAB desde el arranque: se pierde el tiempo mínimo de 4 s (latente)."))
-    rows.append(nueva(g, "cnt", "Q5", "Deriva de V_th", "P3", "fet", 1, 0.17, 0.1,
+    rows.append(nueva(g, "cnt", "Q5A o Q5B", "Deriva de V_th", "P3", "fet", 2, 0.17, 0.1,
                       "V_th bajo alarga la liberación; si pasa el primer WAKE, no acciona. Se toma 10 % de la deriva."))
+    p1q = fam_lam(g, "fet") * 1e-9 * H * 0.56
+    r2 = nueva(g, "cnt", "Q5A y Q5B", "Los dos en corto o conduciendo", "P3", "fet", 2, 1.0, 1.0,
+               f"HAB a masa. Producto de las dos probabilidades por uso ({p1q:.2e} cada una).")
+    r2.update(lam=None, p_dir=p1q ** 2); rows.append(r2)
     rows.append(nueva(g, "cnt", "R_H", "Abierto", "P3", "res", 1, 0.59, 1.0,
                       "La gate de Q5 no se descarga: HAB queda a masa."))
     rows.append(nueva(g, "cnt", "R_H", "Corto", "L", "res", 1, 0.05, 1.0,

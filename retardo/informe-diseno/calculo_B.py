@@ -4,7 +4,9 @@ Revisión B = A3 con las correcciones de la auditoría y de la revisión propia 
   * DONE del TPL5010-Q1 con un RC desde VDD (R_DN 1 MΩ, C_DN 4,7 µF): un único flanco en el primer
     intervalo. Con DONE a masa (A3) el primer WAKE puede no salir (SNAS679 §8.3.1 y figuras 8–9).
   * R_T recalculado para que el primer WAKE (t_R_EXT + t_RSTn + t_IP) caiga en 30 s y 50 s.
-  * Retardo de habilitación discreto (A3B.6): C_H 10 µF y R_H 1,2 MΩ a la gate de Q5 AO3400A; reemplaza a U3 TPS3808.
+  * Retardo de habilitación discreto (A3B.6): C_H 10 µF y R_H a la gate de Q5 AO3400A; reemplaza a U3 TPS3808.
+  * Versión V3 (A3B.10): Q5 es un par en serie Q5A–Q5B con las gates juntas; R_H pasa a 1,3 MΩ (ver bloque Q5).
+  * Importación por courier sin despachante (V1): gestión 100 USD por envío (usuario; guía DHL 2026: 63 USD + 3 % de tributos).
   * U4 TPL5010DDCR (SNAS651A), sin calificación automotriz; C_F EEHZK1E471P (versión estándar).
   * Sensado del umbral de carga desde los nodos de alterna por un BAV70: el TL431 no queda
     alimentado desde C_F después del pulso (en A3 sí, por el diodo de cuerpo de Q_in).
@@ -93,18 +95,23 @@ R["presupuesto_tiempo"] = budget
 # Q5 mantiene HAB (gate de Q2) a masa mientras V_G ≥ V_th + 0,15 V; libera cuando V_G ≤ V_th − 0,10 V.
 #   V_th AO3400A: 0,65–1,45 V a 25 °C (hoja de datos, V_DS = V_GS, 250 µA); deriva −3 mV/°C (supuesto), uso −20…+35 °C.
 #   +0,15 V: Q5 hunde 0,3 mA (WAKE de 3,3 V por R12 + R9 = 11 kΩ) con V_DS < 0,5 V (supuesto, a verificar).
+#   Par en serie (V3): la gate de Q5A está referida a N_S5, que queda a V_DS de Q5B sobre masa. Se toma V_DS(Q5B) ≤ 0,15 V
+#   con 0,3 mA (supuesto, a verificar en banco: Q5B tiene 0,30 V de sobre-excitación); entonces V_hold sube 0,15 V y la suma
+#   de las dos V_DS sigue < 0,5 V. La liberación la fija el primero que corta: con el V_th más bajo de los dos, es la de antes.
+#   Con R_H 1,2 MΩ el mínimo daría 3,87 s (< 4 s); con 1,3 MΩ, 4,19 s, y la liberación máxima 27,0 s (< 28,5 s del primer WAKE).
 #   −0,10 V: Q5 conduce menos de 80 µA y no impide que WAKE suba la gate de Q2 a más de 2,5 V (supuesto).
 #   VDD: 3,201–3,399 V (HT7533-1).
 #   C_H 10 µF 25 V X5R 1206: ±10 % tolerancia, ±5 % temperatura en el rango de uso, −5…−20 % de polarización a 3,3 V,
 #   0…−10 % de envejecimiento en 3 años (supuestos de catálogo); R_H 1 %. Corriente de gate de Q5 despreciable
-#   (supuesto: ≤ 20 nA a 3,3 V, 24 mV sobre 1,2 MΩ; la hoja de datos da ≤ 100 nA a ±12 V).
-RH, CH = 1.2e6, 10e-6
+#   (supuesto: ≤ 20 nA a 3,3 V por gate, 2 gates: 52 mV sobre 1,3 MΩ; la hoja de datos da ≤ 100 nA a ±12 V).
+RH, CH = 1.3e6, 10e-6
+V_DSB = 0.15   # V_DS de Q5B con 0,3 mA (supuesto, a verificar)
 tauH = RH * CH
 VDDr = (3.201, 3.399)
 Vth25 = (0.65, 1.45)
 Vth_frio = Vth25[1] + 0.003 * 45
 Vth_cal = Vth25[0] - 0.003 * 10
-V_hold, V_rel = Vth_frio + 0.15, Vth_cal - 0.10
+V_hold, V_rel = Vth_frio + 0.15 + V_DSB, Vth_cal - 0.10
 fH_lo = 0.99 * 0.90 * 0.95 * 0.80 * 0.90
 fH_hi = 1.01 * 1.10 * 1.05 * 0.95
 tH_min = tauH * fH_lo * np.log(VDDr[0] / V_hold)
@@ -113,13 +120,13 @@ tH_nom = tauH * np.log(3.3 / 1.05)
 # Prueba de fábrica (25 °C, pieza nueva): tiempo hasta que HAB sube con WAKE simulado (V_G ≈ V_th − 0,05 V).
 f_fab = (0.99 * 0.90 * 0.80, 1.01 * 1.10 * 0.95)
 t_fab = (tauH * f_fab[0] * np.log(3.3 / (Vth25[1] - 0.05)), tauH * f_fab[1] * np.log(3.3 / (Vth25[0] - 0.05)))
-crit_fab = (7.0, 22.0)
+crit_fab = (7.6, 24.0)
 # Comprobación del criterio: placa en el límite de 7,0 s con V_th máximo → mínimo en el uso; límite de 22 s con V_th mínimo
 tau_7 = crit_fab[0] / np.log(3.3 / (Vth25[1] - 0.05))
 hold_7 = tau_7 * 0.95 * 0.90 * np.log(VDDr[0] / V_hold)
 tau_22 = crit_fab[1] / np.log(3.3 / (Vth25[0] - 0.05))
 rel_22 = tau_22 * 1.05 * np.log(VDDr[1] / V_rel)
-R["Q5"] = {"R_H_ohm": RH, "C_H_uF": 10, "tau_s": tauH, "liberacion_nominal_s": round(tH_nom, 2),
+R["Q5"] = {"R_H_ohm": RH, "V_DS_Q5B_V": V_DSB, "par_en_serie": True, "C_H_uF": 10, "tau_s": tauH, "liberacion_nominal_s": round(tH_nom, 2),
            "factor_tau": [round(fH_lo, 3), round(fH_hi, 3)], "V_hold_V": round(V_hold, 3), "V_rel_V": round(V_rel, 3),
            "mantiene_min_s": round(tH_min, 2), "libera_max_s": round(tH_rel_max, 2),
            "margen_sobre_t_lim_s": round(tH_min - 4.0, 2),
@@ -150,7 +157,7 @@ fig, ax = plt.subplots(figsize=(7.2, 3.2))
 rows = [("Pulso de línea 12 V (300 ms)", 0, 0.3, C_N),
         ("t_R_EXT + t_RSTn (0,42 s típ.)", 0.01, 0.43, "#999999"),
         (f"Flanco de DONE ({t_dn[0]:.1f}–{t_dn[1]:.1f} s)".replace(".", ","), t_dn[0], t_dn[1], C_A),
-        (f"Q5 libera HAB ({td_lo:.1f}–{td_hi:.1f} s)".replace(".", ","), td_lo, td_hi, "#b3261e"),
+        (f"Q5A–Q5B liberan HAB ({td_lo:.1f}–{td_hi:.1f} s)".replace(".", ","), td_lo, td_hi, "#b3261e"),
         ("Primer WAKE V30 (peor caso)", *budget["V30"]["rango_peor_caso_s"], C_T),
         ("Primer WAKE V50 (peor caso)", *budget["V50"]["rango_peor_caso_s"], C_G)]
 for i, (lab, t0, t1, col) in enumerate(rows):
@@ -313,15 +320,19 @@ tipos = sorted({tipo(c) for c in smd})
 res = resumen()
 mat = res["materiales_usd"]
 from costo_B import precio
-costos = {N: precio(N, mat, res["juntas_smd"], len(tipos)) for N in (10, 100, 1000, 5000)}
-costos_sin_broker = {N: precio(N, mat, res["juntas_smd"], len(tipos), broker=0)["puesta"] for N in (1000, 5000)}
+BROKER = 100   # gestión del courier por envío (V1; usuario, respaldado por la guía DHL 2026)
+costos = {N: precio(N, mat, res["juntas_smd"], len(tipos), broker=BROKER) for N in (10, 100, 1000, 5000)}
+costos_con_desp = {N: precio(N, mat, res["juntas_smd"], len(tipos), broker=350)["puesta"] for N in (1000, 5000)}
+costos_dhl = {k: precio(1000, mat, res["juntas_smd"], len(tipos), broker=b)["puesta"] for k, b in (("rutina_78", 78), ("formal_198", 198), ("formal_fisica_343", 343))}
 R["bom"] = [{k: c[k] for k in ("ref", "desc", "lcsc", "cant", "usd", "usd_src", "pkg", "juntas", "crit", "mano")} for c in COMPONENTES]
 R["placa"] = dict(res, tipos_smd=len(tipos))
 R["materiales_usd"] = round(mat, 4)
 R["costo_por_cantidad"] = {N: {k: round(v, 6) for k, v in c_.items()} for N, c_ in costos.items()}
 for N, c_ in costos.items():
     assert abs(sum(v for k, v in c_.items() if k != "puesta") - c_["puesta"]) < 1e-9, N
-R["costo_sin_despachante"] = {N: round(v, 3) for N, v in costos_sin_broker.items()}
+R["costo_con_despachante"] = {N: round(v, 3) for N, v in costos_con_desp.items()}
+R["costo_1000_segun_tramite_DHL"] = {k: round(v, 3) for k, v in costos_dhl.items()}
+R["gestion_courier_usd"] = BROKER
 # rechazo en la prueba al 100 %: costo por placa buena
 R["costo_por_placa_buena_1000"] = {f"{r}": round(costos[1000]["puesta"] / (1 - r), 3) for r in (0.0, 0.01, 0.03, 0.05)}
 
@@ -330,5 +341,5 @@ print(json.dumps({"tiempos": R["tiempos"], "budget": {k: (v["peor_caso_pct"], v[
                   "Q5": R["Q5"], "DONE": R["DONE"], "cons": (typ, mx, mx_sin_puente), "adm": adm, "wc": wc, "nom": nom,
                   "mc": {k: {kk: (v if not isinstance(v, dict) else (v["casos"], v["cota_sup_unilateral_95"])) for kk, v in d.items()} for k, d in mc.items()},
                   "carga": R["carga"], "A3fb": R["A3_retroalimentacion"], "mat": mat, "placa": R["placa"],
-                  "costo": {N: v["puesta"] for N, v in R["costo_por_cantidad"].items()}, "sinbroker": R["costo_sin_despachante"]},
+                  "costo": {N: v["puesta"] for N, v in R["costo_por_cantidad"].items()}, "condesp": R["costo_con_despachante"], "dhl": R["costo_1000_segun_tramite_DHL"]},
                  indent=1, ensure_ascii=False))

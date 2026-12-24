@@ -26,8 +26,8 @@ import json, os, copy
 from costo_B import precio
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-F = json.load(open(os.path.join(HERE, "filas_B_geo.json")))
-RB = json.load(open(os.path.join(HERE, "resultados_B.json")))
+F = json.load(open(os.path.join(HERE, "filas_V0.json")))
+RB = json.load(open(os.path.join(HERE, "resultados_V0.json")))
 H = F["H_h"]; J = F["juntas"]["geo"]; PL = F["placa"]
 EFS = ("P1", "P2", "P3", "P4")
 LAM_FET = next(r["lam"] for r in F["rows"] if r["fam"] == "fet" and r["lam"])  # FIT
@@ -118,7 +118,7 @@ VARIANTES = [
     dict(id="V1", padre="V0", cambios=[c_courier()], titulo="sin despachante", estado="elegido (decisión del usuario, 24/12/2026)"),
     dict(id="V2a", padre="V1", cambios=[c_conectores()], titulo="conectores en J1 y J4", estado="descartado: no paga con k3 = 10 000"),
     dict(id="V2b", padre="V1", cambios=[c_envoltura()], titulo="soldadura con terminación mecánica en J1 y J4", estado="elegido: mejora en los dos modelos, sin costo"),
-    dict(id="V3", padre="V2b", cambios=[c_q5_serie()], titulo="+ Q5 doble en serie", estado="elegido: ahorra 0,10 USD esperados por 0,064"),
+    dict(id="V3", padre="V2b", cambios=[c_q5_serie()], titulo="+ Q5 doble en serie", estado="implementado en A3B.10 (con R_H 1,3 MΩ por la V_DS de Q5B; P3 del modelo completo 1,1750e-4, igual al registro)"),
     dict(id="V4", padre="V3", cambios=[c_paralelo("Q2", "llave del lado bajo")], titulo="+ Q2 doble", estado="candidato: margen chico (20 %), depende de la tasa de familia"),
     dict(id="V5", padre="V4", cambios=[c_paralelo("Q1", "llave del lado alto"), c_paralelo("Q4", "mando de Q1")],
          titulo="+ Q1 y Q4 dobles", estado="candidato: margen chico, depende de la tasa de familia"),

@@ -14,7 +14,7 @@ La usan calculo.py (lista de materiales, costo, juntas por placa) y probabilidad
   juntas   juntas de soldadura por pieza (pads soldados, incluidos los de soporte)
   crit     juntas por pieza cuya apertura impide el accionamiento (P3); 0 si la apertura
            no impide el accionamiento. Criterio en `por_que`.
-  mano     True si la junta es soldada a mano (cables en agujero pasante)
+  mano     True si la junta es soldada a mano (cables pasados y doblados en agujero pasante: terminación mecánica, V2b)
   red      conexiones (red: terminal)
   por_que  justificación del conteo de juntas críticas
 
@@ -24,7 +24,7 @@ Los valores de resistores y capacitores que cambian respecto de A3 se explican e
 
 COMPONENTES = [
     # ---- entrada y bloqueo de carga -------------------------------------------------------
-    dict(ref="J1", desc="Cables de línea IN A, IN B soldados en agujero pasante", lcsc="—", cant=1, usd=0.0,
+    dict(ref="J1", desc="Cables de línea IN A, IN B pasados y doblados en agujero pasante (terminación mecánica) y soldados", lcsc="—", cant=1, usd=0.0,
          usd_src="A3", pkg="2 agujeros", juntas=2, crit=2, mano=True,
          red="IN_A, IN_B", por_que="Un cable abierto impide la carga."),
     dict(ref="F1", desc="Fusible reponible PTC 30 V, I_hold ≈ 0,1 A", lcsc="a elegir", cant=1, usd=0.04,
@@ -98,17 +98,21 @@ COMPONENTES = [
     dict(ref="C_DN", desc="4,7 µF X7R 16 V 10 % (flanco único de DONE)", lcsc="a elegir", cant=1, usd=0.006, usd_src="sup", pkg="0805",
          juntas=2, crit=2, mano=False, red="N_DN – GND", por_que="Abierto: el flanco llega durante la lectura de R_T."),
     # ---- habilitación -------------------------------------------------------------------------------
-    dict(ref="Q5", desc="N-MOS AO3400A, retardo de habilitación discreto (mantiene HAB a masa)", lcsc="C20917", cant=1,
-         usd=0.0467, usd_src="LCSC", pkg="SOT-23", juntas=3, crit=1, mano=False,
-         red="G: N_H; D: HAB; S: GND",
-         por_que="Gate abierta: la gate puede quedar cargada y mantener HAB a masa (P3). Drain o source abiertos liberan HAB desde el arranque (latente)."),
-    dict(ref="R_H", desc="1,2 MΩ 1 % (descarga de la gate de Q5)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3",
+    dict(ref="Q5A", desc="N-MOS AO3400A, retardo de habilitación, superior del par en serie (V3, A3B.10)", lcsc="C20917", cant=1,
+         usd=0.0467, usd_src="LCSC", pkg="SOT-23", juntas=3, crit=0, mano=False,
+         red="G: N_H; D: HAB; S: N_S5",
+         por_que="Gate abierta que deja Q5A conduciendo: Q5B igual libera HAB. Drain o source abiertos liberan HAB desde el arranque (latente)."),
+    dict(ref="Q5B", desc="N-MOS AO3400A, retardo de habilitación, inferior del par en serie (V3, A3B.10)", lcsc="C20917", cant=1,
+         usd=0.0467, usd_src="LCSC", pkg="SOT-23", juntas=3, crit=0, mano=False,
+         red="G: N_H; D: N_S5; S: GND",
+         por_que="Gate abierta que deja Q5B conduciendo: Q5A igual libera HAB. Drain o source abiertos liberan HAB desde el arranque (latente)."),
+    dict(ref="R_H", desc="1,3 MΩ 1 % (descarga de las gates de Q5A y Q5B)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3",
          pkg="0603", juntas=2, crit=2, mano=False, red="N_H – GND",
-         por_que="Abierto: la gate de Q5 no se descarga y HAB queda a masa (P3)."),
-    dict(ref="C_H", desc="10 µF 25 V X5R 1206 (acople VDD → gate de Q5; Samsung CL31A106KBHNNNE)", lcsc="C13585", cant=1,
+         por_que="Abierto: las gates de Q5A y Q5B no se descargan y HAB queda a masa (P3)."),
+    dict(ref="C_H", desc="10 µF 25 V X5R 1206 (acople VDD → gates de Q5A y Q5B; Samsung CL31A106KBHNNNE)", lcsc="C13585", cant=1,
          usd=0.0465, usd_src="LCSC", pkg="1206", juntas=2, crit=0, mano=False, red="VDD – N_H",
-         por_que="Abierto: Q5 nunca conduce y se pierde el tiempo mínimo (latente)."),
-    dict(ref="J5", desc="Lazo de habilitación: dos cables soldados en agujero pasante", lcsc="—", cant=1, usd=0.0,
+         por_que="Abierto: Q5A y Q5B nunca conducen y se pierde el tiempo mínimo (latente)."),
+    dict(ref="J5", desc="Lazo de habilitación: dos cables pasados y doblados en agujero pasante y soldados", lcsc="—", cant=1, usd=0.0,
          usd_src="A3", pkg="2 agujeros", juntas=2, crit=0, mano=True, red="N_L, GND",
          por_que="Abierto equivale a lazo cortado (habilita antes: latente)."),
     dict(ref="R_L", desc="100 Ω (serie del lazo)", lcsc="básica", cant=1, usd=0.0012, usd_src="A3", pkg="0603",
@@ -140,7 +144,7 @@ COMPONENTES = [
          juntas=2, crit=2, mano=False, red="ACT_B → HAB", por_que="Serie de la orden de accionamiento de Q2."),
     dict(ref="Q2", desc="N-MOS AO3400A, llave del lado bajo", lcsc="C20917", cant=1, usd=0.043, usd_src="A3",
          pkg="SOT-23", juntas=3, crit=3, mano=False, red="G: HAB; D: LOAD−; S: GND", por_que="Serie con el elemento calefactor."),
-    dict(ref="J4", desc="Cables del elemento calefactor soldados en agujero pasante", lcsc="—", cant=1, usd=0.0, usd_src="A3",
+    dict(ref="J4", desc="Cables del elemento calefactor pasados y doblados en agujero pasante (terminación mecánica) y soldados", lcsc="—", cant=1, usd=0.0, usd_src="A3",
          pkg="2 agujeros", juntas=2, crit=2, mano=True, red="LOAD+, LOAD−", por_que="Serie con el elemento calefactor."),
 ]
 
@@ -159,6 +163,7 @@ VERIFICADO = {
     "U4": dict(lcsc="C473912", usd=0.1949, pkg="SOT-23-Thin-6", desc="Temporizador TI TPL5010DDCR (−40 a +105 °C)"),
     "Q_in": dict(lcsc="C15127", usd=0.0469), "Q1": dict(lcsc="C15127", usd=0.0469),
     "Q4": dict(lcsc="C20917", usd=0.0467), "Q2": dict(lcsc="C20917", usd=0.0467),
+    "Q5A": dict(lcsc="C20917", usd=0.0467), "Q5B": dict(lcsc="C20917", usd=0.0467),
     "D1": dict(lcsc="C2488", usd=0.0187, desc="Puente rectificador MB10S (MDD, MB10S-50MIL); la fuga del informe es de la hoja onsemi"),
     "D2": dict(lcsc="C74210", usd=0.0401, desc="Diodo Nexperia BAS116H,115 (fuga de pA)"),
     "C_loc": dict(lcsc="C15850", usd=0.0143, desc="10 µF 25 V X5R (Samsung CL21A106KAYNNNE)"),

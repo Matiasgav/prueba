@@ -2,7 +2,7 @@
 \caption{Lista de materiales y conexiones de la revisión B (de \texttt{datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización.}\label{tab:bom}\\
 \toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead
 \toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead
-J1 & Cables de línea IN A, IN B soldados en agujero pasante & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & IN\_A, IN\_B\\
+J1 & Cables de línea IN A, IN B pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & IN\_A, IN\_B\\
 F1 & Fusible reponible PTC 30 V, I\_hold ≈ 0,1 A & 1206 & 1 & 0,0400 A3 & 2 & 2 & IN\_A $\to$ N1\\
 R\_s & 4,7 Ω anti-pulso & 1206 & 1 & 0,0100 A3 & 2 & 2 & N1 $\to$ AC\_A\\
 D3 & TVS bidireccional SMBJ15CA, 600 W & SMB & 1 & 0,0350 A3 & 2 & 0 & AC\_A -- IN\_B\\
@@ -28,10 +28,11 @@ C\_U4 & 100 nF 50 V X7R (desacople de U4; Yageo CC0603KRX7R9BB104) & 0603 & 1 & 
 R\_T & Resistor de tiempo, 0,1 \%, 25 ppm/°C (valor por variante) & 0603 & 1 & 0,0080 A3 & 2 & 2 & DELAY -- GND\\
 R\_DN & 1 MΩ 1 \% (flanco único de DONE) & 0603 & 1 & 0,0012 sup & 2 & 2 & VDD -- N\_DN\\
 C\_DN & 4,7 µF X7R 16 V 10 \% (flanco único de DONE) & 0805 & 1 & 0,0060 sup & 2 & 2 & N\_DN -- GND\\
-Q5 & N-MOS AO3400A, retardo de habilitación discreto (mantiene HAB a masa) & SOT-23 & 1 & 0,0467 & 3 & 1 & G: N\_H; D: HAB; S: GND\\
-R\_H & 1,2 MΩ 1 \% (descarga de la gate de Q5) & 0603 & 1 & 0,0012 A3 & 2 & 2 & N\_H -- GND\\
-C\_H & 10 µF 25 V X5R 1206 (acople VDD $\to$ gate de Q5; Samsung CL31A106KBHNNNE) & 1206 & 1 & 0,0465 & 2 & 0 & VDD -- N\_H\\
-J5 & Lazo de habilitación: dos cables soldados en agujero pasante & 2 agujeros & 1 & 0,0000 A3 & 2* & 0 & N\_L, GND\\
+Q5A & N-MOS AO3400A, retardo de habilitación, superior del par en serie (V3, A3B.10) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: N\_H; D: HAB; S: N\_S5\\
+Q5B & N-MOS AO3400A, retardo de habilitación, inferior del par en serie (V3, A3B.10) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: N\_H; D: N\_S5; S: GND\\
+R\_H & 1,3 MΩ 1 \% (descarga de las gates de Q5A y Q5B) & 0603 & 1 & 0,0012 A3 & 2 & 2 & N\_H -- GND\\
+C\_H & 10 µF 25 V X5R 1206 (acople VDD $\to$ gates de Q5A y Q5B; Samsung CL31A106KBHNNNE) & 1206 & 1 & 0,0465 & 2 & 0 & VDD -- N\_H\\
+J5 & Lazo de habilitación: dos cables pasados y doblados en agujero pasante y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 0 & N\_L, GND\\
 R\_L & 100 Ω (serie del lazo) & 0603 & 1 & 0,0012 A3 & 2 & 0 & HAB -- N\_L\\
 R6 & 100 kΩ (pull-down de la gate de Q2) & 0603 & 1 & 0,0012 A3 & 2 & 0 & HAB -- GND\\
 C9 & 4,7 nF X7R (gate--source de Q2) & 0603 & 1 & 0,0020 A3 & 2 & 0 & HAB -- GND\\
@@ -46,6 +47,6 @@ Q1 & P-MOS AO3401A, llave del lado alto & SOT-23 & 1 & 0,0469 & 3 & 3 & S: V\_CF
 R12 & 10 kΩ (WAKE hacia ACT\_B) & 0603 & 1 & 0,0012 A3 & 2 & 2 & WAKE $\to$ ACT\_B\\
 R9 & 1 kΩ (ACT\_B a la gate de Q2) & 0603 & 1 & 0,0012 A3 & 2 & 2 & ACT\_B $\to$ HAB\\
 Q2 & N-MOS AO3400A, llave del lado bajo & SOT-23 & 1 & 0,0467 & 3 & 3 & G: HAB; D: LOAD−; S: GND\\
-J4 & Cables del elemento calefactor soldados en agujero pasante & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & LOAD+, LOAD−\\
-\midrule \multicolumn{4}{l}{Total (* = a mano)} & 1,2031 & 100+6* & 63+4* & \\
+J4 & Cables del elemento calefactor pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & LOAD+, LOAD−\\
+\midrule \multicolumn{4}{l}{Total (* = a mano)} & 1,2498 & 103+6* & 62+4* & \\
 \bottomrule\end{longtable}}

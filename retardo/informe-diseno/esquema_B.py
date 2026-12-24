@@ -1,7 +1,7 @@
 """Esquemático completo de la revisión B, en tres hojas.
 
 Hoja 1: entrada, bloqueo de carga y almacenamiento. Hoja 2: alimentación del control, temporizador, DONE,
-habilitación (Q5 con R_H y C_H, y lazo J5). Hoja 3: llaves y elemento calefactor. Las redes con el mismo nombre (V_CF, VDD, WAKE, HAB,
+habilitación (par en serie Q5A–Q5B con R_H y C_H, y lazo J5). Hoja 3: llaves y elemento calefactor. Las redes con el mismo nombre (V_CF, VDD, WAKE, HAB,
 AC_A, IN_B, K) están unidas. Las conexiones coinciden con la columna «red» de datos_placa.py.
 En violeta: piezas nuevas o con valor cambiado respecto de A3.
 Escribe figuras/B_esq_entrada.png, figuras/B_esq_control.png, figuras/B_esq_llaves.png.
@@ -138,17 +138,24 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, sho
     part(d, elm.Capacitor(), (40, 13.5), (40, 10.5), "C_H\n10 µF", "left", NEW)
     nh = (40, 10.5); dot(d, nh)
     d += elm.Label().at((40.9, 11.0)).label("N_H", fontsize=9, color=NEW)
-    part(d, elm.Resistor(), nh, (40, 7.0), "R_H\n1,2 MΩ", "left", NEW); gnd(d, (40, 7.0), 0.4)
+    part(d, elm.Resistor(), nh, (40, 7.0), "R_H\n1,3 MΩ", "left", NEW); gnd(d, (40, 7.0), 0.4)
+    # V3 (A3B.10): par en serie Q5A (arriba) y Q5B (abajo), gates juntas en N_H
     q5 = elm.NFet().right().reverse().anchor("drain").at((44.5, 12.5)); d += q5
-    W(d, nh, (q5.gate[0], nh[1]) if abs(q5.gate[1] - nh[1]) < 1e-6 else (42.5, nh[1]), color=NEW)
-    if abs(q5.gate[1] - nh[1]) > 1e-6:
-        W(d, (42.5, nh[1]), (42.5, q5.gate[1]), q5.gate, color=NEW)
-    d += elm.Label().at((q5.center[0] + 2.2, q5.center[1])).label("Q5\nAO3400A", fontsize=9, color=NEW)
-    gnd(d, q5.source, 0.4)
+    ns = (q5.source[0], q5.source[1] - 0.5); W(d, q5.source, ns, color=NEW); dot(d, ns)
+    d += elm.Label().at((ns[0] + 0.9, ns[1])).label("N_S5", fontsize=9, color=NEW)
+    q5b = elm.NFet().right().reverse().anchor("drain").at((ns[0], ns[1] - 0.5)); d += q5b
+    W(d, ns, q5b.drain, color=NEW)
+    gx = 42.5
+    W(d, nh, (gx, nh[1]), color=NEW); dot(d, (gx, nh[1]))
+    W(d, (gx, nh[1]), (gx, q5.gate[1]), q5.gate, color=NEW)
+    W(d, (gx, nh[1]), (gx, q5b.gate[1]), q5b.gate, color=NEW)
+    d += elm.Label().at((q5.center[0] + 1.6, q5.center[1])).label("Q5A\nAO3400A", fontsize=9, color=NEW)
+    d += elm.Label().at((q5b.center[0] + 1.6, q5b.center[1])).label("Q5B\nAO3400A", fontsize=9, color=NEW)
+    gnd(d, q5b.source, 0.4)
     ax_ = (q5.drain[0], q5.drain[1] + 1.0); W(d, q5.drain, ax_); dot(d, ax_)
     W(d, ax_, (ax_[0], ax_[1] + 2.0)); tag(d, (ax_[0], ax_[1] + 2.0), "HAB (gate de Q2)")
-    part(d, elm.Resistor(), ax_, (ax_[0] + 3, ax_[1]), "R_L 100 Ω", "bottom")
-    j5 = (ax_[0] + 3, ax_[1])
+    part(d, elm.Resistor(), ax_, (ax_[0] + 4.5, ax_[1]), "R_L 100 Ω", "bottom")
+    j5 = (ax_[0] + 4.5, ax_[1])
     d += elm.Dot(open=True).at(j5).label("J5", loc="top", fontsize=9)
     rd = "#b3261e"
     for a, b in ((j5, (j5[0] + 1.5, j5[1])), ((j5[0] + 1.5, j5[1]), (j5[0] + 1.5, j5[1] - 3)), ((j5[0] + 1.5, j5[1] - 3), (j5[0], j5[1] - 3))):
