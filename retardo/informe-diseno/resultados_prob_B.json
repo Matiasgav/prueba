@@ -65,14 +65,14 @@
    "calc_cero": 0
   },
   "P3": {
-   "pos": 57,
+   "pos": 60,
    "cero": 1,
    "S": 0,
    "calc_pos": 0,
    "calc_cero": 1
   },
   "P4": {
-   "pos": 5,
+   "pos": 4,
    "cero": 1,
    "S": 0,
    "calc_pos": 0,
@@ -86,7 +86,7 @@
    "calc_cero": 0
   },
   "N": {
-   "pos": 8,
+   "pos": 7,
    "cero": 0,
    "S": 0,
    "calc_pos": 0,
@@ -108,21 +108,21 @@
  "piloto": [
   [
    "Juntas críticas (SMD + a mano)",
-   66,
-   5478,
-   546.71655544003
+   67,
+   5695,
+   525.8901653071301
   ],
   [
    "Todas las juntas (SMD + a mano)",
-   109,
-   9047,
-   331.07509008722946
+   106,
+   9010,
+   332.4344399190382
   ],
   [
    "Piezas SMD + juntas SMD (definición de Prasad)",
-   145,
-   12035,
-   248.88736669126388
+   142,
+   12070,
+   248.16574474828545
   ]
  ],
  "cambios": [
@@ -138,8 +138,8 @@
   ],
   [
    "B3",
-   "C7 en corto pasa de latente a P3; C_T en dos piezas (C7a, C7b)",
-   "Con CT a masa el TPS3808 no libera RESET (fuente de 220 nA contra 1,23 V)."
+   "Retardo de habilitación discreto (Q5, R_H, C_H) en lugar de U3 TPS3808 y C7 (A3B.6)",
+   "U3 costaba 1,12 USD (LCSC 24/12/2026) y tenía 0,1 s de margen sobre 4 s; el RC discreto cuesta 0,09 USD, da 0,48 s y quita 2,4–5 µA."
   ],
   [
    "B4",
@@ -183,13 +183,13 @@
   ]
  ],
  "placa": {
-  "juntas_smd": 103,
+  "juntas_smd": 100,
   "juntas_mano": 6,
-  "criticas_smd": 62,
+  "criticas_smd": 63,
   "criticas_mano": 4,
   "piezas_smd": 42,
-  "materiales_usd": 3.2471,
-  "tipos_de_pieza": 32
+  "materiales_usd": 1.2031,
+  "tipos_de_pieza": 31
  },
  "juntas": {
   "geo": {
@@ -218,20 +218,20 @@
   "geo": {
    "P1": 4.731679377252094e-09,
    "P2": 2.6132473305823226e-06,
-   "P3": 0.00019695323828422054,
-   "P4": 2.269452916824419e-06
+   "P3": 0.000204014711407199,
+   "P4": 2.185793941236e-06
   },
   "lo": {
    "P1": 1.0380966382226344e-09,
    "P2": 5.307138330819222e-07,
-   "P3": 3.279919067070667e-05,
-   "P4": 4.6413577059164445e-07
+   "P3": 3.5225699352531556e-05,
+   "P4": 4.4311123725831116e-07
   },
   "hi": {
    "P1": 2.3229833903873907e-08,
    "P2": 1.4095353109804723e-05,
-   "P3": 0.005011137120377777,
-   "P4": 1.1537367733333333e-05
+   "P3": 0.005094848620199999,
+   "P4": 1.120447928888889e-05
   }
  },
  "A3_tot": {
@@ -259,50 +259,54 @@
   "Q2": 9.675753483826683e-06
  },
  "juntas_p": {
-  "geo": 0.00013313188949308876,
-  "lo": 1.377e-05,
-  "hi": 0.004619999999999999
+  "geo": 0.00013487114220618138,
+  "lo": 1.3965000000000001e-05,
+  "hi": 0.004689999999999999
  },
- "juntas_frac_P3": 0.6759568446443512,
+ "juntas_frac_P3": 0.6610853760295162,
  "mejoras": [
   [
    "Revisión B, caso base (sin cribado)",
-   0.00013313188949308876,
-   0.00019695323828422054
+   0.00013487114220618138,
+   0.000204014711407199
   ],
   [
    "+ ESS (ciclado térmico y vibración) con eficacia 0,9 (supuesto)",
-   1.3313188949308873e-05,
-   7.713453774044066e-05
+   1.3487114220618135e-05,
+   8.263068342163576e-05
   ],
   [
    "+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)",
-   1.1479067906411213e-05,
-   7.5300416697543e-05
+   1.1652993177720476e-05,
+   8.079656237873809e-05
   ],
   [
-   "+ lote piloto con DPMO medido ≤ 250 (83 placas sin defectos; 145 oportunidades por placa)",
-   3.1464662718675362e-06,
-   6.696781506299932e-05
+   "+ lote piloto con DPMO medido ≤ 250 (85 placas sin defectos; 142 oportunidades por placa)",
+   3.185994742619641e-06,
+   7.232956394363726e-05
   ],
   [
    "Sensibilidad: f_campo = 0,01 (extremo alto)",
-   0.000421,
-   0.0004848213487911318
+   0.0004265,
+   0.0004956435692010176
   ],
   [
    "Sensibilidad: f_campo = 0,001 (extremo bajo)",
-   4.21e-05,
-   0.00010592134879113178
+   4.265e-05,
+   0.00011179356920101762
   ]
  ],
- "piloto_placas_para_DPMO_250": 83,
- "oportunidades_por_placa": 145,
+ "piloto_placas_para_DPMO_250": 85,
+ "oportunidades_por_placa": 142,
  "juntas_camino_potencia": 10,
  "top_P3": [
   [
    "Juntas: Defecto de soldadura que pasa AOI y prueba",
-   0.00013313188949308876
+   0.00013487114220618138
+  ],
+  [
+   "Q5: Corto drain-source",
+   8.52385377871968e-06
   ],
   [
    "U2 LDO: Sin salida (VOUT bajo)",
@@ -333,10 +337,6 @@
    4.51262847108689e-06
   ],
   [
-   "U3: Accionamiento falso de RESET (40 %)",
-   4.182948779420956e-06
-  ],
-  [
    "U4 TPL5010-Q1: Sin salida (45 %)",
    3.842283798667142e-06
   ],
@@ -364,7 +364,7 @@
  "top": {
   "P1": [
    [
-    "U4 + U3: Pin de salida en corto y enclavamiento inoperante",
+    "U4 + Q5: Pin de salida en corto y retardo discreto inoperante",
     4.269204220741269e-09
    ],
    [
@@ -405,7 +405,11 @@
   "P3": [
    [
     "Juntas: Defecto de soldadura que pasa AOI y prueba",
-    0.00013313188949308876
+    0.00013487114220618138
+   ],
+   [
+    "Q5: Corto drain-source",
+    8.52385377871968e-06
    ],
    [
     "U2 LDO: Sin salida (VOUT bajo)",
@@ -422,20 +426,12 @@
    [
     "Q_in (llave de carga): Abierto o no conduce",
     4.51262847108689e-06
-   ],
-   [
-    "Q1: Abierto o no conduce",
-    4.51262847108689e-06
    ]
   ],
   "P4": [
    [
     "U4 TPL5010-Q1: Precisión de tiempo degradada, hacia largo (25 %)",
     2.1346021103706346e-06
-   ],
-   [
-    "U3, C7: Retardo fuera de especificación (16 %)",
-    8.365897558841911e-08
    ],
    [
     "R_T (variante): Resistor de la otra variante (V50 en V30)",
@@ -461,14 +457,14 @@
   "Pulso: Polaridad invertida o sobretensión sostenida",
   "C_F: Fuga alta al primer uso tras almacenamiento (corriente de recuperación)"
  ],
- "n_filas": 106,
+ "n_filas": 107,
  "n_por_efecto": {
   "P1": 3,
   "P2": 7,
-  "P3": 58,
-  "P4": 6,
+  "P3": 61,
+  "P4": 5,
   "L": 16,
-  "N": 8,
+  "N": 7,
   "S": 8
  }
 }

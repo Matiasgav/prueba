@@ -22,8 +22,8 @@ o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + c(R["materiales
 o.append(r"\bottomrule\end{longtable}}")
 open(os.path.join(HERE, "tab_B_bom.tex"), "w").write("\n".join(o))
 o = [r"{\small\begin{tabular}{>{\raggedright}p{6.2cm}rr>{\raggedright\arraybackslash}p{5.2cm}}", r"\toprule Consumo desde $C_F$ & Típ. µA & Máx. µA & Origen\\\midrule"]
-CITA = {"U3": "tps3808ds", "U2": "ht7533", "Q1 + Q2": "ao3401soa,aods", "Q4": "aods", "U\\_in": "tl431", "U_in": "tl431",
-        "D1": "mb10s", "U4": "snas679", "D2": "bas116,bav70"}
+CITA = {"U2": "ht7533", "Q1 + Q2": "ao3401soa,aods", "Q4": "aods", "U\\_in": "tl431", "U_in": "tl431",
+        "D1": "mb10s", "U4": "snas651", "D2": "bas116,bav70"}
 for it in R["consumo_uA"]["items"]:
     k = next((v for p, v in CITA.items() if it["pieza"].startswith(p)), None)
     ci = f" \\cite{{{k}}}" if k else ""
@@ -70,7 +70,7 @@ def sci2(x):
 T = PB["tot"]
 o = [r"{\small\begin{tabular}{>{\raggedright}p{3.0cm}lll>{\raggedright\arraybackslash}p{3.4cm}}",
      r"\toprule Magnitud & Revisión B (geo) & Rango (lo–hi) & A3 (geo) & Qué la domina\\\midrule"]
-DOM = {"P1": "U4 con salida en corto y U3 inoperante", "P2": "precisión degradada de U4 (tasa por analogía)",
+DOM = {"P1": "U4 con salida en corto y retardo Q5 inoperante", "P2": "precisión degradada de U4 (tasa por analogía)",
        "P3": "juntas de soldadura (68~\\%)", "P4": "precisión degradada de U4 (tasa por analogía)"}
 o.append(r"Costo por placa, 1000~u & " + f"{C['1000']['puesta']:.2f}".replace(".", ",") + r"~USD & — & — & derechos y materiales\\")
 for k in ("P1", "P2", "P3", "P4"):

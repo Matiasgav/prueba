@@ -1,7 +1,7 @@
 """Esquemático completo de la revisión B, en tres hojas.
 
 Hoja 1: entrada, bloqueo de carga y almacenamiento. Hoja 2: alimentación del control, temporizador, DONE,
-habilitación (U3 y lazo J5). Hoja 3: llaves y elemento calefactor. Las redes con el mismo nombre (V_CF, VDD, WAKE, HAB,
+habilitación (Q5 con R_H y C_H, y lazo J5). Hoja 3: llaves y elemento calefactor. Las redes con el mismo nombre (V_CF, VDD, WAKE, HAB,
 AC_A, IN_B, K) están unidas. Las conexiones coinciden con la columna «red» de datos_placa.py.
 En violeta: piezas nuevas o con valor cambiado respecto de A3.
 Escribe figuras/B_esq_entrada.png, figuras/B_esq_control.png, figuras/B_esq_llaves.png.
@@ -71,7 +71,7 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_entrada.png"), dpi=220, sho
     # almacenamiento
     for x in (24, 27):
         dot(d, (x, 9))
-    part(d, elm.Capacitor(polar=True), (24, 9), (24, 6), "C_F\n470 µF 25 V\nEEHZK1E471V", "bottom")
+    part(d, elm.Capacitor(polar=True), (24, 9), (24, 6), "C_F\n470 µF 25 V\nEEHZK1E471P", "bottom")
     gnd(d, (24, 6), 0.4)
     part(d, elm.Resistor(), (27, 9), (27, 6), "R_bleed\n10 MΩ", "bottom")
     gnd(d, (27, 6), 0.4)
@@ -82,9 +82,9 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_entrada.png"), dpi=220, sho
     part(d, elm.Diode(), (ox, 9.5), (ox + 3, 9.5), "D6b  (D6 = BAV70)", "bottom", NEW)
     W(d, (ox + 3, 9.5), (ox + 3, 12), color=NEW); dot(d, (ox + 3, 12))
     W(d, (ox + 3, 12), (ox + 5, 12)); d += elm.Label().at((ox + 4, 12.5)).label("V_SEN", fontsize=9)
-    part(d, elm.Resistor(), (ox + 5, 12), (ox + 5, 8.5), "R_U1\n249 kΩ 1 %", "left", NEW)
+    part(d, elm.Resistor(), (ox + 5, 12), (ox + 5, 8.5), "R_U1\n24,9 kΩ 1 %", "left", NEW)
     dot(d, (ox + 5, 8.5))
-    part(d, elm.Resistor(), (ox + 5, 8.5), (ox + 5, 5), "R_U2\n100 kΩ 1 %", "left")
+    part(d, elm.Resistor(), (ox + 5, 8.5), (ox + 5, 5), "R_U2\n10,0 kΩ 1 %", "left", NEW)
     gnd(d, (ox + 5, 5), 0.4)
     u = elm.Ic(pins=[elm.IcPin(name="REF", side="left"), elm.IcPin(name="K", side="top"), elm.IcPin(name="A", side="bottom")],
                size=(2.4, 2.0), label="").right().anchor("REF").at((ox + 7, 8.5))
@@ -93,7 +93,7 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_entrada.png"), dpi=220, sho
     W(d, (ox + 5, 8.5), u.REF)
     W(d, u.K, (u.K[0], 12)); tag(d, (u.K[0], 12), "K")
     gnd(d, u.A, 0.4)
-    d += elm.Label().at((ox + 5.5, 2.6)).label("Umbral de línea ≈ 2,495 V × 3,49 + 0,95 V ≈ 9,7 V (9,2–10,2 V)", fontsize=9)
+    d += elm.Label().at((ox + 5.5, 2.6)).label("Umbral de línea ≈ 2,495 V × 3,49 + I_REF·R_U1 + 0,95 V ≈ 9,7 V (9,23–10,22 V)", fontsize=9)
 
 # ================================================================ hoja 2
 with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, show=False) as d:
@@ -125,7 +125,7 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, sho
                       elm.IcPin(name="GND", pin="2", side="bottom")],
                 size=(4.6, 4.0), label="").right().anchor("VDD").at((29, 10))
     d += u4
-    d += elm.Label().at((u4.center[0], u4.center[1] + 2.5)).label("U4 TPL5010-Q1", fontsize=9)
+    d += elm.Label().at((u4.center[0], u4.center[1] + 2.5)).label("U4 TPL5010", fontsize=9)
     W(d, (23, 7), (25.5, 7), (25.5, u4.DONE[1]), u4.DONE, color=NEW)
     dl = (27.3, u4.DELAY[1]); W(d, u4.DELAY, dl)
     part(d, elm.Resistor(), dl, (dl[0], dl[1] - 3), "R_T 0,1 %\n16,7 kΩ (30 s)\n20,5 kΩ (50 s)", "left", NEW)
@@ -133,21 +133,19 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, sho
     gnd(d, u4.GND, 0.4)
     d += elm.NoConnect().at(u4.RSTn)
     W(d, u4.WAKE, (u4.WAKE[0] + 1.5, u4.WAKE[1])); tag(d, (u4.WAKE[0] + 1.5, u4.WAKE[1]), "WAKE")
-    dot(d, (27, 10)); W(d, (27, 10), (27, 13.5), (39, 13.5))
-    u3 = elm.Ic(pins=[elm.IcPin(name="MR", side="left", slot="1/3"), elm.IcPin(name="SENSE", side="left", slot="2/3"),
-                      elm.IcPin(name="VDD", side="left", slot="3/3"), elm.IcPin(name="RESET", side="right"),
-                      elm.IcPin(name="CT", side="bottom", slot="1/2"), elm.IcPin(name="GND", side="bottom", slot="2/2")],
-                size=(4.6, 4.0), label="").right().anchor("VDD").at((40, 13.5))
-    d += u3
-    d += elm.Label().at((u3.center[0], u3.center[1] - 2.6)).label("U3 TPS3808G01", fontsize=9)
-    W(d, (39, 13.5), u3.VDD); dot(d, (39, 13.5)); W(d, (39, 13.5), (39, u3.SENSE[1]), u3.SENSE)
-    d += elm.NoConnect().at(u3.MR)
-    gnd(d, u3.GND, 0.4)
-    cx, cy = u3.CT[0], u3.CT[1] - 0.8
-    W(d, u3.CT, (cx, cy), (cx - 2.4, cy)); dot(d, (cx, cy))
-    part(d, elm.Capacitor(), (cx, cy), (cx, cy - 3), "C7a\n1,5 µF", "right", NEW); gnd(d, (cx, cy - 3), 0.3)
-    part(d, elm.Capacitor(), (cx - 2.4, cy), (cx - 2.4, cy - 3), "C7b\n220 nF", "left", NEW); gnd(d, (cx - 2.4, cy - 3), 0.3)
-    ax_ = (u3.RESET[0] + 1.6, u3.RESET[1]); W(d, u3.RESET, ax_); dot(d, ax_)
+    # retardo de habilitación discreto: C_H de VDD a N_H, R_H de N_H a masa, Q5 mantiene HAB a masa
+    dot(d, (27, 10)); W(d, (27, 10), (27, 13.5), (40, 13.5))
+    part(d, elm.Capacitor(), (40, 13.5), (40, 10.5), "C_H\n10 µF", "left", NEW)
+    nh = (40, 10.5); dot(d, nh)
+    d += elm.Label().at((40.9, 11.0)).label("N_H", fontsize=9, color=NEW)
+    part(d, elm.Resistor(), nh, (40, 7.0), "R_H\n1,2 MΩ", "left", NEW); gnd(d, (40, 7.0), 0.4)
+    q5 = elm.NFet().right().reverse().anchor("drain").at((44.5, 12.5)); d += q5
+    W(d, nh, (q5.gate[0], nh[1]) if abs(q5.gate[1] - nh[1]) < 1e-6 else (42.5, nh[1]), color=NEW)
+    if abs(q5.gate[1] - nh[1]) > 1e-6:
+        W(d, (42.5, nh[1]), (42.5, q5.gate[1]), q5.gate, color=NEW)
+    d += elm.Label().at((q5.center[0] + 2.2, q5.center[1])).label("Q5\nAO3400A", fontsize=9, color=NEW)
+    gnd(d, q5.source, 0.4)
+    ax_ = (q5.drain[0], q5.drain[1] + 1.0); W(d, q5.drain, ax_); dot(d, ax_)
     W(d, ax_, (ax_[0], ax_[1] + 2.0)); tag(d, (ax_[0], ax_[1] + 2.0), "HAB (gate de Q2)")
     part(d, elm.Resistor(), ax_, (ax_[0] + 3, ax_[1]), "R_L 100 Ω", "bottom")
     j5 = (ax_[0] + 3, ax_[1])
@@ -196,4 +194,4 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_llaves.png"), dpi=220, show
     part(d, elm.Resistor(), (6, ya), (9, ya), "R12 10 kΩ", "top"); tag(d, (6, ya), "WAKE", "left")
     part(d, elm.Resistor(), (12, ya), (12, ya - 3), "R6\n100 kΩ", "left"); gnd(d, (12, ya - 3), 0.3)
     part(d, elm.Capacitor(), (13.5, ya), (13.5, ya - 3), "C9\n4,7 nF", "right"); gnd(d, (13.5, ya - 3), 0.3)
-    W(d, (13.5, ya), (13.5, ya + 1.4)); tag(d, (13.5, ya + 1.4), "HAB (a RESET de U3 y R_L)", "left")
+    W(d, (13.5, ya), (13.5, ya + 1.4)); tag(d, (13.5, ya + 1.4), "HAB (a Q5 y R_L)", "left")

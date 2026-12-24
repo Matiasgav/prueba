@@ -2,7 +2,7 @@
 \toprule Id & Cambio & Motivo\\\midrule
 B1 & Juntas: modelo paramétrico con conteo de juntas críticas; se quita el factor de fabricación $\times$0,1 & El dato citado en A3 (200--600 por millón de juntas) no está en la fuente; el $\times$0,1 no tenía respaldo.\\
 B2 & ESD latente en Q1/Q2: mitigación de la prueba de llaves $\times$0,1 en vez de $\times$0 & La prueba de cada llave detecta un corto franco, no un daño parcial que progresa.\\
-B3 & C7 en corto pasa de latente a P3; C\_T en dos piezas (C7a, C7b) & Con CT a masa el TPS3808 no libera RESET (fuente de 220 nA contra 1,23 V).\\
+B3 & Retardo de habilitación discreto (Q5, R\_H, C\_H) en lugar de U3 TPS3808 y C7 (A3B.6) & U3 costaba 1,12 USD (LCSC 24/12/2026) y tenía 0,1 s de margen sobre 4 s; el RC discreto cuesta 0,09 USD, da 0,48 s y quita 2,4--5 $\mu$A.\\
 B4 & TL431 en conducción permanente: c = 0,5 en vez de 0,1 & Un corto cátodo--ánodo drena C\_F por R\_GS + R\_G en segundos.\\
 B5 & Filas nuevas del sensado aislado: D6 (BAV70), cortos de R\_GS y R\_U2 & Piezas nuevas o modos que A3 no tenía.\\
 B6 & Filas nuevas del RC de DONE (R\_DN, C\_DN) & Piezas nuevas.\\

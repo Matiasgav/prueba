@@ -4,13 +4,14 @@ Revisión B = A3 con las correcciones de la auditoría y de la revisión propia 
   * DONE del TPL5010-Q1 con un RC desde VDD (R_DN 1 MΩ, C_DN 4,7 µF): un único flanco en el primer
     intervalo. Con DONE a masa (A3) el primer WAKE puede no salir (SNAS679 §8.3.1 y figuras 8–9).
   * R_T recalculado para que el primer WAKE (t_R_EXT + t_RSTn + t_IP) caiga en 30 s y 50 s.
-  * C_T de U3 = 1,5 µF + 220 nF (9,83 s nominal, dentro del rango documentado de 1,25 ms a 10 s).
+  * Retardo de habilitación discreto (A3B.6): C_H 10 µF y R_H 1,2 MΩ a la gate de Q5 AO3400A; reemplaza a U3 TPS3808.
+  * U4 TPL5010DDCR (SNAS651A), sin calificación automotriz; C_F EEHZK1E471P (versión estándar).
   * Sensado del umbral de carga desde los nodos de alterna por un BAV70: el TL431 no queda
     alimentado desde C_F después del pulso (en A3 sí, por el diodo de cuerpo de Q_in).
   * Gate de Q1: R7 100 kΩ G–S ∥ DZ 10 V, R8 10 kΩ serie (corte a V_CF más bajo).
   * Presupuesto térmico con 55 °C de excursión; tensión de corte de Q1 con R_DS(on) especificado.
 
-Fuentes (numeración del informe): TPL5010-Q1 SNAS679 [snas679]; TPS3808 SBVS050N [sbvs050];
+Fuentes (numeración del informe): TPL5010 SNAS651A [snas651] y TPL5010-Q1 SNAS679 [snas679];
 TL431 [tl431]; AO3401A / AO3400A [ao3401, ao3400]; MB10S onsemi [mb10s]; BAV70 onsemi [bav70];
 catálogo Panasonic ZK ABA0000C1229 [zk]. Valores supuestos marcados como "supuesto".
 """
@@ -75,7 +76,7 @@ for k, T in var.items():
     e = {"oscilador a 25 °C, VDD 2,5 V (garantizado, ±0,5 %)": 0.5,
          "ajuste del intervalo (típico, ±0,6 %)": 0.6,
          "VDD 3,3 V frente a 2,5 V de la prueba (figuras 4–5, típico)": 0.5,
-         "temperatura: 400 ppm/°C × 55 °C (supuesto, 2,7 × el típico de 150)": 400e-6 * 55 * 100,
+         "temperatura: 400 ppm/°C × 55 °C (máximo de SNAS651A)": 400e-6 * 55 * 100,
          "envejecimiento (0,24 %, típico)": 0.24,
          "R_T 0,1 % × sensibilidad": 0.1 * s,
          "TCR de R_T 25 ppm/°C × 55 °C × sensibilidad": 25e-6 * 55 * 100 * s,
@@ -87,31 +88,48 @@ for k, T in var.items():
                  "rango_peor_caso_s": [round(T * (1 - tot / 100), 2), round(T * (1 + tot / 100), 2)]}
 R["presupuesto_tiempo"] = budget
 
-# U3: retardo de habilitación, C_T = 1,5 µF + 220 nF
-CT_nF = 1500 + 220
-td_nom = CT_nF / 175 + 0.5e-3
-# Tolerancia del integrado: tabla de SBVS050N con C_T = 180 nF: 0,62 / 1,03 / 1,44 s (−40 % / +40 %).
-# Se aplica la misma proporción a 1,72 µF (supuesto: la fuente de 220 nA y el umbral de 1,23 V fijan la proporción).
-# C_T: X7R ±10 %, ±10 % por temperatura en el rango de uso, −5 % de polarización a 1,23 V, −10 % de envejecimiento
-# en 3 años (supuestos de catálogo genérico X7R) → factor 0,765–1,265 (producto de extremos, redondeado).
-# Regla de combinación: producto de factores extremos. Mínimo: integrado 0,60 × tolerancia 0,90 × temperatura 0,90 ×
-# polarización 0,95 × envejecimiento 0,90. Máximo: integrado 1,40 × tolerancia 1,10 × temperatura 1,10 (polarización y
-# envejecimiento solo reducen la capacidad).
-f_IC = (0.62 / 1.03, 1.44 / 1.03)
-fC_lo, fC_hi = 0.90 * 0.90 * 0.95 * 0.90, 1.10 * 1.10
-td_lo, td_hi = td_nom * f_IC[0] * fC_lo, td_nom * f_IC[1] * fC_hi
-# Criterio de fábrica (25 °C, pieza nueva): el mínimo tras temperatura, polarización y envejecimiento debe quedar ≥ 4 s.
-f_post = 0.90 * 0.95 * 0.90
-U3_fab_min = 4.0 / f_post
-td_fab_lo = td_nom * f_IC[0] * 0.90
-R["U3"] = {"C_T_nF": CT_nF, "retardo_nominal_s": round(td_nom, 2), "factor_C": [round(fC_lo, 3), round(fC_hi, 3)],
-           "rango_s": [round(td_lo, 2), round(td_hi, 2)], "factor_integrado": [round(f_IC[0], 4), round(f_IC[1], 4)],
-           "criterio_fabrica_min_s": round(U3_fab_min, 2), "minimo_fabrica_esperado_s": round(td_fab_lo, 2),
-           "margen_sobre_t_lim_s": round(td_lo - 4.0, 2),
-           "C7b_abierto_rango_s": [round(td_lo * 1500 / 1720, 2), round(td_hi * 1500 / 1720, 2)],
-           "A3": {"C_T_nF": 2200, "nominal_s": round(2200 / 175, 2), "fuera_del_rango_documentado": True},
-           "requisitos": {"t_lim_s": 4.0, "primer_accionamiento_min_s": None}}
-R["U3"]["requisitos"]["primer_accionamiento_min_s"] = budget["V30"]["rango_peor_caso_s"][0]
+# Retardo de habilitación discreto (reemplaza a U3 TPS3808 desde A3B.6): C_H de VDD a la gate de Q5 (AO3400A),
+# R_H de la gate a masa. Al subir VDD la gate sigue a VDD por C_H; después decae con τ = R_H·C_H.
+# Q5 mantiene HAB (gate de Q2) a masa mientras V_G ≥ V_th + 0,15 V; libera cuando V_G ≤ V_th − 0,10 V.
+#   V_th AO3400A: 0,65–1,45 V a 25 °C (hoja de datos, V_DS = V_GS, 250 µA); deriva −3 mV/°C (supuesto), uso −20…+35 °C.
+#   +0,15 V: Q5 hunde 0,3 mA (WAKE de 3,3 V por R12 + R9 = 11 kΩ) con V_DS < 0,5 V (supuesto, a verificar).
+#   −0,10 V: Q5 conduce menos de 80 µA y no impide que WAKE suba la gate de Q2 a más de 2,5 V (supuesto).
+#   VDD: 3,201–3,399 V (HT7533-1).
+#   C_H 10 µF 25 V X5R 1206: ±10 % tolerancia, ±5 % temperatura en el rango de uso, −5…−20 % de polarización a 3,3 V,
+#   0…−10 % de envejecimiento en 3 años (supuestos de catálogo); R_H 1 %. Corriente de gate de Q5 despreciable
+#   (supuesto: ≤ 20 nA a 3,3 V, 24 mV sobre 1,2 MΩ; la hoja de datos da ≤ 100 nA a ±12 V).
+RH, CH = 1.2e6, 10e-6
+tauH = RH * CH
+VDDr = (3.201, 3.399)
+Vth25 = (0.65, 1.45)
+Vth_frio = Vth25[1] + 0.003 * 45
+Vth_cal = Vth25[0] - 0.003 * 10
+V_hold, V_rel = Vth_frio + 0.15, Vth_cal - 0.10
+fH_lo = 0.99 * 0.90 * 0.95 * 0.80 * 0.90
+fH_hi = 1.01 * 1.10 * 1.05 * 0.95
+tH_min = tauH * fH_lo * np.log(VDDr[0] / V_hold)
+tH_rel_max = tauH * fH_hi * np.log(VDDr[1] / V_rel)
+tH_nom = tauH * np.log(3.3 / 1.05)
+# Prueba de fábrica (25 °C, pieza nueva): tiempo hasta que HAB sube con WAKE simulado (V_G ≈ V_th − 0,05 V).
+f_fab = (0.99 * 0.90 * 0.80, 1.01 * 1.10 * 0.95)
+t_fab = (tauH * f_fab[0] * np.log(3.3 / (Vth25[1] - 0.05)), tauH * f_fab[1] * np.log(3.3 / (Vth25[0] - 0.05)))
+crit_fab = (7.0, 22.0)
+# Comprobación del criterio: placa en el límite de 7,0 s con V_th máximo → mínimo en el uso; límite de 22 s con V_th mínimo
+tau_7 = crit_fab[0] / np.log(3.3 / (Vth25[1] - 0.05))
+hold_7 = tau_7 * 0.95 * 0.90 * np.log(VDDr[0] / V_hold)
+tau_22 = crit_fab[1] / np.log(3.3 / (Vth25[0] - 0.05))
+rel_22 = tau_22 * 1.05 * np.log(VDDr[1] / V_rel)
+R["Q5"] = {"R_H_ohm": RH, "C_H_uF": 10, "tau_s": tauH, "liberacion_nominal_s": round(tH_nom, 2),
+           "factor_tau": [round(fH_lo, 3), round(fH_hi, 3)], "V_hold_V": round(V_hold, 3), "V_rel_V": round(V_rel, 3),
+           "mantiene_min_s": round(tH_min, 2), "libera_max_s": round(tH_rel_max, 2),
+           "margen_sobre_t_lim_s": round(tH_min - 4.0, 2),
+           "fabrica_esperado_s": [round(t_fab[0], 2), round(t_fab[1], 2)], "criterio_fabrica_s": list(crit_fab),
+           "en_uso_si_fabrica_7s": round(hold_7, 2), "en_uso_si_fabrica_22s": round(rel_22, 2),
+           "carga_C_H_uC": round(CH * 3.3 * 1e6, 1), "caida_VCF_por_C_H_V": round(CH * 3.3 / 470e-6, 3),
+           "requisitos": {"t_lim_s": 4.0, "primer_accionamiento_min_s": None},
+           "U3_A3B5": {"TPS3808G01": "1,12 USD en LCSC (24/12/2026)", "rango_s": [4.10, 16.63]}}
+R["Q5"]["requisitos"]["primer_accionamiento_min_s"] = budget["V30"]["rango_peor_caso_s"][0]
+td_lo, td_hi = tH_min, tH_rel_max
 
 # DONE: RC desde VDD. La entrada DONE lee alto sobre 0,7·VDD y bajo debajo de 0,3·VDD (tabla 7.5).
 # El cruce real está entre esos dos niveles: t = τ·ln(1/(1−u)), u = 0,3 … 0,7.
@@ -132,7 +150,7 @@ fig, ax = plt.subplots(figsize=(7.2, 3.2))
 rows = [("Pulso de línea 12 V (300 ms)", 0, 0.3, C_N),
         ("t_R_EXT + t_RSTn (0,42 s típ.)", 0.01, 0.43, "#999999"),
         (f"Flanco de DONE ({t_dn[0]:.1f}–{t_dn[1]:.1f} s)".replace(".", ","), t_dn[0], t_dn[1], C_A),
-        (f"U3 libera ({td_lo:.1f}–{td_hi:.1f} s)".replace(".", ","), td_lo, td_hi, "#b3261e"),
+        (f"Q5 libera HAB ({td_lo:.1f}–{td_hi:.1f} s)".replace(".", ","), td_lo, td_hi, "#b3261e"),
         ("Primer WAKE V30 (peor caso)", *budget["V30"]["rango_peor_caso_s"], C_T),
         ("Primer WAKE V50 (peor caso)", *budget["V50"]["rango_peor_caso_s"], C_G)]
 for i, (lab, t0, t1, col) in enumerate(rows):
@@ -147,7 +165,6 @@ save("B_secuencia.png")
 
 # ============================================================ 2. consumo en reposo (desde C_F, después del pulso)
 cons = [  # nombre, típico µA, máximo µA (None = sin máximo útil en hoja de datos), origen
-    ("U3 TPS3808 (VDD 3,3 V)", 2.4, 5.0, "SBVS050N, I_DD a 3,3 V"),
     ("U2 HT7533-1 (I_SS)", 2.5, 4.0, "Holtek HT75xx-1 rev. 2.30: sin carga, 25 °C"),
     ("R_bleed 10 MΩ a 11–12,2 V", 1.1, 1.23, "ley de Ohm, ±1 %"),
     ("D5 zener 4,7 V a 3,3 V", 0.1, 1.0, "criterio de compra: I_R ≤ 1 µA a 3,6 V"),
@@ -155,7 +172,8 @@ cons = [  # nombre, típico µA, máximo µA (None = sin máximo útil en hoja d
     ("Q4 (I_DSS, V_DS = V_CF)", 0.01, 1.0, "AO3400A: 1 µA a 30 V, 25 °C"),
     ("U_in TL431 apagado (I_off)", 0.1, 1.0, "TL431: I_off 0,1 típ., 1 µA máx. a 36 V"),
     ("D1: diodos superiores en inversa → BAV70 → divisor", 0.01, 10.0, "MB10S: 5 µA por diodo a 1000 V; a 11 V, sin dato"),
-    ("U4 TPL5010-Q1", 0.035, 0.05, "SNAS679 tabla 7.5"),
+    ("U4 TPL5010", 0.035, 0.05, "SNAS651A, modo de operación"),
+    ("C_H 10 µF: resistencia de aislamiento a 3,3 V", 0.001, 0.07, "MLCC ≥ 50 MΩ para 10 µF (supuesto de catálogo)"),
     ("D2 BAS116H, D6 BAV70 (inversa)", 0.001, 0.01, "pA a nA; despreciable"),
 ]
 typ = sum(x[1] for x in cons); mx = sum(x[2] for x in cons)
@@ -319,7 +337,7 @@ R["costo_por_placa_buena_1000"] = {f"{r}": round(costos[1000]["puesta"] / (1 - r
 
 json.dump(R, open(os.path.join(HERE, "resultados_B.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps({"tiempos": R["tiempos"], "budget": {k: (v["peor_caso_pct"], v["rango_peor_caso_s"]) for k, v in budget.items()},
-                  "U3": R["U3"], "DONE": R["DONE"], "cons": (typ, mx, mx_sin_puente), "adm": adm, "wc": wc, "nom": nom,
+                  "Q5": R["Q5"], "DONE": R["DONE"], "cons": (typ, mx, mx_sin_puente), "adm": adm, "wc": wc, "nom": nom,
                   "mc": {k: {kk: (v if not isinstance(v, dict) else (v["casos"], v["cota_sup_unilateral_95"])) for kk, v in d.items()} for k, d in mc.items()},
                   "carga": R["carga"], "A3fb": R["A3_retroalimentacion"], "mat": mat, "placa": R["placa"],
                   "costo": {N: v["puesta"] for N, v in R["costo_por_cantidad"].items()}, "sinbroker": R["costo_sin_despachante"]},

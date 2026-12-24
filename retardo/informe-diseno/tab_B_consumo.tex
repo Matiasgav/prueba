@@ -1,6 +1,5 @@
 {\small\begin{tabular}{>{\raggedright}p{6.2cm}rr>{\raggedright\arraybackslash}p{5.2cm}}
 \toprule Consumo desde $C_F$ & Típ. µA & Máx. µA & Origen\\\midrule
-U3 TPS3808 (VDD 3,3 V) & 2,400 & 5,00 & SBVS050N, I\_DD a 3,3 V \cite{tps3808ds}\\
 U2 HT7533-1 (I\_SS) & 2,500 & 4,00 & Holtek HT75xx-1 rev. 2.30: sin carga, 25 °C \cite{ht7533}\\
 R\_bleed 10 MΩ a 11--12,2 V & 1,100 & 1,23 & ley de Ohm, ±1 \%\\
 D5 zener 4,7 V a 3,3 V & 0,100 & 1,00 & criterio de compra: I\_R ≤ 1 µA a 3,6 V\\
@@ -8,8 +7,9 @@ Q1 + Q2 en serie (I\_DSS) & 0,010 & 1,00 & AO3401A/AO3400A: 1 µA a 30 V, 25 °C
 Q4 (I\_DSS, V\_DS = V\_CF) & 0,010 & 1,00 & AO3400A: 1 µA a 30 V, 25 °C \cite{aods}\\
 U\_in TL431 apagado (I\_off) & 0,100 & 1,00 & TL431: I\_off 0,1 típ., 1 µA máx. a 36 V \cite{tl431}\\
 D1: diodos superiores en inversa $\to$ BAV70 $\to$ divisor & 0,010 & 10,00 & MB10S: 5 µA por diodo a 1000 V; a 11 V, sin dato \cite{mb10s}\\
-U4 TPL5010-Q1 & 0,035 & 0,05 & SNAS679 tabla 7.5 \cite{snas679}\\
+U4 TPL5010 & 0,035 & 0,05 & SNAS651A, modo de operación \cite{snas651}\\
+C\_H 10 µF: resistencia de aislamiento a 3,3 V & 0,001 & 0,07 & MLCC ≥ 50 MΩ para 10 µF (supuesto de catálogo)\\
 D2 BAS116H, D6 BAV70 (inversa) & 0,001 & 0,01 & pA a nA; despreciable \cite{bas116,bav70}\\
-\midrule Total & 6,27 & 24,29 & con la cota del puente a 1000 V\\
-Total con el puente acotado a 0,5 µA (criterio de banco) & & 14,79 & usado en el peor caso\\
+\midrule Total & 3,87 & 19,36 & con la cota del puente a 1000 V\\
+Total con el puente acotado a 0,5 µA (criterio de banco) & & 9,86 & usado en el peor caso\\
 \bottomrule\end{tabular}}

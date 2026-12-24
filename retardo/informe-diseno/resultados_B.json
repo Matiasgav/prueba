@@ -29,7 +29,7 @@
     "oscilador a 25 °C, VDD 2,5 V (garantizado, ±0,5 %)": 0.5,
     "ajuste del intervalo (típico, ±0,6 %)": 0.6,
     "VDD 3,3 V frente a 2,5 V de la prueba (figuras 4–5, típico)": 0.5,
-    "temperatura: 400 ppm/°C × 55 °C (supuesto, 2,7 × el típico de 150)": 2.2,
+    "temperatura: 400 ppm/°C × 55 °C (máximo de SNAS651A)": 2.2,
     "envejecimiento (0,24 %, típico)": 0.24,
     "R_T 0,1 % × sensibilidad": 0.262,
     "TCR de R_T 25 ppm/°C × 55 °C × sensibilidad": 0.361,
@@ -50,7 +50,7 @@
     "oscilador a 25 °C, VDD 2,5 V (garantizado, ±0,5 %)": 0.5,
     "ajuste del intervalo (típico, ±0,6 %)": 0.6,
     "VDD 3,3 V frente a 2,5 V de la prueba (figuras 4–5, típico)": 0.5,
-    "temperatura: 400 ppm/°C × 55 °C (supuesto, 2,7 × el típico de 150)": 2.2,
+    "temperatura: 400 ppm/°C × 55 °C (máximo de SNAS651A)": 2.2,
     "envejecimiento (0,24 %, típico)": 0.24,
     "R_T 0,1 % × sensibilidad": 0.252,
     "TCR de R_T 25 ppm/°C × 55 °C × sensibilidad": 0.346,
@@ -67,36 +67,42 @@
    ]
   }
  },
- "U3": {
-  "C_T_nF": 1720,
-  "retardo_nominal_s": 9.83,
-  "factor_C": [
-   0.693,
-   1.21
+ "Q5": {
+  "R_H_ohm": 1200000.0,
+  "C_H_uF": 10,
+  "tau_s": 12.000000000000002,
+  "liberacion_nominal_s": 13.74,
+  "factor_tau": [
+   0.609,
+   1.108
   ],
-  "rango_s": [
-   4.1,
-   16.63
+  "V_hold_V": 1.735,
+  "V_rel_V": 0.52,
+  "mantiene_min_s": 4.48,
+  "libera_max_s": 24.97,
+  "margen_sobre_t_lim_s": 0.48,
+  "fabrica_esperado_s": [
+   7.33,
+   21.59
   ],
-  "factor_integrado": [
-   0.6019,
-   1.3981
+  "criterio_fabrica_s": [
+   7.0,
+   22.0
   ],
-  "criterio_fabrica_min_s": 5.2,
-  "minimo_fabrica_esperado_s": 5.32,
-  "margen_sobre_t_lim_s": 0.1,
-  "C7b_abierto_rango_s": [
-   3.57,
-   14.5
-  ],
-  "A3": {
-   "C_T_nF": 2200,
-   "nominal_s": 12.57,
-   "fuera_del_rango_documentado": true
-  },
+  "en_uso_si_fabrica_7s": 4.27,
+  "en_uso_si_fabrica_22s": 25.44,
+  "carga_C_H_uC": 33.0,
+  "caida_VCF_por_C_H_V": 0.07,
   "requisitos": {
    "t_lim_s": 4.0,
    "primer_accionamiento_min_s": 28.51
+  },
+  "U3_A3B5": {
+   "TPS3808G01": "1,12 USD en LCSC (24/12/2026)",
+   "rango_s": [
+    4.1,
+    16.63
+   ]
   }
  },
  "DONE": {
@@ -121,12 +127,6 @@
  },
  "consumo_uA": {
   "items": [
-   {
-    "pieza": "U3 TPS3808 (VDD 3,3 V)",
-    "tipico": 2.4,
-    "maximo": 5.0,
-    "origen": "SBVS050N, I_DD a 3,3 V"
-   },
    {
     "pieza": "U2 HT7533-1 (I_SS)",
     "tipico": 2.5,
@@ -170,10 +170,16 @@
     "origen": "MB10S: 5 µA por diodo a 1000 V; a 11 V, sin dato"
    },
    {
-    "pieza": "U4 TPL5010-Q1",
+    "pieza": "U4 TPL5010",
     "tipico": 0.035,
     "maximo": 0.05,
-    "origen": "SNAS679 tabla 7.5"
+    "origen": "SNAS651A, modo de operación"
+   },
+   {
+    "pieza": "C_H 10 µF: resistencia de aislamiento a 3,3 V",
+    "tipico": 0.001,
+    "maximo": 0.07,
+    "origen": "MLCC ≥ 50 MΩ para 10 µF (supuesto de catálogo)"
    },
    {
     "pieza": "D2 BAS116H, D6 BAV70 (inversa)",
@@ -182,9 +188,9 @@
     "origen": "pA a nA; despreciable"
    }
   ],
-  "tipico_total": 6.27,
-  "maximo_total_hoja_de_datos": 24.29,
-  "maximo_con_puente_0_5uA": 14.79,
+  "tipico_total": 3.87,
+  "maximo_total_hoja_de_datos": 19.36,
+  "maximo_con_puente_0_5uA": 9.86,
   "C_F": "sin máximo aplicable: el catálogo da ≤ 0,01·C·V = 117,5 µA a 25 V después de 2 min, y avisa una corriente de recuperación mayor al primer uso tras almacenamiento",
   "A3_camino_omitido": "En A3 el TL431 y su divisor quedaban alimentados desde C_F por el diodo de cuerpo de Q_in: ~32 µA del divisor + ~1,4 mA del TL431 mientras V_CF > 8,4 V."
  },
@@ -212,17 +218,17 @@
    }
   },
   "peor_caso": {
-   "V30_6.3uA": {
+   "V30_3.9uA": {
     "t_s": 35.0,
-    "Vf": 8.85,
-    "I2t_corte_spec": 5.13,
-    "I2t_corte_1_6": 5.5
+    "Vf": 9.1,
+    "I2t_corte_spec": 5.46,
+    "I2t_corte_1_6": 5.82
    },
-   "V30_14.8uA": {
+   "V30_9.9uA": {
     "t_s": 35.0,
-    "Vf": 7.97,
-    "I2t_corte_spec": 4.06,
-    "I2t_corte_1_6": 4.42
+    "Vf": 8.48,
+    "I2t_corte_spec": 4.67,
+    "I2t_corte_1_6": 5.03
    },
    "V30_20.0uA": {
     "t_s": 35.0,
@@ -230,17 +236,17 @@
     "I2t_corte_spec": 3.46,
     "I2t_corte_1_6": 3.82
    },
-   "V50_6.3uA": {
+   "V50_3.9uA": {
     "t_s": 55.0,
-    "Vf": 8.48,
-    "I2t_corte_spec": 4.67,
-    "I2t_corte_1_6": 5.03
+    "Vf": 8.87,
+    "I2t_corte_spec": 5.16,
+    "I2t_corte_1_6": 5.52
    },
-   "V50_14.8uA": {
+   "V50_9.9uA": {
     "t_s": 55.0,
-    "Vf": 7.1,
-    "I2t_corte_spec": 3.1,
-    "I2t_corte_1_6": 3.47
+    "Vf": 7.9,
+    "I2t_corte_spec": 3.97,
+    "I2t_corte_1_6": 4.34
    },
    "V50_20.0uA": {
     "t_s": 55.0,
@@ -251,14 +257,14 @@
   },
   "nominal": {
    "V30": {
-    "Vf": 10.5,
-    "I2t_1_5ohm": 15.3,
-    "I2t_2ohm": 11.8
+    "Vf": 10.65,
+    "I2t_1_5ohm": 15.8,
+    "I2t_2ohm": 12.1
    },
    "V50": {
-    "Vf": 10.23,
-    "I2t_1_5ohm": 14.6,
-    "I2t_2ohm": 11.2
+    "Vf": 10.49,
+    "I2t_1_5ohm": 15.3,
+    "I2t_2ohm": 11.7
    }
   },
   "prueba_usuario": {
@@ -286,7 +292,7 @@
     "3.0": 24.2,
     "3.7": 17.9
    },
-   "I2t_peor_consumo_max_A2ms": 4.06
+   "I2t_peor_consumo_max_A2ms": 4.67
   },
   {
    "T_s": 35,
@@ -298,7 +304,7 @@
     "3.0": 21.2,
     "3.7": 15.6
    },
-   "I2t_peor_consumo_max_A2ms": 3.81
+   "I2t_peor_consumo_max_A2ms": 4.49
   },
   {
    "T_s": 40,
@@ -310,7 +316,7 @@
     "3.0": 18.8,
     "3.7": 13.9
    },
-   "I2t_peor_consumo_max_A2ms": 3.57
+   "I2t_peor_consumo_max_A2ms": 4.31
   },
   {
    "T_s": 45,
@@ -322,7 +328,7 @@
     "3.0": 17.0,
     "3.7": 12.5
    },
-   "I2t_peor_consumo_max_A2ms": 3.33
+   "I2t_peor_consumo_max_A2ms": 4.14
   },
   {
    "T_s": 50,
@@ -334,7 +340,7 @@
     "3.0": 15.4,
     "3.7": 11.4
    },
-   "I2t_peor_consumo_max_A2ms": 3.1
+   "I2t_peor_consumo_max_A2ms": 3.97
   },
   {
    "T_s": 55,
@@ -346,7 +352,7 @@
     "3.0": 14.1,
     "3.7": 10.4
    },
-   "I2t_peor_consumo_max_A2ms": 2.88
+   "I2t_peor_consumo_max_A2ms": 3.81
   },
   {
    "T_s": 60,
@@ -358,7 +364,7 @@
     "3.0": 13.0,
     "3.7": 9.6
    },
-   "I2t_peor_consumo_max_A2ms": 2.67
+   "I2t_peor_consumo_max_A2ms": 3.65
   }
  ],
  "montecarlo": {
@@ -366,9 +372,9 @@
   "semilla": 11,
   "resultados": {
    "V30": {
-    "mediana": 13.35,
-    "p0_1": 6.3,
-    "min": 5.12,
+    "mediana": 14.04,
+    "p0_1": 6.86,
+    "min": 5.77,
     "P_menor_2.0": {
      "casos": 0,
      "estimado": 0.0,
@@ -407,9 +413,9 @@
     }
    },
    "V50": {
-    "mediana": 12.08,
-    "p0_1": 5.25,
-    "min": 3.95,
+    "mediana": 13.18,
+    "p0_1": 6.16,
+    "min": 4.85,
     "P_menor_2.0": {
      "casos": 0,
      "estimado": 0.0,
@@ -438,13 +444,13 @@
      "cota_sup_unilateral_95": 2.9957277863923437e-06
     },
     "P_menor_5.0": {
-     "casos": 406,
-     "estimado": 0.000406,
+     "casos": 1,
+     "estimado": 1e-06,
      "IC95_bilateral": [
-      0.00036747023263903104,
-      0.0004474699702664631
+      2.53178076637942e-08,
+      5.571630655166939e-06
      ],
-     "cota_sup_unilateral_95": 0.0004407347311170424
+     "cota_sup_unilateral_95": 4.743855638214234e-06
     }
    }
   },
@@ -616,12 +622,12 @@
   },
   {
    "ref": "C_F",
-   "desc": "Híbrido Panasonic EEHZK1E471V, 470 µF 25 V, AEC-Q200, versión resistente a vibración (V)",
-   "lcsc": "C454344",
+   "desc": "Híbrido Panasonic EEHZK1E471P, 470 µF 25 V, AEC-Q200, versión estándar (P)",
+   "lcsc": "C242138",
    "cant": 1,
-   "usd": 0.7809,
+   "usd": 0.3854,
    "usd_src": "LCSC",
-   "pkg": "ø10 × 10,5 SMD",
+   "pkg": "ø10 × 10,2 SMD",
    "juntas": 4,
    "crit": 2,
    "mano": false
@@ -724,12 +730,12 @@
   },
   {
    "ref": "U4",
-   "desc": "Temporizador TI TPL5010QDDCRQ1 (AEC-Q100)",
-   "lcsc": "C1847955",
+   "desc": "Temporizador TI TPL5010DDCR (−40 a +105 °C)",
+   "lcsc": "C473912",
    "cant": 1,
-   "usd": 0.8073,
+   "usd": 0.1949,
    "usd_src": "LCSC",
-   "pkg": "SOT-23-6",
+   "pkg": "SOT-23-Thin-6",
    "juntas": 6,
    "crit": 5,
    "mano": false
@@ -783,37 +789,37 @@
    "mano": false
   },
   {
-   "ref": "U3",
-   "desc": "Supervisor TI TPS3808G01DBVR (retardo de habilitación)",
-   "lcsc": "C19653",
+   "ref": "Q5",
+   "desc": "N-MOS AO3400A, retardo de habilitación discreto (mantiene HAB a masa)",
+   "lcsc": "C20917",
    "cant": 1,
-   "usd": 1.1205,
+   "usd": 0.0467,
    "usd_src": "LCSC",
-   "pkg": "SOT-23-6",
-   "juntas": 6,
+   "pkg": "SOT-23",
+   "juntas": 3,
+   "crit": 1,
+   "mano": false
+  },
+  {
+   "ref": "R_H",
+   "desc": "1,2 MΩ 1 % (descarga de la gate de Q5)",
+   "lcsc": "básica",
+   "cant": 1,
+   "usd": 0.0012,
+   "usd_src": "A3",
+   "pkg": "0603",
+   "juntas": 2,
    "crit": 2,
    "mano": false
   },
   {
-   "ref": "C7a",
-   "desc": "1,5 µF X7R 25 V 10 % (CT de U3; precio de C7 de A3, 2,2 µF, como estimación)",
-   "lcsc": "a elegir",
+   "ref": "C_H",
+   "desc": "10 µF 25 V X5R 1206 (acople VDD → gate de Q5; Samsung CL31A106KBHNNNE)",
+   "lcsc": "C13585",
    "cant": 1,
-   "usd": 0.008,
-   "usd_src": "sup",
-   "pkg": "0805",
-   "juntas": 2,
-   "crit": 0,
-   "mano": false
-  },
-  {
-   "ref": "C7b",
-   "desc": "220 nF X7R 25 V 10 % (CT de U3)",
-   "lcsc": "a elegir",
-   "cant": 1,
-   "usd": 0.002,
-   "usd_src": "sup",
-   "pkg": "0603",
+   "usd": 0.0465,
+   "usd_src": "LCSC",
+   "pkg": "1206",
    "juntas": 2,
    "crit": 0,
    "mano": false
@@ -1012,62 +1018,62 @@
   }
  ],
  "placa": {
-  "juntas_smd": 103,
+  "juntas_smd": 100,
   "juntas_mano": 6,
-  "criticas_smd": 62,
+  "criticas_smd": 63,
   "criticas_mano": 4,
   "piezas_smd": 42,
-  "materiales_usd": 3.2471,
-  "tipos_de_pieza": 32,
-  "tipos_smd": 32
+  "materiales_usd": 1.2031,
+  "tipos_de_pieza": 31,
+  "tipos_smd": 31
  },
- "materiales_usd": 3.2471,
+ "materiales_usd": 1.2031,
  "costo_por_cantidad": {
   "10": {
-   "materiales": 4.844513,
-   "ensamblado": 8.4408,
+   "materiales": 2.739193,
+   "ensamblado": 8.283,
    "pcb_varios": 1.3,
-   "comision_2": 0.291706,
+   "comision_2": 0.246444,
    "flete": 3.5,
-   "impuestos_despacho": 3.491634,
-   "puesta": 21.868653
+   "impuestos_despacho": 3.053041,
+   "puesta": 19.121678
   },
   "100": {
-   "materiales": 3.494513,
-   "ensamblado": 0.9924,
+   "materiales": 1.389193,
+   "ensamblado": 0.9723,
    "pcb_varios": 0.25,
-   "comision_2": 0.094738,
+   "comision_2": 0.05223,
    "flete": 0.45,
-   "impuestos_despacho": 1.003514,
-   "puesta": 6.285165
+   "impuestos_despacho": 0.591607,
+   "puesta": 3.70533
   },
   "1000": {
-   "materiales": 3.344513,
-   "ensamblado": 0.24756,
+   "materiales": 1.239193,
+   "ensamblado": 0.24123,
    "pcb_varios": 0.075,
-   "comision_2": 0.073341,
+   "comision_2": 0.031108,
    "flete": 0.07,
-   "impuestos_despacho": 1.073979,
-   "puesta": 4.884393
+   "impuestos_despacho": 0.664741,
+   "puesta": 2.321272
   },
   "5000": {
-   "materiales": 3.344513,
-   "ensamblado": 0.181352,
+   "materiales": 1.239193,
+   "ensamblado": 0.176246,
    "pcb_varios": 0.053,
-   "comision_2": 0.071577,
+   "comision_2": 0.029369,
    "flete": 0.03,
-   "impuestos_despacho": 0.769284,
-   "puesta": 4.449726
+   "impuestos_despacho": 0.360283,
+   "puesta": 1.888091
   }
  },
  "costo_sin_despachante": {
-  "1000": 4.534,
-  "5000": 4.38
+  "1000": 1.971,
+  "5000": 1.818
  },
  "costo_por_placa_buena_1000": {
-  "0.0": 4.884,
-  "0.01": 4.934,
-  "0.03": 5.035,
-  "0.05": 5.141
+  "0.0": 2.321,
+  "0.01": 2.345,
+  "0.03": 2.393,
+  "0.05": 2.443
  }
 }

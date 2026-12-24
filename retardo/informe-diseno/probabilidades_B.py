@@ -99,12 +99,27 @@ def aplicar(case):
     for q in ("Q1", "Q2"):
         r = find(q, "ESD"); r.update(mitF=0.1, mit=["key(0,1)"])
     log.append("B2")
-    # B3: C7 en corto: CT a masa → RESET de U3 no se libera nunca → no acciona (P3). Dos capacitores en paralelo.
-    r = find("C7", "Corto"); r.update(ef="P3", n=2, lam=2 * r["lam"], ref="C7a, C7b", lat=None,
-                                     mec="CT a masa: el capacitor no llega a 1,23 V y RESET queda activo (SBVS050N §7.3.2): Q2 no enciende.")
-    r = find("C7", "Abierto"); r.update(ref="C7a", mec="Queda C7b (220 nF): retardo ≈ 1,3 s, se pierde el enclavamiento.")
-    rows.append(nueva(g, "cnt", "C7b", "Abierto", "L", "mlcc", 1, 0.22, 0.05,
-                      "Queda 1,5 µF: 3,9–15,2 s; solo el extremo bajo queda bajo 4 s."))
+    # B3 (A3B.6): el retardo de habilitación pasa de U3 TPS3808 + C7 a un RC discreto (C_H, R_H) sobre la gate de Q5
+    for x in [x for x in rows if x["ref"] in ("U3", "U3, C7", "C7")]:
+        rows.remove(x)
+    rows.append(nueva(g, "cnt", "Q5", "Corto drain-source", "P3", "fet", 1, 0.51, 1.0,
+                      "HAB queda a masa: Q2 no enciende con el WAKE."))
+    rows.append(nueva(g, "cnt", "Q5", "Conduce (gate trabada en alto)", "P3", "fet", 1, 0.05, 1.0,
+                      "Igual que el corto: HAB a masa."))
+    rows.append(nueva(g, "cnt", "Q5", "Abierto o no conduce", "L", "fet", 1, 0.27, 1.0,
+                      "Libera HAB desde el arranque: se pierde el tiempo mínimo de 4 s (latente)."))
+    rows.append(nueva(g, "cnt", "Q5", "Deriva de V_th", "P3", "fet", 1, 0.17, 0.1,
+                      "V_th bajo alarga la liberación; si pasa el primer WAKE, no acciona. Se toma 10 % de la deriva."))
+    rows.append(nueva(g, "cnt", "R_H", "Abierto", "P3", "res", 1, 0.59, 1.0,
+                      "La gate de Q5 no se descarga: HAB queda a masa."))
+    rows.append(nueva(g, "cnt", "R_H", "Corto", "L", "res", 1, 0.05, 1.0,
+                      "La gate de Q5 no sube: se pierde el tiempo mínimo (latente)."))
+    rows.append(nueva(g, "cnt", "C_H", "Corto", "P3", "mlcc", 1, 0.49, 1.0,
+                      "Gate de Q5 a VDD: HAB a masa; además 2,75 µA por R_H."))
+    rows.append(nueva(g, "cnt", "C_H", "Abierto", "L", "mlcc", 1, 0.22, 1.0,
+                      "Q5 nunca conduce: se pierde el tiempo mínimo (latente)."))
+    r = find("U4 + U3", "Pin de salida en corto")
+    r.update(ref="U4 + Q5", modo="Pin de salida en corto y retardo discreto inoperante")
     log.append("B3")
     # B4: TL431 en conducción permanente: con el sensado aislado sigue drenando C_F por R_GS + R_G (1,3 mA)
     r = find("U_in TL431 (umbral de carga)", "Conduce siempre")
@@ -158,21 +173,18 @@ def aplicar(case):
     # B11: textos heredados de A3 (MCU, ACT_A, t0–t2) reescritos para la placa B (sin microcontrolador)
     T0 = "desde la carga"
     for (ref, sub, mec) in (
-        ("D2", "Abierto", "U2 sin entrada: U3 y U4 no se alimentan."),
-        ("D2", "Corto", "VDD cae junto con C_F durante el accionamiento: U3 puede reasertar RESET y cortar el pulso."),
-        ("U2 LDO", "Sin salida", "U3 y U4 sin alimentación: no hay WAKE ni liberación de HAB."),
-        ("U2 LDO", "Salida alta", "≈ 11 V en VDD (U3 6,5 V y U4 7 V máx.): el daño puede dejar WAKE y RESET en estado indefinido (causa común)."),
-        ("U2 LDO", "fuera de especificación", "VDD fuera del rango de U3 o U4: RESET activo o U4 sin arranque → no acciona."),
-        ("D5", "Corto", "VDD en corto: U3 y U4 no arrancan."),
-        ("U3", "RESET no se activa", "Libera HAB desde el arranque: se pierde el enclavamiento de los primeros 4 s."),
-        ("U3, C7", "Retardo fuera de especificación", "La mitad de los casos alarga el retardo más allá del primer WAKE (P4); la otra mitad lo acorta (latente, se pierde el enclavamiento)."),
-        ("U4 + U3", "Pin de salida en corto", "Mismo modo con U3 sin bloquear: acciona " + T0 + "."),
+        ("D2", "Abierto", "U2 sin entrada: U4 no se alimenta y C_H no lleva la gate de Q5."),
+        ("D2", "Corto", "VDD cae junto con C_F durante el accionamiento: U4 puede reiniciarse y cortar el WAKE antes de 20 ms."),
+        ("U2 LDO", "Sin salida", "U4 sin alimentación: no hay WAKE."),
+        ("U2 LDO", "Salida alta", "≈ 11 V en VDD (U4 7 V máx.): el daño puede dejar WAKE en estado indefinido; la gate de Q5 sigue a VDD por C_H (causa común)."),
+        ("U2 LDO", "fuera de especificación", "VDD fuera del rango de U4: sin arranque o el WAKE no supera el umbral de Q2 → no acciona."),
+        ("D5", "Corto", "VDD en corto: U4 no arranca."),
         ("R6", "Corto", "HAB/ACT_B no pueden subir la gate de Q2."),
         ("Q4", "Corto drain-source", "Q1 (P-MOS) encendido " + T0 + "; combina con Q2 encendido."),
         ("R9", "Abierto", "ACT_B no llega a la gate de Q2."),
         ("PCB", "drain de Q1 a GND", "El puente queda sobre C_F: acciona " + T0 + "."),
-        ("Línea", "ESD o EOS", "Daño de U3/U4 (causa común) o de la TVS."),
-        ("Pulso", "Rebote o segundo pulso", "Un segundo pulso más de 5 % de T después del primero reinicia U3 y U4: el accionamiento es tardío."),
+        ("Línea", "ESD o EOS", "Daño de U4 y de Q5 (causa común) o de la TVS."),
+        ("Pulso", "Rebote o segundo pulso", "Un segundo pulso más de 5 % de T después del primero reinicia U4 (y recarga C_H): el accionamiento es tardío."),
     ):
         find(ref, sub)["mec"] = mec
     find("Pulso", "Rebote")["modo"] = "Rebote o segundo pulso que reinicia la cuenta"
@@ -180,6 +192,7 @@ def aplicar(case):
         if x["ref"] == "J1":
             x["ref"] = "J1, J4"
             x["mec"] = (x["mec"] or "") + " Agrupa las 4 juntas a mano críticas: 2 de J1 (línea) y 2 de J4 (elemento calefactor); se asigna a la entrada por convención."
+    find("U4 + Q5", "Pin de salida en corto")["mec"] = "Mismo modo con el retardo discreto sin bloquear: acciona desde la carga (mitigación 0,01 supuesta)."
     log.append("B11")
     # recálculo
     for r in rows:
@@ -216,8 +229,8 @@ CAMBIOS = [
      "El dato citado en A3 (200–600 por millón de juntas) no está en la fuente; el ×0,1 no tenía respaldo."),
     ("B2", "ESD latente en Q1/Q2: mitigación de la prueba de llaves ×0,1 en vez de ×0",
      "La prueba de cada llave detecta un corto franco, no un daño parcial que progresa."),
-    ("B3", "C7 en corto pasa de latente a P3; C_T en dos piezas (C7a, C7b)",
-     "Con CT a masa el TPS3808 no libera RESET (fuente de 220 nA contra 1,23 V)."),
+    ("B3", "Retardo de habilitación discreto (Q5, R_H, C_H) en lugar de U3 TPS3808 y C7 (A3B.6)",
+     "U3 costaba 1,12 USD (LCSC 24/12/2026) y tenía 0,1 s de margen sobre 4 s; el RC discreto cuesta 0,09 USD, da 0,48 s y quita 2,4–5 µA."),
     ("B4", "TL431 en conducción permanente: c = 0,5 en vez de 0,1",
      "Un corto cátodo–ánodo drena C_F por R_GS + R_G en segundos."),
     ("B5", "Filas nuevas del sensado aislado: D6 (BAV70), cortos de R_GS y R_U2", "Piezas nuevas o modos que A3 no tenía."),
@@ -239,6 +252,7 @@ def tot_with(jprm=None, extra_P3=0.0, n_smd=None, n_mano=None):
     newj = p_juntas(prm, n_smd if n_smd is not None else pl["criticas_smd"], n_mano if n_mano is not None else pl["criticas_mano"])
     t["P3"] = t["P3"] - jr["p"] + newj + extra_P3
     return t, newj
+NPIL = int(math.ceil(-math.log(0.05) / 250e-6 / (pl["juntas_smd"] + pl["piezas_smd"])))
 j_firing = sum(c["crit"] for c in COMPONENTES if c["ref"] in ("Q1", "Q2", "J4", "C_F"))
 MEJ = []
 base_t, base_j = tot_with()
@@ -246,7 +260,7 @@ MEJ.append(("Revisión B, caso base (sin cribado)", base_j, base_t["P3"]))
 t, j = tot_with({"E": 0.9}); MEJ.append(("+ ESS (ciclado térmico y vibración) con eficacia 0,9 (supuesto)", j, t["P3"]))
 t, j = tot_with({"E": 0.9, "dpmo_mano": 1100}); MEJ.append(("+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)", j, t["P3"]))
 t, j = tot_with({"E": 0.9, "dpmo_mano": 1100, "dpmo_smd": 250})
-MEJ.append(("+ lote piloto con DPMO medido ≤ 250 (83 placas sin defectos; 145 oportunidades por placa)", j, t["P3"]))
+MEJ.append((f"+ lote piloto con DPMO medido ≤ 250 ({NPIL} placas sin defectos; {pl['juntas_smd'] + pl['piezas_smd']} oportunidades por placa)", j, t["P3"]))
 t, j = tot_with({"E": 0.0, "dpmo_smd": 1100, "f_marg": 0.5, "f_campo": 1e-2}); MEJ.append(("Sensibilidad: f_campo = 0,01 (extremo alto)", j, t["P3"]))
 t, j = tot_with({"f_campo": 1e-3}); MEJ.append(("Sensibilidad: f_campo = 0,001 (extremo bajo)", j, t["P3"]))
 # DPMO medida con lote piloto: oportunidades por placa = juntas + piezas
@@ -436,8 +450,8 @@ pil = []
 for lab, per in (("Juntas críticas (SMD + a mano)", pl["criticas_smd"] + pl["criticas_mano"]),
                  ("Todas las juntas (SMD + a mano)", pl["juntas_smd"] + pl["juntas_mano"]),
                  ("Piezas SMD + juntas SMD (definición de Prasad)", pl["piezas_smd"] + pl["juntas_smd"])):
-    n_ = 83 * per; pil.append((lab, per, n_, (1 - 0.05 ** (1 / n_)) * 1e6))
-out = [r"{\small\begin{tabular}{>{\raggedright}p{6.6cm}rrr}", r"\toprule Oportunidad que se cuenta & Por placa & 83 placas & DPMO máx. (95~\%)\\\midrule"]
+    n_ = NPIL * per; pil.append((lab, per, n_, (1 - 0.05 ** (1 / n_)) * 1e6))
+out = [r"{\small\begin{tabular}{>{\raggedright}p{6.6cm}rrr}", r"\toprule Oportunidad que se cuenta & Por placa & " + str(NPIL) + r" placas & DPMO máx. (95~\%)\\\midrule"]
 for lab, per, n_, u in pil:
     out.append(f"{tex(lab)} & {per} & {n_:,}".replace(",", ".") + f" & {u:.0f}\\\\")
 out.append(r"\bottomrule\end{tabular}}")
