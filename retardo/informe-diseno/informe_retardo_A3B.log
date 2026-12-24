@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  24 DEC 2026 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  24 DEC 2026 15:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -885,105 +885,90 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 2.
 
-<<modelo_fmea_A3_export.json>><<lenguaje.py>>
+<<modelo_fmea_A3_neutro.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 4.
+(hyperref)                removing `subscript' on input line 3.
 
 <<calculo_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 5.
+(hyperref)                removing `subscript' on input line 4.
 
 <<probabilidades_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 6.
+(hyperref)                removing `subscript' on input line 5.
 
 <<tablas_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 7.
+(hyperref)                removing `subscript' on input line 6.
 
 <<esquema_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 8.
+(hyperref)                removing `subscript' on input line 7.
 
 <<costo_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 9.
+(hyperref)                removing `subscript' on input line 8.
 
 <<variantes_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 10.
+(hyperref)                removing `subscript' on input line 9.
 
 <<resultados_B.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 11.
+(hyperref)                removing `subscript' on input line 10.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 11.
+(hyperref)                removing `subscript' on input line 10.
 
 <<resultados_prob_B.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 12.
+(hyperref)                removing `subscript' on input line 11.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 12.
+(hyperref)                removing `subscript' on input line 11.
 
 <<filas_B_geo.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 13.
+(hyperref)                removing `subscript' on input line 12.
 
 <<variantes_B.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 14.
+(hyperref)                removing `subscript' on input line 13.
 
 <<filas_V0.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 15.
+(hyperref)                removing `subscript' on input line 14.
 
 <<resultados_V0.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 16.
-
-<<herramientas/exportar_modelo.js>>
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 17.
+(hyperref)                removing `subscript' on input line 15.
 
 <<LEEME_auditor.txt>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 18.
+(hyperref)                removing `subscript' on input line 16.
 
 <<referencias_B.tex>><<VARIANTES.md>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 20.
+(hyperref)                removing `subscript' on input line 18.
 
-<<hashes_B.py>>
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 21.
-
-<<calculo_A3.py>>
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 22.
-
-<<probabilidades_A3.py>>) (./referencias_B.tex [49] [50] [51] [52]) [53]
+<<hashes_B.py>>) (./referencias_B.tex [49] [50] [51] [52]) [53]
 (./informe_retardo_A3B.aux
 LaTeX Info: Redefining \. on input line 7.
 LaTeX Info: Redefining \% on input line 7.
@@ -1023,10 +1008,10 @@ mf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist
 type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1
 000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on informe_retardo_A3B.pdf (54 pages, 1661721 bytes).
+Output written on informe_retardo_A3B.pdf (54 pages, 1643391 bytes).
 PDF statistics:
- 1240 PDF objects out of 1440 (max. 8388607)
- 1083 compressed objects within 11 object streams
+ 1232 PDF objects out of 1440 (max. 8388607)
+ 1079 compressed objects within 11 object streams
  254 named destinations out of 1000 (max. 500000)
- 739 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 707 words of extra memory for PDF output out of 10000 (max. 10000000)
 

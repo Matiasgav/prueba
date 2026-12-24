@@ -1,7 +1,7 @@
 """Memoria de cálculo de P1–P4 de la revisión B (A3B).
 
-Parte del modelo FMEA de A3 exportado fila por fila con TODOS sus factores (herramientas/exportar_modelo.js →
-modelo_fmea_A3_export.json, escenarios geo / lo / hi), verifica que cada fila se reproduce con sus factores,
+Parte del modelo FMEA de A3 fila por fila con TODOS sus factores (modelo_fmea_A3_neutro.json, textos en el
+vocabulario de este informe; escenarios geo / lo / hi), verifica que cada fila se reproduce con sus factores,
 y aplica los cambios de la revisión B, cada uno con su motivo (lista CAMBIOS). Ningún factor queda oculto:
 la tabla de la memoria imprime λ, n, f, c, mitigación, factor de escenario, horas y p de cada fila.
 
@@ -37,8 +37,8 @@ from datos_placa import COMPONENTES, resumen
 HERE = os.path.dirname(os.path.abspath(__file__)); FIG = os.path.join(HERE, "figuras")
 plt.rcParams.update({"font.size": 11, "legend.fontsize": 9, "font.family": "DejaVu Sans", "axes.grid": True, "grid.alpha": 0.3,
                      "axes.spines.top": False, "axes.spines.right": False})
-from lenguaje import neutro_obj
-EX = neutro_obj(json.load(open(os.path.join(HERE, "modelo_fmea_A3_export.json"))))  # vocabulario del informe; números sin cambio
+# Modelo FMEA de A3 con todos sus factores, con los textos ya en el vocabulario del informe (los números no cambian)
+EX = json.load(open(os.path.join(HERE, "modelo_fmea_A3_neutro.json")))
 H = 3 * 8760 / 60 + 40 / 3600
 EFS = ("P1", "P2", "P3", "P4")
 
