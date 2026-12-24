@@ -15,7 +15,7 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("resultados_V0.json", "entrada: resultados de la versión V0 (A3B.7)"),
         ("ajuste_mosfet.py", "ajuste de los MOSFET a sus hojas (A3B.14)"), ("ajuste_mosfet.json", "parámetros ajustados"),
         ("mlcc_samsung.json", "entrada: curvas de MLCC de Samsung"),
-        ("simulacion_B.py", "simulación eléctrica (ngspice)"), ("simulacion_tablas_B.py", "figuras y tablas de la simulación"),
+        ("simulacion_B.py", "simulación eléctrica (ngspice)"), ("simulacion_tablas_B.py", "figuras y tablas de la simulación y la comparación de diseños"),
         ("simulacion_B.json", "salida de la simulación"), ("simulacion_B_casos.jsonl", "cada caso simulado"),
         ("simulacion_B_formas.json", "formas de onda del caso nominal"),
         ("LEEME_auditor.txt", "instrucciones para reproducir")]

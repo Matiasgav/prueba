@@ -123,3 +123,24 @@ fila(r"Pulso mínimo a 10,8~V para 9,5~V (ms)", lambda r, b: c(b["pulso_minimo"]
 o.append(r"\bottomrule\end{tabular}")
 open(os.path.join(HERE, "tab_B_sim_res.tex"), "w").write("\n".join(o) + "\n")
 print("\n".join(o))
+
+# ---------------------------------------------------------------- comparación de diseños: probabilidades como «1 en x»
+DB = json.load(open(os.path.join(HERE, "disenos_B.json")))
+def unoen(p):
+    x = 1 / p
+    if x >= 1e6:
+        return f"1 en {float(f'{x / 1e6:.3g}'):g} millones".replace(".", ",")
+    v = int(float(f"{x:.3g}"))
+    return "1 en " + f"{v:,}".replace(",", "\\,")
+orden = sorted(DIS, key=lambda d: DB[d]["costo_aceptada"])
+o = [r"\begin{tabular}{@{}lrllllrccc@{}}",
+     r"\toprule Diseño & Aceptada & P1 & P2 & P3 & P4 & $J$ & Bloqueo & Protección & Habilitación\\",
+     r" & (USD) & antes de 4~s & antes de la ventana & no acciona & después & (USD) & de carga & de entrada & (Q5)\\\midrule"]
+for d in orden:
+    v = DB[d]; refs = {c["ref"] for c in v["bom"]}
+    bloq = "U_in" in refs; prot = "F1" in refs and "D3" in refs; hab = bool({"Q5", "Q5A"} & refs)
+    o.append(" & ".join([d.replace("′", "$'$"), c(v["costo_aceptada"])] + [unoen(v["P"][e]) for e in ("P1", "P2", "P3", "P4")]
+                        + [c(v["esperado_usuario"]), "sí" if bloq else "no", "sí" if prot else "no", "sí" if hab else "no"]) + r"\\")
+o.append(r"\bottomrule\end{tabular}")
+open(os.path.join(HERE, "tab_B_comparacion.tex"), "w").write("\n".join(o) + "\n")
+print("\n".join(o))
