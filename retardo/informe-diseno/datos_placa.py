@@ -8,7 +8,7 @@ La usan calculo.py (lista de materiales, costo, juntas por placa) y probabilidad
   lcsc     código LCSC citado en la revisión A3 o "a elegir" (sin cotización)
   cant     cantidad por placa
   usd      precio unitario a 1000 u, con 4 decimales (precio LCSC de la revisión A3 o supuesto)
-  usd_src  "A3" = mismo valor que la tabla 15 de A3 (precio LCSC de noviembre de 2026);
+  usd_src  "LCSC" = verificado en LCSC el 24/12/2026 (bloque VERIFICADO); "A3" = heredado de la tabla 15 de A3, sin re-verificar;
            "sup" = supuesto sin cotización (pieza nueva en la revisión B)
   pkg      encapsulado previsto
   juntas   juntas de soldadura por pieza (pads soldados, incluidos los de soporte)
@@ -42,10 +42,10 @@ COMPONENTES = [
     dict(ref="D6", desc="Doble diodo de cátodo común BAV70 (sensado del umbral)", lcsc="a elegir", cant=1, usd=0.005,
          usd_src="sup", pkg="SOT-23", juntas=3, crit=3, mano=False,
          red="A1: AC_A; A2: IN_B; K: V_SEN", por_que="Sin él el TL431 no ve la tensión del pulso."),
-    dict(ref="R_U1", desc="249 kΩ 1 % (divisor del umbral, superior)", lcsc="básica", cant=1, usd=0.0012,
+    dict(ref="R_U1", desc="24,9 kΩ 1 % (divisor del umbral, superior)", lcsc="básica", cant=1, usd=0.0012,
          usd_src="A3", pkg="0603", juntas=2, crit=2, mano=False,
          red="V_SEN → REF", por_que="Abierto: REF en 0, Q_in no cierra."),
-    dict(ref="R_U2", desc="100 kΩ 1 % (divisor del umbral, inferior)", lcsc="básica", cant=1, usd=0.0012,
+    dict(ref="R_U2", desc="10,0 kΩ 1 % (divisor del umbral, inferior)", lcsc="básica", cant=1, usd=0.0012,
          usd_src="A3", pkg="0603", juntas=2, crit=0, mano=False,
          red="REF → GND", por_que="Abierto: carga con cualquier tensión (pierde el bloqueo, acciona)."),
     dict(ref="U_in", desc="Referencia TL431B (±0,5 %), umbral de carga", lcsc="a elegir", cant=1, usd=0.03,
@@ -75,7 +75,7 @@ COMPONENTES = [
          juntas=2, crit=2, mano=False, red="A: N_D2; K: V_LOC", por_que="Serie con la alimentación del control."),
     dict(ref="C_loc", desc="10 µF 25 V X7R", lcsc="C15850", cant=1, usd=0.017, usd_src="A3", pkg="0805", juntas=2,
          crit=2, mano=False, red="V_LOC – GND", por_que="Sin él VDD cae durante la descarga (modelo: P3 condicional)."),
-    dict(ref="U2", desc="LDO HT7533S, 3,3 V", lcsc="C22466410", cant=1, usd=0.021, usd_src="A3", pkg="SOT-89",
+    dict(ref="U2", desc="LDO Holtek HT7533-1, 3,3 V, 100 mA", lcsc="C14289", cant=1, usd=0.0764, usd_src="LCSC", pkg="SOT-89-3",
          juntas=3, crit=3, mano=False, red="VIN: V_LOC; GND; VOUT: VDD", por_que="Sin VDD no hay temporizador."),
     dict(ref="C4", desc="1 µF X7R (salida del LDO)", lcsc="C52923", cant=1, usd=0.003, usd_src="A3", pkg="0603",
          juntas=2, crit=0, mano=False, red="VDD – GND", por_que="Abierto: ruido en VDD (condicional en el modelo)."),
@@ -146,6 +146,33 @@ COMPONENTES = [
 # cuatro del umbral (R_U1, R_U2, R_GS, R_G). La revisión B agrega R_DN.
 
 
+
+# ---- precios y códigos verificados en LCSC el 24/12/2026 (página de producto, escala de 1000 u).
+# Reemplazan los valores heredados de A3 donde la página identifica fabricante, modelo y encapsulado.
+LCSC_FECHA = "24/12/2026"
+VERIFICADO = {
+    "C_F": dict(lcsc="C454344", usd=0.7809, pkg="ø10 × 10,5 SMD",
+                desc="Híbrido Panasonic EEHZK1E471V, 470 µF 25 V, AEC-Q200, versión resistente a vibración (V)"),
+    "U2": dict(lcsc="C14289", usd=0.0764, pkg="SOT-89-3", desc="LDO Holtek HT7533-1, 3,3 V, 100 mA"),
+    "U4": dict(lcsc="C1847955", usd=0.8073, pkg="SOT-23-6", desc="Temporizador TI TPL5010QDDCRQ1 (AEC-Q100)"),
+    "U3": dict(lcsc="C19653", usd=1.1205, pkg="SOT-23-6", desc="Supervisor TI TPS3808G01DBVR (retardo de habilitación)"),
+    "Q_in": dict(lcsc="C15127", usd=0.0469), "Q1": dict(lcsc="C15127", usd=0.0469),
+    "Q4": dict(lcsc="C20917", usd=0.0467), "Q2": dict(lcsc="C20917", usd=0.0467),
+    "D1": dict(lcsc="C2488", usd=0.0187, desc="Puente rectificador MB10S (MDD, MB10S-50MIL); la fuga del informe es de la hoja onsemi"),
+    "D2": dict(lcsc="C74210", usd=0.0401, desc="Diodo Nexperia BAS116H,115 (fuga de pA)"),
+    "C_loc": dict(lcsc="C15850", usd=0.0143, desc="10 µF 25 V X5R (Samsung CL21A106KAYNNNE)"),
+    "C4": dict(lcsc="C15849", usd=0.0067, desc="1 µF 50 V X5R (salida del LDO; Samsung CL10A105KB8NNNC)"),
+    "C5": dict(lcsc="C14663", usd=0.0035, desc="100 nF 50 V X7R (Yageo CC0603KRX7R9BB104)"),
+    "C_U4": dict(lcsc="C14663", usd=0.0035, desc="100 nF 50 V X7R (desacople de U4; Yageo CC0603KRX7R9BB104)"),
+}
+for _c in COMPONENTES:
+    if _c["ref"] in VERIFICADO:
+        _c.update(VERIFICADO[_c["ref"]]); _c["usd_src"] = "LCSC"
+
+def tipo_pieza(c):
+    """Tipo de pieza para el costo de alimentadores: el código LCSC si lo hay; si no, el valor de la descripción."""
+    return c["lcsc"] if c["lcsc"] not in ("a elegir", "básica", "—") else c["desc"].split(" (")[0].split(", ")[0]
+
 def resumen():
     smd = sum(c["juntas"] * c["cant"] for c in COMPONENTES if not c["mano"])
     mano = sum(c["juntas"] * c["cant"] for c in COMPONENTES if c["mano"])
@@ -153,7 +180,7 @@ def resumen():
     crit_mano = sum(c["crit"] * c["cant"] for c in COMPONENTES if c["mano"])
     piezas_smd = sum(c["cant"] for c in COMPONENTES if not c["mano"])
     materiales = sum(c["usd"] * c["cant"] for c in COMPONENTES)
-    tipos = len({(c["desc"].split(",")[0]) for c in COMPONENTES if not c["mano"]})
+    tipos = len({tipo_pieza(c) for c in COMPONENTES if not c["mano"]})
     return dict(juntas_smd=smd, juntas_mano=mano, criticas_smd=crit_smd, criticas_mano=crit_mano,
                 piezas_smd=piezas_smd, materiales_usd=materiales, tipos_de_pieza=tipos)
 

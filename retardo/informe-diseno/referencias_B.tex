@@ -18,14 +18,14 @@
 \bibitem{snas679} Texas Instruments, TPL5010-Q1, hoja de datos SNAS679 (sept. 2016): tabla 7.5 (t\_RSTn 320 ms, t\_WAKE 20 ms, t\_R\_EXT 100 ms, V\_IH 0,7·VDD, V\_IL 0,3·VDD, 35/50 nA); figuras 4–5 (precisión según VDD y temperatura); §8.3.1: el WAKE no sale al comienzo del primer ciclo ni si en el intervalo anterior no se recibió DONE; figuras 8 (watchdog) y 9 (arranque). \url{https://www.ti.com/lit/ds/symlink/tpl5010-q1.pdf}
 \bibitem{mb10s} onsemi, MB1S–MB10S, hoja de datos rev. 3 (feb. 2024): V\_F ≤ 1,0 V a 0,5 A por diodo; I\_R ≤ 5 µA a V\_R nominal y 25 °C, 0,5 mA a 125 °C. \url{https://www.onsemi.com/pdf/datasheet/mb10s-d.pdf}
 \bibitem{zk} Panasonic Industry, catálogo de capacitores híbridos serie ZK, ABA0000C1229 (01/09/2025): fuga ≤ 0,01·C·V a los 2 min; versión resistente a vibración (sufijo V); vida en estante tras 1000 h a 125 °C sin tensión y 30 min de tratamiento a tensión nominal; aviso de corriente de recuperación del óxido tras almacenamiento; almacenamiento de 42 meses; prohibición de encapsular por potting o moldeo; aplicaciones de seguridad con especificación firmada. \url{https://industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/ABA0000C1229.pdf}
-\bibitem{zkp} Panasonic EEHZK1E471P (LCSC C242138): misma capacidad y tensión, versión estándar sin terminales de soporte; no es equivalente para vibración \cite{zk}. \url{https://www.lcsc.com/product-image/C242138.html}
+\bibitem{zkp} Panasonic EEHZK1E471P (LCSC C242138): versión estándar (P), misma capacidad y tensión, sin terminales de soporte; no es equivalente para vibración \cite{zk}. No es la pieza de la lista de materiales, que es la versión V (LCSC C454344, D10 × L10,5 mm). \url{https://www.lcsc.com/product-image/C242138.html}
 \bibitem{jlc} JLCPCB, precio del ensamblado (preparación, alimentadores, soldaduras, mínimo por placa). \url{https://jlcpcb.com/help/article/pcb-assembly-price}
 \bibitem{iec} IEC 60068-2-6 (vibración senoidal), 60068-2-27 (choque) y 60068-2-31 (golpes por manipulación brusca): ensayos mecánicos. No cubren ESD, sobretensiones ni RF.
 \bibitem{docdis} Documento de diseño del sistema (sistema-retardo-autoalimentado.md): requisitos, supuestos de importación (×1,19) y precios LCSC al 04/11/2026.
 \bibitem{prueba} Ensayo propio (12/2026): el elemento calefactor funcionó con 470 µF cargado a 6 V.
 \bibitem{informe} Informe interactivo probabilidad-fallos.html (este proyecto): modelo FMEA completo, revisión de hojas de datos y auditoría.
 \bibitem{tl431} Texas Instruments, TL431/TL432, hoja de datos: I\_off 0,1 µA típ., 1 µA máx. a 36 V; I\_min 0,4 mA típ., 1 mA máx.; V\_REF 2,495 V (grado B ±0,5 \%). \url{https://www.ti.com/lit/ds/symlink/tl431.pdf}
-\bibitem{ao3401soa} Alpha \& Omega Semiconductor, AO3401A rev. 3.1: R\_DS(on) < 50 / 60 / 85 mΩ a V\_GS −10 / −4,5 / −2,5 V; I\_DSS ≤ 1 µA a −30 V; figuras 9 (área de operación segura) y 10 (potencia de pulso único). \url{https://www.aosmd.com/res/datasheets/AO3401A.pdf}
+\bibitem{ao3401soa} Alpha \& Omega Semiconductor, hoja de datos AO3401A rev. 3.1 (P-MOS, V\_GS máx. ±12 V): R\_DS(on) < 50 / 60 / 85 mΩ a V\_GS −10 / −4,5 / −2,5 V; I\_DSS ≤ 1 µA a −30 V; figuras 9 (área de operación segura) y 10 (potencia de pulso único). \url{https://www.aosmd.com/res/datasheets/AO3401A.pdf}
 \bibitem{audit} Auditoría técnica del dispositivo A3, revisión 03 (23/12/2026), documento recibido del usuario.
 \bibitem{ipca610} IPC-A-610 y J-STD-001, clase 3: criterios de aceptación y requisitos de soldadura para productos de alta confiabilidad.
 \bibitem{harris80} A. P. Harris, «Reliability in the dormant condition», \emph{Microelectronics and Reliability}, vol.~20, pp.~33–44, 1980. Cita identificada por la auditoría ampliada \cite{audit2}; el texto completo no se consultó.
@@ -35,8 +35,10 @@
 \bibitem{iec4-5} IEC 61000-4-5:2014 + AMD1:2017, inmunidad a ondas de choque (sobretensiones) de tensión o corriente.
 \bibitem{iec4-3} IEC 61000-4-3 (inmunidad a campos de RF radiados) e IEC 61000-4-6 (perturbaciones conducidas inducidas por campos de RF). Propuestas como referencia; el nivel de ensayo depende de la instalación del cliente.
 \bibitem{audit2} Auditoría documental ampliada de A3B, revisión 02 (23/12/2026), documento recibido del usuario.
-\bibitem{ao3401ds} Alpha \& Omega Semiconductor, hoja de datos AO3401A (P-MOS, V\_GS máx. ±12 V). \url{https://www.aosmd.com/res/datasheets/AO3401A.pdf}
-\bibitem{ht7533} Holtek HT7533S-TD, LDO de bajo consumo (LCSC C22466410). \url{https://www.lcsc.com/product-detail/C22466410.html}
+\bibitem{ht7533} Holtek, HT75xx-1, hoja de datos rev. 2.30 (19/03/2014): HT7533-1, V\_IN máx. 30 V (absoluto 33 V), V\_OUT 3,201–3,399 V, I\_SS 2,5 µA típ., 4,0 µA máx. sin carga a 25 °C; SOT-89: GND, VIN, VOUT. LCSC C14289 (HOLTEK HT7533-1, SOT-89-3). \url{https://www.farnell.com/datasheets/2047678.pdf}
 \bibitem{bas116} Nexperia BAS116H, diodo de baja fuga (LCSC C74210). \url{https://www.lcsc.com/product-detail/C74210.html}
 \bibitem{bav70} onsemi, BAV70L, hoja de datos: doble diodo de cátodo común, 100 V; I\_R ≤ 1 µA a 100 V. \url{https://www.onsemi.com/pdf/datasheet/bav70lt1-d.pdf}
+\bibitem{aods} Alpha \& Omega Semiconductor, hoja de datos AO3400A rev. 3.1 (07/2023): I\_DSS ≤ 1 µA a V\_DS 30 V y 25 °C, ≤ 5 µA a 55 °C; R\_DS(on) ≤ 48 mΩ a V\_GS 2,5 V. \url{https://www.aosmd.com/res/datasheets/AO3400A.pdf}
+\bibitem{lcsc24} LCSC, páginas de producto consultadas el 24/12/2026 (fabricante, modelo, encapsulado y escala de precios): C454344, C14289, C1847955, C19653, C15127, C20917, C2488, C74210, C15850, C15849, C14663. \url{https://www.lcsc.com}
+\bibitem{rev4} Revisión técnica independiente de A3B.4 (23/12/2026), documento recibido del usuario.
 \end{thebibliography}

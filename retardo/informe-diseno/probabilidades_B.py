@@ -142,10 +142,45 @@ def aplicar(case):
     # B8: fuga de C_F tras almacenamiento: sin dato → fila S (no cuantificada)
     rows.append(dict(blk="alm", ref="C_F", modo="Fuga alta al primer uso tras almacenamiento (corriente de recuperación)",
                      mec="Catálogo ZK: tras almacenamiento prolongado la fuga aumenta y al aplicar tensión aparece una corriente de recuperación; "
-                         "no da valor. Admisible: 11–22 µA en total (sección Energía).",
+                         "no da valor. Admisible a 60 s: 9,6–18,6 µA en total (sección Energía).",
                      ef="S", lat=None, fam=None, n=1, lam=None, frac=None, cond_dato=None, cond_ef=None, mit=[], mitF=1,
                      extraF=1, wf=1, p_dir=None, p_rango=None, fsrc=None, psrc="zk", horas=H, p=None, nuevo=True))
     log.append("B8")
+    # B9: modos de U4 renormalizados (A3 sumaba 50 + 25 + 25 + 5 = 105 %): «sin salida» pasa a 45 %
+    r = find("U4 TPL5010-Q1", "Sin salida"); r.update(frac=0.45, modo="Sin salida (45 %)")
+    log.append("B9")
+    # B10: U2 sin power-good: se quita la fila y se renormaliza el resto del reparto de TI (÷ 0,9)
+    rows.remove(find("U2 LDO", "power-good"))
+    for x in rows:
+        if x["ref"] in ("U2 LDO", "U2 + D5") and x["frac"]:
+            x["frac"] = x["frac"] / 0.9
+    log.append("B10")
+    # B11: textos heredados de A3 (MCU, ACT_A, t0–t2) reescritos para la placa B (sin microcontrolador)
+    T0 = "desde la carga"
+    for (ref, sub, mec) in (
+        ("D2", "Abierto", "U2 sin entrada: U3 y U4 no se alimentan."),
+        ("D2", "Corto", "VDD cae junto con C_F durante el accionamiento: U3 puede reasertar RESET y cortar el pulso."),
+        ("U2 LDO", "Sin salida", "U3 y U4 sin alimentación: no hay WAKE ni liberación de HAB."),
+        ("U2 LDO", "Salida alta", "≈ 11 V en VDD (U3 6,5 V y U4 7 V máx.): el daño puede dejar WAKE y RESET en estado indefinido (causa común)."),
+        ("U2 LDO", "fuera de especificación", "VDD fuera del rango de U3 o U4: RESET activo o U4 sin arranque → no acciona."),
+        ("D5", "Corto", "VDD en corto: U3 y U4 no arrancan."),
+        ("U3", "RESET no se activa", "Libera HAB desde el arranque: se pierde el enclavamiento de los primeros 4 s."),
+        ("U3, C7", "Retardo fuera de especificación", "La mitad de los casos alarga el retardo más allá del primer WAKE (P4); la otra mitad lo acorta (latente, se pierde el enclavamiento)."),
+        ("U4 + U3", "Pin de salida en corto", "Mismo modo con U3 sin bloquear: acciona " + T0 + "."),
+        ("R6", "Corto", "HAB/ACT_B no pueden subir la gate de Q2."),
+        ("Q4", "Corto drain-source", "Q1 (P-MOS) encendido " + T0 + "; combina con Q2 encendido."),
+        ("R9", "Abierto", "ACT_B no llega a la gate de Q2."),
+        ("PCB", "drain de Q1 a GND", "El puente queda sobre C_F: acciona " + T0 + "."),
+        ("Línea", "ESD o EOS", "Daño de U3/U4 (causa común) o de la TVS."),
+        ("Pulso", "Rebote o segundo pulso", "Un segundo pulso más de 5 % de T después del primero reinicia U3 y U4: el accionamiento es tardío."),
+    ):
+        find(ref, sub)["mec"] = mec
+    find("Pulso", "Rebote")["modo"] = "Rebote o segundo pulso que reinicia la cuenta"
+    for x in rows:
+        if x["ref"] == "J1":
+            x["ref"] = "J1, J4"
+            x["mec"] = (x["mec"] or "") + " Agrupa las 4 juntas a mano críticas: 2 de J1 (línea) y 2 de J4 (elemento calefactor); se asigna a la entrada por convención."
+    log.append("B11")
     # recálculo
     for r in rows:
         if r["ef"] in EFS:
@@ -161,6 +196,14 @@ def aplicar(case):
     PQ = {q: sum(r["p"] or 0 for r in rows if r["lat"] == q and r["ef"] == "L") for q in ("Q1", "Q2")}
     calc = copy.deepcopy(g["calc"])
     for c_ in calc:
+        if c_["ref"] == "Q1 + U1":
+            c_.update(ref="Q1 + U4", modo="Q1 encendido y WAKE/ACT_B trabado en alto", f="1,9 × 10⁻⁵ × 0 × 0,01")
+        if c_["ref"] == "Q2 + U1":
+            c_.update(ref="Q2 + U4", modo="Q2 encendido y WAKE trabado en alto", f="9,4 × 10⁻⁶ × 0")
+        if c_["ref"] == "R5 + R6":
+            c_.update(ref="R10 + R6", modo="Las gates de Q4 y Q2 flotantes")
+        if c_["ref"] == "Varios" and "t1 a t2" in c_["modo"]:
+            c_["modo"] = "Causa común que aparece durante la cuenta (de la carga al primer WAKE)"
         if c_["ref"] == "C_F":
             c_["f"] = "Monte Carlo de la sección Energía, sin fuga de C_F (la fuga es la fila B8)"
         if c_["ref"] == "Q1 + Q2":
@@ -181,6 +224,9 @@ CAMBIOS = [
     ("B6", "Filas nuevas del RC de DONE (R_DN, C_DN)", "Piezas nuevas."),
     ("B7", "Cadena de R_T reemplazada por «variante equivocada» (P2 y P4)", "La placa tiene un solo R_T por variante."),
     ("B8", "Fuga de C_F tras almacenamiento como fila no cuantificada (S)", "El catálogo avisa el efecto pero no da valor."),
+    ("B9", "U4: «sin salida» 45 % en vez de 50 %", "El reparto de A3 sumaba 105 % (revisión A3B.4)."),
+    ("B10", "U2: se quita la fila de power-good y se renormaliza el reparto (÷ 0,9)", "El HT7533-1 no tiene power-good."),
+    ("B11", "Textos de mecanismo y combinaciones reescritos para la placa B", "Quedaban MCU, U1, R5, ACT_A y t0–t2 de A3."),
 ]
 OUT = {c: aplicar(c) for c in ("geo", "lo", "hi")}
 G = OUT["geo"]

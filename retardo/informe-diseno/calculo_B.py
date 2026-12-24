@@ -94,10 +94,20 @@ td_nom = CT_nF / 175 + 0.5e-3
 # Se aplica la misma proporción a 1,72 µF (supuesto: la fuente de 220 nA y el umbral de 1,23 V fijan la proporción).
 # C_T: X7R ±10 %, ±10 % por temperatura en el rango de uso, −5 % de polarización a 1,23 V, −10 % de envejecimiento
 # en 3 años (supuestos de catálogo genérico X7R) → factor 0,765–1,265 (producto de extremos, redondeado).
-fC_lo, fC_hi = 0.9 * 0.9 * 0.95 * 0.995, 1.1 * 1.1 * 1.0 * 1.045
-td_lo, td_hi = td_nom * 0.60 * fC_lo, td_nom * 1.40 * fC_hi
+# Regla de combinación: producto de factores extremos. Mínimo: integrado 0,60 × tolerancia 0,90 × temperatura 0,90 ×
+# polarización 0,95 × envejecimiento 0,90. Máximo: integrado 1,40 × tolerancia 1,10 × temperatura 1,10 (polarización y
+# envejecimiento solo reducen la capacidad).
+f_IC = (0.62 / 1.03, 1.44 / 1.03)
+fC_lo, fC_hi = 0.90 * 0.90 * 0.95 * 0.90, 1.10 * 1.10
+td_lo, td_hi = td_nom * f_IC[0] * fC_lo, td_nom * f_IC[1] * fC_hi
+# Criterio de fábrica (25 °C, pieza nueva): el mínimo tras temperatura, polarización y envejecimiento debe quedar ≥ 4 s.
+f_post = 0.90 * 0.95 * 0.90
+U3_fab_min = 4.0 / f_post
+td_fab_lo = td_nom * f_IC[0] * 0.90
 R["U3"] = {"C_T_nF": CT_nF, "retardo_nominal_s": round(td_nom, 2), "factor_C": [round(fC_lo, 3), round(fC_hi, 3)],
-           "rango_s": [round(td_lo, 2), round(td_hi, 2)],
+           "rango_s": [round(td_lo, 2), round(td_hi, 2)], "factor_integrado": [round(f_IC[0], 4), round(f_IC[1], 4)],
+           "criterio_fabrica_min_s": round(U3_fab_min, 2), "minimo_fabrica_esperado_s": round(td_fab_lo, 2),
+           "margen_sobre_t_lim_s": round(td_lo - 4.0, 2),
            "C7b_abierto_rango_s": [round(td_lo * 1500 / 1720, 2), round(td_hi * 1500 / 1720, 2)],
            "A3": {"C_T_nF": 2200, "nominal_s": round(2200 / 175, 2), "fuera_del_rango_documentado": True},
            "requisitos": {"t_lim_s": 4.0, "primer_accionamiento_min_s": None}}
@@ -138,7 +148,7 @@ save("B_secuencia.png")
 # ============================================================ 2. consumo en reposo (desde C_F, después del pulso)
 cons = [  # nombre, típico µA, máximo µA (None = sin máximo útil en hoja de datos), origen
     ("U3 TPS3808 (VDD 3,3 V)", 2.4, 5.0, "SBVS050N, I_DD a 3,3 V"),
-    ("U2 HT7533S (I_q)", 2.0, 3.0, "valor de A3; hoja de datos no re-verificada en esta revisión"),
+    ("U2 HT7533-1 (I_SS)", 2.5, 4.0, "Holtek HT75xx-1 rev. 2.30: sin carga, 25 °C"),
     ("R_bleed 10 MΩ a 11–12,2 V", 1.1, 1.23, "ley de Ohm, ±1 %"),
     ("D5 zener 4,7 V a 3,3 V", 0.1, 1.0, "criterio de compra: I_R ≤ 1 µA a 3,6 V"),
     ("Q1 + Q2 en serie (I_DSS)", 0.01, 1.0, "AO3401A/AO3400A: 1 µA a 30 V, 25 °C"),
@@ -188,7 +198,11 @@ for k, T in var.items():
               "I2t_2ohm": round(float(i2t(Vf, CF, 2.0 + 0.15, Vcut_typ)), 1)}
 R["energia"] = {"V0_peor_V": V0_w, "Ce_peor_uF": round(Ce_w * 1e6), "R_peor_ohm": round(Rw, 3),
                 "V_corte_spec_V": round(Vcut_spec, 2), "corriente_admisible_uA": adm, "peor_caso": wc, "nominal": nom,
-                "prueba_usuario": {"C_uF": 470, "V": 6.0, "I2t_estimado_A2ms": round(36 * 470e-6 / (2 * 2.3) * 1e3, 2)}}
+                "prueba_usuario": {"C_uF": 470, "V": 6.0, "E_mJ": round(0.5 * 470e-6 * 36 * 1e3, 2),
+                                   "I2t_descarga_completa_A2ms": round(36 * 470e-6 / (2 * 2.3) * 1e3, 2),
+                                   "I2t_hasta_2_75V_A2ms": round(float(i2t(6.0, 470e-6, 2.3, Vcut_spec)), 2)},
+                "E_max_mJ": {"VCF_V": 11.9, "nominal": round(0.5 * CF * 11.9 ** 2 * 1e3, 1), "C_mas_20": round(0.5 * CF * 1.2 * 11.9 ** 2 * 1e3, 1)},
+                "aceptacion_VCF": "V_CF ≥ V_línea − 1,3 V al final del pulso (9,5 V con 10,8 V)"}
 # rango de retardos de la aplicación (30–60 s según la profundidad): R_T, primer WAKE y energía en el peor caso
 rango = []
 for T in (30, 35, 40, 45, 50, 55, 60):
@@ -253,19 +267,29 @@ R["montecarlo"] = {"N": N, "semilla": 11, "resultados": mc,
 # Mientras V_CF es bajo, la caída en R_s + F1 baja el nodo de sensado y el TL431 regula: Q_in trabaja en zona lineal.
 # Corriente ≈ (V_línea − V_umbral_línea)/R_serie. Peor caso para el tiempo: 10,8 V, umbral 10,2 V, R_serie 4,7 + 15 Ω.
 Rser = {"min": 4.7 + 2.5, "max": 4.7 + 15.0}         # F1: PTC 1206 de 0,1 A, 2,5–15 Ω (rango típico de catálogo, supuesto)
-Vth = {"min": 9.15, "nom": 9.66, "max": 10.2}
+# Umbral de línea: V = V_REF·(1 + R_U1/R_U2) + I_REF·R_U1 + V_F(D6) + V_F(D1).
+# TL431B: V_REF 2,495 V ±0,5 % a 25 °C, ±17 mV adicionales en temperatura (supuesto conservador de la desviación);
+# I_REF 2 µA típ., 4 µA máx. + 1,2 µA de desviación en temperatura (SLVS543S). Divisor 24,9 k / 10,0 k al 1 %.
+# Caídas de diodo a corriente de sensado (≈ 0,3 mA): 0,75–1,15 V entre los dos, −20 a +60 °C (supuesto).
+RU1, RU2 = 24.9e3, 10.0e3
+def Vth_of(vref, r1, r2, iref, vf):
+    return vref * (1 + r1 / r2) + iref * r1 + vf
+Vth = {"min": round(Vth_of(2.495 * 0.995 - 0.017, RU1 * 0.99, RU2 * 1.01, 0.0, 0.75), 3),
+       "nom": round(Vth_of(2.495, RU1, RU2, 2e-6, 0.95), 3),
+       "max": round(Vth_of(2.495 * 1.005 + 0.017, RU1 * 1.01, RU2 * 0.99, 5.2e-6, 1.15), 3)}
+Vth_A3div = round(Vth_of(2.495 * 1.005 + 0.017, 249e3 * 1.01, 100e3 * 0.99, 5.2e-6, 1.15), 3)   # divisor 249 k/100 k con I_REF
 I_lin_min = (10.8 - Vth["max"]) / Rser["max"]
 t_carga_max = CF * 1.2 * (10.8 - 1.3) / I_lin_min
 I_lin_max = (13.2 - Vth["min"]) / Rser["min"]
 E_Qin = 0.5 * CF * 1.2 * Vth["max"] ** 2
-R["carga"] = {"umbral_linea_V": Vth, "R_serie_ohm": Rser, "I_lineal_min_A": round(I_lin_min, 3),
+R["carga"] = {"umbral_linea_V": Vth, "umbral_max_con_divisor_249k_V": Vth_A3div,
+              "I_REF_error_max_V": round(5.2e-6 * RU1 * 1.01, 3), "R_serie_ohm": Rser, "I_lineal_min_A": round(I_lin_min, 3),
               "t_carga_peor_s": round(t_carga_max, 3), "I_lineal_max_A": round(I_lin_max, 2),
               "P_Qin_pico_W": round(Vth["nom"] * I_lin_max, 2), "E_Qin_mJ": round(E_Qin * 1e3, 1),
-              "nota": "Peor caso de tiempo (10,8 V, umbral 10,2 V, 19,7 Ω): fase lineal 0,18 s + 5τ ≈ 0,06 s, dentro de 300 ms. Potencia pico en Q_in contra figuras 9–10 de AO3401A."}
+              "nota": "Peor caso de tiempo (10,8 V, umbral máximo calculado, 19,7 Ω): fase lineal más 5τ, dentro de 300 ms. Potencia pico en Q_in contra figuras 9–10 de AO3401A."}
 
 # ============================================================ 5. lista de materiales y costo
-def tipo(c):
-    return c["desc"].split(" (")[0].split(", ")[0]
+from datos_placa import tipo_pieza as tipo
 smd = [c for c in COMPONENTES if not c["mano"]]
 tipos = sorted({tipo(c) for c in smd})
 res = resumen()

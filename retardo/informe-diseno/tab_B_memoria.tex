@@ -1,8 +1,8 @@
 \subsubsection*{Entrada y bloqueo de carga}
 {\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{>{\raggedright}p{2.1cm}>{\raggedright}p{3.5cm}c r r r r r r r r}
 \toprule Pieza & Modo & Ef. & $\lambda=n\lambda_1$ o $p_{dir}$ & $n$ & $f$ & $c$ & $m$ & $w$ & $e$ & $p$\\\midrule\endhead
-J1 & Junta de cable abierta o intermitente & P3 & 3{,}04 & 4 & 0{,}9 & 1 & 1 & 1 & 1 & $1{,}2\cdot10^{-6}$\\
-J1 & Puente de soldadura entre cables vecinos & P3 & 3{,}04 & 4 & 0{,}1 & 1 & 1 & 1 & 1 & $1{,}3\cdot10^{-7}$\\
+J1, J4 & Junta de cable abierta o intermitente & P3 & 3{,}04 & 4 & 0{,}9 & 1 & 1 & 1 & 1 & $1{,}2\cdot10^{-6}$\\
+J1, J4 & Puente de soldadura entre cables vecinos & P3 & 3{,}04 & 4 & 0{,}1 & 1 & 1 & 1 & 1 & $1{,}3\cdot10^{-7}$\\
 D3 & Corto & P3 & 7{,}27 & 1 & 0{,}2 & 1 & 1 & 1 & 1 & $6{,}4\cdot10^{-7}$\\
 D3 & Abierto & L & 7{,}27 & 1 & 0{,}45 & 1 & 1 & 1 & 1 & $1{,}4\cdot10^{-6}$\\
 D3 & Deriva: fuga alta o V\_BR baja & P3 & 7{,}27 & 1 & 0{,}35 & 0{,}1 & 1 & 1 & 1 & $1{,}1\cdot10^{-7}$\\
@@ -43,12 +43,11 @@ C\_loc & Corto & P3 & 0{,}675 & 1 & 0{,}49 & 1 & 1 & 1 & 1 & $1{,}4\cdot10^{-7}$
 C\_loc & Abierto & P3 & 0{,}675 & 1 & 0{,}22 & 0{,}1 & 1 & 1 & 1 & $6{,}5\cdot10^{-9}$\\
 C4, C5 & Corto & P3 & 1{,}35 & 2 & 0{,}49 & 1 & 1 & 1 & 1 & $2{,}9\cdot10^{-7}$\\
 C4, C5 & Abierto & P3 & 1{,}35 & 2 & 0{,}22 & 0{,}05 & 1 & 1 & 1 & $6{,}5\cdot10^{-9}$\\
-U2 LDO & Sin salida (VOUT bajo) & P3 & 32{,}3 & 1 & 0{,}35 & 1 & 1 & 1 & 1 & $5{,}0\cdot10^{-6}$\\
-U2 LDO & Salida alta (sigue a la entrada) & P1 & 32{,}3 & 1 & 0{,}35 & 0{,}05 & $1{,}0\cdot10^{-4}$ & 1 & 1 & $2{,}5\cdot10^{-11}$\\
-U2 + D5 & Salida alta con clamp & P3 & 32{,}3 & 1 & 0{,}35 & 1 & 1 & 1 & 1 & $5{,}0\cdot10^{-6}$\\
-U2 LDO & Salida fuera de especificación & P3 & 32{,}3 & 1 & 0{,}15 & 1 & 1 & 1 & 1 & $2{,}1\cdot10^{-6}$\\
-U2 LDO & Corto entre dos pines & P3 & 32{,}3 & 1 & 0{,}05 & 1 & 1 & 1 & 1 & $7{,}1\cdot10^{-7}$\\
-U2 LDO & Falla de power-good / habilitación & N & 32{,}3 & 1 & 0{,}1 & 1 & 1 & 1 & 1 & $1{,}4\cdot10^{-6}$\\
+U2 LDO & Sin salida (VOUT bajo) & P3 & 32{,}3 & 1 & 0{,}389 & 1 & 1 & 1 & 1 & $5{,}5\cdot10^{-6}$\\
+U2 LDO & Salida alta (sigue a la entrada) & P1 & 32{,}3 & 1 & 0{,}389 & 0{,}05 & $1{,}0\cdot10^{-4}$ & 1 & 1 & $2{,}8\cdot10^{-11}$\\
+U2 + D5 & Salida alta con clamp & P3 & 32{,}3 & 1 & 0{,}389 & 1 & 1 & 1 & 1 & $5{,}5\cdot10^{-6}$\\
+U2 LDO & Salida fuera de especificación & P3 & 32{,}3 & 1 & 0{,}167 & 1 & 1 & 1 & 1 & $2{,}4\cdot10^{-6}$\\
+U2 LDO & Corto entre dos pines & P3 & 32{,}3 & 1 & 0{,}0556 & 1 & 1 & 1 & 1 & $7{,}9\cdot10^{-7}$\\
 C\_U4 & Corto & P3 & 0{,}675 & 1 & 0{,}49 & 1 & 1 & 1 & 1 & $1{,}4\cdot10^{-7}$\\
 R\_D2 & Abierto & P3 & 0{,}0243 & 1 & 0{,}59 & 1 & 1 & 1 & 1 & $6{,}3\cdot10^{-9}$\\
 D5 & Corto & P3 & 7{,}27 & 1 & 0{,}2 & 1 & 1 & 1 & 1 & $6{,}4\cdot10^{-7}$\\
@@ -59,7 +58,7 @@ U3 & Umbral fuera de especificación (22 \%) & N & 23{,}9 & 1 & 0{,}22 & 1 & 1 &
 U3, C7 & Retardo fuera de especificación (16 \%) & P4 & 23{,}9 & 1 & 0{,}16 & 0{,}05 & 1 & 1 & 1 & $8{,}4\cdot10^{-8}$\\
 C7a, C7b & Corto & P3 & 1{,}35 & 2 & 0{,}49 & 1 & 1 & 1 & 1 & $2{,}9\cdot10^{-7}$\\
 C7a & Abierto & L & 0{,}675 & 1 & 0{,}22 & 1 & 1 & 1 & 1 & $6{,}5\cdot10^{-8}$\\
-U4 TPL5010-Q1 & Sin salida (50 \%) & P3 & 19{,}5 & 1 & 0{,}5 & 1 & 1 & 1 & 1 & $4{,}3\cdot10^{-6}$\\
+U4 TPL5010-Q1 & Sin salida (45 \%) & P3 & 19{,}5 & 1 & 0{,}45 & 1 & 1 & 1 & 1 & $3{,}8\cdot10^{-6}$\\
 U4 TPL5010-Q1 & Precisión de tiempo degradada, hacia corto (25 \%) & P2 & 19{,}5 & 1 & 0{,}25 & 1 & 1 & 1 & 1 & $2{,}1\cdot10^{-6}$\\
 U4 TPL5010-Q1 & Precisión de tiempo degradada, hacia largo (25 \%) & P4 & 19{,}5 & 1 & 0{,}25 & 1 & 1 & 1 & 1 & $2{,}1\cdot10^{-6}$\\
 U4 TPL5010-Q1 & Pin de salida en corto al nivel activo & P2 & 19{,}5 & 1 & 0{,}05 & 1 & 1 & 1 & 1 & $4{,}3\cdot10^{-7}$\\
@@ -138,16 +137,16 @@ Línea & ESD o EOS por la línea o por el elemento calefactor & S & — & — & 
 {\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{>{\raggedright}p{2.1cm}>{\raggedright}p{3.5cm}c r r r r r r r r}
 \toprule Pieza & Modo & Ef. & $\lambda=n\lambda_1$ o $p_{dir}$ & $n$ & $f$ & $c$ & $m$ & $w$ & $e$ & $p$\\\midrule\endhead
 Pulso & Pulso ausente, corto o de baja tensión & S & — & — & — & — & 1 & 1 & 1 & S\\
-Pulso & Rebote o segundo pulso con reinicio del micro & S & — & — & — & — & 1 & 1 & 1 & S\\
+Pulso & Rebote o segundo pulso que reinicia la cuenta & S & — & — & — & — & 1 & 1 & 1 & S\\
 Pulso & Polaridad invertida o sobretensión sostenida & S & — & — & — & — & 1 & 1 & 1 & S\\
 \bottomrule\end{longtable}}
 \subsubsection*{Combinaciones y filas calculadas}
 {\scriptsize\begin{longtable}{>{\raggedright}p{2.0cm}>{\raggedright}p{5.2cm}c>{\raggedright}p{4.6cm}r}
 \toprule Piezas & Modo & Ef. & Cálculo & $p$\\\midrule
 Q1 + Q2 & Q1 y Q2 encendidos por fallas independientes & P1 & P(Q1) $\times$ P(Q2) = 1.90e-05 $\times$ 9.68e-06 & $1{,}8\cdot10^{-10}$\\
-Q1 + U1 & Q1 encendido y ACT\_B trabado en alto & P1 & 1,9 $\times$ 10-⁵ $\times$ 0 $\times$ 0,01 & 0\\
-Q2 + U1 & Q2 encendido y ACT\_A trabado en alto & P1 & 9,4 $\times$ 10-⁶ $\times$ 0 & 0\\
-R5 + R6 & Las dos gates flotantes & P1 & 0 $\times$ 6,3 $\times$ 10-⁹ $\times$ 0,1 & 0\\
-Varios & Causa común que aparece durante la cuenta (t1 a t2) & P2 & Σ $\lambda$$\cdot$f$\cdot$c de P1 (10-¹¹ /h) $\times$ 0,01 h & $1{,}0\cdot10^{-13}$\\
+Q1 + U4 & Q1 encendido y WAKE/ACT\_B trabado en alto & P1 & 1,9 $\times$ 10-⁵ $\times$ 0 $\times$ 0,01 & 0\\
+Q2 + U4 & Q2 encendido y WAKE trabado en alto & P1 & 9,4 $\times$ 10-⁶ $\times$ 0 & 0\\
+R10 + R6 & Las gates de Q4 y Q2 flotantes & P1 & 0 $\times$ 6,3 $\times$ 10-⁹ $\times$ 0,1 & 0\\
+Varios & Causa común que aparece durante la cuenta (de la carga al primer WAKE) & P2 & Σ $\lambda$$\cdot$f$\cdot$c de P1 (10-¹¹ /h) $\times$ 0,01 h & $1{,}0\cdot10^{-13}$\\
 C\_F & Energía insuficiente & P3 & Monte Carlo de la sección Energía, sin fuga de C\_F (la fuga es la fila B8) & 0\\
 \bottomrule\end{longtable}}

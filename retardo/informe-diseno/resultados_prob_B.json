@@ -86,7 +86,7 @@
    "calc_cero": 0
   },
   "N": {
-   "pos": 9,
+   "pos": 8,
    "cero": 0,
    "S": 0,
    "calc_pos": 0,
@@ -165,6 +165,21 @@
    "B8",
    "Fuga de C_F tras almacenamiento como fila no cuantificada (S)",
    "El catálogo avisa el efecto pero no da valor."
+  ],
+  [
+   "B9",
+   "U4: «sin salida» 45 % en vez de 50 %",
+   "El reparto de A3 sumaba 105 % (revisión A3B.4)."
+  ],
+  [
+   "B10",
+   "U2: se quita la fila de power-good y se renormaliza el reparto (÷ 0,9)",
+   "El HT7533-1 no tiene power-good."
+  ],
+  [
+   "B11",
+   "Textos de mecanismo y combinaciones reescritos para la placa B",
+   "Quedaban MCU, U1, R5, ACT_A y t0–t2 de A3."
   ]
  ],
  "placa": {
@@ -173,8 +188,8 @@
   "criticas_smd": 62,
   "criticas_mano": 4,
   "piezas_smd": 42,
-  "materiales_usd": 1.5982,
-  "tipos_de_pieza": 37
+  "materiales_usd": 3.2471,
+  "tipos_de_pieza": 32
  },
  "juntas": {
   "geo": {
@@ -201,21 +216,21 @@
  },
  "tot": {
   "geo": {
-   "P1": 4.7289261705888945e-09,
+   "P1": 4.731679377252094e-09,
    "P2": 2.6132473305823226e-06,
-   "P3": 0.00019596422385093464,
+   "P3": 0.00019695323828422054,
    "P4": 2.269452916824419e-06
   },
   "lo": {
-   "P1": 1.0371597811238688e-09,
+   "P1": 1.0380966382226344e-09,
    "P2": 5.307138330819222e-07,
-   "P3": 3.2404980670706665e-05,
+   "P3": 3.279919067070667e-05,
    "P4": 4.6413577059164445e-07
   },
   "hi": {
-   "P1": 2.3221742865293662e-08,
+   "P1": 2.3229833903873907e-08,
    "P2": 1.4095353109804723e-05,
-   "P3": 0.005009056567599999,
+   "P3": 0.005011137120377777,
    "P4": 1.1537367733333333e-05
   }
  },
@@ -248,37 +263,37 @@
   "lo": 1.377e-05,
   "hi": 0.004619999999999999
  },
- "juntas_frac_P3": 0.6793683401841708,
+ "juntas_frac_P3": 0.6759568446443512,
  "mejoras": [
   [
    "Revisión B, caso base (sin cribado)",
    0.00013313188949308876,
-   0.00019596422385093464
+   0.00019695323828422054
   ],
   [
    "+ ESS (ciclado térmico y vibración) con eficacia 0,9 (supuesto)",
    1.3313188949308873e-05,
-   7.614552330715475e-05
+   7.713453774044066e-05
   ],
   [
    "+ terminales SMD o a presión en J1 y J4 (DPMO como SMD)",
    1.1479067906411213e-05,
-   7.431140226425709e-05
+   7.5300416697543e-05
   ],
   [
    "+ lote piloto con DPMO medido ≤ 250 (83 placas sin defectos; 145 oportunidades por placa)",
    3.1464662718675362e-06,
-   6.597880062971342e-05
+   6.696781506299932e-05
   ],
   [
    "Sensibilidad: f_campo = 0,01 (extremo alto)",
    0.000421,
-   0.0004838323343578459
+   0.0004848213487911318
   ],
   [
    "Sensibilidad: f_campo = 0,001 (extremo bajo)",
    4.21e-05,
-   0.00010493233435784587
+   0.00010592134879113178
   ]
  ],
  "piloto_placas_para_DPMO_250": 83,
@@ -290,16 +305,16 @@
    0.00013313188949308876
   ],
   [
-   "U_in TL431 (umbral de carga): No conduce (abierto)",
-   5.228685974276195e-06
-  ],
-  [
    "U2 LDO: Sin salida (VOUT bajo)",
-   4.95577199376014e-06
+   5.506413326400154e-06
   ],
   [
    "U2 + D5: Salida alta con clamp",
-   4.95577199376014e-06
+   5.506413326400154e-06
+  ],
+  [
+   "U_in TL431 (umbral de carga): No conduce (abierto)",
+   5.228685974276195e-06
   ],
   [
    "Q_in (llave de carga): Abierto o no conduce",
@@ -318,12 +333,12 @@
    4.51262847108689e-06
   ],
   [
-   "U4 TPL5010-Q1: Sin salida (50 %)",
-   4.269204220741269e-06
-  ],
-  [
    "U3: Accionamiento falso de RESET (40 %)",
    4.182948779420956e-06
+  ],
+  [
+   "U4 TPL5010-Q1: Sin salida (45 %)",
+   3.842283798667142e-06
   ],
   [
    "BOM: Pieza o valor equivocado",
@@ -335,7 +350,7 @@
   ],
   [
    "U2 LDO: Salida fuera de especificación",
-   2.12390228304006e-06
+   2.3598914256000663e-06
   ],
   [
    "D1 puente: Un diodo del puente abierto",
@@ -358,7 +373,7 @@
    ],
    [
     "U2 LDO: Salida alta (sigue a la entrada)",
-    2.47788599688007e-11
+    2.7532066632000776e-11
    ]
   ],
   "P2": [
@@ -393,16 +408,16 @@
     0.00013313188949308876
    ],
    [
-    "U_in TL431 (umbral de carga): No conduce (abierto)",
-    5.228685974276195e-06
-   ],
-   [
     "U2 LDO: Sin salida (VOUT bajo)",
-    4.95577199376014e-06
+    5.506413326400154e-06
    ],
    [
     "U2 + D5: Salida alta con clamp",
-    4.95577199376014e-06
+    5.506413326400154e-06
+   ],
+   [
+    "U_in TL431 (umbral de carga): No conduce (abierto)",
+    5.228685974276195e-06
    ],
    [
     "Q_in (llave de carga): Abierto o no conduce",
@@ -442,18 +457,18 @@
   "Cables: RF inducida en los cables del elemento calefactor",
   "Línea: ESD o EOS por la línea o por el elemento calefactor",
   "Pulso: Pulso ausente, corto o de baja tensión",
-  "Pulso: Rebote o segundo pulso con reinicio del micro",
+  "Pulso: Rebote o segundo pulso que reinicia la cuenta",
   "Pulso: Polaridad invertida o sobretensión sostenida",
   "C_F: Fuga alta al primer uso tras almacenamiento (corriente de recuperación)"
  ],
- "n_filas": 107,
+ "n_filas": 106,
  "n_por_efecto": {
   "P1": 3,
   "P2": 7,
   "P3": 58,
   "P4": 6,
   "L": 16,
-  "N": 9,
+  "N": 8,
   "S": 8
  }
 }

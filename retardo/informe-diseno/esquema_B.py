@@ -106,7 +106,7 @@ with schemdraw.Drawing(file=os.path.join(FIG, "B_esq_control.png"), dpi=220, sho
     u2 = elm.Ic(pins=[elm.IcPin(name="VIN", side="left"), elm.IcPin(name="VOUT", side="right"), elm.IcPin(name="GND", side="bottom")],
                 size=(3.4, 2.4), label="").right().anchor("VIN").at((8.5, 10))
     d += u2
-    d += elm.Label().at((u2.center[0], u2.center[1] + 1.7)).label("U2 HT7533S", fontsize=9)
+    d += elm.Label().at((u2.center[0], u2.center[1] + 1.7)).label("U2 HT7533-1", fontsize=9)
     gnd(d, u2.GND, 0.4)
     W(d, u2.VOUT, (29, 10)); d += elm.Label().at((14.2, 10.5)).label("VDD 3,3 V", fontsize=10)
     for x, lab, kind in ((13, "C4\n1 µF", "c"), (15.5, "C5\n100 nF", "c"), (18, "D5\n4,7 V", "z"), (20.5, "C_U4\n100 nF", "c")):

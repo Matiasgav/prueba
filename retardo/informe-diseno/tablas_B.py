@@ -11,18 +11,18 @@ def tex(s):
 def c(v, d=2):
     return f"{v:.{d}f}".replace(".", ",")
 o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.1cm}>{\raggedright}p{5.0cm}>{\raggedright}p{1.4cm}rrrr>{\raggedright\arraybackslash}p{3.6cm}}",
-     r"\caption{Lista de materiales y conexiones de la revisión B (de \texttt{datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u; «sup» = sin cotización.}\label{tab:bom}\\",
+     r"\caption{Lista de materiales y conexiones de la revisión B (de \texttt{datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización.}\label{tab:bom}\\",
      r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead",
      r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead"]
 for x in COMPONENTES:
-    usd = c(x["usd"], 4) + (" sup" if x["usd_src"] == "sup" else "")
+    usd = c(x["usd"], 4) + {"sup": " sup", "A3": " A3"}.get(x["usd_src"], "")
     o.append(f"{tex(x['ref'])} & {tex(x['desc'])} & {tex(x['pkg'])} & {x['cant']} & {usd} & {x['juntas']}{'*' if x['mano'] else ''} & {x['crit']} & {tex(x['red'])}\\\\")
 p = R["placa"]
 o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + c(R["materiales_usd"], 4) + f" & {p['juntas_smd']}+{p['juntas_mano']}* & {p['criticas_smd']}+{p['criticas_mano']}* & \\\\")
 o.append(r"\bottomrule\end{longtable}}")
 open(os.path.join(HERE, "tab_B_bom.tex"), "w").write("\n".join(o))
 o = [r"{\small\begin{tabular}{>{\raggedright}p{6.2cm}rr>{\raggedright\arraybackslash}p{5.2cm}}", r"\toprule Consumo desde $C_F$ & Típ. µA & Máx. µA & Origen\\\midrule"]
-CITA = {"U3": "tps3808ds", "U2": "ht7533", "Q1 + Q2": "aos,ao3401ds", "Q4": "aos", "U\\_in": "tl431", "U_in": "tl431",
+CITA = {"U3": "tps3808ds", "U2": "ht7533", "Q1 + Q2": "ao3401soa,aods", "Q4": "aods", "U\\_in": "tl431", "U_in": "tl431",
         "D1": "mb10s", "U4": "snas679", "D2": "bas116,bav70"}
 for it in R["consumo_uA"]["items"]:
     k = next((v for p, v in CITA.items() if it["pieza"].startswith(p)), None)
@@ -91,9 +91,9 @@ open(os.path.join(HERE, "tab_B_conviene.tex"), "w").write("\n".join(o))
 
 # ---- rango de retardos de la aplicación (30–60 s)
 RA = R["rango_aplicacion"]
-o = [r"{\small\begin{tabular}{rrrrrrr}",
+o = [r"{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{rrrrrrr}",
      r"\toprule Retardo & $R_T$ (E192) & Primer WAKE & Espera peor & \multicolumn{2}{c}{Corriente admisible (µA)} & $I^2t$ peor caso\\",
-     r"objetivo (s) & (kΩ) & nominal (s) & caso (s) & 2~\Asms & 3,7~\Asms & con 13,8~µA (\Asms)\\\midrule"]
+     r"objetivo (s) & (kΩ) & nominal (s) & caso (s) & 2~\Asms & 3,7~\Asms & con " + c(R["consumo_uA"]["maximo_con_puente_0_5uA"], 1) + r"~µA (\Asms)\\\midrule"]
 for r_ in RA:
     o.append(f"{r_['T_s']} & {r_['R_E192_ohm']/1e3:.1f} & {r_['primer_WAKE_nominal_s']:.2f} & {r_['espera_peor_s']:.0f} & "
              f"{r_['I_adm_uA']['2.0']:.1f} & {r_['I_adm_uA']['3.7']:.1f} & {r_['I2t_peor_consumo_max_A2ms']:.2f}\\\\".replace(".", ","))
