@@ -5,27 +5,27 @@
 \contentsline {subsection}{\numberline {2.2}Retardo según la profundidad}{6}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Qué significa cada falla en el lago}{7}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Puntos propios del uso bajo agua}{7}{subsection.2.4}%
-\contentsline {section}{\numberline {3}Objetivo de diseño}{7}{section.3}%
+\contentsline {section}{\numberline {3}Objetivo de diseño}{8}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Criterio para comparar diseños}{8}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Estado actual}{8}{subsection.3.2}%
-\contentsline {section}{\numberline {4}El sistema}{9}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Función}{9}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Bloques}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {3.2}Estado actual}{9}{subsection.3.2}%
+\contentsline {section}{\numberline {4}El sistema}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Función}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Bloques}{10}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Secuencia de estados}{10}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Barreras contra un accionamiento indebido}{10}{subsection.4.4}%
 \contentsline {section}{\numberline {5}Requisitos, alcance y definiciones}{11}{section.5}%
 \contentsline {section}{\numberline {6}Qué cambia de A3 a la revisión B}{12}{section.6}%
-\contentsline {section}{\numberline {7}Circuito}{12}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Funcionamiento paso a paso}{12}{subsection.7.1}%
-\contentsline {section}{\numberline {8}Temporización}{13}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Arranque del TPL5010 y la señal DONE}{13}{subsection.8.1}%
+\contentsline {section}{\numberline {7}Circuito}{13}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Funcionamiento paso a paso}{13}{subsection.7.1}%
+\contentsline {section}{\numberline {8}Temporización}{15}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Arranque del TPL5010 y la señal DONE}{15}{subsection.8.1}%
 \contentsline {subsection}{\numberline {8.2}Resistor de tiempo}{15}{subsection.8.2}%
 \contentsline {subsection}{\numberline {8.3}Presupuesto de error}{15}{subsection.8.3}%
 \contentsline {subsection}{\numberline {8.4}Retardo de habilitación (Q5)}{16}{subsection.8.4}%
 \contentsline {section}{\numberline {9}Entrada y bloqueo de carga}{17}{section.9}%
 \contentsline {subsection}{\numberline {9.1}Defecto de A3: el bloqueo quedaba alimentado desde $C_F$}{17}{subsection.9.1}%
 \contentsline {subsection}{\numberline {9.2}Sensado aislado}{17}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Umbral}{17}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.3}Umbral}{18}{subsection.9.3}%
 \contentsline {subsection}{\numberline {9.4}Carga en zona lineal}{18}{subsection.9.4}%
 \contentsline {section}{\numberline {10}Energía}{18}{section.10}%
 \contentsline {subsection}{\numberline {10.1}Ecuaciones}{18}{subsection.10.1}%
@@ -45,10 +45,18 @@
 \contentsline {subsection}{\numberline {14.1}Secuencia de fabricación y prueba de cada placa}{28}{subsection.14.1}%
 \contentsline {subsection}{\numberline {14.2}Lista de materiales}{28}{subsection.14.2}%
 \contentsline {subsection}{\numberline {14.3}Costo}{29}{subsection.14.3}%
-\contentsline {section}{\numberline {15}Pendientes y ensayos}{30}{section.15}%
-\contentsline {section}{\numberline {A}Respuesta a la auditoría}{31}{appendix.Alph1}%
-\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{32}{appendix.Alph2}%
-\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{33}{appendix.Alph3}%
-\contentsline {section}{\numberline {D}Lista de materiales y conexiones}{36}{appendix.Alph4}%
-\contentsline {section}{\numberline {E}Memoria de cálculo de probabilidades}{37}{appendix.Alph5}%
-\contentsline {section}{\numberline {F}Archivos}{41}{appendix.Alph6}%
+\contentsline {section}{\numberline {15}Optimización por versiones}{30}{section.15}%
+\contentsline {subsection}{\numberline {15.1}V1: importación por courier, sin despachante}{31}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}V2a y V2b: conectores o soldadura con terminación mecánica en J1 y J4}{32}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}V3: Q5 doble en serie}{32}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}V4 y V5: llaves dobles en paralelo}{32}{subsection.15.4}%
+\contentsline {subsection}{\numberline {15.5}Cribado ambiental}{33}{subsection.15.5}%
+\contentsline {subsection}{\numberline {15.6}Sin estudiar todavía}{33}{subsection.15.6}%
+\contentsline {subsection}{\numberline {15.7}Cuál conviene}{33}{subsection.15.7}%
+\contentsline {section}{\numberline {16}Pendientes y ensayos}{33}{section.16}%
+\contentsline {section}{\numberline {A}Respuesta a la auditoría}{34}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{35}{appendix.Alph2}%
+\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{36}{appendix.Alph3}%
+\contentsline {section}{\numberline {D}Lista de materiales y conexiones}{39}{appendix.Alph4}%
+\contentsline {section}{\numberline {E}Memoria de cálculo de probabilidades}{40}{appendix.Alph5}%
+\contentsline {section}{\numberline {F}Archivos}{44}{appendix.Alph6}%

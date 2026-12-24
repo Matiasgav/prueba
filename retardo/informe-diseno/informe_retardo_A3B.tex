@@ -74,7 +74,7 @@ Almacenamiento & hasta 3 años sin tensión, sin prueba antes del uso\\
 Energía & 1 capacitor híbrido Panasonic EEHZK1E471P, 470~µF 25~V\\
 Habilitación & retardo discreto Q5 y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 24/12/2026 (revisión A3B.7)\\
+Fecha & 24/12/2026 (revisión A3B.8)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
@@ -92,6 +92,7 @@ A3B.4 & 24/12/2026 & Agrega la aplicación (sección~\ref{sec:aplicacion}): proc
 A3B.5 & 24/12/2026 & Responde la revisión independiente de A3B.4 \cite{rev4} (anexo~\ref{sec:rev4}). Corrige el código y la ficha de U2 (Holtek HT7533-1, LCSC C14289) y la longitud de $C_F$; cotiza en LCSC las piezas con código (los integrados de TI cuestan más que lo heredado de A3: el costo sube a 4,88~USD). Rediseña el divisor del umbral (24,9~k/10,0~k) para que la corriente de REF del TL431 no lo corra. Documenta el cálculo del intervalo de U3 y fija su criterio de fábrica. Endurece la aceptación de $V_{CF}$ y extiende los criterios de estante a 60~s. Corrige el reparto de modos de U4 y U2 y los textos heredados de A3 en el FMEA. Define accionamiento, rango ambiental y estados de evidencia.\\
 A3B.6 & 24/12/2026 & Baja el costo a 2,32~USD por placa puesta (1,97 sin despachante): U4 pasa a TPL5010DDCR (sin calificación automotriz, 0,19~USD); el retardo de habilitación U3 (TPS3808, 1,12~USD) se reemplaza por un RC discreto con un MOSFET (Q5, $R_H$, $C_H$); $C_F$ pasa a la versión estándar EEHZK1E471P. Al quitar U3 el consumo máximo baja de 14,8 a 9,9~µA. Rastrea el origen de los precios de A3 (sección~\ref{sec:costo}).\\
 A3B.7 & 24/12/2026 & Modelo de juntas con el estudio de 2007 \cite{oresjo07} (572 defectos por millón de juntas en lugar de 1100 de 1999; 300 como escenario de proceso actual) y $f_{marg}$ respaldado por su tabla de tipos de defecto (0,3–0,6). P3 pasa de $2{,}0\cdot10^{-4}$ a $1{,}5\cdot10^{-4}$.\\
+A3B.8 & 24/12/2026 & Optimización por versiones (sección~\ref{sec:versiones}, \texttt{variantes\_B.py}): V1 sin despachante (courier, RG 5608), elegida; V2a conectores en J1 y J4, descartada; V2b soldadura con terminación mecánica; V3 Q5 doble en serie; V4 y V5 llaves dobles. Tasas de conectores y conexiones de MIL-HDBK-217F.\\
 \bottomrule
 \end{tabular}
 
@@ -122,7 +123,8 @@ P3 (no acciona) & $1{,}5\cdot10^{-4}$ (\unoen{6600}); rango $2{,}9\cdot10^{-5}$�
 P3 con cribado ambiental (ESS) & $7{,}7\cdot10^{-5}$ (\unoen{12\,900}) & calculado; eficacia supuesta 0,9\\
 P4 (después de la ventana) & $2{,}2\cdot10^{-6}$ (\unoen{458\,000}) & calculado\\
 Materiales & 1,203~USD (1,239 con 3~\% de merma) & LCSC 24/12/2026 en 14 posiciones; resto heredado de A3 o sin cotizar\\
-Placa puesta en Argentina, 1000~u & 2,32~USD (1,97 sin despachante); 2,39 por placa aceptada & estimado; sin prueba, cribado ni cables\\
+Placa puesta en Argentina, 1000~u & 1,97~USD por courier, sin despachante (versión V1, elegida); 2,32 con despachante & estimado; sin prueba, cribado ni cables; tarifa del courier sin cotizar\\
+Versiones hacia el óptimo & V2b (soldadura con terminación mecánica) a V5 (Q5 y llaves dobles): P3 de $1{,}3$ a $0{,}95\cdot10^{-4}$, costo de 1,97 a 2,23~USD & calculado; la elección depende de $k_1$–$k_4$ (sección~\ref{sec:versiones})\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -678,10 +680,63 @@ Mismo modelo de precio que A3 \cite{jlc,docdis}, con 100 juntas SMD y 31 tipos d
 \end{table}
 Cálculo, igual que A3 \cite{docdis}: la comisión del 2~\% se aplica a materiales, ensamblado y PCB; se suma el flete (CIF); los derechos son el 19~\% del CIF; desde 1000~u se suman 350~USD de despachante por envío. Para 1000~u: $(1{,}239 + 0{,}241 + 0{,}075)\times1{,}02 + 0{,}070 = 1{,}656$; $\times 1{,}19 + 0{,}35 = 2{,}32$. La auditoría reconstruyó la misma fórmula con decimales supuestos \cite{audit2}; aquí sale del script.
 
-\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,241~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, la revisión indica que el régimen courier de ARCA admite hasta 3000~USD FOB por envío y 50~kg por paquete (no verificado aquí): 1000 placas suman unos 1500~USD FOB, por debajo de ese límite: si el régimen courier aplica, el despachante (0,35~USD por placa) podría no ser necesario y el costo bajaría a 1,97~USD. El régimen, la clasificación y la base imponible quedan por definir con el despachante. El 19~\% de derechos es un supuesto.
+\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,241~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante el costo es 1,97~USD (versión V1, elegida). Falta cotizar la tarifa de gestión del courier. El 19~\% de derechos es un supuesto.
 
 \textbf{Merma y rechazo son cosas distintas:} el 3~\% sobre materiales cubre piezas perdidas en el ensamblado; el 3~\% de rechazo final (placas que no pasan la prueba y no se recuperan) da 2,32 / 0,97 = 2,39~USD por placa aceptada. El banco propio se cuenta una sola vez, por sus componentes.
 Los costos de fábrica e importación son estimaciones: falta una cotización de JLCPCB y de importación.
+
+% =====================================================================
+\section{Optimización por versiones}\label{sec:versiones}
+Desde A3B.8 cada alternativa de diseño se registra como una \textbf{versión} que parte de otra y agrega cambios. El script \texttt{variantes\_B.py} recalcula costo y P1–P4 de cada versión con el mismo modelo (filas finales de \texttt{probabilidades\_B.py} y precio de \texttt{costo\_B.py}) y escribe el registro \texttt{VARIANTES.md}. La calidad se mide como \textbf{costo esperado por placa}:
+\[
+C_{esp} = C + k_1 P_1 + k_2 P_2 + k_3 P_3 + k_4 P_4
+\]
+Los $k$ (USD por falla) no están dados todavía; la tabla usa el mismo $k$ para las cuatro y muestra $k = 10^4$~USD. Con $k = 10^4$, P3 vale 1,5~USD por placa: casi tanto como la placa. P1, P2 y P4 suman menos de 0,05~USD.
+
+\begin{table}[H]\centering
+\caption{Versiones evaluadas (1000~u; generada desde \texttt{variantes\_B.json}).}\label{tab:versiones}
+\input{tab_B_variantes.tex}
+\end{table}
+\begin{table}[H]\centering
+\caption{Cambios de cada versión. $\Delta C$ es el costo puesto por placa (con merma, comisión y derechos).}\label{tab:cambios_var}
+\input{tab_B_cambios_var.tex}
+\end{table}
+
+\subsection{V1: importación por courier, sin despachante}
+La RG 5608/2024 de ARCA, en su texto actualizado (modificada por RG 5631/2025 y RG 5883/2026), admite por el régimen PSP/Courier mercadería «con o sin finalidad comercial», hasta 3000~USD FOB por envío y 50~kg por pieza \cite{rg5608}. Paga todos los tributos del régimen general, y el courier presenta la destinación simplificada y paga los tributos: no hace falta despachante. 1000 placas suman unos 1500~USD FOB. El costo baja de 2,32 a 1,97~USD. Quedan tres puntos abiertos: la tarifa de gestión del courier, que no está cotizada; confirmar que la placa no requiera una intervención previa de otro organismo (exclusión H.I.b); y el 19~\% de derechos, que sigue siendo un supuesto. El régimen de pequeños envíos (sin despachante y con franquicia) no sirve: es sin finalidad comercial y hasta 3 unidades de la misma especie.
+
+\subsection{V2a y V2b: conectores o soldadura con terminación mecánica en J1 y J4}
+Un conector también falla. MIL-HDBK-217F da, para un conector de placa no militar en ambiente terrestre benigno, $0{,}0054 \times 2{,}0 = 0{,}0108$ fallas por $10^6$~h (10,8~FIT por conector), contra 2,6~FIT por junta soldada a mano sin envoltura, 0,14 con envoltura y 0,26 por crimpado \cite{mil217n1}. Cualquier falla de J1 o J4 impide el accionamiento. El resultado depende de qué tasa se use para las juntas a mano:
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{6.2cm}>{\raggedleft}p{4.0cm}>{\raggedleft\arraybackslash}p{3.2cm}}
+\toprule $\Delta$P3 & Modelo del informe (juntas a mano 4000 por millón) & Todo con MIL-HDBK-217F\\\midrule
+V2a, conectores JST PH & $-1{,}2\cdot10^{-5}$ & $+5{,}5\cdot10^{-6}$\\
+V2b, soldadura con terminación mecánica & $-2{,}4\cdot10^{-5}$ & $-4{,}3\cdot10^{-6}$\\
+\bottomrule\end{tabular}
+\end{center}
+\begin{itemize}
+\item \textbf{Conectores (V2a):} JST PH SMD con traba, 2 por placa: 0,28~USD de materiales (LCSC 24/12/2026 \cite{lcsc24}), 0,37 puestos. Con el modelo del informe mejoran P3 en $1{,}2\cdot10^{-5}$; con 217F lo empeoran, porque un conector (10,8~FIT) vale por cuatro juntas a mano. Conviene solo si $k_3$ supera unos 31\,000~USD, y aun así depende del dato a mano, que no está verificado. Además: el PH es de 2~A nominales y el pulso de accionamiento llega a unos 4~A; el crimpado necesita herramienta o mazos comprados; y si el conector se enchufa después de la prueba al 100~\%, el error de conexión queda sin cubrir.
+\item \textbf{Soldadura con terminación mecánica (V2b):} el cable se fija mecánicamente antes de soldar (doblado en el agujero o en un terminal tipo torreta). En 217F la junta con envoltura falla 18 veces menos que sin ella. \textbf{Mejora en los dos modelos y no cuesta materiales.} Supuesto: que el cable doblado en el agujero equivalga a «con envoltura»; un terminal tipo torreta sí lo es, y agregaría su costo.
+\end{itemize}
+\textbf{Se sigue con V2b.} V2a queda registrada y descartada mientras $k_3 < 31\,000$~USD.
+
+\subsection{V3: Q5 doble en serie}
+Un corto de Q5 deja HAB a masa (P3, $9{,}4\cdot10^{-6}$ con el modo «conduce»). Con dos Q5 en serie, hacen falta dos cortos. La deriva de $V_{th}$ de cualquiera de los dos puede alargar la liberación, y esa fila se duplica. Neto: $\Delta$P3 = $-1{,}0\cdot10^{-5}$ por 0,064~USD. Conviene si $k_3 > 6400$~USD. El tiempo mínimo no cambia, porque lo fija el $V_{th}$ más alto, ya tomado en el peor caso. Hay que verificar en banco que las dos $V_{DS}$ en serie, con 0,3~mA, sigan debajo del umbral de Q2.
+
+\subsection{V4 y V5: llaves dobles en paralelo}
+Con dos piezas en paralelo, el abierto o la deriva de una no impide el accionamiento, y sus juntas dejan de ser críticas. Sus cortos son latentes y suben la combinación Q1 + Q2 de P1, que queda en $5{,}1\cdot10^{-9}$ (antes $4{,}7\cdot10^{-9}$). Cada pieza agrega unos 0,065~USD y baja P3 en $7{,}2$ a $7{,}8\cdot10^{-6}$: conviene si $k_3$ supera 8300 a 8900~USD. Con dos llaves en paralelo hay que verificar que el pulso se reparta sin que una sola lleve toda la corriente.
+
+\subsection{Cribado ambiental}
+Sobre V5, el término de juntas queda en $4{,}9\cdot10^{-5}$. Un cribado con eficacia 0,9 (supuesta) lo bajaría en $4{,}4\cdot10^{-5}$: conviene si cuesta menos de 0,44~USD por placa con $k = 10^4$, o 4,4 con $k = 10^5$. Falta cotizarlo.
+
+\subsection{Sin estudiar todavía}
+\begin{itemize}
+\item \textbf{Regulador U2} ($1{,}3\cdot10^{-5}$ de P3, la mayor pieza individual que queda): reemplazarlo por algo más simple exige verificar consumo, arranque y la tensión de U4.
+\item \textbf{P2 y P4}: los domina la «precisión degradada» de U4 ($2{,}1\cdot10^{-6}$ cada una), con tasa por analogía. Reducirlas pide un segundo temporizador; con P2 y P4 bajo $3\cdot10^{-6}$ no se justifica salvo que $k_2$ o $k_4$ sean mucho mayores que $k_3$.
+\end{itemize}
+
+\subsection{Cuál conviene}
+Con $k = 1000$ conviene V2b (2,10~USD esperado). Con $k = 10^4$, V5 (3,22), aunque V2b a V5 están dentro de 0,07~USD. Con $k = 10^5$, V5 (12,2), y además el cribado. La elección depende de $k_1$–$k_4$, que tiene que dar el usuario.
 
 % =====================================================================
 \section{Pendientes y ensayos}\label{sec:pendientes}

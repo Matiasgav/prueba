@@ -312,17 +312,7 @@ smd = [c for c in COMPONENTES if not c["mano"]]
 tipos = sorted({tipo(c) for c in smd})
 res = resumen()
 mat = res["materiales_usd"]
-def precio(N, mat, j, feed, broker=350):
-    panels = int(np.ceil(N / 30)); parts = mat * N * 1.03 + (15 if N <= 100 else 0)
-    setup, sten, fe = 25.6, 8.2, feed * 1.53
-    jo = j * N * 0.0016; misc = 5 if N <= 100 else 15
-    pcb = {10: 8, 100: 20, 1000: 60, 5000: 250}[N]; flete = {10: 35, 100: 45, 1000: 70, 5000: 150}[N]
-    proc = setup + fe + jo; minimo = max(0, 0.48 * panels - proc)
-    fob = (parts + setup + sten + fe + jo + misc + pcb + minimo) * 1.02; cif = fob + flete
-    land = cif * 1.19 + (broker if N >= 1000 else 0)
-    return {"materiales": parts / N, "ensamblado": (setup + sten + fe + jo + minimo) / N, "pcb_varios": (pcb + misc) / N,
-            "comision_2": (fob - fob / 1.02) / N,
-            "flete": flete / N, "impuestos_despacho": (land - cif) / N, "puesta": land / N}
+from costo_B import precio
 costos = {N: precio(N, mat, res["juntas_smd"], len(tipos)) for N in (10, 100, 1000, 5000)}
 costos_sin_broker = {N: precio(N, mat, res["juntas_smd"], len(tipos), broker=0)["puesta"] for N in (1000, 5000)}
 R["bom"] = [{k: c[k] for k in ("ref", "desc", "lcsc", "cant", "usd", "usd_src", "pkg", "juntas", "crit", "mano")} for c in COMPONENTES]

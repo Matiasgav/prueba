@@ -1,0 +1,74 @@
+# Registro de versiones del diseño
+
+Generado por `variantes_B.py`. Calidad = costo por placa puesta (1000 u) + k·(P1+P2+P3+P4).
+
+| Versión | Parte de | Título | Estado | Costo USD | P1 | P2 | P3 | P4 | Esperado k=1e3 | k=1e4 | k=1e5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| V0 | — | A3B.7 (base) | referencia | 2.321 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 | 2.48 | 3.88 | 17.94 |
+| V1 | V0 | sin despachante | elegido (decisión del usuario, 24/12/2026) | 1.971 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 | 2.13 | 3.53 | 17.59 |
+| V2a | V1 | conectores en J1 y J4 | evaluado | 2.337 | 4.73e-09 | 2.61e-06 | 1.40e-04 | 2.19e-06 | 2.48 | 3.78 | 16.78 |
+| V2b | V1 | soldadura con terminación mecánica en J1 y J4 | evaluado | 1.971 | 4.73e-09 | 2.61e-06 | 1.27e-04 | 2.19e-06 | 2.10 | 3.29 | 15.20 |
+| V3 | V2b | + Q5 doble en serie | evaluado | 2.035 | 4.73e-09 | 2.61e-06 | 1.18e-04 | 2.19e-06 | 2.16 | 3.26 | 14.27 |
+| V4 | V3 | + Q2 doble | evaluado | 2.100 | 4.92e-09 | 2.61e-06 | 1.10e-04 | 2.19e-06 | 2.21 | 3.24 | 13.55 |
+| V5 | V4 | + Q1 y Q4 dobles | evaluado | 2.228 | 5.10e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 | 2.33 | 3.22 | 12.18 |
+
+## Cambios
+
+### V1: Importación por courier (PSP) sin despachante
+- Materiales: +0.0000 USD; juntas SMD +0; tipos +0; despachante 0
+- ΔP: ninguno
+- Fuente: [rg5608]
+- Supuesto: la tarifa de gestión del courier no está cotizada (se toma 0)
+- Supuesto: la placa no requiere una intervención previa de otro organismo (exclusión H.I.b de RG 5608)
+- Supuesto: cada envío ≤ 3000 USD FOB y ≤ 50 kg por pieza
+
+### V2a: J1 y J4 con conector SMD JST PH (S2B-PH-SM4-TB, PHR-2, SPH-002T) en lugar de cables soldados
+- Materiales: +0.2788 USD; juntas SMD +8; tipos +1
+- ΔP: P3 -1.18e-05
+- ΔP con todo en MIL-HDBK-217F: P3 +5.48e-06
+- Fuente: [217F] [lcsc]
+- Supuesto: todo modo de falla del conector o del crimpado lleva a P3 (abierto, mal contacto o corto en J1 o J4)
+- Supuesto: el conector se enchufa antes de la prueba al 100 % y no se desenchufa después; si se enchufa después, el error de conexión no está cubierto
+- Supuesto: PH: 2 A nominal; el pulso de accionamiento (≈ 4 A, < 1 s) excede el nominal continuo: verificar
+- Supuesto: el crimpado lo hace el usuario o un proveedor de mazos (herramienta y mano de obra no incluidas)
+
+### V2b: J1 y J4 soldados con terminación mecánica previa (cable pasado y doblado en el agujero, o terminal tipo torreta)
+- Materiales: +0.0000 USD; juntas SMD +0; tipos +0
+- ΔP: P3 -2.39e-05
+- ΔP con todo en MIL-HDBK-217F: P3 -4.31e-06
+- Fuente: [217F]
+- Supuesto: la mejora de 217F entre soldadura a mano con y sin envoltura (× 0,054) se aplica al término de juntas a mano
+- Supuesto: el cable doblado en el agujero equivale a «con envoltura» (no verificado; un terminal tipo torreta sí lo es)
+
+### V3: Q5 doble en serie (un corto de Q5 ya no deja HAB a masa)
+- Materiales: +0.0467 USD; juntas SMD +3; tipos +0
+- ΔP: P3 -9.98e-06
+- Fuente: [fet]
+- Supuesto: el tiempo mínimo no cambia: lo fija el V_th más alto, ya tomado en el peor caso
+- Supuesto: las dos V_DS en serie siguen por debajo del umbral de Q2 con 0,3 mA (a verificar en banco)
+- Supuesto: la deriva de V_th de cualquiera de las dos puede alargar la liberación (se duplica esa fila)
+
+### V4: Q2 doble en paralelo (llave del lado bajo)
+- Materiales: +0.0467 USD; juntas SMD +3; tipos +0
+- ΔP: P3 -7.79e-06, P1 +1.84e-10
+- Fuente: [fet]
+- Supuesto: la segunda pieza no agrega modos que lleven a P3
+- Supuesto: las 3 juntas de Q2 dejan de ser críticas (la otra pieza conduce)
+- Supuesto: los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1
+
+### V5: Q1 doble en paralelo (llave del lado alto)
+- Materiales: +0.0469 USD; juntas SMD +3; tipos +0
+- ΔP: P3 -7.79e-06, P1 +9.36e-11
+- Fuente: [fet]
+- Supuesto: la segunda pieza no agrega modos que lleven a P3
+- Supuesto: las 3 juntas de Q1 dejan de ser críticas (la otra pieza conduce)
+- Supuesto: los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1
+
+### V5: Q4 doble en paralelo (mando de Q1)
+- Materiales: +0.0467 USD; juntas SMD +3; tipos +0
+- ΔP: P3 -7.23e-06, P1 +9.06e-11
+- Fuente: [fet]
+- Supuesto: la segunda pieza no agrega modos que lleven a P3
+- Supuesto: las 3 juntas de Q4 dejan de ser críticas (la otra pieza conduce)
+- Supuesto: los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1
+

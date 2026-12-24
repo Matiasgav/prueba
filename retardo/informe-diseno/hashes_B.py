@@ -8,7 +8,9 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("modelo_fmea_A3_export.json", "entrada: modelo FMEA de A3 con sus factores"),
         ("lenguaje.py", "vocabulario"),
         ("calculo_B.py", "script"), ("probabilidades_B.py", "script"), ("tablas_B.py", "script"), ("esquema_B.py", "script"),
-        ("resultados_B.json", "salida sin redondear"), ("resultados_prob_B.json", "salida sin redondear")]
+        ("costo_B.py", "modelo de precio"), ("variantes_B.py", "registro de versiones"),
+        ("resultados_B.json", "salida sin redondear"), ("resultados_prob_B.json", "salida sin redondear"),
+        ("filas_B_geo.json", "filas finales del modelo"), ("variantes_B.json", "salida de versiones")]
 def sha(p):
     return hashlib.sha256(open(os.path.join(HERE, p), "rb").read()).hexdigest()
 try:

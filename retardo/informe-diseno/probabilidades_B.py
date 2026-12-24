@@ -472,6 +472,11 @@ res = {"verificacion_export": verif, "conteo": cnt, "ceros": ceros, "piloto": pi
        "S": [tag(r) for r in G["rows"] if r["ef"] == "S"],
        "n_filas": len(G["rows"]), "n_por_efecto": {e: sum(1 for r in G["rows"] if r["ef"] == e) for e in ("P1", "P2", "P3", "P4", "L", "N", "S")}}
 json.dump(res, open(os.path.join(HERE, "resultados_prob_B.json"), "w"), indent=1, ensure_ascii=False)
+# filas finales del caso geo, para variantes_B.py
+json.dump({"H_h": H, "juntas": JUNTAS, "placa": pl, "PQ": G["PQ"], "tot": G["tot"],
+           "rows": [{k: r.get(k) for k in ("blk", "ref", "modo", "ef", "lat", "fam", "lam", "frac", "cond_ef", "p")} for r in G["rows"]],
+           "calc": [{k: c_.get(k) for k in ("ref", "modo", "ef", "p")} for c_ in G["calc"]]},
+          open(os.path.join(HERE, "filas_B_geo.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps({k: res[k] for k in ("tot", "A3_tot", "PQ", "juntas_p", "juntas_frac_P3", "mejoras", "piloto_placas_para_DPMO_250",
                                       "oportunidades_por_placa", "n_filas", "n_por_efecto", "top")}, indent=1, ensure_ascii=False))
 print(verif["geo"])

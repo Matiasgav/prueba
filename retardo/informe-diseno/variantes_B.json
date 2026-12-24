@@ -1,0 +1,343 @@
+{
+ "base": {
+  "mat": 1.2031,
+  "jsmd": 100,
+  "tipos": 31,
+  "broker": 350,
+  "P": {
+   "P1": 4.731679377252094e-09,
+   "P2": 2.6132473305823226e-06,
+   "P3": 0.0001514197093632785,
+   "P4": 2.185793941236e-06
+  }
+ },
+ "K": [
+  1000.0,
+  10000.0,
+  100000.0
+ ],
+ "H_h": 438.0111111111111,
+ "junta_smd": 9.044114108081565e-07,
+ "junta_mano": 6.324555320336759e-06,
+ "lam_fet_FIT": 38.157568056677825,
+ "variantes": [
+  {
+   "id": "V0",
+   "padre": null,
+   "titulo": "A3B.7 (base)",
+   "estado": "referencia",
+   "cambios_acumulados": [],
+   "materiales_usd": 1.2031,
+   "juntas_smd": 100,
+   "tipos": 31,
+   "despachante": 350,
+   "costo_1000": 2.321,
+   "P": {
+    "P1": 4.731679377252094e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 0.0001514197093632785,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.4774959197144737,
+    "10000": 3.8835072605447403,
+    "100000": 17.94362066884741
+   },
+   "cambios": []
+  },
+  {
+   "id": "V1",
+   "padre": "V0",
+   "titulo": "sin despachante",
+   "estado": "elegido (decisión del usuario, 24/12/2026)",
+   "cambios_acumulados": [
+    "courier"
+   ],
+   "materiales_usd": 1.2031,
+   "juntas_smd": 100,
+   "tipos": 31,
+   "despachante": 0,
+   "costo_1000": 1.971,
+   "P": {
+    "P1": 4.731679377252094e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 0.0001514197093632785,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.127495919714474,
+    "10000": 3.5335072605447406,
+    "100000": 17.593620668847407
+   },
+   "cambios": [
+    {
+     "id": "courier",
+     "desc": "Importación por courier (PSP) sin despachante",
+     "broker": 0,
+     "dmat": 0,
+     "djsmd": 0,
+     "dtipos": 0,
+     "dP": {},
+     "fuente": "[rg5608]",
+     "supuestos": [
+      "la tarifa de gestión del courier no está cotizada (se toma 0)",
+      "la placa no requiere una intervención previa de otro organismo (exclusión H.I.b de RG 5608)",
+      "cada envío ≤ 3000 USD FOB y ≤ 50 kg por pieza"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V2a",
+   "padre": "V1",
+   "titulo": "conectores en J1 y J4",
+   "estado": "evaluado",
+   "cambios_acumulados": [
+    "courier",
+    "conectores"
+   ],
+   "materiales_usd": 1.4819,
+   "juntas_smd": 108,
+   "tipos": 32,
+   "despachante": 0,
+   "costo_1000": 2.337,
+   "P": {
+    "P1": 4.731679377252094e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 0.00013965570528071965,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.481685332831915,
+    "10000": 3.781820636919152,
+    "100000": 16.783173677791524
+   },
+   "cambios": [
+    {
+     "id": "conectores",
+     "desc": "J1 y J4 con conector SMD JST PH (S2B-PH-SM4-TB, PHR-2, SPH-002T) en lugar de cables soldados",
+     "dmat": 0.2788,
+     "djsmd": 8,
+     "dtipos": 1,
+     "dP": {
+      "P3": -1.1764004082558855e-05
+     },
+     "dP_lente_217F": {
+      "P3": 5.482147066666667e-06
+     },
+     "fuente": "[217F] [lcsc]",
+     "supuestos": [
+      "todo modo de falla del conector o del crimpado lleva a P3 (abierto, mal contacto o corto en J1 o J4)",
+      "el conector se enchufa antes de la prueba al 100 % y no se desenchufa después; si se enchufa después, el error de conexión no está cubierto",
+      "PH: 2 A nominal; el pulso de accionamiento (≈ 4 A, < 1 s) excede el nominal continuo: verificar",
+      "el crimpado lo hace el usuario o un proveedor de mazos (herramienta y mano de obra no incluidas)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V2b",
+   "padre": "V1",
+   "titulo": "soldadura con terminación mecánica en J1 y J4",
+   "estado": "evaluado",
+   "cambios_acumulados": [
+    "courier",
+    "envoltura"
+   ],
+   "materiales_usd": 1.2031,
+   "juntas_smd": 100,
+   "tipos": 31,
+   "despachante": 0,
+   "costo_1000": 1.971,
+   "P": {
+    "P1": 4.731679377252094e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 0.00012748369999708093,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.1035599103482765,
+    "10000": 3.294147166882765,
+    "100000": 15.200019732227648
+   },
+   "cambios": [
+    {
+     "id": "envoltura",
+     "desc": "J1 y J4 soldados con terminación mecánica previa (cable pasado y doblado en el agujero, o terminal tipo torreta)",
+     "dmat": 0,
+     "djsmd": 0,
+     "dtipos": 0,
+     "dP": {
+      "P3": -2.3936009366197582e-05
+     },
+     "dP_lente_217F": {
+      "P3": -4.3100293333333335e-06
+     },
+     "fuente": "[217F]",
+     "supuestos": [
+      "la mejora de 217F entre soldadura a mano con y sin envoltura (× 0,054) se aplica al término de juntas a mano",
+      "el cable doblado en el agujero equivale a «con envoltura» (no verificado; un terminal tipo torreta sí lo es)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "padre": "V2b",
+   "titulo": "+ Q5 doble en serie",
+   "estado": "evaluado",
+   "cambios_acumulados": [
+    "courier",
+    "envoltura",
+    "q5_serie"
+   ],
+   "materiales_usd": 1.2498,
+   "juntas_smd": 103,
+   "tipos": 31,
+   "despachante": 0,
+   "costo_1000": 2.035,
+   "P": {
+    "P1": 4.731679377252094e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 0.00011750389132775358,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.1577913354789495,
+    "10000": 3.2585603139894914,
+    "100000": 14.266250099094913
+   },
+   "cambios": [
+    {
+     "id": "q5_serie",
+     "desc": "Q5 doble en serie (un corto de Q5 ya no deja HAB a masa)",
+     "dmat": 0.0467,
+     "djsmd": 3,
+     "dtipos": 0,
+     "dP": {
+      "P3": -9.979808669327347e-06
+     },
+     "fuente": "[fet]",
+     "supuestos": [
+      "el tiempo mínimo no cambia: lo fija el V_th más alto, ya tomado en el peor caso",
+      "las dos V_DS en serie siguen por debajo del umbral de Q2 con 0,3 mA (a verificar en banco)",
+      "la deriva de V_th de cualquiera de las dos puede alargar la liberación (se duplica esa fila)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "padre": "V3",
+   "titulo": "+ Q2 doble",
+   "estado": "evaluado",
+   "cambios_acumulados": [
+    "courier",
+    "envoltura",
+    "q5_serie",
+    "paralelo_Q2"
+   ],
+   "materiales_usd": 1.2965,
+   "juntas_smd": 106,
+   "tipos": 31,
+   "despachante": 0,
+   "costo_1000": 2.1,
+   "P": {
+    "P1": 4.915920885403869e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 0.00010970977170566091,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.214208633898364,
+    "10000": 3.244832193983646,
+    "100000": 13.551067794836463
+   },
+   "cambios": [
+    {
+     "id": "paralelo_Q2",
+     "desc": "Q2 doble en paralelo (llave del lado bajo)",
+     "dmat": 0.0467,
+     "djsmd": 3,
+     "dtipos": 0,
+     "dP": {
+      "P3": -7.794119622092671e-06,
+      "P1": 1.8424150815177497e-10
+     },
+     "fuente": "[fet]",
+     "supuestos": [
+      "la segunda pieza no agrega modos que lleven a P3",
+      "las 3 juntas de Q2 dejan de ser críticas (la otra pieza conduce)",
+      "los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "padre": "V4",
+   "titulo": "+ Q1 y Q4 dobles",
+   "estado": "evaluado",
+   "cambios_acumulados": [
+    "courier",
+    "envoltura",
+    "q5_serie",
+    "paralelo_Q2",
+    "paralelo_Q1",
+    "paralelo_Q4"
+   ],
+   "materiales_usd": 1.3901,
+   "juntas_smd": 112,
+   "tipos": 31,
+   "despachante": 0,
+   "costo_1000": 2.228,
+   "P": {
+    "P1": 5.100101554454717e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 9.468978938005689e-05,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.32786134615343,
+    "10000": 3.223306722934297,
+    "100000": 12.177760490742966
+   },
+   "cambios": [
+    {
+     "id": "paralelo_Q1",
+     "desc": "Q1 doble en paralelo (llave del lado alto)",
+     "dmat": 0.0469,
+     "djsmd": 3,
+     "dtipos": 0,
+     "dP": {
+      "P3": -7.794119622092671e-06,
+      "P1": 9.362020547978421e-11
+     },
+     "fuente": "[fet]",
+     "supuestos": [
+      "la segunda pieza no agrega modos que lleven a P3",
+      "las 3 juntas de Q1 dejan de ser críticas (la otra pieza conduce)",
+      "los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1"
+     ]
+    },
+    {
+     "id": "paralelo_Q4",
+     "desc": "Q4 doble en paralelo (mando de Q1)",
+     "dmat": 0.0467,
+     "djsmd": 3,
+     "dtipos": 0,
+     "dP": {
+      "P3": -7.225862703511359e-06,
+      "P1": 9.056046357106405e-11
+     },
+     "fuente": "[fet]",
+     "supuestos": [
+      "la segunda pieza no agrega modos que lleven a P3",
+      "las 3 juntas de Q4 dejan de ser críticas (la otra pieza conduce)",
+      "los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1"
+     ]
+    }
+   ]
+  }
+ ]
+}
