@@ -57,8 +57,8 @@
    "materiales_usd": 1.2031,
    "juntas_smd": 100,
    "tipos": 31,
-   "despachante": 0,
-   "costo_1000": 1.971,
+   "despachante": 100,
+   "costo_1000": 2.071,
    "P": {
     "P1": 4.731679377252094e-09,
     "P2": 2.6132473305823226e-06,
@@ -66,23 +66,23 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.127495919714474,
-    "10000": 3.5335072605447406,
-    "100000": 17.593620668847407
+    "1000": 2.2274959197144737,
+    "10000": 3.6335072605447403,
+    "100000": 17.69362066884741
    },
-   "esperado_usuario": 3.5381916231282204,
+   "esperado_usuario": 3.63819162312822,
    "cambios": [
     {
      "id": "courier",
-     "desc": "Importación por courier (PSP) sin despachante",
-     "broker": 0,
+     "desc": "Importación por courier (PSP) sin despachante; gestión del courier 100 USD por envío (estimación del usuario; 50 como extremo bajo)",
+     "broker": 100,
      "dmat": 0,
      "djsmd": 0,
      "dtipos": 0,
      "dP": {},
-     "fuente": "[rg5608]",
+     "fuente": "[rg5608] [dhl26]",
      "supuestos": [
-      "la tarifa de gestión del courier no está cotizada (se toma 0)",
+      "gestión del courier: 100 USD por envío (usuario); guía DHL Argentina 2026: proceso de liberación 63 USD + 3 % de los tributos (mín. 15) ≈ 78 USD; con liberación formal +120, con intervención física +145",
       "la placa no requiere una intervención previa de otro organismo (exclusión H.I.b de RG 5608)",
       "cada envío ≤ 3000 USD FOB y ≤ 50 kg por pieza"
      ]
@@ -101,8 +101,8 @@
    "materiales_usd": 1.4819,
    "juntas_smd": 108,
    "tipos": 32,
-   "despachante": 0,
-   "costo_1000": 2.337,
+   "despachante": 100,
+   "costo_1000": 2.437,
    "P": {
     "P1": 4.731679377252094e-09,
     "P2": 2.6132473305823226e-06,
@@ -110,11 +110,11 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.481685332831915,
-    "10000": 3.781820636919152,
-    "100000": 16.783173677791524
+    "1000": 2.581685332831915,
+    "10000": 3.881820636919152,
+    "100000": 16.883173677791522
    },
-   "esperado_usuario": 3.7865049995026316,
+   "esperado_usuario": 3.8865049995026313,
    "cambios": [
     {
      "id": "conectores",
@@ -150,8 +150,8 @@
    "materiales_usd": 1.2031,
    "juntas_smd": 100,
    "tipos": 31,
-   "despachante": 0,
-   "costo_1000": 1.971,
+   "despachante": 100,
+   "costo_1000": 2.071,
    "P": {
     "P1": 4.731679377252094e-09,
     "P2": 2.6132473305823226e-06,
@@ -159,11 +159,11 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.1035599103482765,
-    "10000": 3.294147166882765,
-    "100000": 15.200019732227648
+    "1000": 2.203559910348276,
+    "10000": 3.3941471668827647,
+    "100000": 15.300019732227648
    },
-   "esperado_usuario": 3.298831529466245,
+   "esperado_usuario": 3.3988315294662446,
    "cambios": [
     {
      "id": "envoltura",
@@ -198,8 +198,8 @@
    "materiales_usd": 1.2498,
    "juntas_smd": 103,
    "tipos": 31,
-   "despachante": 0,
-   "costo_1000": 2.035,
+   "despachante": 100,
+   "costo_1000": 2.135,
    "P": {
     "P1": 4.731679377252094e-09,
     "P2": 2.6132473305823226e-06,
@@ -207,11 +207,11 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.1577913354789495,
-    "10000": 3.2585603139894914,
-    "100000": 14.266250099094913
+    "1000": 2.2577913354789496,
+    "10000": 3.358560313989492,
+    "100000": 14.366250099094913
    },
-   "esperado_usuario": 3.2632446765729712,
+   "esperado_usuario": 3.3632446765729713,
    "cambios": [
     {
      "id": "q5_serie",
@@ -245,8 +245,8 @@
    "materiales_usd": 1.2965,
    "juntas_smd": 106,
    "tipos": 31,
-   "despachante": 0,
-   "costo_1000": 2.1,
+   "despachante": 100,
+   "costo_1000": 2.2,
    "P": {
     "P1": 4.915920885403869e-09,
     "P2": 2.6132473305823226e-06,
@@ -254,11 +254,11 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.214208633898364,
-    "10000": 3.244832193983646,
-    "100000": 13.551067794836463
+    "1000": 2.3142086338983643,
+    "10000": 3.3448321939836463,
+    "100000": 13.651067794836463
    },
-   "esperado_usuario": 3.249698955660196,
+   "esperado_usuario": 3.3496989556601964,
    "cambios": [
     {
      "id": "paralelo_Q2",
@@ -295,8 +295,8 @@
    "materiales_usd": 1.3901,
    "juntas_smd": 112,
    "tipos": 31,
-   "despachante": 0,
-   "costo_1000": 2.228,
+   "despachante": 100,
+   "costo_1000": 2.328,
    "P": {
     "P1": 5.100101554454717e-09,
     "P2": 2.6132473305823226e-06,
@@ -304,11 +304,11 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.32786134615343,
-    "10000": 3.223306722934297,
-    "100000": 12.177760490742966
+    "1000": 2.4278613461534295,
+    "10000": 3.3233067229342965,
+    "100000": 12.277760490742967
    },
-   "esperado_usuario": 3.228355823473207,
+   "esperado_usuario": 3.3283558234732067,
    "cambios": [
     {
      "id": "paralelo_Q1",
@@ -363,8 +363,8 @@
    "materiales_usd": 1.437,
    "juntas_smd": 115,
    "tipos": 31,
-   "despachante": 0,
-   "costo_1000": 2.293,
+   "despachante": 100,
+   "costo_1000": 2.393,
    "P": {
     "P1": 5.100101554454717e-09,
     "P2": 2.6132473305823226e-06,
@@ -372,11 +372,11 @@
     "P4": 2.185793941236e-06
    },
    "esperado": {
-    "1000": 2.385096760049918,
-    "10000": 3.2155093724991826,
-    "100000": 11.519635496991832
+    "1000": 2.485096760049918,
+    "10000": 3.315509372499183,
+    "100000": 11.619635496991831
    },
-   "esperado_usuario": 3.2205584730380927,
+   "esperado_usuario": 3.320558473038093,
    "cambios": [
     {
      "id": "paralelo_Q_in",

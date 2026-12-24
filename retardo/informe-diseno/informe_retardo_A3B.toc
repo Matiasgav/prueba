@@ -1,6 +1,6 @@
 \babel@toc {spanish}{}\relax 
 \contentsline {section}{\numberline {1}Resultados}{4}{section.1}%
-\contentsline {section}{\numberline {2}Aplicación}{6}{section.2}%
+\contentsline {section}{\numberline {2}Aplicación}{5}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Procedimiento de uso}{6}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Retardo según la profundidad}{6}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Qué significa cada falla en el lago}{7}{subsection.2.3}%
@@ -48,15 +48,15 @@
 \contentsline {section}{\numberline {15}Optimización por versiones}{30}{section.15}%
 \contentsline {subsection}{\numberline {15.1}V1: importación por courier, sin despachante}{32}{subsection.15.1}%
 \contentsline {subsection}{\numberline {15.2}V2a y V2b: conectores o soldadura con terminación mecánica en J1 y J4}{32}{subsection.15.2}%
-\contentsline {subsection}{\numberline {15.3}V3: Q5 doble en serie}{32}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.3}V3: Q5 doble en serie}{33}{subsection.15.3}%
 \contentsline {subsection}{\numberline {15.4}V4 y V5: llaves dobles en paralelo}{33}{subsection.15.4}%
 \contentsline {subsection}{\numberline {15.5}Cribado ambiental}{33}{subsection.15.5}%
 \contentsline {subsection}{\numberline {15.6}Sin estudiar todavía}{33}{subsection.15.6}%
 \contentsline {subsection}{\numberline {15.7}Cuál conviene}{33}{subsection.15.7}%
-\contentsline {section}{\numberline {16}Pendientes y ensayos}{33}{section.16}%
+\contentsline {section}{\numberline {16}Pendientes y ensayos}{34}{section.16}%
 \contentsline {section}{\numberline {A}Respuesta a la auditoría}{35}{appendix.Alph1}%
 \contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{36}{appendix.Alph2}%
 \contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{37}{appendix.Alph3}%
 \contentsline {section}{\numberline {D}Lista de materiales y conexiones}{39}{appendix.Alph4}%
-\contentsline {section}{\numberline {E}Memoria de cálculo de probabilidades}{40}{appendix.Alph5}%
-\contentsline {section}{\numberline {F}Archivos}{44}{appendix.Alph6}%
+\contentsline {section}{\numberline {E}Memoria de cálculo de probabilidades}{41}{appendix.Alph5}%
+\contentsline {section}{\numberline {F}Archivos}{45}{appendix.Alph6}%

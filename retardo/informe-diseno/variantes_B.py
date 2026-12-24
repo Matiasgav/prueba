@@ -48,9 +48,9 @@ def rows(ref):
 
 # ------------------------------------------------------------------ cambios
 def c_courier():
-    return dict(id="courier", desc="Importación por courier (PSP) sin despachante", broker=0, dmat=0, djsmd=0, dtipos=0,
-                dP={}, fuente="[rg5608]",
-                supuestos=["la tarifa de gestión del courier no está cotizada (se toma 0)",
+    return dict(id="courier", desc="Importación por courier (PSP) sin despachante; gestión del courier 100 USD por envío (estimación del usuario; 50 como extremo bajo)", broker=100, dmat=0, djsmd=0, dtipos=0,
+                dP={}, fuente="[rg5608] [dhl26]",
+                supuestos=["gestión del courier: 100 USD por envío (usuario); guía DHL Argentina 2026: proceso de liberación 63 USD + 3 % de los tributos (mín. 15) ≈ 78 USD; con liberación formal +120, con intervención física +145",
                            "la placa no requiere una intervención previa de otro organismo (exclusión H.I.b de RG 5608)",
                            "cada envío ≤ 3000 USD FOB y ≤ 50 kg por pieza"])
 
@@ -185,12 +185,12 @@ for v in VARIANTES:
         if c["id"] in seen: continue
         seen.add(c["id"])
         dC = c["dmat"] * 1.03 * 1.02 * 1.19 + c["djsmd"] * 0.0016 * 1.02 * 1.19 + c["dtipos"] * 1.53 / 1000 * 1.02 * 1.19
-        if c.get("broker") == 0: dC -= 0.35
+        if c.get("broker") is not None: dC += (c["broker"] - 350) / 1000
         L.append(f"{c['id'].replace('_', ' ')} & {texesc(c['desc'])} {c['fuente']} & {c3(dC)} & {sci(c['dP'].get('P3', 0))} & "
                  + texesc("; ".join(c["supuestos"][:2])) + r"\\")
 L.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_cambios_var.tex"), "w").write("\n".join(L).replace("[217F]", r"\cite{mil217n1}")
-                                                             .replace("[lcsc]", r"\cite{lcsc24}").replace("[rg5608]", r"\cite{rg5608}")
+                                                             .replace("[lcsc]", r"\cite{lcsc24}").replace("[rg5608]", r"\cite{rg5608}").replace("[dhl26]", r"\cite{dhl26}")
                                                              .replace("[fet]", "(familia MOSFET)") + "\n")
 
 md = ["# Registro de versiones del diseño", "",
@@ -207,7 +207,7 @@ for v in VARIANTES:
     for c in v["cambios"]:
         md.append(f"### {v['id']}: {c['desc']}")
         md.append(f"- Materiales: {c['dmat']:+.4f} USD; juntas SMD {c['djsmd']:+d}; tipos {c['dtipos']:+d}"
-                  + ("; despachante 0" if c.get("broker") == 0 else ""))
+                  + (f"; despachante o gestión {c['broker']} USD por envío" if c.get("broker") is not None else ""))
         md.append("- ΔP: " + ", ".join(f"{e} {d:+.2e}" for e, d in c["dP"].items()) if c["dP"] else "- ΔP: ninguno")
         if c.get("dP_lente_217F"):
             md.append("- ΔP con todo en MIL-HDBK-217F: " + ", ".join(f"{e} {d:+.2e}" for e, d in c["dP_lente_217F"].items()))

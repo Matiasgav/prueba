@@ -7,21 +7,21 @@ k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
 | Versión | Parte de | Título | Estado | Costo USD | P1 | P2 | P3 | P4 | Esperado (k del usuario) | k=1e3 | k=1e4 | k=1e5 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | V0 | — | A3B.7 (base) | referencia | 2.321 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 |  | 3.888 | 2.48 | 3.88 | 17.94 |
-| V1 | V0 | sin despachante | elegido (decisión del usuario, 24/12/2026) | 1.971 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 |  | 3.538 | 2.13 | 3.53 | 17.59 |
-| V2a | V1 | conectores en J1 y J4 | descartado: no paga con k3 = 10 000 | 2.337 | 4.73e-09 | 2.61e-06 | 1.40e-04 | 2.19e-06 |  | 3.787 | 2.48 | 3.78 | 16.78 |
-| V2b | V1 | soldadura con terminación mecánica en J1 y J4 | elegido: mejora en los dos modelos, sin costo | 1.971 | 4.73e-09 | 2.61e-06 | 1.27e-04 | 2.19e-06 |  | 3.299 | 2.10 | 3.29 | 15.20 |
-| V3 | V2b | + Q5 doble en serie | elegido: ahorra 0,10 USD esperados por 0,064 | 2.035 | 4.73e-09 | 2.61e-06 | 1.18e-04 | 2.19e-06 |  | 3.263 | 2.16 | 3.26 | 14.27 |
-| V4 | V3 | + Q2 doble | candidato: margen chico (20 %), depende de la tasa de familia | 2.100 | 4.92e-09 | 2.61e-06 | 1.10e-04 | 2.19e-06 |  | 3.250 | 2.21 | 3.24 | 13.55 |
-| V5 | V4 | + Q1 y Q4 dobles | candidato: margen chico, depende de la tasa de familia | 2.228 | 5.10e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 |  | 3.228 | 2.33 | 3.22 | 12.18 |
-| V6 | V5 | + Q_in doble | candidato: óptimo del modelo por 0,008 USD | 2.293 | 5.10e-09 | 2.61e-06 | 8.75e-05 | 2.19e-06 |  | 3.221 | 2.39 | 3.22 | 11.52 |
+| V1 | V0 | sin despachante | elegido (decisión del usuario, 24/12/2026) | 2.071 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 |  | 3.638 | 2.23 | 3.63 | 17.69 |
+| V2a | V1 | conectores en J1 y J4 | descartado: no paga con k3 = 10 000 | 2.437 | 4.73e-09 | 2.61e-06 | 1.40e-04 | 2.19e-06 |  | 3.887 | 2.58 | 3.88 | 16.88 |
+| V2b | V1 | soldadura con terminación mecánica en J1 y J4 | elegido: mejora en los dos modelos, sin costo | 2.071 | 4.73e-09 | 2.61e-06 | 1.27e-04 | 2.19e-06 |  | 3.399 | 2.20 | 3.39 | 15.30 |
+| V3 | V2b | + Q5 doble en serie | elegido: ahorra 0,10 USD esperados por 0,064 | 2.135 | 4.73e-09 | 2.61e-06 | 1.18e-04 | 2.19e-06 |  | 3.363 | 2.26 | 3.36 | 14.37 |
+| V4 | V3 | + Q2 doble | candidato: margen chico (20 %), depende de la tasa de familia | 2.200 | 4.92e-09 | 2.61e-06 | 1.10e-04 | 2.19e-06 |  | 3.350 | 2.31 | 3.34 | 13.65 |
+| V5 | V4 | + Q1 y Q4 dobles | candidato: margen chico, depende de la tasa de familia | 2.328 | 5.10e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 |  | 3.328 | 2.43 | 3.32 | 12.28 |
+| V6 | V5 | + Q_in doble | candidato: óptimo del modelo por 0,008 USD | 2.393 | 5.10e-09 | 2.61e-06 | 8.75e-05 | 2.19e-06 |  | 3.321 | 2.49 | 3.32 | 11.62 |
 
 ## Cambios
 
-### V1: Importación por courier (PSP) sin despachante
-- Materiales: +0.0000 USD; juntas SMD +0; tipos +0; despachante 0
+### V1: Importación por courier (PSP) sin despachante; gestión del courier 100 USD por envío (estimación del usuario; 50 como extremo bajo)
+- Materiales: +0.0000 USD; juntas SMD +0; tipos +0; despachante o gestión 100 USD por envío
 - ΔP: ninguno
-- Fuente: [rg5608]
-- Supuesto: la tarifa de gestión del courier no está cotizada (se toma 0)
+- Fuente: [rg5608] [dhl26]
+- Supuesto: gestión del courier: 100 USD por envío (usuario); guía DHL Argentina 2026: proceso de liberación 63 USD + 3 % de los tributos (mín. 15) ≈ 78 USD; con liberación formal +120, con intervención física +145
 - Supuesto: la placa no requiere una intervención previa de otro organismo (exclusión H.I.b de RG 5608)
 - Supuesto: cada envío ≤ 3000 USD FOB y ≤ 50 kg por pieza
 

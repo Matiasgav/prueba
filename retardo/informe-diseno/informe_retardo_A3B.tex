@@ -93,7 +93,7 @@ A3B.5 & 24/12/2026 & Responde la revisión independiente de A3B.4 \cite{rev4} (a
 A3B.6 & 24/12/2026 & Baja el costo a 2,32~USD por placa puesta (1,97 sin despachante): U4 pasa a TPL5010DDCR (sin calificación automotriz, 0,19~USD); el retardo de habilitación U3 (TPS3808, 1,12~USD) se reemplaza por un RC discreto con un MOSFET (Q5, $R_H$, $C_H$); $C_F$ pasa a la versión estándar EEHZK1E471P. Al quitar U3 el consumo máximo baja de 14,8 a 9,9~µA. Rastrea el origen de los precios de A3 (sección~\ref{sec:costo}).\\
 A3B.7 & 24/12/2026 & Modelo de juntas con el estudio de 2007 \cite{oresjo07} (572 defectos por millón de juntas en lugar de 1100 de 1999; 300 como escenario de proceso actual) y $f_{marg}$ respaldado por su tabla de tipos de defecto (0,3–0,6). P3 pasa de $2{,}0\cdot10^{-4}$ a $1{,}5\cdot10^{-4}$.\\
 A3B.8 & 24/12/2026 & Optimización por versiones (sección~\ref{sec:versiones}, \texttt{variantes\_B.py}): V1 sin despachante (courier, RG 5608), elegida; V2a conectores en J1 y J4, descartada; V2b soldadura con terminación mecánica; V3 Q5 doble en serie; V4 y V5 llaves dobles. Tasas de conectores y conexiones de MIL-HDBK-217F.\\
-A3B.9 & 24/12/2026 & Costos por falla del usuario ($k_1 = 10^6$, $k_2 = k_3 = k_4 = 10^4$~USD); versión V6 (Q\_in doble); propuesta: V3.\\
+A3B.9 & 24/12/2026 & $k_1 = 10^6$, $k_2 = k_3 = k_4 = 10^4$~USD; V6; propuesta V3; courier 100~USD por envío.\\
 \bottomrule
 \end{tabular}
 
@@ -124,8 +124,8 @@ P3 (no acciona) & $1{,}5\cdot10^{-4}$ (\unoen{6600}); rango $2{,}9\cdot10^{-5}$�
 P3 con cribado ambiental (ESS) & $7{,}7\cdot10^{-5}$ (\unoen{12\,900}) & calculado; eficacia supuesta 0,9\\
 P4 (después de la ventana) & $2{,}2\cdot10^{-6}$ (\unoen{458\,000}) & calculado\\
 Materiales & 1,203~USD (1,239 con 3~\% de merma) & LCSC 24/12/2026 en 14 posiciones; resto heredado de A3 o sin cotizar\\
-Placa puesta en Argentina, 1000~u & 1,97~USD por courier, sin despachante (versión V1, elegida); 2,32 con despachante & estimado; sin prueba, cribado ni cables; tarifa del courier sin cotizar\\
-Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 + Q5 doble en serie: 2,04~USD, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}); costo esperado 3,26~USD con $k_1 = 10^6$ y $k_2 = k_3 = k_4 = 10^4$ (V0: 3,89) & calculado (sección~\ref{sec:versiones}); a implementar en el esquemático\\
+Placa puesta en Argentina, 1000~u & 2,07~USD por courier, sin despachante (V1; gestión 100~USD por envío); 2,32 con despachante & estimado; sin prueba, cribado ni cables\\
+Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 + Q5 doble en serie: 2,14~USD, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}); costo esperado 3,36~USD con $k_1 = 10^6$ y $k_2 = k_3 = k_4 = 10^4$ (V0: 3,89) & calculado (sección~\ref{sec:versiones}); a implementar en el esquemático\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -681,7 +681,7 @@ Mismo modelo de precio que A3 \cite{jlc,docdis}, con 100 juntas SMD y 31 tipos d
 \end{table}
 Cálculo, igual que A3 \cite{docdis}: la comisión del 2~\% se aplica a materiales, ensamblado y PCB; se suma el flete (CIF); los derechos son el 19~\% del CIF; desde 1000~u se suman 350~USD de despachante por envío. Para 1000~u: $(1{,}239 + 0{,}241 + 0{,}075)\times1{,}02 + 0{,}070 = 1{,}656$; $\times 1{,}19 + 0{,}35 = 2{,}32$. La auditoría reconstruyó la misma fórmula con decimales supuestos \cite{audit2}; aquí sale del script.
 
-\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,241~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante el costo es 1,97~USD (versión V1, elegida). Falta cotizar la tarifa de gestión del courier. El 19~\% de derechos es un supuesto.
+\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,241~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante, con 100~USD de gestión del courier por envío (estimación del usuario, entre 50 y 100), el costo es 2,07~USD (versión V1, elegida). El 19~\% de derechos es un supuesto.
 
 \textbf{Merma y rechazo son cosas distintas:} el 3~\% sobre materiales cubre piezas perdidas en el ensamblado; el 3~\% de rechazo final (placas que no pasan la prueba y no se recuperan) da 2,32 / 0,97 = 2,39~USD por placa aceptada. El banco propio se cuenta una sola vez, por sus componentes.
 Los costos de fábrica e importación son estimaciones: falta una cotización de JLCPCB y de importación.
@@ -704,7 +704,7 @@ El usuario fijó los $k$ el 24/12/2026: $k_1 = 10^6$~USD (accionar en la carga e
 \end{table}
 
 \subsection{V1: importación por courier, sin despachante}
-La RG 5608/2024 de ARCA, en su texto actualizado (modificada por RG 5631/2025 y RG 5883/2026), admite por el régimen PSP/Courier mercadería «con o sin finalidad comercial», hasta 3000~USD FOB por envío y 50~kg por pieza \cite{rg5608}. Paga todos los tributos del régimen general, y el courier presenta la destinación simplificada y paga los tributos: no hace falta despachante. 1000 placas suman unos 1500~USD FOB. El costo baja de 2,32 a 1,97~USD. Quedan tres puntos abiertos: la tarifa de gestión del courier, que no está cotizada; confirmar que la placa no requiera una intervención previa de otro organismo (exclusión H.I.b); y el 19~\% de derechos, que sigue siendo un supuesto. El régimen de pequeños envíos (sin despachante y con franquicia) no sirve: es sin finalidad comercial y hasta 3 unidades de la misma especie.
+La RG 5608/2024 de ARCA, en su texto actualizado (modificada por RG 5631/2025 y RG 5883/2026), admite por el régimen PSP/Courier mercadería «con o sin finalidad comercial», hasta 3000~USD FOB por envío y 50~kg por pieza \cite{rg5608}. Paga todos los tributos del régimen general, y el courier presenta la destinación simplificada y paga los tributos: no hace falta despachante. 1000 placas suman unos 1500~USD FOB. El despachante (350~USD por envío) se reemplaza por la gestión del courier, que el usuario estima entre 50 y 100~USD por envío; con 100, el costo baja de 2,32 a 2,07~USD (2,02 con 50). La guía de tarifas 2026 de DHL Express Argentina \cite{dhl26} respalda ese valor: «Proceso de Liberación» 63~USD por envío más «Procesamiento de Aranceles e Impuestos» 3~\% de los tributos con mínimo de 15~USD. Con los 325~USD de derechos del modelo eso da 63 + 15 = 78~USD por envío. Si la aduana trata el envío como no rutinario se suma «Liberación Formal» (120~USD: 198 en total, 2,17~USD por placa), y si hace una verificación física, «Intervención Física de Aduanas» (145~USD: 343 en total, 2,32 por placa, igual que con despachante). El flete del modelo (70~USD por envío) no sale de esta guía y no está verificado. Quedan tres puntos abiertos: cotizar esa gestión; confirmar que la placa no requiera una intervención previa de otro organismo (exclusión H.I.b); y el 19~\% de derechos, que sigue siendo un supuesto. El régimen de pequeños envíos (sin despachante y con franquicia) no sirve: es sin finalidad comercial y hasta 3 unidades de la misma especie.
 
 \subsection{V2a y V2b: conectores o soldadura con terminación mecánica en J1 y J4}
 Un conector también falla. MIL-HDBK-217F da, para un conector de placa no militar en ambiente terrestre benigno, $0{,}0054 \times 2{,}0 = 0{,}0108$ fallas por $10^6$~h (10,8~FIT por conector), contra 2,6~FIT por junta soldada a mano sin envoltura, 0,14 con envoltura y 0,26 por crimpado \cite{mil217n1}. Cualquier falla de J1 o J4 impide el accionamiento. El resultado depende de qué tasa se use para las juntas a mano:
@@ -737,13 +737,13 @@ Sobre V6, el término de juntas queda en $4{,}7\cdot10^{-5}$. Un cribado con efi
 \end{itemize}
 
 \subsection{Cuál conviene}
-Con los $k$ del usuario el costo esperado baja de 3,89~USD (V0) a 3,54 (V1), 3,30 (V2b), 3,26 (V3), 3,25 (V4), 3,23 (V5) y 3,22 (V6). Cada paso cuesta más y rinde menos:
+Con los $k$ del usuario el costo esperado baja de 3,89~USD (V0) a 3,64 (V1), 3,40 (V2b), 3,36 (V3), 3,35 (V4), 3,33 (V5) y 3,32 (V6). La gestión del courier suma lo mismo a todas las versiones desde V1 y no cambia el orden. Cada paso cuesta más y rinde menos:
 \begin{itemize}
-\item \textbf{V1 y V2b: elegidas.} Juntas ahorran 0,59~USD esperados por placa sin agregar piezas.
+\item \textbf{V1 y V2b: elegidas.} Juntas ahorran 0,49~USD esperados por placa sin agregar piezas.
 \item \textbf{V3 (Q5 en serie): elegida.} Ahorra 0,10~USD esperados por 0,064: el margen (56~\%) resiste un error grande en la tasa de los MOSFET.
 \item \textbf{V4 a V6 (llaves dobles): candidatas.} Cada una gana 0,008 a 0,02~USD esperados con un margen de 10 a 20~\% sobre su costo. Ese margen depende de la tasa de familia de los MOSFET (38~FIT, media geométrica); si la tasa real fuera un 20~\% menor, no convendrían. V6 es el óptimo del modelo, pero V3 a V6 están dentro de 0,04~USD, menos que la incertidumbre de las tasas.
 \end{itemize}
-\textbf{Propuesta: V3} (V1 + V2b + Q5 en serie): 2,04~USD por placa, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}), esperado 3,26~USD. Las llaves dobles se deciden con el cribado: si se cotiza un cribado por menos de 0,42~USD por placa, rinde más que V4–V6 juntas.
+\textbf{Propuesta: V3} (V1 + V2b + Q5 en serie): 2,14~USD por placa, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}), esperado 3,36~USD. Las llaves dobles se deciden con el cribado: si se cotiza un cribado por menos de 0,42~USD por placa, rinde más que V4–V6 juntas.
 
 % =====================================================================
 \section{Pendientes y ensayos}\label{sec:pendientes}
