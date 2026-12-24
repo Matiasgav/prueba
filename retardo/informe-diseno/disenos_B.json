@@ -7,7 +7,9 @@
    "criticas_mano": 4,
    "piezas_smd": 43,
    "materiales_usd": 1.2498,
-   "tipos": 31
+   "tipos": 31,
+   "posiciones": 46,
+   "config_id": "cf1381d5"
   },
   "P": {
    "P1": 4.731679377252094e-09,
@@ -74,6 +76,56 @@
   "cambios": [],
   "requisitos_que_no_cumple": [],
   "riesgos_sin_cuantificar": [],
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.87,
+   "consumo_max_uA": 9.86,
+   "resultados": {
+    "V30": {
+     "mediana": 14.04,
+     "min": 5.77,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     }
+    },
+    "V50": {
+     "mediana": 13.18,
+     "min": 4.85,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 1,
+      "cota_sup_unilateral_95": 4.743855638214234e-06
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
   "descripcion": "referencia (A3B.11)",
   "objetivo_usd": null,
   "bom": [
@@ -501,7 +553,9 @@
    "criticas_mano": 4,
    "piezas_smd": 25,
    "materiales_usd": 0.5436,
-   "tipos": 20
+   "tipos": 20,
+   "posiciones": 28,
+   "config_id": "33408752"
   },
   "P": {
    "P1": 4.272923063475162e-07,
@@ -603,6 +657,56 @@
    "Q1 y Q2 pasan a ser el mismo número de parte y lote: se pierde la diversidad P-MOS / N-MOS (causa común no modelada)",
    "R_s recibe la carga completa (½·C·V² ≈ 34 mJ con +20 %, τ ≈ 2,2 ms): debe ser un resistor antipulso con esa capacidad (a elegir, como en V3)"
   ],
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.749,
+   "consumo_max_uA": 7.29,
+   "resultados": {
+    "V30": {
+     "mediana": 10.33,
+     "min": 4.42,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 165,
+      "cota_sup_unilateral_95": 0.0001877434273189405
+     }
+    },
+    "V50": {
+     "mediana": 9.82,
+     "min": 4.08,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 1308,
+      "cota_sup_unilateral_95": 0.001369032224850013
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
   "descripcion": "mínimo costo: sin bloqueo de carga, sin protecciones, sin retardo discreto, dos llaves del lado bajo, electrolítico de uso general",
   "objetivo_usd": 1.0,
   "bom": [
@@ -868,7 +972,9 @@
    "criticas_mano": 4,
    "piezas_smd": 34,
    "materiales_usd": 0.7052999999999999,
-   "tipos": 28
+   "tipos": 28,
+   "posiciones": 37,
+   "config_id": "107408d6"
   },
   "P": {
    "P1": 4.272923063475162e-07,
@@ -956,7 +1062,57 @@
    "las dos llaves quedan del lado bajo: los cables del elemento calefactor están a V_CF desde la carga; una fuga del cable LOAD− a masa (agua, aislación) acciona sin orden. V3 lo evita con la llave del lado alto",
    "Q1 y Q2 pasan a ser el mismo número de parte y lote: se pierde la diversidad P-MOS / N-MOS (causa común no modelada)"
   ],
-  "descripcion": "como A pero cumple todos los requisitos (conserva bloqueo de carga y protecciones)",
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.859,
+   "consumo_max_uA": 8.79,
+   "resultados": {
+    "V30": {
+     "mediana": 10.22,
+     "min": 4.29,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 287,
+      "cota_sup_unilateral_95": 0.0003164662763838699
+     }
+    },
+    "V50": {
+     "mediana": 9.64,
+     "min": 3.86,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 2545,
+      "cota_sup_unilateral_95": 0.0026294492334071116
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
+  "descripcion": "como A pero con bloqueo de carga y protecciones (prevé todos los requisitos; ninguno verificado)",
   "objetivo_usd": 1.0,
   "bom": [
    {
@@ -1302,7 +1458,9 @@
    "criticas_mano": 4,
    "piezas_smd": 42,
    "materiales_usd": 0.862,
-   "tipos": 31
+   "tipos": 31,
+   "posiciones": 45,
+   "config_id": "90dadb5d"
   },
   "P": {
    "P1": 4.731679377252094e-09,
@@ -1382,6 +1540,56 @@
   "riesgos_sin_cuantificar": [
    "fuga de C_F al primer uso tras almacenamiento: el fabricante admite hasta 200 % del límite inicial después de 1000 h a 105 °C sin tensión (el híbrido y FK: dentro del límite)"
   ],
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.87,
+   "consumo_max_uA": 9.86,
+   "resultados": {
+    "V30": {
+     "mediana": 10.02,
+     "min": 4.17,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 570,
+      "cota_sup_unilateral_95": 0.0006108525418544405
+     }
+    },
+    "V50": {
+     "mediana": 9.4,
+     "min": 3.69,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 1,
+      "cota_sup_unilateral_95": 4.743855638214234e-06
+     },
+     "P_menor_5.0": {
+      "casos": 4493,
+      "cota_sup_unilateral_95": 0.0046045743691723075
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
   "descripcion": "V3 con electrolítico de uso general y Q5 simple",
   "objetivo_usd": 1.7,
   "bom": [
@@ -1800,7 +2008,9 @@
    "criticas_mano": 4,
    "piezas_smd": 43,
    "materiales_usd": 1.0536999999999999,
-   "tipos": 31
+   "tipos": 31,
+   "posiciones": 46,
+   "config_id": "9f024e5f"
   },
   "P": {
    "P1": 4.731679377252094e-09,
@@ -1875,6 +2085,56 @@
   "riesgos_sin_cuantificar": [
    "fuga de C_F al primer uso tras almacenamiento: el catálogo FK da la vida en estante dentro del límite inicial (igual que el híbrido); el ensayo de lote sigue siendo condición"
   ],
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.87,
+   "consumo_max_uA": 9.86,
+   "resultados": {
+    "V30": {
+     "mediana": 11.21,
+     "min": 4.35,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 129,
+      "cota_sup_unilateral_95": 0.00014930377835893784
+     }
+    },
+    "V50": {
+     "mediana": 10.52,
+     "min": 3.93,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 1451,
+      "cota_sup_unilateral_95": 0.0015151919989121433
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
   "descripcion": "V3 con electrolítico AEC-Q200 (Panasonic FK)",
   "objetivo_usd": 2.0,
   "bom": [
@@ -2302,7 +2562,9 @@
    "criticas_mano": 4,
    "piezas_smd": 47,
    "materiales_usd": 1.437,
-   "tipos": 31
+   "tipos": 31,
+   "posiciones": 50,
+   "config_id": "945ad4ec"
   },
   "P": {
    "P1": 5.284282223505566e-09,
@@ -2332,11 +2594,11 @@
    "P3": 0.8746401427726718,
    "P4": 0.02185793941236
   },
-  "Rw_ohm": 2.333,
+  "Rw_ohm": 2.2665,
   "Rw": {
    "RB_R": 2.0,
-   "Q1": 0.085,
-   "Q2": 0.048,
+   "Q1": 0.0425,
+   "Q2": 0.024,
    "pistas": 0.08,
    "esr": 0.02,
    "reserva": 0.1
@@ -2347,21 +2609,21 @@
    "V30": {
     "espera_s": 35.0,
     "Vf": 8.06,
-    "I2t_peor_A2ms": 4.16,
+    "I2t_peor_A2ms": 4.29,
     "I_adm_uA": {
-     "2.0": 34.5,
-     "3.0": 24.2,
-     "3.7": 17.8
+     "2.0": 35.1,
+     "3.0": 25.0,
+     "3.7": 18.7
     }
    },
    "V50": {
     "espera_s": 55.0,
     "Vf": 7.24,
-    "I2t_peor_A2ms": 3.25,
+    "I2t_peor_A2ms": 3.35,
     "I_adm_uA": {
-     "2.0": 21.9,
-     "3.0": 15.4,
-     "3.7": 11.3
+     "2.0": 22.3,
+     "3.0": 15.9,
+     "3.7": 11.9
     }
    }
   },
@@ -2390,6 +2652,56 @@
   ],
   "requisitos_que_no_cumple": [],
   "riesgos_sin_cuantificar": [],
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.91,
+   "consumo_max_uA": 13.86,
+   "resultados": {
+    "V30": {
+     "mediana": 14.07,
+     "min": 5.41,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     }
+    },
+    "V50": {
+     "mediana": 12.95,
+     "min": 4.25,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 81,
+      "cota_sup_unilateral_95": 9.744047015118394e-05
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
   "descripcion": "V3 con Q2, Q1, Q4 y Q_in dobles en paralelo (versión V6)",
   "objetivo_usd": 2.5,
   "bom": [
@@ -2845,7 +3157,7 @@
    }
   ]
  },
- "_verificacion": "sin cambios, el script reproduce P1–P4, materiales, juntas críticas y tipos de V3",
+ "_verificacion": "sin cambios, el script reproduce P1–P4, materiales, juntas críticas y tipos de V3; V3 del registro de versiones (variantes_B.json) coincide con el modelo completo antes de redondear",
  "_cambios_solos": {
   "cf_fk": {
    "desc": "C_F híbrido → aluminio Panasonic FK (AEC-Q200)",

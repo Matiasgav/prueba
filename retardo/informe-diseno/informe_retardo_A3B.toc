@@ -15,62 +15,67 @@
 \contentsline {subsection}{\numberline {4.4}Barreras contra un accionamiento indebido}{12}{subsection.4.4}%
 \contentsline {subsection}{\numberline {4.5}Bloques, dependencias y evidencia}{12}{subsection.4.5}%
 \contentsline {section}{\numberline {5}Requisitos, alcance y definiciones}{14}{section.5}%
-\contentsline {section}{\numberline {6}Qué cambia de A3 a la revisión B}{15}{section.6}%
-\contentsline {section}{\numberline {7}Circuito}{15}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Funcionamiento paso a paso}{16}{subsection.7.1}%
-\contentsline {section}{\numberline {8}Temporización}{16}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Arranque del TPL5010 y la señal DONE}{16}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Resistor de tiempo}{18}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Presupuesto de error}{18}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Retardo de habilitación (Q5A–Q5B)}{19}{subsection.8.4}%
-\contentsline {section}{\numberline {9}Entrada y bloqueo de carga}{20}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Defecto de A3: el bloqueo quedaba alimentado desde $C_F$}{20}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Sensado aislado}{20}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Umbral}{21}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Carga en zona lineal}{21}{subsection.9.4}%
-\contentsline {section}{\numberline {10}Energía}{21}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Ecuaciones}{21}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Consumo en reposo}{22}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Corriente admisible}{22}{subsection.10.3}%
-\contentsline {subsection}{\numberline {10.4}Monte Carlo}{23}{subsection.10.4}%
-\contentsline {section}{\numberline {11}Capacitor de almacenamiento}{24}{section.11}%
-\contentsline {section}{\numberline {12}Confiabilidad: cálculo de las probabilidades}{24}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Método}{24}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Cambios al modelo}{26}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Resultados}{26}{subsection.12.3}%
-\contentsline {section}{\numberline {13}Juntas de soldadura}{28}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Cómo se calculaba en A3 y por qué no estaba justificado}{28}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Modelo de la revisión B}{28}{subsection.13.2}%
-\contentsline {subsection}{\numberline {13.3}Cómo mejorarlo}{30}{subsection.13.3}%
-\contentsline {section}{\numberline {14}Fabricación, prueba y costo}{31}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Secuencia de fabricación y prueba de cada placa}{31}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Lista de materiales}{31}{subsection.14.2}%
-\contentsline {subsection}{\numberline {14.3}Costo}{32}{subsection.14.3}%
-\contentsline {section}{\numberline {15}Optimización por versiones}{33}{section.15}%
-\contentsline {subsection}{\numberline {15.1}V1: importación por courier, sin despachante}{35}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}V2a y V2b: conectores o soldadura con terminación mecánica en J1 y J4}{35}{subsection.15.2}%
-\contentsline {subsection}{\numberline {15.3}V3: Q5 doble en serie}{36}{subsection.15.3}%
-\contentsline {subsection}{\numberline {15.4}V4 y V5: llaves dobles en paralelo}{36}{subsection.15.4}%
-\contentsline {subsection}{\numberline {15.5}Cribado ambiental}{36}{subsection.15.5}%
-\contentsline {subsection}{\numberline {15.6}Sin estudiar todavía}{36}{subsection.15.6}%
-\contentsline {subsection}{\numberline {15.7}Cuál conviene}{36}{subsection.15.7}%
-\contentsline {section}{\numberline {16}Diseños A, B, C y D por nivel de costo}{37}{section.16}%
-\contentsline {subsection}{\numberline {16.1}Método}{37}{subsection.16.1}%
-\contentsline {subsection}{\numberline {16.2}Cambios disponibles}{38}{subsection.16.2}%
-\contentsline {subsection}{\numberline {16.3}Composición y resultados}{39}{subsection.16.3}%
-\contentsline {subsection}{\numberline {16.4}Energía de cada diseño}{40}{subsection.16.4}%
-\contentsline {subsection}{\numberline {16.5}Requisitos y riesgos que el modelo no mide}{40}{subsection.16.5}%
-\contentsline {paragraph}{Diseño A.}{40}{section*.36}%
-\contentsline {paragraph}{Diseño A$'$.}{40}{section*.37}%
-\contentsline {paragraph}{Diseño B.}{41}{section*.38}%
-\contentsline {paragraph}{Diseño C.}{41}{section*.39}%
-\contentsline {paragraph}{Diseño D.}{41}{section*.40}%
-\contentsline {subsection}{\numberline {16.6}Lectura}{41}{subsection.16.6}%
-\contentsline {section}{\numberline {17}Pendientes y ensayos}{41}{section.17}%
-\contentsline {section}{\numberline {A}Respuesta a la auditoría}{43}{appendix.Alph1}%
-\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{44}{appendix.Alph2}%
-\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{45}{appendix.Alph3}%
-\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{47}{appendix.Alph4}%
-\contentsline {section}{\numberline {E}Lista de materiales y conexiones}{49}{appendix.Alph5}%
-\contentsline {section}{\numberline {F}Memoria de cálculo de probabilidades}{50}{appendix.Alph6}%
-\contentsline {section}{\numberline {G}Archivos}{54}{appendix.Alph7}%
+\contentsline {section}{\numberline {6}Qué cambia de A3 a la revisión B}{16}{section.6}%
+\contentsline {section}{\numberline {7}Circuito}{16}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Funcionamiento paso a paso}{17}{subsection.7.1}%
+\contentsline {section}{\numberline {8}Temporización}{17}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Arranque del TPL5010 y la señal DONE}{17}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Resistor de tiempo}{19}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Presupuesto de error}{19}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Retardo de habilitación (Q5A–Q5B)}{20}{subsection.8.4}%
+\contentsline {section}{\numberline {9}Entrada y bloqueo de carga}{21}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Defecto de A3: el bloqueo quedaba alimentado desde $C_F$}{21}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Sensado aislado}{22}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Umbral}{22}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Carga en zona lineal}{22}{subsection.9.4}%
+\contentsline {section}{\numberline {10}Energía}{23}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Ecuaciones}{23}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Consumo en reposo}{23}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Corriente admisible}{24}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Monte Carlo}{24}{subsection.10.4}%
+\contentsline {section}{\numberline {11}Capacitor de almacenamiento}{25}{section.11}%
+\contentsline {section}{\numberline {12}Confiabilidad: cálculo de las probabilidades}{26}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Método}{26}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Cambios al modelo}{27}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Resultados}{28}{subsection.12.3}%
+\contentsline {section}{\numberline {13}Juntas de soldadura}{29}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Cómo se calculaba en A3 y por qué no estaba justificado}{29}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Modelo de la revisión B}{30}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Cómo mejorarlo}{31}{subsection.13.3}%
+\contentsline {section}{\numberline {14}Fabricación, prueba y costo}{33}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Secuencia de fabricación y prueba de cada placa}{33}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Lista de materiales}{33}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Costo}{33}{subsection.14.3}%
+\contentsline {section}{\numberline {15}Optimización por versiones}{35}{section.15}%
+\contentsline {subsection}{\numberline {15.1}V1: importación por courier, sin despachante}{37}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}V2a y V2b: conectores o soldadura con terminación mecánica en J1 y J4}{37}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}V3: Q5 doble en serie}{38}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}V4 y V5: llaves dobles en paralelo}{38}{subsection.15.4}%
+\contentsline {subsection}{\numberline {15.5}Cribado ambiental}{38}{subsection.15.5}%
+\contentsline {subsection}{\numberline {15.6}Sin estudiar todavía}{38}{subsection.15.6}%
+\contentsline {subsection}{\numberline {15.7}Cuál conviene}{38}{subsection.15.7}%
+\contentsline {section}{\numberline {16}Diseños A, B, C y D por nivel de costo}{39}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Método}{39}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}Cambios disponibles}{40}{subsection.16.2}%
+\contentsline {subsection}{\numberline {16.3}Composición y resultados}{41}{subsection.16.3}%
+\contentsline {subsection}{\numberline {16.4}Energía de cada diseño}{42}{subsection.16.4}%
+\contentsline {subsection}{\numberline {16.5}Requisitos y riesgos que el modelo no mide}{42}{subsection.16.5}%
+\contentsline {paragraph}{Diseño A.}{42}{section*.36}%
+\contentsline {paragraph}{Diseño A$'$.}{42}{section*.37}%
+\contentsline {paragraph}{Diseño B.}{43}{section*.38}%
+\contentsline {paragraph}{Diseño C.}{43}{section*.39}%
+\contentsline {paragraph}{Diseño D.}{43}{section*.40}%
+\contentsline {subsection}{\numberline {16.6}Monte Carlo de cada configuración}{43}{subsection.16.6}%
+\contentsline {subsection}{\numberline {16.7}Estado de cada requisito por diseño}{43}{subsection.16.7}%
+\contentsline {subsection}{\numberline {16.8}Dependencias comunes e hipótesis de independencia por configuración}{44}{subsection.16.8}%
+\contentsline {subsection}{\numberline {16.9}Costo parcial}{44}{subsection.16.9}%
+\contentsline {subsection}{\numberline {16.10}Lectura}{45}{subsection.16.10}%
+\contentsline {section}{\numberline {17}Pendientes y ensayos}{45}{section.17}%
+\contentsline {section}{\numberline {A}Respuesta a la auditoría}{46}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{47}{appendix.Alph2}%
+\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{48}{appendix.Alph3}%
+\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{51}{appendix.Alph4}%
+\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{52}{appendix.Alph5}%
+\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{53}{appendix.Alph6}%
+\contentsline {section}{\numberline {G}Memoria de cálculo de probabilidades}{55}{appendix.Alph7}%
+\contentsline {section}{\numberline {H}Archivos}{59}{appendix.Alph8}%

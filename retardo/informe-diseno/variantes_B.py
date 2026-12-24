@@ -32,7 +32,7 @@ RB = json.load(open(os.path.join(HERE, "resultados_V0.json")))
 H = F["H_h"]; J = F["juntas"]["geo"]; PL = F["placa"]
 EFS = ("P1", "P2", "P3", "P4")
 LAM_FET = next(r["lam"] for r in F["rows"] if r["fam"] == "fet" and r["lam"])  # FIT
-BASE = dict(mat=RB["materiales_usd"], jsmd=RB["placa"]["juntas_smd"], tipos=RB["placa"]["tipos_smd"], broker=350,
+BASE = dict(mat=RB["materiales_usd"], jsmd=RB["placa"]["juntas_smd"], tipos=RB["placa"]["tipos_smd"], broker=350, PQ=dict(F["PQ"]),
             P={e: F["tot"][e] for e in EFS})
 K = (1e3, 1e4, 1e5)
 # k dados por el usuario el 24/12/2026 (USD por falla): accionar en la carga es la falla grave
@@ -89,11 +89,9 @@ def c_paralelo(ref, nombre, fila=None):
     dP["P3"] -= crit * junta_smd()
     lat = sum(r["p"] for r in rows(fila) if r["ef"] == "L" and r["lat"] in ("Q1", "Q2"))
     q = next((r["lat"] for r in rows(fila) if r["lat"] in ("Q1", "Q2")), None)
-    PQ = dict(F["PQ"])
-    if q: PQ[q] = PQ[q] + lat
-    dP["P1"] = PQ["Q1"] * PQ["Q2"] - F["PQ"]["Q1"] * F["PQ"]["Q2"]
+    dPQ = {q: lat} if q else {}          # P1 de la combinación Q1 + Q2 se recalcula en evaluar() con los PQ acumulados
     return dict(id=f"paralelo_{ref}", desc=f"{ref} doble en paralelo ({nombre})", dmat=0.0469 if ref in ("Q1", "Q_in") else 0.0467,
-                djsmd=3, dtipos=0, dP=dP, fuente="[fet]",
+                djsmd=3, dtipos=0, dP=dP, dPQ=dPQ, fuente="[fet]",
                 supuestos=["la segunda pieza no agrega modos que lleven a P3",
                            f"las {crit} juntas de {ref} dejan de ser críticas (la otra pieza conduce)",
                            "los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1"])
@@ -101,12 +99,21 @@ def c_paralelo(ref, nombre, fila=None):
 def c_q5_serie():
     p_off = sum(r["p"] for r in rows("Q5") if r["ef"] == "P3" and "Deriva" not in r["modo"])
     p_drift = sum(r["p"] for r in rows("Q5") if "Deriva" in r["modo"])
-    dP3 = -p_off + p_drift - 1 * junta_smd()
+    p_doble = (LAM_FET * 1e-9 * H * 0.56) ** 2        # los dos en corto a la vez (fila «Q5A y Q5B» del modelo completo)
+    dP3 = -p_off + p_drift - 1 * junta_smd() + p_doble
     return dict(id="q5_serie", desc="Q5 doble en serie (un corto de Q5 ya no deja HAB a masa)", dmat=0.0467, djsmd=3, dtipos=0,
                 dP={"P3": dP3}, fuente="[fet]",
                 supuestos=["el tiempo mínimo no cambia: lo fija el V_th más alto, ya tomado en el peor caso",
                            "las dos V_DS en serie siguen por debajo del umbral de Q2 con 0,3 mA (a verificar en banco)",
                            "la deriva de V_th de cualquiera de las dos puede alargar la liberación (se duplica esa fila)"])
+
+def c_b12():
+    # Cambio B12 del modelo completo (A3B.11): el corto del pin de salida de U4 se cuenta una sola vez; la parte que
+    # coincide con el retardo inoperante (fila «U4 + Q5», P1) sale de P2. Sin costo.
+    p = next(r["p"] for r in F["rows"] if r["ref"] == "U4 + Q5")
+    return dict(id="b12", desc="Regla de clasificación B12: el WAKE forzado de U4 se cuenta una sola vez (P1 o P2, excluyentes)",
+                dmat=0, djsmd=0, dtipos=0, dP={"P2": -p}, fuente="modelo (B12)",
+                supuestos=["corrección del modelo, no del diseño; agregada al registro en A3B.13 para que V3 coincida con el modelo completo"])
 
 def c_ess(costo):
     dP3 = -(1 - 0) * 0.9 * (F["rows"] and next(r["p"] for r in F["rows"] if r["ref"] == "Juntas"))
@@ -120,7 +127,7 @@ VARIANTES = [
     dict(id="V1", padre="V0", cambios=[c_courier()], titulo="sin despachante", estado="elegido (decisión del usuario, 24/12/2026)"),
     dict(id="V2a", padre="V1", cambios=[c_conectores()], titulo="conectores en J1 y J4", estado="descartado: no paga con k3 = 10 000"),
     dict(id="V2b", padre="V1", cambios=[c_envoltura()], titulo="soldadura con terminación mecánica en J1 y J4", estado="elegido: mejora en los dos modelos, sin costo"),
-    dict(id="V3", padre="V2b", cambios=[c_q5_serie()], titulo="+ Q5 doble en serie", estado="implementado en A3B.10 (con R_H 1,3 MΩ por la V_DS de Q5B; P3 del modelo completo 1,1750e-4, igual al registro)"),
+    dict(id="V3", padre="V2b", cambios=[c_q5_serie(), c_b12()], titulo="+ Q5 doble en serie", estado="implementado en A3B.10 (con R_H 1,3 MΩ por la V_DS de Q5B; P3 del modelo completo 1,1750e-4, igual al registro)"),
     dict(id="V4", padre="V3", cambios=[c_paralelo("Q2", "llave del lado bajo")], titulo="+ Q2 doble", estado="candidato: margen chico (20 %), depende de la tasa de familia"),
     dict(id="V5", padre="V4", cambios=[c_paralelo("Q1", "llave del lado alto"), c_paralelo("Q4", "mando de Q1")],
          titulo="+ Q1 y Q4 dobles", estado="candidato: margen chico, depende de la tasa de familia"),
@@ -139,6 +146,11 @@ def evaluar(v, idx):
             st["broker"] = c["broker"]
         for e, d in c["dP"].items():
             st["P"][e] += d
+        if c.get("dPQ"):
+            antes = st["PQ"]["Q1"] * st["PQ"]["Q2"]
+            for q, d in c["dPQ"].items():
+                st["PQ"][q] += d
+            st["P"]["P1"] += st["PQ"]["Q1"] * st["PQ"]["Q2"] - antes
         st["cambios"].append(c["id"])
     pr = precio(1000, st["mat"], st["jsmd"], st["tipos"], broker=st["broker"])
     st["costo"] = pr["puesta"]
@@ -180,7 +192,7 @@ for o in out:
 L.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_variantes.tex"), "w").write("\n".join(L) + "\n")
 
-L = [r"{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{>{\raggedright}p{1.9cm}>{\raggedright}p{4.6cm}rr>{\raggedright\arraybackslash}p{4.5cm}}",
+L = [r"{\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{>{\raggedright}p{1.9cm}>{\raggedright}p{4.6cm}rr>{\raggedright\arraybackslash}p{4.5cm}}",
      r"\toprule Cambio & Qué cambia & $\Delta C$ (USD) & $\Delta$P3 & Supuestos principales\\\midrule"]
 seen = set()
 for v in VARIANTES:

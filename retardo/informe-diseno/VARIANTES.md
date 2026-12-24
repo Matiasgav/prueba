@@ -12,8 +12,8 @@ k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
 | V2b | V1 | soldadura con terminación mecánica en J1 y J4 | elegido: mejora en los dos modelos, sin costo | 2.071 | 4.73e-09 | 2.61e-06 | 1.27e-04 | 2.19e-06 |  | 3.463 | 2.27 | 3.46 | 15.36 |
 | V3 | V2b | + Q5 doble en serie | implementado en A3B.10 (con R_H 1,3 MΩ por la V_DS de Q5B; P3 del modelo completo 1,1750e-4, igual al registro) | 2.135 | 4.73e-09 | 2.61e-06 | 1.18e-04 | 2.19e-06 |  | 3.429 | 2.32 | 3.42 | 14.43 |
 | V4 | V3 | + Q2 doble | candidato: margen chico (20 %), depende de la tasa de familia | 2.200 | 4.92e-09 | 2.61e-06 | 1.10e-04 | 2.19e-06 |  | 3.418 | 2.38 | 3.41 | 13.72 |
-| V5 | V4 | + Q1 y Q4 dobles | candidato: margen chico, depende de la tasa de familia | 2.328 | 5.10e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 |  | 3.400 | 2.50 | 3.40 | 12.35 |
-| V6 | V5 | + Q_in doble | candidato: óptimo del modelo por 0,008 USD | 2.393 | 5.10e-09 | 2.61e-06 | 8.75e-05 | 2.19e-06 |  | 3.395 | 2.56 | 3.39 | 11.69 |
+| V5 | V4 | + Q1 y Q4 dobles | candidato: margen chico, depende de la tasa de familia | 2.328 | 5.28e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 |  | 3.401 | 2.50 | 3.40 | 12.35 |
+| V6 | V5 | + Q_in doble | candidato: óptimo del modelo por 0,008 USD | 2.393 | 5.28e-09 | 2.61e-06 | 8.75e-05 | 2.19e-06 |  | 3.395 | 2.56 | 3.39 | 11.69 |
 
 ## Cambios
 
@@ -51,9 +51,15 @@ k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
 - Supuesto: las dos V_DS en serie siguen por debajo del umbral de Q2 con 0,3 mA (a verificar en banco)
 - Supuesto: la deriva de V_th de cualquiera de las dos puede alargar la liberación (se duplica esa fila)
 
+### V3: Regla de clasificación B12: el WAKE forzado de U4 se cuenta una sola vez (P1 o P2, excluyentes)
+- Materiales: +0.0000 USD; juntas SMD +0; tipos +0
+- ΔP: P2 -4.27e-09
+- Fuente: modelo (B12)
+- Supuesto: corrección del modelo, no del diseño; agregada al registro en A3B.13 para que V3 coincida con el modelo completo
+
 ### V4: Q2 doble en paralelo (llave del lado bajo)
 - Materiales: +0.0467 USD; juntas SMD +3; tipos +0
-- ΔP: P3 -7.79e-06, P1 +1.84e-10
+- ΔP: P3 -7.79e-06
 - Fuente: [fet]
 - Supuesto: la segunda pieza no agrega modos que lleven a P3
 - Supuesto: las 3 juntas de Q2 dejan de ser críticas (la otra pieza conduce)
@@ -61,7 +67,7 @@ k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
 
 ### V5: Q1 doble en paralelo (llave del lado alto)
 - Materiales: +0.0469 USD; juntas SMD +3; tipos +0
-- ΔP: P3 -7.79e-06, P1 +9.36e-11
+- ΔP: P3 -7.79e-06
 - Fuente: [fet]
 - Supuesto: la segunda pieza no agrega modos que lleven a P3
 - Supuesto: las 3 juntas de Q1 dejan de ser críticas (la otra pieza conduce)
@@ -69,7 +75,7 @@ k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
 
 ### V5: Q4 doble en paralelo (mando de Q1)
 - Materiales: +0.0467 USD; juntas SMD +3; tipos +0
-- ΔP: P3 -7.23e-06, P1 +9.06e-11
+- ΔP: P3 -7.23e-06
 - Fuente: [fet]
 - Supuesto: la segunda pieza no agrega modos que lleven a P3
 - Supuesto: las 3 juntas de Q4 dejan de ser críticas (la otra pieza conduce)
@@ -77,7 +83,7 @@ k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
 
 ### V6: Q_in doble en paralelo (llave de carga)
 - Materiales: +0.0469 USD; juntas SMD +3; tipos +0
-- ΔP: P3 -7.23e-06, P1 +0.00e+00
+- ΔP: P3 -7.23e-06
 - Fuente: [fet]
 - Supuesto: la segunda pieza no agrega modos que lleven a P3
 - Supuesto: las 3 juntas de Q_in dejan de ser críticas (la otra pieza conduce)

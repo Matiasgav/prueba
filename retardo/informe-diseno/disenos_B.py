@@ -52,7 +52,8 @@ def base():
         r["nota"] = ""
     return dict(bom=bom, rows=rows, Rw=dict(RB_R=2.0, Q1=0.085, Q2=0.048, pistas=0.08, esr=0.02, reserva=0.10),
                 consumo_quita=[], consumo_suma=[], esr_txt="híbrido ZK: 0,02 Ω (valor de la revisión B)",
-                requisitos_que_no_cumple=[], riesgos_sin_cuantificar=[], log=[])
+                requisitos_que_no_cumple=[], riesgos_sin_cuantificar=[], log=[],
+                mc=dict(q1=(0.04, 0.085), q2=(0.02, 0.048), esr_extra=None, typ_quita=0.0, typ_suma=0.0))
 
 def bom_get(st, ref):
     h = [c for c in st["bom"] if c["ref"] == ref]; assert len(h) == 1, ref; return h[0]
@@ -78,6 +79,7 @@ def c_cf(st, cual):
         st["riesgos_sin_cuantificar"].append("fuga de C_F al primer uso tras almacenamiento: el catálogo FK da la vida en estante "
                                              "dentro del límite inicial (igual que el híbrido); el ensayo de lote sigue siendo condición")
         fuente = "[lcsc2] [fk] [217N2]"
+        st["mc"]["esr_extra"] = (0.08, esr)      # Z a 100 kHz y 20 °C … tan δ a 120 Hz × 2 (frío)
     else:
         c.update(desc="Electrolítico de aluminio KNSCHA RST470UF25V032, 470 µF 25 V, serie RST (uso general)", lcsc="C4747956",
                  usd=0.0443, usd_src="LCSC", pkg="ø8 × 10,5 SMD", juntas=2, crit=2,
@@ -87,6 +89,7 @@ def c_cf(st, cual):
         st["riesgos_sin_cuantificar"].append("fuga de C_F al primer uso tras almacenamiento: el fabricante admite hasta 200 % del "
                                              "límite inicial después de 1000 h a 105 °C sin tensión (el híbrido y FK: dentro del límite)")
         fuente = "[lcsc2] [rst] [217N2]"
+        st["mc"]["esr_extra"] = (esr / 2, esr)   # tan δ a 120 Hz y 20 °C … × 2 (frío); la hoja no da Z a 100 kHz
     st["Rw"]["esr"] = esr
     for r in st["rows"]:
         if r["ref"] == "C_F" and r["p"]:
@@ -102,7 +105,7 @@ def c_sin_hab(st):
     pin["nota"] = "sin retardo discreto, el WAKE forzado acciona apenas Q2 queda habilitada: todo el modo pasa a P1"
     rows_del(st, "U4 + Q5")
     r = row(st, "R12", "Corto"); r["ef"] = "N"; r["nota"] = "sin Q5 no hay retardo que puentear"
-    st["consumo_quita"].append(("C_H", 0.07))
+    st["consumo_quita"].append(("C_H", 0.07)); st["mc"]["typ_quita"] += 0.001
     st["riesgos_sin_cuantificar"].append("«precisión degradada hacia corto» de U4 (2,1·10⁻⁶) queda en P2; sin el retardo discreto, "
                                          "la parte que accione antes de 4 s sería P1 (sin dato del reparto)")
     st["log"].append(("sin_hab", "Sin retardo discreto de habilitación (Q5A, Q5B, R_H, C_H)", "modelo"))
@@ -130,7 +133,7 @@ def c_llaves_bajo(st):
     r = row(st, "C8, C9", "Corto"); r["p"] *= 0.5; r["ref"] = "C9"; r["nota"] = "queda solo C9"
     r = row(st, "PCB", "drain de Q1"); r["modo"] = "Corto entre pistas: LOAD− a GND (puentea las dos llaves)"
     st["Rw"]["Q1"] = 0.048
-    st["consumo_quita"].append(("Q4", 1.0))
+    st["consumo_quita"].append(("Q4", 1.0)); st["mc"]["typ_quita"] += 0.01; st["mc"]["q1"] = (0.02, 0.048)
     st["riesgos_sin_cuantificar"].append("las dos llaves quedan del lado bajo: los cables del elemento calefactor están a V_CF desde la "
                                          "carga; una fuga del cable LOAD− a masa (agua, aislación) acciona sin orden. V3 lo evita con la llave del lado alto")
     st["riesgos_sin_cuantificar"].append("Q1 y Q2 pasan a ser el mismo número de parte y lote: se pierde la diversidad P-MOS / N-MOS "
@@ -140,7 +143,7 @@ def c_llaves_bajo(st):
 def c_sin_umbral(st):
     bom_del(st, "U_in", "Q_in", "R_U1", "R_U2", "R_G", "R_GS", "D6")
     rows_del(st, "Q_in (llave de carga)", "U_in TL431 (umbral de carga)", "Divisor y gate de Q_in", "D6 BAV70", "R_GS, R_U2")
-    st["consumo_quita"] += [("TL431", 1.0), ("D1 → BAV70 → divisor", 0.5)]
+    st["consumo_quita"] += [("TL431", 1.0), ("D1 → BAV70 → divisor", 0.5)]; st["mc"]["typ_quita"] += 0.1 + 0.01
     st["requisitos_que_no_cumple"].append("«No carga con 9,0 V»: sin el bloqueo, cualquier pulso que cargue C_F pone en marcha la cuenta")
     st["riesgos_sin_cuantificar"].append("R_s recibe la carga completa (½·C·V² ≈ 34 mJ con +20 %, τ ≈ 2,2 ms): debe ser un resistor "
                                          "antipulso con esa capacidad (a elegir, como en V3)")
@@ -163,7 +166,9 @@ def c_paralelo(st, ref, fila):
             r["p"] = 0.0; r["nota"] = "la otra pieza en paralelo conduce"
         elif r["ef"] in ("L", "N"):
             r["p"] *= 2; r["nota"] = "dos piezas: los cortos se duplican"
-    st["consumo_suma"].append((ref + "b", 1.0))
+    st["consumo_suma"].append((ref + "b", 1.0)); st["mc"]["typ_suma"] += 0.01
+    if ref in ("Q1", "Q2"):
+        lo, hi = st["mc"][ref.lower()]; st["mc"][ref.lower()] = (lo / 2, hi / 2); st["Rw"][ref] /= 2
     st["log"].append((f"paralelo_{ref}", f"{ref} doble en paralelo (sus {crit} juntas dejan de ser críticas)", "familia MOSFET"))
 
 # ------------------------------------------------------------------ evaluación
@@ -197,23 +202,62 @@ def evaluar(st):
         Vf = V0 - Imax * 1e-6 * t / Ce
         adm = {f"{q}": round(((V0 - np.sqrt(q * 1e-3 * 2 * Rw / Ce + Vcut ** 2)) * Ce / t) * 1e6, 1) for q in (2.0, 3.0, 3.7)}
         en[k] = dict(espera_s=t, Vf=round(Vf, 2), I2t_peor_A2ms=round(i2t(Vf), 2), I_adm_uA=adm)
+    import hashlib
+    clave = json.dumps(sorted([(c["ref"], c["desc"], c["lcsc"], c["cant"], c["usd"], c["juntas"], c["crit"], c["mano"]) for c in st["bom"]]),
+                       ensure_ascii=False)
+    pl["posiciones"] = len(st["bom"]); pl["config_id"] = hashlib.sha256(clave.encode()).hexdigest()[:8]
     return dict(placa=pl, P=tot, PQ=PQ, costo=costo, costo_aceptada=acept, precio=pr, esperado_usuario=J_us,
                 esperado_partes={e: K_USUARIO[e] * tot[e] for e in EFS},
                 Rw_ohm=Rw, Rw=st["Rw"], esr=st["esr_txt"], consumo_max_uA=round(Imax, 2), energia=en,
                 juntas_p=jr["p"], cambios=st["log"], requisitos_que_no_cumple=st["requisitos_que_no_cumple"],
                 riesgos_sin_cuantificar=st["riesgos_sin_cuantificar"])
 
+def montecarlo(st, Imax):
+    """Monte Carlo de energía de calculo_B.py (misma semilla y mismo orden de sorteos, de modo que con la
+    configuración de V3 reproduce su resultado), con la R del lazo, la ESR y el consumo de la configuración.
+    Pregunta que responde: dada una placa sin fallas que acciona dentro de la ventana, ¿qué fracción entrega
+    menos de 2, 3, 3,7 o 5 A²·ms por las tolerancias de catálogo? No incluye fuga extra de C_F tras almacenamiento
+    ni la probabilidad de salir de la ventana (eso es P2/P4), ni fallas de piezas (eso es P3)."""
+    from scipy.stats import beta
+    E0 = RB["energia"]; Vcut_spec = E0["V_corte_spec_V"]; CF = 470e-6
+    typ = RB["consumo_uA"]["tipico_total"] - st["mc"]["typ_quita"] + st["mc"]["typ_suma"]
+    rng = np.random.default_rng(11); N = 1_000_000
+    Vp = rng.uniform(10.8, 13.2, N); V0 = Vp - 2 * rng.uniform(0.45, 0.65, N)
+    C = CF * rng.uniform(0.8, 1.2, N) * rng.uniform(0.9, 1.0, N)
+    Ist = rng.uniform(typ, Imax, N) * 1e-6
+    q1, q2 = st["mc"]["q1"], st["mc"]["q2"]
+    u = [rng.uniform(1.0, 2.0, N), rng.uniform(0, 1, N), rng.uniform(0, 1, N), rng.uniform(0.02, 0.10, N)]
+    Rt = u[0] + q1[0] + (q1[1] - q1[0]) * u[1] + q2[0] + (q2[1] - q2[0]) * u[2] + u[3]
+    Vc = rng.uniform(1.6, Vcut_spec, N)
+    Tt = {"V30": rng.uniform(25, 35, N), "V50": rng.uniform(45, 55, N)}
+    if st["mc"]["esr_extra"]:
+        lo, hi = st["mc"]["esr_extra"]; Rt = Rt + rng.uniform(lo, hi, N) - 0.02   # la ESR del híbrido (0,02) ya estaba
+    res = {}
+    for k in ("V30", "V50"):
+        Vf = V0 - Ist * Tt[k] / C
+        E = np.maximum(Vf ** 2 - Vc ** 2, 0) * C / (2 * Rt) * 1e3
+        d = {"mediana": round(float(np.median(E)), 2), "min": round(float(E.min()), 2)}
+        for r in (2.0, 3.0, 3.7, 5.0):
+            kk = int(np.sum(E < r))
+            d[f"P_menor_{r}"] = {"casos": kk, "cota_sup_unilateral_95": float(beta.ppf(0.95, kk + 1, N - kk)) if kk > 0 else float(1 - 0.05 ** (1 / N))}
+        res[k] = d
+    return dict(N=N, semilla=11, consumo_tipico_uA=round(typ, 3), consumo_max_uA=round(Imax, 2), resultados=res,
+                pregunta="placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+                no_incluye="fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)")
+
 def disenar(cambios):
     st = base()
     for f in cambios:
         f(st)
-    return st, evaluar(st)
+    ev = evaluar(st)
+    ev["montecarlo"] = montecarlo(st, ev["consumo_max_uA"])
+    return st, ev
 
 DIS = [
     ("V3", "referencia (A3B.11)", []),
     ("A", "mínimo costo: sin bloqueo de carga, sin protecciones, sin retardo discreto, dos llaves del lado bajo, electrolítico de uso general",
      [lambda s: c_cf(s, "gen"), c_sin_hab, c_llaves_bajo, c_sin_umbral, c_sin_prot]),
-    ("A′", "como A pero cumple todos los requisitos (conserva bloqueo de carga y protecciones)",
+    ("A′", "como A pero con bloqueo de carga y protecciones (prevé todos los requisitos; ninguno verificado)",
      [lambda s: c_cf(s, "gen"), c_sin_hab, c_llaves_bajo]),
     ("B", "V3 con electrolítico de uso general y Q5 simple", [lambda s: c_cf(s, "gen"), c_q5_simple]),
     ("C", "V3 con electrolítico AEC-Q200 (Panasonic FK)", [lambda s: c_cf(s, "fk")]),
@@ -238,7 +282,20 @@ if __name__ == "__main__":
     assert abs(v3["placa"]["materiales_usd"] - F["placa"]["materiales_usd"]) < 1e-9
     assert v3["placa"]["criticas_smd"] == F["placa"]["criticas_smd"] and v3["placa"]["tipos"] == F["placa"]["tipos_de_pieza"]
     assert abs(v3["costo"] - RB["costo_por_cantidad"]["1000"]["puesta"]) < 1e-5
-    out["_verificacion"] = "sin cambios, el script reproduce P1–P4, materiales, juntas críticas y tipos de V3"
+    VR = json.load(open(os.path.join(HERE, "variantes_B.json")))
+    vr3 = next(x for x in VR["variantes"] if x["id"] == "V3")
+    for e in EFS:
+        assert abs(vr3["P"][e] - v3["P"][e]) <= 1e-12 * v3["P"][e] + 1e-20, ("registro V3", e, vr3["P"][e], v3["P"][e])
+    mcb = RB["montecarlo"]["resultados"]
+    for k in ("V30", "V50"):
+        assert v3["montecarlo"]["resultados"][k]["mediana"] == mcb[k]["mediana"] and v3["montecarlo"]["resultados"][k]["min"] == mcb[k]["min"], ("MC V3", k)
+        for r in (2.0, 3.0, 3.7, 5.0):
+            assert v3["montecarlo"]["resultados"][k][f"P_menor_{r}"]["casos"] == mcb[k][f"P_menor_{r}"]["casos"]
+    vr6 = next(x for x in VR["variantes"] if x["id"] == "V6")
+    for e in EFS:
+        assert abs(vr6["P"][e] - out["D"]["P"][e]) <= 1e-12 * out["D"]["P"][e] + 1e-20, ("V6 = D", e)
+    out["_verificacion"] = ("sin cambios, el script reproduce P1–P4, materiales, juntas críticas y tipos de V3; "
+                            "V3 del registro de versiones (variantes_B.json) coincide con el modelo completo antes de redondear")
     # cada cambio por separado sobre V3
     SOLOS = [("cf_fk", "C_F híbrido → aluminio Panasonic FK (AEC-Q200)", [lambda s: c_cf(s, "fk")]),
              ("cf_gen", "C_F híbrido → aluminio KNSCHA RST (uso general)", [lambda s: c_cf(s, "gen")]),
@@ -290,16 +347,16 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "tab_B_disenos_cambios.tex"), "w").write("\n".join(L) + "\n")
 
     refs3 = {c["ref"]: c for c in out["V3"]["bom"]}
-    L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{4.6cm}>{\raggedright}p{3.6cm}rrrr}",
-         r"\toprule Diseño & Sale de V3 & Entra o cambia & Materiales (USD) & Juntas SMD & Críticas & Tipos\\\midrule"]
+    L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{3.6cm}>{\raggedright}p{2.3cm}rrrrrl}",
+         r"\toprule Diseño & Sale de V3 & Entra o cambia & Mat. (USD) & Juntas SMD & Críticas & Tipos & Pos. & Config.\\\midrule"]
     for k in ["A", "A′", "B", "C", "D"]:
         v = out[k]; rk = {c["ref"]: c for c in v["bom"]}
         sale = [r for r in refs3 if r not in rk]
         entra = [r for r in rk if r not in refs3 or rk[r]["desc"] != refs3[r]["desc"]]
         L.append(f"{tx(k)} & {tx(', '.join(sale)) or '—'} & {tx(', '.join(entra)) or '—'} & {c2(v['placa']['materiales_usd'])} & "
-                 f"{v['placa']['juntas_smd']} & {v['placa']['criticas_smd']} & {v['placa']['tipos']}\\\\")
+                 f"{v['placa']['juntas_smd']} & {v['placa']['criticas_smd']} & {v['placa']['tipos']} & {v['placa']['posiciones']} & \\texttt{{{v['placa']['config_id']}}}\\\\")
     v = out["V3"]["placa"]
-    L.append(f"V3 & — & — & {c2(v['materiales_usd'])} & {v['juntas_smd']} & {v['criticas_smd']} & {v['tipos']}\\\\")
+    L.append(f"V3 & — & — & {c2(v['materiales_usd'])} & {v['juntas_smd']} & {v['criticas_smd']} & {v['tipos']} & {v['posiciones']} & \\texttt{{{v['config_id']}}}\\\\")
     L.append(r"\bottomrule\end{tabular}}")
     open(os.path.join(HERE, "tab_B_disenos_bom.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
 
@@ -312,6 +369,17 @@ if __name__ == "__main__":
     L.append(r"\bottomrule\end{tabular}}")
     open(os.path.join(HERE, "tab_B_disenos_energia.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
 
+    L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{llrrrrrrr}",
+         r"\toprule Diseño & Config. & Variante & Mediana & Mínimo & $<2$ & $<3$ & $<3{,}7$ & $<5$~\Asms\\\midrule"]
+    for k in orden:
+        v = out[k]
+        for z in ("V30", "V50"):
+            m = v["montecarlo"]["resultados"][z]
+            L.append((f"{k} & \\texttt{{{v['placa']['config_id']}}}" if z == "V30" else " & ") + f" & {z} & {c2(m['mediana'])} & {c2(m['min'])} & "
+                     + " & ".join(str(m[f"P_menor_{r}"]["casos"]) for r in ("2.0", "3.0", "3.7", "5.0")) + "\\\\")
+    L.append(r"\bottomrule\end{tabular}}")
+    open(os.path.join(HERE, "tab_B_disenos_mc.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
+
     L = []
     for k in ["A", "A′", "B", "C", "D"]:
         v = out[k]
@@ -323,7 +391,7 @@ if __name__ == "__main__":
                 x = x.replace(a_, b_)
             return x
         it = [r"\textbf{No cumple:} " + txm(x) for x in v["requisitos_que_no_cumple"]] + [r"\textbf{Sin cuantificar:} " + txm(x) for x in v["riesgos_sin_cuantificar"]]
-        if not it: it = ["Cumple todos los requisitos; no agrega riesgos sin cuantificar respecto de V3."]
+        if not it: it = ["El diseño prevé todos los requisitos (previsión de cálculo; ninguno verificado en placa) y no agrega riesgos sin cuantificar respecto de V3."]
         L.append(r"\paragraph{Diseño " + k.replace("A′", "A$'$") + r".}" + "\n" + r"\begin{itemize}\setlength{\itemsep}{0pt}" + "\n"
                  + "\n".join(r"\item " + x for x in it) + "\n" + r"\end{itemize}")
     open(os.path.join(HERE, "tab_B_disenos_riesgos.tex"), "w").write("\n".join(L) + "\n")
