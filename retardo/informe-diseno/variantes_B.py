@@ -34,6 +34,8 @@ LAM_FET = next(r["lam"] for r in F["rows"] if r["fam"] == "fet" and r["lam"])  #
 BASE = dict(mat=RB["materiales_usd"], jsmd=RB["placa"]["juntas_smd"], tipos=RB["placa"]["tipos_smd"], broker=350,
             P={e: F["tot"][e] for e in EFS})
 K = (1e3, 1e4, 1e5)
+# k dados por el usuario el 24/12/2026 (USD por falla): accionar en la carga es la falla grave
+K_USUARIO = {"P1": 1e6, "P2": 1e4, "P3": 1e4, "P4": 1e4}
 
 def junta_smd():      # P3 por junta SMD crítica (modelo de juntas, caso geo)
     return J["dpmo_smd"] * 1e-6 * J["f_marg"] * J["f_campo"]
@@ -77,16 +79,18 @@ def c_envoltura():
                 supuestos=[f"la mejora de 217F entre soldadura a mano con y sin envoltura (× {f:.3f})".replace(".", ",") + f" se aplica al término de juntas a mano",
                            "el cable doblado en el agujero equivale a «con envoltura» (no verificado; un terminal tipo torreta sí lo es)"])
 
-def c_paralelo(ref, nombre):
+def c_paralelo(ref, nombre, fila=None):
     # Dos piezas en paralelo: el abierto o la deriva de una no impide el accionamiento; los cortos (latentes) se duplican.
-    dP = {"P3": -sum(r["p"] for r in rows(ref) if r["ef"] == "P3")}
-    crit = {"Q1": 3, "Q2": 3, "Q4": 3}[ref]
+    fila = fila or ref
+    dP = {"P3": -sum(r["p"] for r in rows(fila) if r["ef"] == "P3")}
+    crit = {"Q1": 3, "Q2": 3, "Q4": 3, "Q_in": 3}[ref]
     dP["P3"] -= crit * junta_smd()
-    lat = sum(r["p"] for r in rows(ref) if r["ef"] == "L" and r["lat"] in ("Q1", "Q2"))
-    q = rows(ref)[0]["lat"] if rows(ref)[0]["lat"] else ref
-    PQ = dict(F["PQ"]); PQ[q] = PQ[q] + lat
+    lat = sum(r["p"] for r in rows(fila) if r["ef"] == "L" and r["lat"] in ("Q1", "Q2"))
+    q = next((r["lat"] for r in rows(fila) if r["lat"] in ("Q1", "Q2")), None)
+    PQ = dict(F["PQ"])
+    if q: PQ[q] = PQ[q] + lat
     dP["P1"] = PQ["Q1"] * PQ["Q2"] - F["PQ"]["Q1"] * F["PQ"]["Q2"]
-    return dict(id=f"paralelo_{ref}", desc=f"{ref} doble en paralelo ({nombre})", dmat=0.0467 if ref != "Q1" else 0.0469,
+    return dict(id=f"paralelo_{ref}", desc=f"{ref} doble en paralelo ({nombre})", dmat=0.0469 if ref in ("Q1", "Q_in") else 0.0467,
                 djsmd=3, dtipos=0, dP=dP, fuente="[fet]",
                 supuestos=["la segunda pieza no agrega modos que lleven a P3",
                            f"las {crit} juntas de {ref} dejan de ser críticas (la otra pieza conduce)",
@@ -112,12 +116,14 @@ def c_ess(costo):
 VARIANTES = [
     dict(id="V0", padre=None, cambios=[], titulo="A3B.7 (base)", estado="referencia"),
     dict(id="V1", padre="V0", cambios=[c_courier()], titulo="sin despachante", estado="elegido (decisión del usuario, 24/12/2026)"),
-    dict(id="V2a", padre="V1", cambios=[c_conectores()], titulo="conectores en J1 y J4", estado="evaluado"),
-    dict(id="V2b", padre="V1", cambios=[c_envoltura()], titulo="soldadura con terminación mecánica en J1 y J4", estado="evaluado"),
-    dict(id="V3", padre="V2b", cambios=[c_q5_serie()], titulo="+ Q5 doble en serie", estado="evaluado"),
-    dict(id="V4", padre="V3", cambios=[c_paralelo("Q2", "llave del lado bajo")], titulo="+ Q2 doble", estado="evaluado"),
+    dict(id="V2a", padre="V1", cambios=[c_conectores()], titulo="conectores en J1 y J4", estado="descartado: no paga con k3 = 10 000"),
+    dict(id="V2b", padre="V1", cambios=[c_envoltura()], titulo="soldadura con terminación mecánica en J1 y J4", estado="elegido: mejora en los dos modelos, sin costo"),
+    dict(id="V3", padre="V2b", cambios=[c_q5_serie()], titulo="+ Q5 doble en serie", estado="elegido: ahorra 0,10 USD esperados por 0,064"),
+    dict(id="V4", padre="V3", cambios=[c_paralelo("Q2", "llave del lado bajo")], titulo="+ Q2 doble", estado="candidato: margen chico (20 %), depende de la tasa de familia"),
     dict(id="V5", padre="V4", cambios=[c_paralelo("Q1", "llave del lado alto"), c_paralelo("Q4", "mando de Q1")],
-         titulo="+ Q1 y Q4 dobles", estado="evaluado"),
+         titulo="+ Q1 y Q4 dobles", estado="candidato: margen chico, depende de la tasa de familia"),
+    dict(id="V6", padre="V5", cambios=[c_paralelo("Q_in", "llave de carga", fila="Q_in (llave de carga)")],
+         titulo="+ Q_in doble", estado="candidato: óptimo del modelo por 0,008 USD"),
 ]
 
 def evaluar(v, idx):
@@ -135,6 +141,7 @@ def evaluar(v, idx):
     pr = precio(1000, st["mat"], st["jsmd"], st["tipos"], broker=st["broker"])
     st["costo"] = pr["puesta"]
     st["esperado"] = {int(k): st["costo"] + k * sum(st["P"].values()) for k in K}
+    st["esperado_usuario"] = st["costo"] + sum(K_USUARIO[e] * st["P"][e] for e in EFS)
     v["estado_"] = st
     return st
 
@@ -147,7 +154,7 @@ for v in VARIANTES:
     st = v["estado_"]
     out.append(dict(id=v["id"], padre=v["padre"], titulo=v["titulo"], estado=v["estado"], cambios_acumulados=st["cambios"],
                     materiales_usd=round(st["mat"], 4), juntas_smd=st["jsmd"], tipos=st["tipos"], despachante=st["broker"],
-                    costo_1000=round(st["costo"], 3), P=st["P"], esperado=st["esperado"],
+                    costo_1000=round(st["costo"], 3), P=st["P"], esperado=st["esperado"], esperado_usuario=st["esperado_usuario"],
                     cambios=[{k: c[k] for k in c if k not in ()} for c in v["cambios"]]))
 json.dump(dict(base=BASE, K=K, H_h=H, junta_smd=junta_smd(), junta_mano=junta_mano(), lam_fet_FIT=LAM_FET, variantes=out),
           open(os.path.join(HERE, "variantes_B.json"), "w"), indent=1, ensure_ascii=False)
@@ -163,10 +170,10 @@ def texesc(t):
     return t
 def c3(x): return f"{x:.2f}".replace(".", ",")
 L = [r"{\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrrr}",
-     r"\toprule Versión & Parte de & Costo (USD) & P1 & P2 & P3 & P4 & Esperado, $k = 10^4$\\\midrule"]
+     r"\toprule Versión & Parte de & Costo (USD) & P1 & P2 & P3 & P4 & Esperado (USD)\\\midrule"]
 for o in out:
     L.append(f"{o['id']} & {o['padre'] or '—'} & {c3(o['costo_1000'])} & {sci(o['P']['P1'])} & {sci(o['P']['P2'])} & "
-             f"{sci(o['P']['P3'])} & {sci(o['P']['P4'])} & {c3(o['esperado'][10000])}\\\\")
+             f"{sci(o['P']['P3'])} & {sci(o['P']['P4'])} & {c3(o['esperado_usuario'])}\\\\")
 L.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_variantes.tex"), "w").write("\n".join(L) + "\n")
 
@@ -188,12 +195,13 @@ open(os.path.join(HERE, "tab_B_cambios_var.tex"), "w").write("\n".join(L).replac
 
 md = ["# Registro de versiones del diseño", "",
       "Generado por `variantes_B.py`. Calidad = costo por placa puesta (1000 u) + k·(P1+P2+P3+P4).", "",
-      "| Versión | Parte de | Título | Estado | Costo USD | P1 | P2 | P3 | P4 | Esperado k=1e3 | k=1e4 | k=1e5 |",
-      "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+      "k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.", "",
+      "| Versión | Parte de | Título | Estado | Costo USD | P1 | P2 | P3 | P4 | Esperado (k del usuario) | k=1e3 | k=1e4 | k=1e5 |",
+      "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for o in out:
     md.append(f"| {o['id']} | {o['padre'] or '—'} | {o['titulo']} | {o['estado']} | {o['costo_1000']:.3f} | "
               + " | ".join(f"{o['P'][e]:.2e}" for e in EFS) + " | "
-              + " | ".join(f"{o['esperado'][k]:.2f}" for k in (1000, 10000, 100000)) + " |")
+              + f" | {o['esperado_usuario']:.3f} | " + " | ".join(f"{o['esperado'][k]:.2f}" for k in (1000, 10000, 100000)) + " |")
 md += ["", "## Cambios", ""]
 for v in VARIANTES:
     for c in v["cambios"]:

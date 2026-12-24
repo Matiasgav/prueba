@@ -43,6 +43,7 @@
     "10000": 3.8835072605447403,
     "100000": 17.94362066884741
    },
+   "esperado_usuario": 3.88819162312822,
    "cambios": []
   },
   {
@@ -69,6 +70,7 @@
     "10000": 3.5335072605447406,
     "100000": 17.593620668847407
    },
+   "esperado_usuario": 3.5381916231282204,
    "cambios": [
     {
      "id": "courier",
@@ -91,7 +93,7 @@
    "id": "V2a",
    "padre": "V1",
    "titulo": "conectores en J1 y J4",
-   "estado": "evaluado",
+   "estado": "descartado: no paga con k3 = 10 000",
    "cambios_acumulados": [
     "courier",
     "conectores"
@@ -112,6 +114,7 @@
     "10000": 3.781820636919152,
     "100000": 16.783173677791524
    },
+   "esperado_usuario": 3.7865049995026316,
    "cambios": [
     {
      "id": "conectores",
@@ -139,7 +142,7 @@
    "id": "V2b",
    "padre": "V1",
    "titulo": "soldadura con terminación mecánica en J1 y J4",
-   "estado": "evaluado",
+   "estado": "elegido: mejora en los dos modelos, sin costo",
    "cambios_acumulados": [
     "courier",
     "envoltura"
@@ -160,6 +163,7 @@
     "10000": 3.294147166882765,
     "100000": 15.200019732227648
    },
+   "esperado_usuario": 3.298831529466245,
    "cambios": [
     {
      "id": "envoltura",
@@ -185,7 +189,7 @@
    "id": "V3",
    "padre": "V2b",
    "titulo": "+ Q5 doble en serie",
-   "estado": "evaluado",
+   "estado": "elegido: ahorra 0,10 USD esperados por 0,064",
    "cambios_acumulados": [
     "courier",
     "envoltura",
@@ -207,6 +211,7 @@
     "10000": 3.2585603139894914,
     "100000": 14.266250099094913
    },
+   "esperado_usuario": 3.2632446765729712,
    "cambios": [
     {
      "id": "q5_serie",
@@ -230,7 +235,7 @@
    "id": "V4",
    "padre": "V3",
    "titulo": "+ Q2 doble",
-   "estado": "evaluado",
+   "estado": "candidato: margen chico (20 %), depende de la tasa de familia",
    "cambios_acumulados": [
     "courier",
     "envoltura",
@@ -253,6 +258,7 @@
     "10000": 3.244832193983646,
     "100000": 13.551067794836463
    },
+   "esperado_usuario": 3.249698955660196,
    "cambios": [
     {
      "id": "paralelo_Q2",
@@ -277,7 +283,7 @@
    "id": "V5",
    "padre": "V4",
    "titulo": "+ Q1 y Q4 dobles",
-   "estado": "evaluado",
+   "estado": "candidato: margen chico, depende de la tasa de familia",
    "cambios_acumulados": [
     "courier",
     "envoltura",
@@ -302,6 +308,7 @@
     "10000": 3.223306722934297,
     "100000": 12.177760490742966
    },
+   "esperado_usuario": 3.228355823473207,
    "cambios": [
     {
      "id": "paralelo_Q1",
@@ -334,6 +341,57 @@
      "supuestos": [
       "la segunda pieza no agrega modos que lleven a P3",
       "las 3 juntas de Q4 dejan de ser críticas (la otra pieza conduce)",
+      "los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "padre": "V5",
+   "titulo": "+ Q_in doble",
+   "estado": "candidato: óptimo del modelo por 0,008 USD",
+   "cambios_acumulados": [
+    "courier",
+    "envoltura",
+    "q5_serie",
+    "paralelo_Q2",
+    "paralelo_Q1",
+    "paralelo_Q4",
+    "paralelo_Q_in"
+   ],
+   "materiales_usd": 1.437,
+   "juntas_smd": 115,
+   "tipos": 31,
+   "despachante": 0,
+   "costo_1000": 2.293,
+   "P": {
+    "P1": 5.100101554454717e-09,
+    "P2": 2.6132473305823226e-06,
+    "P3": 8.746392667654553e-05,
+    "P4": 2.185793941236e-06
+   },
+   "esperado": {
+    "1000": 2.385096760049918,
+    "10000": 3.2155093724991826,
+    "100000": 11.519635496991832
+   },
+   "esperado_usuario": 3.2205584730380927,
+   "cambios": [
+    {
+     "id": "paralelo_Q_in",
+     "desc": "Q_in doble en paralelo (llave de carga)",
+     "dmat": 0.0469,
+     "djsmd": 3,
+     "dtipos": 0,
+     "dP": {
+      "P3": -7.225862703511359e-06,
+      "P1": 0.0
+     },
+     "fuente": "[fet]",
+     "supuestos": [
+      "la segunda pieza no agrega modos que lleven a P3",
+      "las 3 juntas de Q_in dejan de ser críticas (la otra pieza conduce)",
       "los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1"
      ]
     }

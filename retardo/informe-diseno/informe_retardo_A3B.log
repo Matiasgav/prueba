@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  24 DEC 2026 01:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  24 DEC 2026 12:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -739,69 +739,69 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.3 ...}{\numberline {2}Aplicación}{5}{section.2}
+l.3 ...}{\numberline {2}Aplicación}{6}{section.2}
                                                   % [1] [2])
 \tf@toc=\write4
 \openout4 = `informe_retardo_A3B.toc'.
 
  [3]
 LaTeX Font Info:    Font shape `T1/Roboto-LF/b/n' aliased to
-(Font)              `T1/Roboto-LF/bold/n' on input line 108.
+(Font)              `T1/Roboto-LF/bold/n' on input line 109.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
-(Font)              scaled to size 10.0pt on input line 108.
+(Font)              scaled to size 10.0pt on input line 109.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/n' aliased to
-(Font)              `T1/Roboto-LF/regular/n' on input line 120.
+(Font)              `T1/Roboto-LF/regular/n' on input line 121.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 7.0pt on input line 120.
+(Font)              scaled to size 7.0pt on input line 121.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/n' aliased to
-(Font)              `T1/Roboto-LF/regular/n' on input line 120.
+(Font)              `T1/Roboto-LF/regular/n' on input line 121.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 5.0pt on input line 120.
+(Font)              scaled to size 5.0pt on input line 121.
  [4]
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/it' aliased to
-(Font)              `T1/Roboto-LF/regular/it' on input line 138.
+(Font)              `T1/Roboto-LF/regular/it' on input line 139.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/it' will be
-(Font)              scaled to size 10.95pt on input line 138.
+(Font)              scaled to size 10.95pt on input line 139.
  [5]
 <figuras/B_aplicacion.png, id=389, 1149.093pt x 342.5598pt>
 File: figuras/B_aplicacion.png Graphic file (type png)
 <use figuras/B_aplicacion.png>
-Package pdftex.def Info: figuras/B_aplicacion.png  used on input line 149.
+Package pdftex.def Info: figuras/B_aplicacion.png  used on input line 150.
 (pdftex.def)             Requested size: 472.31595pt x 140.80585pt.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/b/n' aliased to
-(Font)              `T1/Roboto-LF/bold/n' on input line 153.
+(Font)              `T1/Roboto-LF/bold/n' on input line 154.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
-(Font)              scaled to size 12.0pt on input line 153.
+(Font)              scaled to size 12.0pt on input line 154.
 
 (./tab_B_rango.tex) [6 <./figuras/B_aplicacion.png>]
 LaTeX Font Info:    Font shape `TS1/Roboto-LF/b/n' aliased to
-(Font)              `TS1/Roboto-LF/bold/n' on input line 170.
+(Font)              `TS1/Roboto-LF/bold/n' on input line 171.
 LaTeX Font Info:    Font shape `TS1/Roboto-LF/bold/n' will be
-(Font)              scaled to size 10.95pt on input line 170.
+(Font)              scaled to size 10.95pt on input line 171.
  [7] (./tab_B_objetivo.tex) [8] (./tab_B_conviene.tex) [9] [10]
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/n' aliased to
-(Font)              `T1/Roboto-LF/regular/n' on input line 308.
+(Font)              `T1/Roboto-LF/regular/n' on input line 309.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 8.0pt on input line 308.
+(Font)              scaled to size 8.0pt on input line 309.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/n' aliased to
-(Font)              `T1/Roboto-LF/regular/n' on input line 308.
+(Font)              `T1/Roboto-LF/regular/n' on input line 309.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 6.0pt on input line 308.
+(Font)              scaled to size 6.0pt on input line 309.
  [11] [12]
 <figuras/B_esq_entrada.png, id=480, 1643.814pt x 474.0255pt>
 File: figuras/B_esq_entrada.png Graphic file (type png)
 <use figuras/B_esq_entrada.png>
-Package pdftex.def Info: figuras/B_esq_entrada.png  used on input line 355.
+Package pdftex.def Info: figuras/B_esq_entrada.png  used on input line 356.
 (pdftex.def)             Requested size: 708.47397pt x 204.30437pt.
 <figuras/B_esq_control.png, id=481, 1832.373pt x 467.4555pt>
 File: figuras/B_esq_control.png Graphic file (type png)
 <use figuras/B_esq_control.png>
-Package pdftex.def Info: figuras/B_esq_control.png  used on input line 358.
+Package pdftex.def Info: figuras/B_esq_control.png  used on input line 359.
 (pdftex.def)             Requested size: 708.47397pt x 180.7377pt.
 <figuras/B_esq_llaves.png, id=482, 722.043pt x 635.319pt>
 File: figuras/B_esq_llaves.png Graphic file (type png)
 <use figuras/B_esq_llaves.png>
-Package pdftex.def Info: figuras/B_esq_llaves.png  used on input line 362.
+Package pdftex.def Info: figuras/B_esq_llaves.png  used on input line 363.
 (pdftex.def)             Requested size: 259.7752pt x 228.56924pt.
  [13 <./figuras/B_esq_llaves.png>] [14 <./figuras/B_esq_entrada.png> <./figuras
 /B_esq_control.png>] [15]
@@ -809,22 +809,22 @@ Package pdftex.def Info: figuras/B_esq_llaves.png  used on input line 362.
 <figuras/B_secuencia.png, id=515, 520.344pt x 231.264pt>
 File: figuras/B_secuencia.png Graphic file (type png)
 <use figuras/B_secuencia.png>
-Package pdftex.def Info: figuras/B_secuencia.png  used on input line 411.
+Package pdftex.def Info: figuras/B_secuencia.png  used on input line 412.
 (pdftex.def)             Requested size: 401.47144pt x 178.44081pt.
  [16 <./figuras/B_secuencia.png>] [17] (./tab_B_consumo.tex) [18]
 <figuras/B_admisible.png, id=556, 476.982pt x 245.718pt>
 File: figuras/B_admisible.png Graphic file (type png)
 <use figuras/B_admisible.png>
-Package pdftex.def Info: figuras/B_admisible.png  used on input line 485.
+Package pdftex.def Info: figuras/B_admisible.png  used on input line 486.
 (pdftex.def)             Requested size: 368.40585pt x 189.78833pt.
  [19 <./figuras/B_admisible.png>]
 <figuras/B_montecarlo.png, id=571, 520.344pt x 224.037pt>
 File: figuras/B_montecarlo.png Graphic file (type png)
 <use figuras/B_montecarlo.png>
-Package pdftex.def Info: figuras/B_montecarlo.png  used on input line 513.
+Package pdftex.def Info: figuras/B_montecarlo.png  used on input line 514.
 (pdftex.def)             Requested size: 448.6987pt x 193.19792pt.
  [20 <./figuras/B_montecarlo.png>]
-Underfull \hbox (badness 2229) in paragraph at lines 539--540
+Underfull \hbox (badness 2229) in paragraph at lines 540--541
 []\T1/Roboto-LF/regular/n/10.95 Se par-te del mo-de-lo FMEA de A3, ex-por-ta-do
  fi-la por fi-la con to-dos sus fac-to-res (script
  []
@@ -833,20 +833,20 @@ Underfull \hbox (badness 2229) in paragraph at lines 539--540
 <figuras/B_comparacion.png, id=634, 476.982pt x 231.264pt>
 File: figuras/B_comparacion.png Graphic file (type png)
 <use figuras/B_comparacion.png>
-Package pdftex.def Info: figuras/B_comparacion.png  used on input line 557.
+Package pdftex.def Info: figuras/B_comparacion.png  used on input line 558.
 (pdftex.def)             Requested size: 354.23695pt x 171.75374pt.
  (./tab_B_subsis.tex) [23 <./figuras/B_comparacion.png>]
 <figuras/B_pareto_p3.png, id=642, 520.344pt x 317.988pt>
 File: figuras/B_pareto_p3.png Graphic file (type png)
 <use figuras/B_pareto_p3.png>
-Package pdftex.def Info: figuras/B_pareto_p3.png  used on input line 567.
+Package pdftex.def Info: figuras/B_pareto_p3.png  used on input line 568.
 (pdftex.def)             Requested size: 434.5298pt x 265.56027pt.
  [24 <./figuras/B_pareto_p3.png>] (./tab_B_S.tex)
 [25] (./tab_B_juntas.tex)
 <figuras/B_juntas.png, id=679, 534.798pt x 231.264pt>
 File: figuras/B_juntas.png Graphic file (type png)
 <use figuras/B_juntas.png>
-Package pdftex.def Info: figuras/B_juntas.png  used on input line 617.
+Package pdftex.def Info: figuras/B_juntas.png  used on input line 618.
 (pdftex.def)             Requested size: 448.6987pt x 194.03458pt.
  [26] (./tab_B_mejoras.tex) [27 <./figuras/B_juntas.png>] (./tab_B_piloto.tex) 
 [28] (./tab_B_costo.tex) [29] (./tab_B_variantes.tex
@@ -856,14 +856,14 @@ LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
 (Font)              scaled to size 9.0pt on input line 1.
 )
 (./tab_B_cambios_var.tex) [30]
-Underfull \hbox (badness 1571) in paragraph at lines 706--707
+Underfull \hbox (badness 1571) in paragraph at lines 707--708
 []\T1/Roboto-LF/regular/n/10.95 La RG 5608/2024 de AR-CA, en su tex-to ac-tua-l
 i-za-do (mo-di-fi-ca-da por RG 5631/2025 y RG
  []
 
 [31] [32] [33] [34] [35] [36] [37] [38] (./tab_B_bom.tex [39])
-(./tab_B_conteo.tex) (./tab_B_memoria.tex [40] [41] [42] [43])
-(./tab_B_hash_base.tex) (./tab_B_hash.tex) (./referencias_B.tex [44] [45]
+(./tab_B_conteo.tex) [40] (./tab_B_memoria.tex [41] [42] [43])
+(./tab_B_hash_base.tex) (./tab_B_hash.tex) [44] (./referencias_B.tex [45]
 [46] [47]) [48] (./informe_retardo_A3B.aux
 LaTeX Info: Redefining \. on input line 7.
 LaTeX Info: Redefining \% on input line 7.
@@ -878,7 +878,7 @@ Package rerunfilecheck Info: File `informe_retardo_A3B.out' has not changed.
 Here is how much of TeX's memory you used:
  16326 strings out of 476120
  262687 string characters out of 5793656
- 2008975 words of memory out of 5000000
+ 2006975 words of memory out of 5000000
  37757 multiletter control sequences out of 15000+600000
  658700 words of font info for 117 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
@@ -903,7 +903,7 @@ mf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist
 type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1
 000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on informe_retardo_A3B.pdf (49 pages, 1504818 bytes).
+Output written on informe_retardo_A3B.pdf (49 pages, 1505944 bytes).
 PDF statistics:
  1115 PDF objects out of 1200 (max. 8388607)
  986 compressed objects within 10 object streams

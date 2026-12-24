@@ -2,15 +2,18 @@
 
 Generado por `variantes_B.py`. Calidad = costo por placa puesta (1000 u) + k·(P1+P2+P3+P4).
 
-| Versión | Parte de | Título | Estado | Costo USD | P1 | P2 | P3 | P4 | Esperado k=1e3 | k=1e4 | k=1e5 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| V0 | — | A3B.7 (base) | referencia | 2.321 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 | 2.48 | 3.88 | 17.94 |
-| V1 | V0 | sin despachante | elegido (decisión del usuario, 24/12/2026) | 1.971 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 | 2.13 | 3.53 | 17.59 |
-| V2a | V1 | conectores en J1 y J4 | evaluado | 2.337 | 4.73e-09 | 2.61e-06 | 1.40e-04 | 2.19e-06 | 2.48 | 3.78 | 16.78 |
-| V2b | V1 | soldadura con terminación mecánica en J1 y J4 | evaluado | 1.971 | 4.73e-09 | 2.61e-06 | 1.27e-04 | 2.19e-06 | 2.10 | 3.29 | 15.20 |
-| V3 | V2b | + Q5 doble en serie | evaluado | 2.035 | 4.73e-09 | 2.61e-06 | 1.18e-04 | 2.19e-06 | 2.16 | 3.26 | 14.27 |
-| V4 | V3 | + Q2 doble | evaluado | 2.100 | 4.92e-09 | 2.61e-06 | 1.10e-04 | 2.19e-06 | 2.21 | 3.24 | 13.55 |
-| V5 | V4 | + Q1 y Q4 dobles | evaluado | 2.228 | 5.10e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 | 2.33 | 3.22 | 12.18 |
+k del usuario: k1 = 1 000 000, k2 = k3 = k4 = 10 000 USD por falla.
+
+| Versión | Parte de | Título | Estado | Costo USD | P1 | P2 | P3 | P4 | Esperado (k del usuario) | k=1e3 | k=1e4 | k=1e5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V0 | — | A3B.7 (base) | referencia | 2.321 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 |  | 3.888 | 2.48 | 3.88 | 17.94 |
+| V1 | V0 | sin despachante | elegido (decisión del usuario, 24/12/2026) | 1.971 | 4.73e-09 | 2.61e-06 | 1.51e-04 | 2.19e-06 |  | 3.538 | 2.13 | 3.53 | 17.59 |
+| V2a | V1 | conectores en J1 y J4 | descartado: no paga con k3 = 10 000 | 2.337 | 4.73e-09 | 2.61e-06 | 1.40e-04 | 2.19e-06 |  | 3.787 | 2.48 | 3.78 | 16.78 |
+| V2b | V1 | soldadura con terminación mecánica en J1 y J4 | elegido: mejora en los dos modelos, sin costo | 1.971 | 4.73e-09 | 2.61e-06 | 1.27e-04 | 2.19e-06 |  | 3.299 | 2.10 | 3.29 | 15.20 |
+| V3 | V2b | + Q5 doble en serie | elegido: ahorra 0,10 USD esperados por 0,064 | 2.035 | 4.73e-09 | 2.61e-06 | 1.18e-04 | 2.19e-06 |  | 3.263 | 2.16 | 3.26 | 14.27 |
+| V4 | V3 | + Q2 doble | candidato: margen chico (20 %), depende de la tasa de familia | 2.100 | 4.92e-09 | 2.61e-06 | 1.10e-04 | 2.19e-06 |  | 3.250 | 2.21 | 3.24 | 13.55 |
+| V5 | V4 | + Q1 y Q4 dobles | candidato: margen chico, depende de la tasa de familia | 2.228 | 5.10e-09 | 2.61e-06 | 9.47e-05 | 2.19e-06 |  | 3.228 | 2.33 | 3.22 | 12.18 |
+| V6 | V5 | + Q_in doble | candidato: óptimo del modelo por 0,008 USD | 2.293 | 5.10e-09 | 2.61e-06 | 8.75e-05 | 2.19e-06 |  | 3.221 | 2.39 | 3.22 | 11.52 |
 
 ## Cambios
 
@@ -70,5 +73,13 @@ Generado por `variantes_B.py`. Calidad = costo por placa puesta (1000 u) + k·(P
 - Fuente: [fet]
 - Supuesto: la segunda pieza no agrega modos que lleven a P3
 - Supuesto: las 3 juntas de Q4 dejan de ser críticas (la otra pieza conduce)
+- Supuesto: los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1
+
+### V6: Q_in doble en paralelo (llave de carga)
+- Materiales: +0.0469 USD; juntas SMD +3; tipos +0
+- ΔP: P3 -7.23e-06, P1 +0.00e+00
+- Fuente: [fet]
+- Supuesto: la segunda pieza no agrega modos que lleven a P3
+- Supuesto: las 3 juntas de Q_in dejan de ser críticas (la otra pieza conduce)
 - Supuesto: los cortos de la segunda pieza son latentes y suben la combinación Q1 + Q2 de P1
 
