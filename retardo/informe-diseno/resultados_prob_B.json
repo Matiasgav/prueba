@@ -86,9 +86,9 @@
    "calc_cero": 0
   },
   "N": {
-   "pos": 7,
+   "pos": 8,
    "cero": 0,
-   "S": 1,
+   "S": 0,
    "calc_pos": 0,
    "calc_cero": 0
   },
@@ -180,6 +180,11 @@
    "B11",
    "Textos de mecanismo y combinaciones reescritos para la placa B",
    "Quedaban MCU, U1, R5, ACT_A y t0–t2 de A3."
+  ],
+  [
+   "B12",
+   "U4, pin de salida en corto (P2): × 0,99, excluyente con la combinación U4 + Q5 de P1 (A3B.11)",
+   "La auditoría de arquitectura A3B.10 señaló que el mismo evento podía estar en P2 y en P1."
   ]
  ],
  "placa": {
@@ -220,19 +225,19 @@
  "tot": {
   "geo": {
    "P1": 4.731679377252094e-09,
-   "P2": 2.6132473305823226e-06,
+   "P2": 2.6089781263615814e-06,
    "P3": 0.00011750397892847523,
    "P4": 2.185793941236e-06
   },
   "lo": {
    "P1": 1.0380966382226344e-09,
-   "P2": 5.307138330819222e-07,
+   "P2": 5.298378108597e-07,
    "P3": 2.383925062560067e-05,
    "P4": 4.4311123725831116e-07
   },
   "hi": {
    "P1": 2.3229833903873907e-08,
-   "P2": 1.4095353109804723e-05,
+   "P2": 1.4074547582026946e-05,
    "P3": 0.004111134368103652,
    "P4": 1.120447928888889e-05
   }
@@ -396,7 +401,7 @@
    ],
    [
     "U4 TPL5010-Q1: Pin de salida en corto al nivel activo",
-    4.269204220741269e-07
+    4.226512178533856e-07
    ],
    [
     "R_T (variante): Resistor de la otra variante (V30 en V50)",

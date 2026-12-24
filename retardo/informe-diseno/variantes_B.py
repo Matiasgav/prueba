@@ -8,7 +8,8 @@ Cada variante parte de otra (padre) y agrega cambios. Cada cambio declara, con s
   broker    despachante por envío (None = sin cambio)
 La base es el caso geo de probabilidades_B.py (filas_B_geo.json) y el modelo de precio de costo_B.py.
 
-Calidad de un diseño (objetivo del informe): costo esperado por placa = C + k·(P1 + P2 + P3 + P4).
+Calidad de un diseño (objetivo del informe): costo esperado por placa = C + k·(P1 + P2 + P3 + P4), con C el costo
+por placa ACEPTADA (puesta / 0,97, 3 % de rechazo final; misma base que P1–P4; corrección A3B.11 por la auditoría).
 Los k (USD por falla) no están dados por el usuario; se muestran k = 1000, 10 000 y 100 000 iguales para P1–P4.
 
 Fuentes de tasas usadas en los cambios:
@@ -35,6 +36,7 @@ BASE = dict(mat=RB["materiales_usd"], jsmd=RB["placa"]["juntas_smd"], tipos=RB["
             P={e: F["tot"][e] for e in EFS})
 K = (1e3, 1e4, 1e5)
 # k dados por el usuario el 24/12/2026 (USD por falla): accionar en la carga es la falla grave
+RECHAZO = 0.03   # rechazo final en la prueba al 100 % (supuesto del presupuesto)
 K_USUARIO = {"P1": 1e6, "P2": 1e4, "P3": 1e4, "P4": 1e4}
 
 def junta_smd():      # P3 por junta SMD crítica (modelo de juntas, caso geo)
@@ -140,8 +142,9 @@ def evaluar(v, idx):
         st["cambios"].append(c["id"])
     pr = precio(1000, st["mat"], st["jsmd"], st["tipos"], broker=st["broker"])
     st["costo"] = pr["puesta"]
-    st["esperado"] = {int(k): st["costo"] + k * sum(st["P"].values()) for k in K}
-    st["esperado_usuario"] = st["costo"] + sum(K_USUARIO[e] * st["P"][e] for e in EFS)
+    st["costo_aceptada"] = pr["puesta"] / (1 - RECHAZO)
+    st["esperado"] = {int(k): st["costo_aceptada"] + k * sum(st["P"].values()) for k in K}
+    st["esperado_usuario"] = st["costo_aceptada"] + sum(K_USUARIO[e] * st["P"][e] for e in EFS)
     v["estado_"] = st
     return st
 
@@ -154,7 +157,7 @@ for v in VARIANTES:
     st = v["estado_"]
     out.append(dict(id=v["id"], padre=v["padre"], titulo=v["titulo"], estado=v["estado"], cambios_acumulados=st["cambios"],
                     materiales_usd=round(st["mat"], 4), juntas_smd=st["jsmd"], tipos=st["tipos"], despachante=st["broker"],
-                    costo_1000=round(st["costo"], 3), P=st["P"], esperado=st["esperado"], esperado_usuario=st["esperado_usuario"],
+                    costo_1000=round(st["costo"], 3), costo_aceptada=round(st["costo_aceptada"], 3), P=st["P"], esperado=st["esperado"], esperado_usuario=st["esperado_usuario"],
                     cambios=[{k: c[k] for k in c if k not in ()} for c in v["cambios"]]))
 json.dump(dict(base=BASE, K=K, H_h=H, junta_smd=junta_smd(), junta_mano=junta_mano(), lam_fet_FIT=LAM_FET, variantes=out),
           open(os.path.join(HERE, "variantes_B.json"), "w"), indent=1, ensure_ascii=False)
@@ -169,10 +172,10 @@ def texesc(t):
         t = t.replace(a_, b_)
     return t
 def c3(x): return f"{x:.2f}".replace(".", ",")
-L = [r"{\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{llrrrrrr}",
-     r"\toprule Versión & Parte de & Costo (USD) & P1 & P2 & P3 & P4 & Esperado (USD)\\\midrule"]
+L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{llrrrrrrr}",
+     r"\toprule Versión & Parte de & Costo (USD) & Por aceptada & P1 & P2 & P3 & P4 & Esperado (USD)\\\midrule"]
 for o in out:
-    L.append(f"{o['id']} & {o['padre'] or '—'} & {c3(o['costo_1000'])} & {sci(o['P']['P1'])} & {sci(o['P']['P2'])} & "
+    L.append(f"{o['id']} & {o['padre'] or '—'} & {c3(o['costo_1000'])} & {c3(o['costo_aceptada'])} & {sci(o['P']['P1'])} & {sci(o['P']['P2'])} & "
              f"{sci(o['P']['P3'])} & {sci(o['P']['P4'])} & {c3(o['esperado_usuario'])}\\\\")
 L.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_variantes.tex"), "w").write("\n".join(L) + "\n")

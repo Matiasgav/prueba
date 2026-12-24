@@ -206,6 +206,13 @@ def aplicar(case):
             x["mec"] = (x["mec"] or "") + " Agrupa las 4 juntas a mano críticas: 2 de J1 (línea) y 2 de J4 (elemento calefactor); se asigna a la entrada por convención."
     find("U4 + Q5", "Pin de salida en corto")["mec"] = "Mismo modo con el retardo discreto sin bloquear: acciona desde la carga (mitigación 0,01 supuesta)."
     log.append("B11")
+    # B12 (A3B.11, auditoría de arquitectura): el modo P2 «pin de salida en corto» de U4 y la combinación P1
+    # «U4 + Q5» comparten el mismo evento de U4. Se hacen excluyentes: la fila P2 lleva el complemento (1 − 0,01)
+    # de la mitigación que usa la fila P1, para que el mismo evento no se cuente dos veces.
+    r = find("U4 TPL5010-Q1", "Pin de salida en corto al nivel activo")
+    r.update(mitF=0.99, mit=["1 − 0,01 (excluye la combinación U4 + Q5 de P1)"],
+             mec=(r["mec"] or "") + " Excluye el caso con el retardo discreto inoperante, que se cuenta en P1 (fila U4 + Q5).")
+    log.append("B12")
     # recálculo
     for r in rows:
         if r["ef"] in EFS:
@@ -216,7 +223,7 @@ def aplicar(case):
     PQ = {q: sum(r["p"] or 0 for r in rows if r["lat"] == q) + 0 for q in ("Q1", "Q2")}
     # filas latentes con p calculada (ef 'L'): p_row también aplica
     for r in rows:
-        if r["ef"] == "L":
+        if r["ef"] in ("L", "N"):
             r["p"] = p_row(r) if (r["lam"] is not None or r["p_dir"] is not None) else 0.0
     PQ = {q: sum(r["p"] or 0 for r in rows if r["lat"] == q and r["ef"] == "L") for q in ("Q1", "Q2")}
     calc = copy.deepcopy(g["calc"])
@@ -252,6 +259,8 @@ CAMBIOS = [
     ("B9", "U4: «sin salida» 45 % en vez de 50 %", "El reparto de A3 sumaba 105 % (revisión A3B.4)."),
     ("B10", "U2: se quita la fila de power-good y se renormaliza el reparto (÷ 0,9)", "El HT7533-1 no tiene power-good."),
     ("B11", "Textos de mecanismo y combinaciones reescritos para la placa B", "Quedaban MCU, U1, R5, ACT_A y t0–t2 de A3."),
+    ("B12", "U4, pin de salida en corto (P2): × 0,99, excluyente con la combinación U4 + Q5 de P1 (A3B.11)",
+     "La auditoría de arquitectura A3B.10 señaló que el mismo evento podía estar en P2 y en P1."),
 ]
 OUT = {c: aplicar(c) for c in ("geo", "lo", "hi")}
 G = OUT["geo"]
@@ -434,7 +443,8 @@ for r in G["rows"]:
     cnt[r["ef"]][k] += 1
 for c_ in G["calc"]:
     cnt[c_["ef"]]["calc_pos" if c_["p"] > 0 else "calc_cero"] += 1
-out = [r"{\small\begin{tabular}{lrrrrrr}", r"\toprule Etiqueta & FMEA $p>0$ & FMEA $p=0$ & FMEA S & Calc. $p>0$ & Calc. $p=0$ & Total\\\midrule"]
+out = [r"{\small\begin{tabular}{lrrrrrr}", r"\toprule Etiqueta & FMEA $p>0$ & FMEA $p=0$ & FMEA S & Calc. $p>0$ & Calc. $p=0$ & Total\\",
+       r" & & (exclusión o no aplica) & (sin dato) & & (no aplica) & \\\midrule"]
 for e in EF_ALL:
     c_ = cnt[e]; t = sum(c_.values())
     out.append(f"{e} & {c_['pos']} & {c_['cero']} & {c_['S']} & {c_['calc_pos']} & {c_['calc_cero']} & {t}\\\\")

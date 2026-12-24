@@ -12,6 +12,7 @@
 \usepackage{fancyhdr}
 \usepackage{pdflscape}
 \usepackage[hidelinks]{hyperref}
+\usepackage{embedfile}
 \usepackage{xurl}
 \graphicspath{{figuras/}}
 \captionsetup{font=small,labelfont=bf}
@@ -74,7 +75,7 @@ Almacenamiento & hasta 3 años sin tensión, sin prueba antes del uso\\
 Energía & 1 capacitor híbrido Panasonic EEHZK1E471P, 470~µF 25~V\\
 Habilitación & retardo Q5A–Q5B y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 24/12/2026 (revisión A3B.10)\\
+Fecha & 24/12/2026 (revisión A3B.11)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
@@ -95,6 +96,7 @@ A3B.7 & 24/12/2026 & Modelo de juntas con el estudio de 2007 \cite{oresjo07} (57
 A3B.8 & 24/12/2026 & Optimización por versiones (sección~\ref{sec:versiones}); tasas de conectores de MIL-HDBK-217F.\\
 A3B.9 & 24/12/2026 & $k_1 = 10^6$, $k_2 = k_3 = k_4 = 10^4$~USD; V6; propuesta V3; courier 100~USD por envío.\\
 A3B.10 & 24/12/2026 & Implementa V3: Q5A–Q5B en serie, $R_H$ 1,3~MΩ, cables con terminación mecánica, courier.\\
+A3B.11 & 24/12/2026 & Responde la auditoría de arquitectura A3B.10 \cite{audit11} (anexo~\ref{sec:audit11}); archivos adjuntos al PDF.\\
 \bottomrule
 \end{tabular}
 
@@ -107,7 +109,7 @@ A3B.10 & 24/12/2026 & Implementa V3: Q5A–Q5B en serie, $R_H$ 1,3~MΩ, cables c
 Las probabilidades son \textbf{por placa y por uso} (una variante, un elemento calefactor conectado), excluyen el elemento calefactor y no acreditan el lazo J5 (no está cuantificado). Son un \textbf{modelo parcial de la placa}: no cubren el corte real del hilo, el mecanismo de liberación, el cableado ni el regreso del vehículo, ni las situaciones sin cuantificar (filas S). P3 = $1{,}2\cdot10^{-4}$ no es la frecuencia de vehículos a recuperar. No se calcula la probabilidad de un conjunto de varias placas: requeriría justificar la independencia entre placas que comparten línea, ambiente y lote.
 
 \begin{table}[H]\centering\small
-\caption{Resumen con el estado de cada número. «Calculado»: sale del modelo con datos de catálogo; «catálogo»: valor de hoja de datos; «supuesto»: sin respaldo publicado; «observado»: medido.}\label{tab:resumen}
+\caption{Resumen con el estado de cada número. «Calculado»: sale del modelo con datos de catálogo; «catálogo»: valor de hoja de datos; «supuesto»: sin respaldo publicado; «ensayo sin registro»: hubo un ensayo, pero sin registro trazable de condiciones.}\label{tab:resumen}
 \begin{tabular}{>{\raggedright}p{5.4cm}>{\raggedright}p{5.8cm}>{\raggedright\arraybackslash}p{3.6cm}}
 \toprule Magnitud & Valor & Estado\\\midrule
 Primer accionamiento, V30 & 30,04~s nominal; 28,5–31,5~s peor caso & calculado (catálogo + supuesto térmico)\\
@@ -118,7 +120,7 @@ Consumo en reposo sin $C_F$ & 3,9~µA típ.; 9,9~µA máx. & catálogo a 25~°C 
 Corriente total admisible, V50 & 22~µA (2~\Asms); 11,4~µA (3,7~\Asms) & calculado\\
 \Itt{} entregado, Monte Carlo & 0 casos bajo 3,7~\Asms{} en $10^6$: $< 3{,}0\cdot10^{-6}$ (95~\%) & calculado, sin fuga de $C_F$\\
 Fuga de $C_F$ al primer uso tras 3 años & sin dato & \textbf{pendiente de ensayo}\\
-Activación con 470~µF a 6~V (8,46~mJ) & el elemento calefactor alcanzó su condición de activación; fuera del agua; circuito y forma de onda sin registrar & observado (1 ensayo \cite{prueba})\\
+Activación con 470~µF a 6~V (8,46~mJ) & el elemento calefactor alcanzó su condición de activación; fuera del agua; circuito y forma de onda sin registrar & ensayo sin registro (1 ensayo \cite{prueba}); no acredita ningún requisito\\
 P1 (antes de $t_{\text{lím}}$ = 4~s) & $4{,}7\cdot10^{-9}$ (\unoen{211 millones}) & calculado\\
 P2 (antes de la ventana) & $2{,}6\cdot10^{-6}$ (\unoen{383\,000}) & calculado\\
 P3 (no acciona) & $1{,}2\cdot10^{-4}$ (\unoen{8500}); rango $2{,}4\cdot10^{-5}$–$4{,}1\cdot10^{-3}$; con 300 por millón, $9{,}1\cdot10^{-5}$ (\unoen{11\,000}) & calculado; 49~\% por juntas ($f_{campo}$ supuesto)\\
@@ -126,14 +128,14 @@ P3 con cribado ambiental (ESS) & $6{,}6\cdot10^{-5}$ (\unoen{15\,200}) & calcula
 P4 (después de la ventana) & $2{,}2\cdot10^{-6}$ (\unoen{458\,000}) & calculado\\
 Materiales & 1,250~USD (1,287 con 3~\% de merma) & LCSC 24/12/2026 en 14 posiciones; resto heredado de A3 o sin cotizar\\
 Placa puesta en Argentina, 1000~u & 2,14~USD por courier, sin despachante (gestión 100~USD por envío \cite{dhl26}); 2,39 con despachante & estimado; sin prueba, cribado ni cables\\
-Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 + Q5 doble en serie: 2,14~USD, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}); costo esperado 3,36~USD con $k_1 = 10^6$ y $k_2 = k_3 = k_4 = 10^4$ (V0: 3,89) & calculado (sección~\ref{sec:versiones}); \textbf{es el diseño de este informe} desde A3B.10\\
+Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 + Q5 doble en serie: 2,14~USD, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}); costo esperado 3,43~USD por placa aceptada con $k_1 = 10^6$ y $k_2 = k_3 = k_4 = 10^4$ (V0: 3,96) & calculado (sección~\ref{sec:versiones}); \textbf{es el diseño de este informe} desde A3B.10\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
 \item \textbf{Aplicación:} liberación de lastre por tiempo en un vehículo sumergible de observación para lagos (sección~\ref{sec:aplicacion}). La falla cara es P3 (el lastre no se suelta y hay que buscar el vehículo con un buzo). El mismo diseño cubre retardos de 30 a 60~s cambiando solo $R_T$; el peor caso entrega más de 3,7~\Asms{} hasta 55~s y 3,65 a 60~s. El corte sumergido no está ensayado en ningún punto del rango.
-\item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy (versión V3): 2,14~USD por placa puesta a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $1{,}2\cdot10^{-4}$, P4 $2{,}2\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$, con los costos por falla fijados por el usuario: $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD; $J$ = 3,36~USD por placa (sección~\ref{sec:versiones}).
+\item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy (versión V3): 2,14~USD por placa puesta a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $1{,}2\cdot10^{-4}$, P4 $2{,}2\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$, con los costos por falla fijados por el usuario: $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD; $J$ = 3,43~USD por placa aceptada (sección~\ref{sec:versiones}). \textbf{El costo supera el objetivo de 2~USD} que fijó el usuario (máximo 2,5): 2,14~USD por placa iniciada y 2,20 por aceptada (sección~\ref{sec:objetivo}).
 \item \textbf{A3 tenía dos defectos que podían impedir el accionamiento, y la revisión B los corrige.} (1) Con DONE a masa, el TPL5010-Q1 no garantiza el primer WAKE: la hoja de datos dice que el WAKE no sale si en el intervalo anterior no se recibió DONE \cite{snas679}. La revisión B da un único flanco de DONE con un RC (1~MΩ, 4,7~µF), entre 1,0 y 6,3~s después del arranque. (2) En A3, después del pulso, $C_F$ seguía alimentando el divisor y el TL431 por el diodo de cuerpo de Q\_in: estimado, cae de 11 a 8,4~V en 1~s y sigue perdiendo unos 25~µA. La revisión B sensa el umbral desde los nodos de alterna con un BAV70: después del pulso el TL431 queda sin tensión.
 \item \textbf{Los tiempos cumplen la ventana con margen.} El peor caso suma 5,0~\% (V30) y 5,9~\% (V50) con 55~°C de excursión térmica; la ventana admite 16,7~\% y 10~\%. El primer WAKE sale 0,42~s más tarde que el intervalo programado (lectura de $R_{EXT}$ y pulso de RSTn); $R_T$ se recalculó por eso.
 \item \textbf{La energía alcanza con el consumo de catálogo, no con cualquier fuga de $C_F$.} En el peor caso (pulso de 10,8~V, 338~µF efectivos, 2,33~Ω, 55~s) la corriente total admisible es 22~µA para 2~\Asms{} y 11,4~µA para 3,7~\Asms{}. Las piezas suman 9,9~µA como máximo de catálogo a 25~°C. El catálogo de $C_F$ no da la fuga al primer uso tras almacenamiento y advierte que aumenta \cite{zk}: es el riesgo físico de P3 sin cuantificar.
@@ -222,7 +224,7 @@ donde $k_i$ es el costo, en USD, de que la falla $i$ ocurra una vez. Se elige el
 \]
 Un costo único (herramental, lote piloto) se reparte entre las placas de la producción. Si alguna falla no admite un valor en dinero, se le fija en cambio un \textbf{límite máximo} (por ejemplo $P_1 < 10^{-8}$), y $J$ se minimiza entre los diseños que lo cumplen.
 
-\textbf{Pendiente:} los valores de $k_1$ a $k_4$, o los límites, todavía no están definidos. Hasta entonces el informe da las cinco magnitudes por separado y la condición de conveniencia de cada mejora en función de $k_3$.
+\textbf{Valores fijados por el usuario (24/12/2026):} $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD. \textbf{Objetivo de costo} (usuario, A3B.5): 2~USD por placa puesta en Argentina, máximo 2,5. V3 cuesta 2,14~USD por placa iniciada y 2,20 por aceptada (3~\% de rechazo): cumple el máximo y supera el objetivo en 0,20~USD. La auditoría de arquitectura A3B.10 \cite{audit11} toma un objetivo de 1,70~USD por aceptada, que no figura entre los requisitos del usuario y queda a confirmar. Con PCB y ensamblado en cero la placa costaría 1,80~USD por aceptada (verificado: $(1{,}2873 \times 1{,}02 \times 1{,}19 + 0{,}070 \times 1{,}19 + 0{,}100)/0{,}97$), de modo que 1,70 no se alcanza sin bajar materiales, flete o derechos. Antes, el texto decía: los valores de $k_1$ a $k_4$, o los límites, todavía no están definidos. Hasta entonces el informe da las cinco magnitudes por separado y la condición de conveniencia de cada mejora en función de $k_3$.
 
 \subsection{Estado actual}
 \begin{table}[H]\centering
@@ -257,19 +259,28 @@ El sistema es un temporizador autónomo de un solo uso. No tiene batería: toma 
 \item \textbf{Llaves de potencia:} Q1 (P-MOS, lado alto, mandado por Q4) y Q2 (N-MOS, lado bajo). La corriente pasa por el elemento solo si las dos conducen a la vez.
 \end{enumerate}
 
-\subsection{Secuencia de estados}
+\subsection{Fases y condiciones}
+La auditoría de arquitectura \cite{audit11} señaló que la tabla de A3B.10 mezclaba una fase (la cuenta) con una condición que puede cumplirse durante ella (la habilitación). Desde A3B.11 se separan: la \textbf{fase temporal} es una sola a la vez; la \textbf{habilitación} y la \textbf{orden} son condiciones que se observan aparte.
 \begin{center}\small
-\begin{tabular}{>{\raggedright}p{2.6cm}>{\raggedright}p{4.2cm}>{\raggedright\arraybackslash}p{7.6cm}}
-\toprule Estado & Cuándo & Qué pasa\\\midrule
+\begin{tabular}{>{\raggedright}p{2.4cm}>{\raggedright}p{4.0cm}>{\raggedright\arraybackslash}p{8.0cm}}
+\toprule Fase temporal & Cuándo & Qué pasa\\\midrule
 Reposo & almacenamiento & $C_F$ descargado; no hay energía en la placa\\
 Carga & durante el pulso (≈ 0,3~s) & solo si la línea supera el umbral; $C_F$ llega a ≈ 10,5~V\\
-Cuenta & desde que VDD es válido (≈ 10~ms después de $t_0$) & U4 lee $R_T$ (0,1~s), emite RSTn (0,32~s) y cuenta el intervalo; Q5A–Q5B y el lazo J5 mantienen Q2 abierta\\
-Habilitado & Q5A–Q5B liberado (4,20–27,0~s desde $t_0$) y J5 abierto & Q2 puede conducir cuando llegue la orden\\
-Accionamiento & $T$ ±5~s desde $t_0$ & WAKE cierra Q1 y Q2; $C_F$ se descarga sobre el elemento\\
-Fin & tras la descarga & $V_{CF}$ por debajo del corte de Q1; el sistema queda inerte\\
+Cuenta & desde que VDD es válido (≈ 10~ms después de $t_0$) hasta la orden & U4 lee $R_T$ (0,1~s), emite RSTn (0,32~s) y cuenta el intervalo\\
+Orden & WAKE (20~ms) al final del primer intervalo, $T$ ±5~s desde $t_0$ & WAKE enciende Q4 → Q1 y, por R12 y R9, Q2 si HAB está liberado\\
+Fin & tras la orden & con descarga: $V_{CF}$ por debajo del corte de Q1; sin descarga, $C_F$ se vacía por el resistor de 10~MΩ\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{>{\raggedright}p{2.4cm}>{\raggedright}p{4.0cm}>{\raggedright\arraybackslash}p{8.0cm}}
+\toprule Condición & Se cumple & Observación\\\midrule
+Habilitación (HAB liberado) & Q5A–Q5B cortados (4,20–27,0~s desde $t_0$) \textbf{y} J5 abierto & ocurre durante la cuenta; no es una fase: no implica que haya orden\\
+Accionamiento & orden \textbf{y} habilitación a la vez, con $V_{CF} > V_{corte}$ & evento eléctrico en bornes (definición de la sección~\ref{sec:requisitos})\\
 \bottomrule
 \end{tabular}
 \end{center}
+Un registro de ensayo lleva columnas separadas para fase temporal, habilitación observada, orden observada, resultado en bornes y calidad del dato. La orden interna (WAKE) no demuestra por sí sola el evento en bornes.
 
 \subsection{Barreras contra un accionamiento indebido}
 El elemento calefactor recibe energía solo si se cumplen a la vez condiciones independientes:
@@ -283,6 +294,20 @@ El elemento calefactor recibe energía solo si se cumplen a la vez condiciones i
 \end{itemize}
 Estas barreras se cuantifican en la sección~\ref{sec:prob}: la probabilidad de accionar antes de 4~s (P1) es $4{,}7\cdot10^{-9}$ por uso. El lazo J5 no se cuantifica.
 
+\subsection{Bloques, dependencias y evidencia}\label{sec:matriz}
+La auditoría de arquitectura \cite{audit11} pidió una matriz que relacione función, requisito, dependencia y evidencia. Que haya varias piezas no acredita independencia: la tabla dice qué comparte cada función y cómo lo trata el modelo.
+{\small\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{2.7cm}>{\raggedright}p{2.6cm}>{\raggedright}p{4.0cm}>{\raggedright}p{3.0cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule Función & Requisito & Dependencia compartida & Tratamiento en el modelo & Evidencia hoy\\\midrule\endhead
+Entrada y umbral (F1, D3, D1, TL431, Q\_in) & no carga con 9,0~V; carga con 10,8~V & la línea da a la vez la energía y el origen $t_0$: una perturbación de la línea afecta las dos & filas propias de rebote, ESD y sobretensión por la línea (causas comunes, no dos fallas independientes) & cálculo reproducido\\
+Almacenamiento ($C_F$) & energía suficiente tras 3 años & alimenta al control (por D2 y U2) y a la salida: su fuga afecta tiempo y energía & la fuga al primer uso no está cuantificada (fila S); el catálogo de $C_F$ no acredita la vida de la placa & sin evidencia\\
+Tiempo (U2, U4, $R_T$, RC de DONE) & orden en $T$ ±5~s & VDD de U2 alimenta también a $C_H$ (habilitación) & U2 «salida alta» como causa común de U4 y del par Q5A–Q5B & cálculo reproducido\\
+Habilitación (Q5A–Q5B, $R_H$, $C_H$, J5) & nada antes de 4~s; libera antes del primer WAKE & comparte VDD con el tiempo; comparte HAB con la orden de Q2 & mitigación 0,01 de la combinación U4 + Q5 (supuesta); J5 sin crédito & cálculo con supuestos (margen 0,20~s)\\
+Orden (WAKE → Q4 → Q1; WAKE → R12, R9 → Q2) & las dos llaves cierran juntas & \textbf{una sola orden común} para las dos ramas & un WAKE forzado de U4 es un modo propio (P1 con el retardo inoperante, P2 sin él), no dos fallas & cálculo reproducido\\
+Salida (Q1, Q2, J4) & entregar la energía en bornes & comparten $C_F$, la orden y la masa; las dos ramas no son canales independientes & solo se combinan cortos latentes de Q1 y Q2 por fallas independientes ($1{,}8\cdot10^{-10}$), con las causas comunes en filas propias & cálculo reproducido\\
+\bottomrule
+\end{longtable}}
+Una orden interna o una habilitación observadas no demuestran el evento en bornes, y un evento en bornes no demuestra el corte del hilo (sección~\ref{sec:aplicacion}). La condición externa (J5) tiene dos datos distintos: su estado eléctrico y la validez de la condición que representa; la correspondencia entre ambos no está cuantificada y no se le asigna beneficio.
+
 % =====================================================================
 \section{Requisitos, alcance y definiciones}\label{sec:requisitos}
 
@@ -291,7 +316,7 @@ Estas barreras se cuantifican en la sección~\ref{sec:prob}: la probabilidad de 
 \begin{tabular}{>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{10.2cm}}
 \toprule Requisito & Valor\\\midrule
 Entrada & pulso de 12~V ±10~\%, unos 300~ms, polaridad indistinta\\
-No carga & con un pulso de 9,0~V durante 300~ms: $V_{CF}$ < 1~V al final del pulso y ningún WAKE en 2$T$ (observado en la prueba de fábrica)\\
+No carga & con un pulso de 9,0~V durante 300~ms: $V_{CF}$ < 1~V al final del pulso y ningún WAKE en 2$T$ (se verifica en la prueba de fábrica al 100~\%)\\
 Carga & con un pulso de 10,8~V durante 300~ms: $V_{CF}$ ≥ 9,5~V al final del pulso\\
 Accionamiento & retardo elegible de 30 a 60~s según la profundidad, ±5~s, desde el inicio del pulso (calculado en detalle: V30 y V50)\\
 Sin accionamiento temprano & nunca antes de $t_{\text{lím}}$ = 4~s (P1)\\
@@ -310,6 +335,7 @@ Fuera de alcance & cableado externo; el elemento calefactor (se excluye de P1–
 \item $t_{\text{lím}}$ = 4~s: límite de clasificación de P1. P1 = accionamiento antes de $t_{\text{lím}}$, haya ocurrido o no la condición externa.
 \item \textbf{Accionamiento:} Q1 y Q2 conducen a la vez con $V_{CF}$ por encima de $V_{corte}$, de modo que $C_F$ se descarga sobre el elemento. Es un evento eléctrico de la placa; que el hilo se corte es otro resultado.
 \item P2 = accionamiento entre $t_{\text{lím}}$ y $T$ − 5~s; P4 = accionamiento entre $T$ + 5~s y 2$T$; P3 = no hay accionamiento antes de 2$T$ (un accionamiento posterior a 2$T$ se cuenta como ausente). Los modos «precisión degradada» de U4 se cuentan en P2 o P4 aunque una deriva de ±5~\% no siempre saque de la ventana (±16,7~\% a 30~s, ±8,3~\% a 60~s): es conservador.
+\item \textbf{Regla de clasificación} (A3B.11, a pedido de la auditoría de arquitectura \cite{audit11}): cada uso válido recibe \textbf{una sola} categoría, la del primer accionamiento observado desde $t_0$. Bordes: P1 si $t < 4$~s; P2 si $4 \le t < T - 5$~s; dentro de la ventana si $T - 5 \le t \le T + 5$~s; P4 si $T + 5 < t \le 2T$; P3 si no hay accionamiento hasta el cierre $2T$. Un registro incompleto (sin cobertura hasta $2T$ o sin dato en bornes) se informa como \textbf{indeterminado}, aparte: no equivale a P3. En el modelo, las filas de un mismo evento se hacen excluyentes (cambio B12 de la tabla~\ref{tab:cambios_mod}).
 \item Lazo J5: su estado (abierto o cerrado) no prueba que la condición externa haya ocurrido, porque puede abrirse al manipular la placa. El lazo cumple una función de bloqueo bajo los supuestos de integridad indicados. No está cuantificada la probabilidad de que la salida se active sin que se cumpla la condición externa, ni la de que quede inactiva cuando corresponde operar.
 \end{itemize}
 
@@ -649,12 +675,12 @@ Las filas «J1, junta de cable» y «PCB» del modelo usan tasas de campo de MIL
 \item Ensamblado SMD en JLCPCB (IPC clase 3 acordada en la oferta si el proveedor la ofrece; si no, inspección propia al 100~\%, que no equivale a clase 3).
 \item Soldadura de J1, J4 y J5 (o terminales), inspección visual y prueba de tracción de cada cable.
 \item Cribado ambiental (ciclado térmico y vibración).
-\item Prueba funcional al 100~\%: pulso de 12~V; no carga con 9,0~V; caída de $V_{CF}$ durante toda la cuenta (criterio < 9~µA equivalentes); $V_{CF}$ ≥ $V_{\text{línea}}$ − 1,3~V al final del pulso; tiempo del primer WAKE contra la etiqueta de la variante; con WAKE simulado, HAB sube entre 7,0 y 22,0~s desde $t_0$ a 25~°C (retardo de Q5); prueba de cada llave por separado; medición de 4 hilos del camino de potencia con carga de prueba.
+\item Prueba funcional al 100~\%: pulso de 12~V; no carga con 9,0~V; caída de $V_{CF}$ durante toda la cuenta (criterio < 9~µA equivalentes); $V_{CF}$ ≥ $V_{\text{línea}}$ − 1,3~V al final del pulso; tiempo del primer WAKE contra la etiqueta de la variante; con WAKE simulado, HAB sube entre 7,6 y 24,0~s desde $t_0$ a 25~°C (retardo de Q5); prueba de cada llave por separado; medición de 4 hilos del camino de potencia con carga de prueba.
 \item Barniz conformal (sin potting), registro del código de fecha de $C_F$ y de la variante.
 \end{enumerate}
 
 \subsection{Lista de materiales}
-La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref{tab:bom}. Suma 1,203~USD a 1000~u. Hay tres clases de precio:
+La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref{tab:bom}. Suma 1,2498~USD a 1000~u (46 posiciones) antes de merma. Hay tres clases de precio:
 \begin{itemize}
 \item \textbf{Verificado} (sin marca, 16 posiciones): código, fabricante, modelo, encapsulado y precio a 1000~u leídos en la página de LCSC el 24/12/2026 \cite{lcsc24}. Reemplazan los de A3. Q5 (hoy Q5A y Q5B) y $C_H$ son nuevos en A3B.6; U4 es el TPL5010DDCR (0,195~USD) y $C_F$ la versión P (0,385). C4, C5 y C\_U4 pasan a 0603 de 50~V con código propio (los códigos de A3 eran 0402).
 \item \textbf{Heredado} («A3»): precio de la tabla 15 de A3, sin re-verificar; son resistores básicos, F1, $R_s$, D3, el TL431, zeners y $R_T$, con código «a elegir» o «básica».
@@ -741,13 +767,13 @@ Sobre V6, el término de juntas queda en $4{,}7\cdot10^{-5}$. Un cribado con efi
 \end{itemize}
 
 \subsection{Cuál conviene}
-Con los $k$ del usuario el costo esperado baja de 3,89~USD (V0) a 3,64 (V1), 3,40 (V2b), 3,36 (V3), 3,35 (V4), 3,33 (V5) y 3,32 (V6). La gestión del courier suma lo mismo a todas las versiones desde V1 y no cambia el orden. Cada paso cuesta más y rinde menos:
+Con los $k$ del usuario y el costo por placa aceptada (misma base que P1–P4; corrección A3B.11) el costo esperado baja de 3,96~USD (V0) a 3,70 (V1), 3,46 (V2b), 3,43 (V3), 3,42 (V4), 3,400 (V5) y 3,395 (V6). La gestión del courier suma lo mismo a todas las versiones desde V1 y no cambia el orden. Cada paso cuesta más y rinde menos:
 \begin{itemize}
-\item \textbf{V1 y V2b: elegidas.} Juntas ahorran 0,49~USD esperados por placa sin agregar piezas.
+\item \textbf{V1 y V2b: elegidas.} Juntas ahorran 0,50~USD esperados por placa sin agregar piezas.
 \item \textbf{V3 (Q5 en serie): elegida.} Ahorra 0,10~USD esperados por 0,064: el margen (56~\%) resiste un error grande en la tasa de los MOSFET.
-\item \textbf{V4 a V6 (llaves dobles): candidatas.} Cada una gana 0,008 a 0,02~USD esperados con un margen de 10 a 20~\% sobre su costo. Ese margen depende de la tasa de familia de los MOSFET (38~FIT, media geométrica); si la tasa real fuera un 20~\% menor, no convendrían. V6 es el óptimo del modelo, pero V3 a V6 están dentro de 0,04~USD, menos que la incertidumbre de las tasas.
+\item \textbf{V4 a V6 (llaves dobles): candidatas.} Cada una gana 0,005 a 0,02~USD esperados, poco frente a su costo (0,067 por aceptada). Ese margen depende de la tasa de familia de los MOSFET (38~FIT, media geométrica); si la tasa real fuera un 20~\% menor, no convendrían. V6 es el óptimo del modelo, pero V3 a V6 están dentro de 0,04~USD, menos que la incertidumbre de las tasas.
 \end{itemize}
-\textbf{Propuesta: V3} (V1 + V2b + Q5 en serie): 2,14~USD por placa, P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}), esperado 3,36~USD. Las llaves dobles se deciden con el cribado: si se cotiza un cribado por menos de 0,42~USD por placa, rinde más que V4–V6 juntas.
+\textbf{Propuesta: V3} (V1 + V2b + Q5 en serie): 2,14~USD por placa (2,20 por aceptada), P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}), esperado 3,43~USD. Las llaves dobles se deciden con el cribado: si se cotiza un cribado por menos de 0,42~USD por placa, rinde más que V4–V6 juntas.
 
 % =====================================================================
 \section{Pendientes y ensayos}\label{sec:pendientes}
@@ -758,7 +784,7 @@ Cada afirmación del informe tiene uno de cuatro estados de evidencia, que no se
 \caption{Pendientes: la afirmación que condiciona cada uno, el criterio y el estado actual de esa afirmación.}\label{tab:pendientes}\\
 \toprule Ensayo o dato & Afirmación que condiciona & Criterio de cierre & Estado hoy\\\midrule\endfirsthead
 \toprule Ensayo o dato & Afirmación que condiciona & Criterio de cierre & Estado hoy\\\midrule\endhead
-Corte del hilo sumergido, a 4–15~°C (en curso) & El hilo se corta en todo el rango de 30 a 60~s & corte en $n$ muestras con ≤ 2,67~\Asms{} (peor caso a 60~s), idealmente 2~\Asms; registrar circuito, forma de onda, $R$ del elemento y temperatura del agua & cálculo reproducido\\
+Corte del hilo sumergido, a 4–15~°C (en curso) & El hilo se corta en todo el rango de 30 a 60~s & corte en $n$ muestras con ≤ 3,65~\Asms{} (peor caso a 60~s con 9,9~µA, tabla~\ref{tab:rango}), idealmente 2~\Asms; registrar circuito, forma de onda, $R$ del elemento y temperatura del agua & cálculo reproducido\\
 Liberación del mecanismo y regreso & El vehículo vuelve a la superficie & ensayo del conjunto en agua; resultados por muestra & sin evidencia\\
 Registro del ensayo propio \cite{prueba} & 8,46~mJ alcanzaron una vez & circuito, $V_{CF}$ inicial y final, forma de onda, elemento & ensayo realizado, sin registro\\
 Costo de cada falla ($k_1$–$k_4$) & Objetivo de diseño: comparación de alternativas & definido por el responsable del producto & definido por el usuario el 24/12/2026\\
@@ -834,7 +860,7 @@ Cada punto se contrastó con la fuente antes de aceptarlo (catálogo ZK, salida 
 5 & 25 respuestas frente a 9 pendientes & «Corregido» en el anexo~A significa que cambió el diseño o el texto; la evidencia pendiente sigue en la tabla de pendientes. No se contradicen & aclarado\\
 5 & Solo 2 filas S impresas para 6 situaciones & Era un error del script: el anexo de la memoria omitía los bloques de ambiente y sistema. Ahora imprime las 8 filas S (tabla~\ref{tab:filasS}) & corregido\\
 5 & Recuento de filas y ceros & Tabla~\ref{tab:conteo}: 107 filas del FMEA + 6 calculadas; se explica el origen de cada cero & corregido\\
-5 & Archivos del anexo D no localizados & Están en el repositorio (anexo~\ref{sec:archivos}); los registros internos se identifican como tales & aclarado\\
+5 & Archivos del anexo D no localizados & Desde A3B.11 van adjuntos al PDF (anexo~\ref{sec:archivos}); los registros internos se identifican como tales & aclarado\\
 6 & Diferencias entre rubros y total & La tabla~\ref{tab:costo} sale del script con comisión, derechos y despachante separados; las filas suman el total & corregido\\
 6 & Origen del precio de C7a & Precio de C7 de A3 como estimación; ahora marcado «sup» (son cinco posiciones, 0,0222~USD) & corregido\\
 6 & Merma y rechazo & Separados en el texto de costos & corregido\\
@@ -883,9 +909,31 @@ Cada hallazgo se contrastó con la fuente antes de aceptarlo. Fuentes consultada
 8 & ESS sin crédito en el caso base; clase 3 & Se aclara que el caso base no acredita el ESS hasta medirlo, y que la inspección al 100~\% sola no es clase 3 & T\\
 8 & Fechas e índice & Portada al 24/12/2026; índice regenerado con tres pasadas de compilación & T\\
 8 & Filas S en anexo C; U1, ACT\_A, R5, t1/t2; AO3401A duplicada; AO3400A sin ficha & Referencias a anexos con \texttt{\textbackslash ref}; textos del FMEA reescritos para la placa B (B11: sin MCU, U1 ni R5); una sola referencia de AO3401A; ficha propia de AO3400A \cite{aods} & T\\
-8 & Reproducibilidad & Anexo de archivos con repositorio, commit base y huellas SHA-256 de entradas, scripts y salidas & T\\
+8 & Reproducibilidad & Anexo de archivos con huellas SHA-256 de entradas, scripts y salidas; desde A3B.11 los archivos van adjuntos al PDF & T\\
 8 & Vibración senoidal frente a aleatoria & Separadas en la sección~\ref{sec:cap} con criterio de aceptación del ESS & T\\
 8 & Estados de evidencia & Definidos en la sección~\ref{sec:pendientes}; la tabla de pendientes da el estado de cada uno & T\\
+\bottomrule
+\end{longtable}}
+
+% =====================================================================
+\section{Respuesta a la auditoría de arquitectura A3B.10}\label{sec:audit11}
+Cada hallazgo de \cite{audit11} se contrastó con el informe A3B.10 y con los scripts antes de aceptarlo. Estados: T = texto corregido; C = cálculo corregido; D = criterio de diseño o de prueba cambiado; P = queda pendiente; A = aclarado sin cambio.
+
+{\small\begin{longtable}{>{\raggedright}p{1.4cm}>{\raggedright}p{4.0cm}>{\raggedright}p{7.4cm}>{\raggedright\arraybackslash}p{1.3cm}}
+\toprule Pág. & Hallazgo & Respuesta & Estado\\\midrule\endhead
+1–2, 5 & Dependencias compartidas: dos ramas no son dos canales independientes; la orden es común & Aceptado. Nueva matriz de función, requisito, dependencia, tratamiento y evidencia (sección~\ref{sec:matriz}). El modelo ya trataba el WAKE forzado como modo propio de U4 y las causas comunes en filas propias; ahora se dice explícitamente qué comparte cada bloque & T\\
+2 & Estados superpuestos: «cuenta» es una fase y «habilitado» una condición & Aceptado. La tabla se separa en fases temporales y condiciones (habilitación, accionamiento), y se proponen columnas separadas para el registro de ensayo & T\\
+2 & Interfaces: origen externo e inicio interno con nombres distintos; estado eléctrico y validez de la condición externa; orden frente a evento en bornes & Aceptado. $t_0$ (inicio del pulso) y «VDD válido» ya tenían nombres distintos; se agrega que la orden interna no demuestra el evento en bornes y que a J5 no se le asigna beneficio (sección~\ref{sec:matriz}) & T\\
+3 & Regla de clasificación: una sola categoría por el primer evento; bordes; indeterminados aparte & Aceptado. Regla escrita en las definiciones (sección~\ref{sec:requisitos}): un registro incompleto es indeterminado, no P3 & T\\
+3 & Exclusividad: un modo de U4 en P2 y una combinación que lo contiene en P1 (pág. 44) & Verificado: la fila P2 «pin de salida en corto» (0,05) no descontaba el 1~\% que va a P1 con el retardo inoperante. Cambio B12: la fila P2 lleva × 0,99. P2 baja de $2{,}6132$ a $2{,}6090\cdot10^{-6}$; P1 no cambia & C\\
+3 & Distinguir exclusión, falta de dato y nulo por definición; 9 filas sin cifra (8 S y 1 N) & Verificado: la fila N nueva de Q5A–Q5B no tenía $p$ calculado y se imprimía como S. Ahora tiene $p$ (las filas N se calculan aunque no suman) y la tabla de conteo rotula las columnas: $p = 0$ es exclusión o no aplica, S es falta de dato & C, T\\
+3 & Suma por subsistema 117,6 frente a 117,5 por millón & Coincide con el redondeo de la tabla; los JSON adjuntos tienen las cifras sin redondear. La conciliación no demuestra independencia: de acuerdo & A\\
+3 & No asignar mejoras de P1–P4 sin describir la arquitectura nueva & De acuerdo. Las versiones V4–V6 quedan como candidatas sin implementar; V3 se implementó con su esquemático y su modelo, que coincide con la predicción del registro (sección~\ref{sec:versiones}) & A\\
+5 & Dos criterios de aceptación para la misma verificación (págs. 18, 29, 36) & Verificado: la sección de fabricación conservaba 7,0–22,0~s de A3B.9. Queda un solo criterio vigente, 7,6–24,0~s (A3B.10), en las tres páginas & D\\
+5 & Tablas 2, 5 y 22: dos valores de peor caso y una observación sin registro & Verificado: la tabla de pendientes decía 2,67~\Asms{} a 60~s (valor de A3B.5, con U3); el vigente es 3,65 (tabla~\ref{tab:rango}). El ensayo propio figuraba como «observado»: pasa a «ensayo sin registro». El requisito «no carga» decía «observado en la prueba de fábrica»: es un criterio a verificar, no una observación & T\\
+5 & El texto informa 1,203~USD; la lista suma 1,2498 & Verificado: texto de A3B.6 sin actualizar. Corregido a 1,2498 (46 posiciones) & T\\
+1, 5 & Costo: 2,20~USD por aceptada frente a un objetivo de 1,70; 1,80 aun con PCB y ensamblado gratis & Cifras verificadas (2,2015 y 1,7998). El objetivo del usuario es 2~USD, máximo 2,5 (A3B.5): V3 lo supera en 0,20 y cumple el máximo. 1,70 no figura en los requisitos y queda a confirmar con el usuario. Se corrige además $J$: usaba el costo por placa iniciada y el informe define $C$ por placa aceptada; $J$ de V3 pasa de 3,36 a 3,43~USD, igual que la auditoría; el orden de las versiones no cambia & C, P\\
+1 & No se accedió al modelo ni a los archivos & Desde A3B.11 todos los datos, scripts y salidas van adjuntos al PDF, con instrucciones (\texttt{LEEME\_auditor.txt}) y huellas SHA-256 (anexo~\ref{sec:archivos}) & T\\
 \bottomrule
 \end{longtable}}
 
@@ -910,13 +958,17 @@ Escenario geo. $\star$: fila nueva o cambiada en la revisión B. «S»: no cuant
 \texttt{probabilidades\_B.py} → \texttt{resultados\_prob\_B.json} & P1–P4, juntas, mejoras, tablas\\
 \texttt{herramientas/exportar\_modelo.js} → \texttt{modelo\_fmea\_A3\_export.json} & modelo de A3 con todos sus factores\\
 \texttt{esquema\_B.py}, \texttt{tablas\_B.py} & esquemático y tablas\\
+\texttt{costo\_B.py} & modelo de precio por placa puesta\\
+\texttt{variantes\_B.py} → \texttt{variantes\_B.json}, \texttt{VARIANTES.md} & registro de versiones V0–V6 (lee \texttt{filas\_V0.json} y \texttt{resultados\_V0.json})\\
+\texttt{LEEME\_auditor.txt} & requisitos y orden de ejecución\\
 \texttt{hashes\_B.py} → \texttt{tab\_B\_hash.tex} & huellas de entradas, scripts y salidas\\
 \texttt{calculo\_A3.py}, \texttt{probabilidades\_A3.py} & scripts de A3 (historia)\\
 \end{tabular}
 
-Todos están en el repositorio \path{github.com/matiasgav/prueba}, carpeta \path{retardo/informe-diseno/}, rama \path{claude/gracious-gates-saqie1}; ni la auditoría ampliada ni la revisión de A3B.4 los recibieron \cite{audit2,rev4}. Para reproducir: correr en orden \texttt{calculo\_B.py}, \texttt{probabilidades\_B.py}, \texttt{tablas\_B.py} y \texttt{hashes\_B.py}. Esta revisión parte del commit \texttt{\input{tab_B_hash_base.tex}\unskip} (A3B.4); el commit que la contiene se identifica por las huellas de la tabla siguiente, que cambian con cualquier cambio de datos o de código. Los JSON guardan las cifras sin redondear.
+\textbf{Todos los archivos van adjuntos a este PDF} (panel de adjuntos del lector de PDF), con un archivo \texttt{LEEME\_auditor.txt} que da los requisitos y el orden de ejecución; no hace falta acceso a ningún repositorio. Las auditorías anteriores no recibieron los archivos \cite{audit2,rev4,audit11}. Para reproducir: correr en orden \texttt{calculo\_B.py}, \texttt{probabilidades\_B.py}, \texttt{tablas\_B.py}, \texttt{esquema\_B.py}, \texttt{variantes\_B.py} y \texttt{hashes\_B.py}. Las huellas SHA-256 de la tabla siguiente identifican la versión exacta de cada adjunto. Los JSON guardan las cifras sin redondear.
 
 \input{tab_B_hash.tex}
+\input{tab_B_embed.tex}
  Las referencias \cite{docdis}, \cite{prueba} y \cite{informe} son registros internos que acompañan al informe.
 
 \input{referencias_B.tex}
