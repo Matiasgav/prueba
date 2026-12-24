@@ -75,7 +75,7 @@ Almacenamiento & hasta 3 años sin tensión, sin prueba antes del uso\\
 Energía & 1 capacitor híbrido Panasonic EEHZK1E471P, 470~µF 25~V\\
 Habilitación & retardo Q5A–Q5B y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 24/12/2026 (revisión A3B.13)\\
+Fecha & 24/12/2026 (revisión A3B.14)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
@@ -99,6 +99,7 @@ A3B.10 & 24/12/2026 & Implementa V3: Q5A–Q5B en serie, $R_H$ 1,3~MΩ, cables c
 A3B.11 & 24/12/2026 & Responde la auditoría de arquitectura A3B.10 \cite{audit11} (anexo~\ref{sec:audit11}); archivos adjuntos al PDF, con el modelo de A3 en el vocabulario del informe.\\
 A3B.12 & 24/12/2026 & Diseños A, B, C y D por nivel de costo (sección~\ref{sec:disenos}), con el mismo modelo fila por fila. Corrige la referencia \cite{zkp} (desde A3B.6 la versión P es la de la lista).\\
 A3B.13 & 24/12/2026 & Responde la revisión de A3B.12 \cite{rev12} (anexo~\ref{sec:rev12}): registro de versiones conciliado con el modelo completo, Monte Carlo por configuración, estado de requisitos y dependencias por diseño, $P_{ind}$, balance de lote.\\
+A3B.14 & 24/12/2026 & Simulación eléctrica de los seis diseños con modelos de hoja de datos e incertidumbre (sección~\ref{sec:sim}, anexo~\ref{sec:sim_modelos}). Corrige conexiones incompletas de A y A$'$ en la lista de materiales. Encuentra que con 10,8~V la carga queda bajo 9,5~V (diodos en frío), que el lazo TL431–Q\_in oscila durante la carga en el modelo y el consumo de lectura de $R_{EXT}$ del TPL5010.\\
 \bottomrule
 \end{tabular}}
 
@@ -147,6 +148,7 @@ Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 +
 
 \item \textbf{Diseños por nivel de costo (sección~\ref{sec:disenos}), por placa aceptada:} A 1,18~USD (objetivo 1,0; por diseño no tiene bloqueo de carga ni protección de entrada; P1 $4{,}3\cdot10^{-7}$), A$'$ 1,45 (A con bloqueo y protecciones), B 1,69 (P3 $1{,}32\cdot10^{-4}$), C 1,95 (P3 $1{,}22\cdot10^{-4}$), D 2,47 (P3 $8{,}7\cdot10^{-5}$). 1~USD no se alcanza a 1000~u: los costos fijos son 0,33~USD por placa; A llega a 0,96 a 5000~u. B y C usan $C_F$ electrolítico de aluminio y entregan menos energía en el peor caso (2,88 y 2,98~\Asms{} a 55~s).
 \item \textbf{Costo: 2,14~USD por placa puesta a 1000~u (V3).} Al cotizar en LCSC (A3B.5), U3 (TPS3808G01, 1,12~USD), U4 (TPL5010-Q1, 0,81) y $C_F$ (0,78) llevaban la placa a 4,88~USD; TI directo tampoco es más barato (0,84 y 0,73 \cite{tiprecio}). A3B.6 cambia las tres: U4 por el TPL5010DDCR (0,19~USD, misma hoja de datos sin calificación automotriz \cite{snas651}), U3 por un retardo discreto (Q5, $R_H$, $C_H$: 0,09~USD) y $C_F$ por la versión estándar (0,39). A3B.10 implementa la versión V3 (sección~\ref{sec:versiones}): importación por courier sin despachante \cite{rg5608,dhl26}, J1 y J4 con terminación mecánica \cite{mil217n1} y el retardo como par en serie Q5A–Q5B (0,05~USD más). El retardo discreto tiene más margen sobre 4~s que U3 (0,20 frente a 0,1~s, sección~\ref{sec:tiempo}) y quita 2,4–5~µA de consumo.
+\item \textbf{Simulación eléctrica (A3B.14, sección~\ref{sec:sim}):} los seis diseños, con cada pieza modelada según su hoja y 40 sorteos de tolerancias y temperatura cada uno, accionan en la ventana en los 480 casos y entregan más de 5~\Asms. Con 10,8~V la carga queda en 9,24–9,62~V en los diseños con bloqueo (8,2–9,3 en las esquinas de umbral alto, 7,0 en A$'$ y 7,1 en D): \textbf{no cumple el requisito de 9,5~V}, por la caída de los diodos del puente; la energía igual alcanza en lo simulado. En el modelo, el lazo TL431–Q\_in oscila mientras carga (sin impedir la carga): se verifica en banco.
 \item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010 con el RC de DONE y del retardo de Q5A–Q5B, en especial la $V_{DS}$ de Q5B (sección~\ref{sec:pendientes}).
 \end{itemize}
 
@@ -897,6 +899,68 @@ El costo de los diseños es \textbf{parcial}: no incluye la prueba al 100~\% (ti
 \end{itemize}
 
 % =====================================================================
+\section{Simulación eléctrica de los seis diseños}\label{sec:sim}
+\textbf{Pedido del usuario (24/12/2026):} una simulación numérica de cada diseño, con cada pieza modelada según su hoja de datos y con factores de incertidumbre, para verificar si funciona. \textbf{Qué agrega a las secciones anteriores:} allí cada bloque se calcula por separado con ecuaciones (tiempos, umbral, energía). Acá el circuito completo de cada diseño se resuelve en el tiempo, con las piezas interactuando: la carga con el bloqueo, el arranque del TPL5010, el WAKE, la habilitación y la descarga sobre el elemento. \textbf{Qué no agrega:} probabilidades de falla de piezas (eso sigue siendo el FMEA de la sección~\ref{sec:prob}); los casos simulados son placas sin fallas.
+
+\subsection{Método}
+\begin{itemize}
+\item \textbf{Red desde la lista de materiales.} \texttt{simulacion\_B.py} arma la red SPICE de cada diseño pieza por pieza a partir del campo de conexiones de la lista de materiales de \texttt{disenos\_B.py} (el mismo de la tabla~\ref{tab:dis_bom} y del anexo~\ref{sec:bom}). Antes de simular comprueba que cada red tenga al menos dos terminales. \textbf{Esa comprobación encontró conexiones incompletas en A y A$'$} (Q1, Q2, R10, R11, J4 y el puente de A apuntaban a redes que no existían en esos diseños); se corrigieron en \texttt{disenos\_B.py}. No cambian costo, P1–P4 ni la huella de configuración, que no dependen del campo de conexiones.
+\item \textbf{Modelos} (tabla~\ref{tab:sim_modelos}, anexo~\ref{sec:sim_modelos}): los MOSFET con el modelo VDMOS de ngspice \cite{ngspice} ajustado por mínimos cuadrados a las curvas de su hoja (\texttt{ajuste\_mosfet.py}); el TL431 con un modelo de comportamiento ajustado a su respuesta en frecuencia; los diodos ajustados a su característica directa típica, con la fuga de la hoja; los MLCC con su curva de capacidad contra tensión y temperatura del fabricante; el HT7533 y el TPL5010 con su comportamiento de hoja. AOS no publica modelos SPICE de estos MOSFET; el modelo PSpice de TI para el TL431 no converge en este circuito (paso de tiempo nulo al cerrar el lazo con Q\_in).
+\item \textbf{Dos pasadas por caso.} La primera simula de 0 al fin del pulso + 50~ms y mide cuándo VDD cruza el umbral de arranque del TPL5010. La segunda parte del estado final de la primera y simula hasta 100~ms después del WAKE, con el WAKE y el consumo de lectura de $R_{EXT}$ ubicados desde ese arranque. Así el intervalo de 30 o 50~s se resuelve con paso largo y la carga con paso de microsegundos.
+\item \textbf{Incertidumbre.} Cada parámetro se sortea uniforme entre los límites de la hoja (o del supuesto declarado), con semilla fija por diseño y caso: temperatura −20 a +35~°C (la misma para todas las piezas), pulso 10,8–13,2~V de polaridad al azar, línea abierta o en corto después del pulso, apertura de J5 entre 2 y 28,5~s, y todas las tolerancias de la tabla~\ref{tab:sim_modelos}. Los mismos sorteos se usan para V30 y V50 (solo cambia $R_T$).
+\item \textbf{Escenarios} (criterios de la sección~\ref{sec:requisitos}): nominal con las dos polaridades; 40 sorteos por diseño (80 casos con V30 y V50); pulso de 9,0~V (6 casos, dos con el umbral en su mínimo); pulso de 10,8~V (6 casos, dos en la esquina de umbral máximo, $C_F$ +20~\%, PTC de 15~Ω y diodos en su máximo); lazo J5 cerrado (3); WAKE alto desde el arranque con J5 abierto a 2~s, que es la falla que la habilitación debe cubrir (5); y dos búsquedas por bisección con piezas típicas: la fuga constante de $C_F$ que baja el \Itt{} de V50 a 3~\Asms{} y la duración mínima de un pulso de 10,8~V que carga 9,5~V. Accionamiento: corriente del elemento ≥ 0,1~A. En total 528 casos (1131 corridas de ngspice); unos 75~min en 4 núcleos.
+\item \textbf{Convergencia.} Si ngspice no converge con las opciones de integración de base, el caso se repite con otras (tolerancias más amplias o integración trapezoidal; \texttt{OPCIONES} en el script) y se registra cuál se usó. Lo necesitaron 51 de las 1131 corridas; ninguna quedó sin resultado. Las opciones no cambian el circuito: en el caso que más lo necesitó, el $V_{CF}$ final con paso máximo de 2~µs y con tolerancias amplias coincide en 1~µV.
+\end{itemize}
+
+\subsection{Validación de los modelos}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_sim_modelos.png}
+\caption{(a) $R_{DS(on)}$ de la hoja (tabla y figura 5) y del modelo ajustado. (b) Ganancia del TL431 en el circuito de la figura 6-11 de la hoja: el modelo da 54,8~dB y cruza 0~dB en 1,20~MHz. (c) Capacidad de los MLCC contra tensión: puntos de Samsung \cite{semco}, línea del ajuste usado.}\label{fig:sim_modelos}
+\end{figure}
+\begin{itemize}
+\item \textbf{MOSFET:} el ajuste reproduce $V_{GS(th)}$ a 250~µA, los siete valores de $R_{DS(on)}$ con un error máximo de 1,3~mΩ (AO3400A) y 1,4~mΩ (AO3401A), y las corrientes de saturación de la figura 1 con 0,3~A y 0,8~A.
+\item \textbf{TL431:} ganancia y cruce por 0~dB del modelo coinciden con la hoja (figura~\ref{fig:sim_modelos}b); polo dominante en 2,7~kHz.
+\item \textbf{MLCC:} el ajuste difiere de la curva del fabricante en 1,4~\% (CL21A106), 2,6~\% (CL31A106), 1,4~\% (CL10A105) y 5,3~\% (CL21B475) de la capacidad nominal, como máximo.
+\end{itemize}
+
+\subsection{Resultados}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_sim_formas.png}
+\caption{V3 nominal (12~V, 25~°C, piezas típicas). (a) Carga de $C_F$ y arranque de VDD. (b) Corriente de línea. (c) Detalle de 30~µs a los 5~ms: el lazo TL431–Q\_in oscila a ≈ 600~kHz. (d) Accionamiento: el elemento conduce cuando sube el WAKE y $C_F$ se descarga hasta que Q1 deja de conducir.}\label{fig:sim_formas}
+\end{figure}
+\begin{table}[H]\centering\footnotesize
+\caption{Resultados de la simulación por diseño (\texttt{simulacion\_B.json}). «MC»: 40 sorteos por diseño, cada uno con V30 y V50. Entre paréntesis, el criterio. En las filas de bisección, el intervalo final (cumple–no cumple).}\label{tab:sim_res}
+\input{tab_B_sim_res.tex}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_sim_mc.png}
+\caption{Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) \Itt{} entregado al elemento. Los 480 casos accionan en la ventana y entregan más de 5~\Asms.}\label{fig:sim_mc}
+\end{figure}
+
+\subsection{Lectura}
+\begin{itemize}
+\item \textbf{Los seis diseños funcionan en todos los casos sorteados.} Con las dos polaridades y en los 480 casos del Monte Carlo cargan, arrancan, reciben DONE en el intervalo válido, accionan dentro de la ventana (V30: 29,3–30,6~s; V50: 49,3–51,6~s) y entregan entre 5,2 y 22~\Asms. El accionamiento sigue al WAKE en menos de 0,1~ms. VDD no baja de 3,18~V durante el WAKE, con la pérdida de capacidad de $C_{loc}$ por polarización incluida. 40 sorteos por diseño no estiman probabilidades del orden de $10^{-4}$: muestran que el circuito funciona en el rango de tolerancias, no que P2–P4 sean bajas.
+\item \textbf{Con 10,8~V la carga no llega a 9,5~V: el requisito no se cumple en la simulación.} V3 con piezas típicas carga 9,58~V a 25~°C y 9,41~V a −20~°C; con sorteos al azar a 10,8~V, 9,25–9,62~V; en la esquina de umbral máximo, $C_F$ +20~\% y PTC de 15~Ω, 8,17–8,97~V (A$'$: 6,95; D: 7,10). Causa: con la corriente que queda al final de la carga (≈ 1,4~mA: divisor, TL431 y U2) cada diodo del puente cae 0,61~V a 25~°C y 0,69~V a −20~°C, más que los 0,65~V del peor caso de la sección~\ref{sec:energia}, que no tenía en cuenta la temperatura; en la esquina, además, la carga no termina en 300~ms. \textbf{Consecuencia para la energía:} en la simulación de esas esquinas hasta el accionamiento, el \Itt{} de V50 fue ≥ 4,7~\Asms{} (elemento sorteado entre 1 y 2~Ω). Con las ecuaciones de peor caso (2,33~Ω, 338~µF, 9,9~µA, 55~s), $V_0$ = 9,41~V da 3,86~\Asms{} (en lugar de 3,96) y $V_0$ = 8,17~V daría 2,57~\Asms. La ecuación de peor caso de la sección~\ref{sec:energia} es optimista en frío; la caída del puente a −20~°C es un supuesto del modelo (dependencia térmica por defecto de SPICE; la hoja del MB10S no da $V_F$ contra temperatura) y entra en el ensayo de umbral de la tabla~\ref{tab:pendientes}.
+\item \textbf{Con 9,0~V no carga} ($V_{CF}$ < 2~mV, U4 no arranca) en los cinco diseños con bloqueo. A, que por diseño no lo tiene, carga 7,7–8,0~V y arranca U4.
+\item \textbf{Con J5 cerrado ningún diseño acciona.}
+\item \textbf{WAKE alto desde el arranque:} V3, B, C y D no accionan antes de 9,0~s (criterio ≥ 4~s). En esos casos la corriente del elemento cruza 0,1~A cuando la habilitación sube despacio, y el \Itt{} es solo 0,15–0,54~\Asms: Q1 entra en conducción gradual y descarga $C_F$ de a poco. En dos casos (35~°C) no llega a 0,1~A antes de 30~s. A y A$'$ accionan al abrirse J5 (2,0~s): no tienen habilitación (sección~\ref{sec:disenos}), y esa falla pasa a P1, como ya cuenta su modelo.
+\item \textbf{El lazo TL431–Q\_in oscila durante la carga en el modelo} (figura~\ref{fig:sim_formas}c): ≈ 600~kHz, la gate de Q\_in va de 2 a 8,5~V y la corriente de línea de 50 a 450~mA. En 50 sorteos de los cinco diseños con bloqueo (mismos que el Monte Carlo) la gate oscila más de 1~V a los 5~ms en 41, a los 20~ms en 15, a los 50~ms en 1 y a los 250~ms en ninguno: oscila mientras $C_F$ se carga y se detiene al terminar. La carga se completa igual. El modelo de TI, antes de fallar, mostró oscilación en el mismo tramo. Es un resultado de modelo (el TL431 tiene márgenes de estabilidad que dependen de la carga capacitiva del cátodo \cite{tl431s}): se verifica con osciloscopio en el ensayo de la forma de onda de carga (tabla~\ref{tab:pendientes}). Si se confirma, el riesgo es de emisión conducida en la línea y de esfuerzo de Q\_in, no de función.
+\item \textbf{Fuga de $C_F$ admisible con piezas típicas:} 35–41~µA adicionales bajan el \Itt{} de V50 a 3~\Asms{} (pulso de 10,8~V). En el peor caso de la sección~\ref{sec:energia} la corriente total admisible para 3~\Asms{} es 15,4~µA: la diferencia es el elemento, la capacidad y el consumo, típicos acá y en su límite allá.
+\item \textbf{Pulso mínimo:} con 10,8~V y piezas típicas, 83–88~ms cargan 9,5~V en los diseños con bloqueo (28–30~ms en A): los 300~ms del pulso dan un factor 3,4.
+\item \textbf{Datos de hoja que el cálculo anterior no usaba:} (1) el TPL5010 consume 200–400~µA durante la lectura de $R_{EXT}$ (100–120~ms) \cite{tpl5010s}: baja $V_{CF}$ como máximo 0,14~V; la simulación lo incluye. (2) $C_{loc}$ (CL21A106, 10~µF 25~V) pierde el 79~\% de su capacidad a 11~V \cite{semco}; aun así VDD se sostiene durante el WAKE. (3) La ESR del híbrido a 120~Hz es 0,395~Ω (tan~$\delta$ 0,14), no 0,02~Ω (valor a 100~kHz) \cite{zkesr}; con todo el rango, la energía alcanza. (4) El rango de −20~°C exige el TL431 de grado I (−40 a 85~°C): el grado BC es de 0 a 70~°C \cite{tl431s}; la lista dice «TL431B (±0,5~\%)», sin el grado de temperatura.
+\end{itemize}
+
+\subsection{Limitaciones}
+\begin{itemize}
+\item \textbf{Modelos de comportamiento} para el TL431, el HT7533 y el TPL5010: reproducen los datos de la hoja, no su circuito interno. El arranque del TPL5010 por debajo de 1,8~V y el estado de sus salidas durante el arranque no están en la hoja.
+\item \textbf{Piezas sin hoja descargada} (zeners D5 y DZ, TVS D3, PTC a elegir): valores genéricos de catálogo.
+\item \textbf{Temperatura:} uniforme en la placa; dependencia térmica de diodos por defecto de SPICE; MOSFET con los coeficientes de las figuras 2 y 4.
+\item \textbf{Línea ideal:} sin impedancia de fuente ni cables; flancos de 1~ms. El elemento es una resistencia fija: no se modela su calentamiento ni el corte del hilo.
+\item \textbf{Sin envejecimiento ni fallas:} los casos son placas nuevas y sanas; la fuga de $C_F$ tras almacenamiento se trata solo como bisección.
+\item \textbf{Muestra:} 40 sorteos por diseño, sin esquinas combinadas salvo las declaradas.
+\end{itemize}
+
+% =====================================================================
 \section{Pendientes y ensayos}\label{sec:pendientes}
 
 Cada afirmación del informe tiene uno de cuatro estados de evidencia, que no se mezclan: \textbf{texto corregido} (se cambió la redacción o un dato de identificación), \textbf{cálculo reproducido} (sale de un script con datos de catálogo y supuestos declarados), \textbf{ensayo realizado} (hay una medición registrada) y \textbf{requisito demostrado} (un ensayo con criterio de aceptación cubre el requisito en todo su rango). Hoy ningún requisito está demostrado: los números de este informe son cálculos reproducidos, y el único ensayo realizado \cite{prueba} no tiene registro de condiciones.
@@ -912,9 +976,9 @@ Costo de cada falla ($k_1$–$k_4$) & Objetivo de diseño: comparación de alter
 Fuga de $C_F$ tras estante acelerado (30 u), prueba de primer uso & La energía alcanza tras 3 años & < 9,6~µA equivalentes con la placa a 65~s (18,6 si se confirma 2~\Asms); equivalencia temporal justificada & cálculo reproducido\\
 Energía mínima de activación del elemento (ensayo escalonado) & Qué corriente es admisible & define 2 o 3,7~\Asms & sin evidencia\\
 Arranque del TPL5010 con RC de DONE & El primer WAKE sale & 100/100 arranques en varias placas a −20, 25, 60~°C (100 arranques de una placa no muestrean 100 placas) & cálculo reproducido\\
-Umbral de carga con $I_{REF}$ real & No carga con 9,0~V; carga con 10,8~V & prueba de fábrica al 100~\%, más 30 placas a −20 y +35~°C & cálculo reproducido\\
+Umbral de carga con $I_{REF}$ real & No carga con 9,0~V; carga con 10,8~V & prueba de fábrica al 100~\%, más 30 placas a −20 y +35~°C, con $V_{CF}$ final medido & simulado: no carga con 9,0~V; con 10,8~V queda en 9,24–9,62~V (no cumple 9,5)\\
 Retardo de Q5A–Q5B & mantiene ≥ 4~s y libera antes del primer WAKE en todo el rango y tras 3 años & 7,6–24,0~s en fábrica a 25~°C; caracterizar 30 placas a −20 y +35~°C; medir $V_{th}$ de Q5A y Q5B, la $V_{DS}$ de Q5B con 0,3~mA (≤ 0,15~V supuesto) y la corriente que hunde el par & cálculo con supuestos (margen 0,20~s)\\
-Forma de onda de carga & El bloqueo no oscila y carga en 300~ms & $V_{CF}$ final ≥ $V_{\text{línea}}$ − 1,3~V & cálculo reproducido\\
+Forma de onda de carga & El bloqueo no oscila y carga en 300~ms & $V_{CF}$ final ≥ $V_{\text{línea}}$ − 1,3~V; gate de Q\_in y corriente de línea con osciloscopio & simulado: oscila a ≈ 600~kHz durante la carga en el modelo; carga con 83–88~ms (sección~\ref{sec:sim})\\
 Lote piloto (83 placas, varios paneles) & DPMO del proceso & 0 defectos → DPMO < 247 contando piezas + juntas SMD (tabla~\ref{tab:piloto}) & supuesto (dato publicado)\\
 Ciclado y vibración del lote piloto & Eficacia del ESS; $f_{campo}$ & registrar fallas por etapa; el perfil aleatorio no lo cubre el ensayo senoidal de $C_F$ & supuesto\\
 Lazo J5 con la condición externa real & El lazo se abre cuando corresponde & a definir con el cliente & sin evidencia\\
@@ -1082,6 +1146,11 @@ Al rehacer el Monte Carlo por configuración se encontró que el peor caso de D 
 % =====================================================================
 \section{Lista de materiales y conexiones}\label{sec:bom}
 \input{tab_B_bom.tex}
+
+% =====================================================================
+\clearpage
+\section{Modelos de la simulación eléctrica}\label{sec:sim_modelos}
+\input{tab_B_sim_modelos.tex}
 
 % =====================================================================
 \section{Memoria de cálculo de probabilidades}\label{sec:memoria}

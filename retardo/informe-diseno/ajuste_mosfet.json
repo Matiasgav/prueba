@@ -1,0 +1,242 @@
+{
+ "AO3400A": {
+  "Vto": 1.3046362677015897,
+  "Kp": 78.65088273636358,
+  "Lambda": 0.12341827313985972,
+  "Rd": 0.007111902743560565,
+  "Theta": 0.3126994197281659,
+  "mtriode": 1.7684826746541205,
+  "ksubthres": 0.07673925374295816,
+  "tipo": "N",
+  "verificacion": [
+   {
+    "punto": "vth",
+    "VGS": 1.05,
+    "VDS": 1.05,
+    "I_hoja": 0.00025,
+    "I_modelo": 0.000249257,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "sub",
+    "VGS": 0.8500000000000001,
+    "VDS": 0.85,
+    "I_hoja": 1.4389265020539739e-06,
+    "I_modelo": 1.4409e-06,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "rds",
+    "VGS": 10,
+    "VDS": 0.1026,
+    "I_hoja": 5.7,
+    "I_modelo": 5.81627,
+    "R_hoja_mohm": 18.0,
+    "R_modelo_mohm": 17.64
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.5,
+    "VDS": 0.095,
+    "I_hoja": 5.0,
+    "I_modelo": 4.82311,
+    "R_hoja_mohm": 19.0,
+    "R_modelo_mohm": 19.7
+   },
+   {
+    "punto": "rds",
+    "VGS": 2.5,
+    "VDS": 0.072,
+    "I_hoja": 3.0,
+    "I_modelo": 2.84511,
+    "R_hoja_mohm": 24.0,
+    "R_modelo_mohm": 25.31
+   },
+   {
+    "punto": "rds",
+    "VGS": 2.5,
+    "VDS": 0.1539,
+    "I_hoja": 5.7,
+    "I_modelo": 5.97218,
+    "R_hoja_mohm": 27.0,
+    "R_modelo_mohm": 25.77
+   },
+   {
+    "punto": "rds",
+    "VGS": 3.0,
+    "VDS": 0.1311,
+    "I_hoja": 5.7,
+    "I_modelo": 5.759,
+    "R_hoja_mohm": 23.0,
+    "R_modelo_mohm": 22.76
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.0,
+    "VDS": 0.11685,
+    "I_hoja": 5.7,
+    "I_modelo": 5.74753,
+    "R_hoja_mohm": 20.5,
+    "R_modelo_mohm": 20.33
+   },
+   {
+    "punto": "rds",
+    "VGS": 6.0,
+    "VDS": 0.10659,
+    "I_hoja": 5.7,
+    "I_modelo": 5.71403,
+    "R_hoja_mohm": 18.7,
+    "R_modelo_mohm": 18.65
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.0,
+    "VDS": 1.0,
+    "I_hoja": 10.5,
+    "I_modelo": 10.46,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.0,
+    "VDS": 3.0,
+    "I_hoja": 12.0,
+    "I_modelo": 12.2728,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.0,
+    "VDS": 5.0,
+    "I_hoja": 14.0,
+    "I_modelo": 13.9591,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.5,
+    "VDS": 3.0,
+    "I_hoja": 29.5,
+    "I_modelo": 29.3923,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   }
+  ]
+ },
+ "AO3401A": {
+  "Vto": 1.107298850235406,
+  "Kp": 17.485676381804378,
+  "Lambda": 0.10633881901281483,
+  "Rd": 0.01843992032400424,
+  "Theta": 8.518135492930108e-06,
+  "mtriode": 1.985696667642896,
+  "ksubthres": 0.07715478345476501,
+  "tipo": "P",
+  "verificacion": [
+   {
+    "punto": "vth",
+    "VGS": 0.9,
+    "VDS": 0.9,
+    "I_hoja": 0.00025,
+    "I_modelo": 0.0002473626,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "sub",
+    "VGS": 0.7,
+    "VDS": 0.7,
+    "I_hoja": 1.4389265020539739e-06,
+    "I_modelo": 1.444569e-06,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "rds",
+    "VGS": 10,
+    "VDS": 0.164,
+    "I_hoja": 4.0,
+    "I_modelo": 4.085002,
+    "R_hoja_mohm": 41.0,
+    "R_modelo_mohm": 40.15
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.5,
+    "VDS": 0.1645,
+    "I_hoja": 3.5,
+    "I_modelo": 3.608097,
+    "R_hoja_mohm": 47.0,
+    "R_modelo_mohm": 45.59
+   },
+   {
+    "punto": "rds",
+    "VGS": 2.5,
+    "VDS": 0.15,
+    "I_hoja": 2.5,
+    "I_modelo": 2.539166,
+    "R_hoja_mohm": 60.0,
+    "R_modelo_mohm": 59.07
+   },
+   {
+    "punto": "rds",
+    "VGS": 3.0,
+    "VDS": 0.208,
+    "I_hoja": 4.0,
+    "I_modelo": 3.912791,
+    "R_hoja_mohm": 52.0,
+    "R_modelo_mohm": 53.16
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.0,
+    "VDS": 0.184,
+    "I_hoja": 4.0,
+    "I_modelo": 3.898904,
+    "R_hoja_mohm": 46.0,
+    "R_modelo_mohm": 47.19
+   },
+   {
+    "punto": "rds",
+    "VGS": 6.0,
+    "VDS": 0.168,
+    "I_hoja": 4.0,
+    "I_modelo": 3.918917,
+    "R_hoja_mohm": 42.0,
+    "R_modelo_mohm": 42.87
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.0,
+    "VDS": 1.0,
+    "I_hoja": 5.5,
+    "I_modelo": 5.837906,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.0,
+    "VDS": 5.0,
+    "I_hoja": 6.7,
+    "I_modelo": 7.481993,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 2.5,
+    "VDS": 4.0,
+    "I_hoja": 15.5,
+    "I_modelo": 14.92351,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@
 \contentsline {subsection}{\numberline {2.1}Procedimiento de uso}{7}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Retardo según la profundidad}{8}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Qué significa cada falla en el lago}{8}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Puntos propios del uso bajo agua}{8}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.4}Puntos propios del uso bajo agua}{9}{subsection.2.4}%
 \contentsline {section}{\numberline {3}Objetivo de diseño}{9}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Criterio para comparar diseños}{9}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Estado actual}{10}{subsection.3.2}%
@@ -70,12 +70,19 @@
 \contentsline {subsection}{\numberline {16.8}Dependencias comunes e hipótesis de independencia por configuración}{44}{subsection.16.8}%
 \contentsline {subsection}{\numberline {16.9}Costo parcial}{44}{subsection.16.9}%
 \contentsline {subsection}{\numberline {16.10}Lectura}{45}{subsection.16.10}%
-\contentsline {section}{\numberline {17}Pendientes y ensayos}{45}{section.17}%
-\contentsline {section}{\numberline {A}Respuesta a la auditoría}{46}{appendix.Alph1}%
-\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{47}{appendix.Alph2}%
-\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{48}{appendix.Alph3}%
-\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{51}{appendix.Alph4}%
-\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{52}{appendix.Alph5}%
-\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{53}{appendix.Alph6}%
-\contentsline {section}{\numberline {G}Memoria de cálculo de probabilidades}{55}{appendix.Alph7}%
-\contentsline {section}{\numberline {H}Archivos}{59}{appendix.Alph8}%
+\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{45}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Método}{45}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{46}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Resultados}{47}{subsection.17.3}%
+\contentsline {subsection}{\numberline {17.4}Lectura}{48}{subsection.17.4}%
+\contentsline {subsection}{\numberline {17.5}Limitaciones}{49}{subsection.17.5}%
+\contentsline {section}{\numberline {18}Pendientes y ensayos}{49}{section.18}%
+\contentsline {section}{\numberline {A}Respuesta a la auditoría}{51}{appendix.Alph1}%
+\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{52}{appendix.Alph2}%
+\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{53}{appendix.Alph3}%
+\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{56}{appendix.Alph4}%
+\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{57}{appendix.Alph5}%
+\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{58}{appendix.Alph6}%
+\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{60}{appendix.Alph7}%
+\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{61}{appendix.Alph8}%
+\contentsline {section}{\numberline {I}Archivos}{65}{appendix.Alph9}%

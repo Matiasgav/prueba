@@ -1,0 +1,21 @@
+{\small\begin{longtable}{@{}>{\raggedright}p{2.3cm}>{\raggedright}p{6.4cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\caption{Modelo de cada pieza en la simulación, con los datos de la hoja que lo fijan y el rango del Monte Carlo. «Supuesto»: sin dato publicado.}\label{tab:sim_modelos}\\
+\toprule Pieza & Modelo y datos & Rango en el Monte Carlo\\\midrule\endfirsthead
+\toprule Pieza & Modelo y datos & Rango en el Monte Carlo\\\midrule\endhead
+AO3400A (N) & VDMOS de ngspice \cite{ngspice} ajustado por mínimos cuadrados a $V_{GS(th)}$ (250~µA), $R_{DS(on)}$ de la tabla y de la figura 5 e $I_D$ de la figura 1 \cite{aofig}; $C_{iss}$, $C_{rss}$, $C_{oss}$ y $R_g$ de la tabla; diodo de cuerpo ajustado a la figura 6; $V_{th}$ −2,5~mV/°C (figura 2) y $R_{DS(on)}$ × 1,45 a 125~°C (figura 4) & $V_{th}$ ±0,40~V (límites de la tabla); $R_{DS(on)}$ × 1–1,7; pendiente subumbral 77–107~mV/década (supuesto; 89 nominal); $I_{DSS}$ 10~nA–1~µA\\
+AO3401A (P) & ídem, con la hoja del AO3401A \cite{aofig} & $V_{th}$ ±0,40~V; $R_{DS(on)}$ × 1–1,42; resto ídem\\
+TL431BI & modelo de comportamiento: transconductancia con un polo, ajustada a la ganancia de 55~dB y al cruce por 0~dB en 1,2~MHz del circuito de la figura 6-11 \cite{tl431s}; saturación del cátodo a ≈ 2~V; $I_{ref}$, $I_{off}$ y $\Delta V_{ref}/\Delta V_{KA}$ de la tabla 6.12. El modelo PSpice del fabricante (SLVM071B) no converge en este circuito & $V_{ref}$ 2,483–2,507~V más deriva ±17~mV (supuesto del informe); $\Delta V_{ref}/\Delta V_{KA}$ −1,4 a −2,7~mV/V; $I_{ref}$ 0–4~µA más $I_{I(dev)}$; $I_{off}$ 0,1–0,5~µA\\
+HT7533-1 & regulador de comportamiento: $V_{OUT}$, caída en función de la corriente, regulación de línea, corriente propia \cite{ht7533} & $V_{OUT}$ 3,201–3,399~V; $I_{SS}$ 2,5–4,0~µA; caída 25–55~mV a 1~mA; línea ±0,2~\%/V\\
+TPL5010 & comportamiento de la hoja \cite{tpl5010s,snas651}: POR al cruzar el umbral de VDD; lectura de $R_{EXT}$ con 200–400~µA durante 100–120~ms; $t_{RSTn}$; intervalo de la ecuación de $R_{EXT}$ con sus errores; WAKE de 20~ms con resistencia de salida de la tabla; DONE con umbral $V_{IH}$ & consumo 35–50~nA; umbral de POR 1,5–1,8~V (supuesto); $t_{RSTn}$ y $t_{WAKE}$ ±10~\% (supuesto: la hoja da solo el típico); salida 100–700~Ω; umbral de DONE 0,3–0,7·VDD; oscilador ±0,5~\%, ajuste ±0,6~\%, ±0,4~\%/V, ±400~ppm/°C, vida ±0,24~\%\\
+MB10S & diodo SPICE ajustado a la figura 5 (típica) \cite{mb10sf}; dependencia térmica por defecto de SPICE (EG 1,11~eV, XTI 3: ≈ −2~mV/°C, supuesto) & entre la típica y el máximo de la tabla ($V_F$ ≤ 1,0~V a 0,5~A); fuga 0,03–5~µA por diodo (figura 2 y tabla)\\
+BAV70 & diodo SPICE ajustado a la figura 2 \cite{bav70f} & entre típica y máximos de la tabla; fuga 2,5~nA–1~µA\\
+BAS116H & diodo SPICE ajustado a la figura 1 \cite{bas116s} & entre típica y máximos de la tabla\\
+D5, DZ, D3 & zener 4,7~V y 10~V y TVS bidireccional de 16,7~V (valores de catálogo genéricos; hoja no descargada, supuesto) & DZ ±6~\%, D5 ±5~\%; fugas hasta 1~µA\\
+$C_F$ & capacidad ideal con ESR en serie y fuga \cite{zkesr,fk,rst} & capacidad ±20~\% y × 0,9–1,0 (frío y envejecimiento, como en el informe); ESR del híbrido entre 20~mΩ (100~kHz) y 0,395~Ω (tan~$\delta$ a 120~Hz); electrolíticos con tan~$\delta$ y Z(−25)/Z(20) ≤ 2\\
+MLCC ($C_{loc}$, $C_H$, $C_4$, $C_{DN}$) & capacidad no lineal con la curva de polarización de Samsung y corrección por temperatura con su curva TCC \cite{semco}; aislamiento ≥ 500~MΩ·µF (supuesto de catálogo) & tolerancia ±10~\% (código K); aislamiento 1 a 100 veces el mínimo\\
+F1 (PTC) & resistencia fija \cite{bourns} & 0,7–15~Ω (distribución logarítmica)\\
+Resistores & ideales & ±1~\%; $R_T$ ±0,1~\% y 25~ppm/°C\\
+Elemento y cableado & resistencia & 1,0–2,0~Ω y 0,02–0,10~Ω (supuestos del informe)\\
+Línea & fuente ideal de 12~V ±10~\% con flancos de 1~ms, 300~ms, polaridad al azar; después del pulso queda abierta o en corto (al azar) & 10,8–13,2~V; temperatura ambiente −20 a +35~°C; apertura de J5 entre 2 y 28,5~s\\
+\bottomrule
+\end{longtable}}

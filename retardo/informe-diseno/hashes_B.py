@@ -13,6 +13,11 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("filas_B_geo.json", "filas finales del modelo"), ("variantes_B.json", "salida de versiones"), ("disenos_B.json", "salida de los diseños"),
         ("filas_V0.json", "entrada: filas de la versión V0 (A3B.7) para el registro"),
         ("resultados_V0.json", "entrada: resultados de la versión V0 (A3B.7)"),
+        ("ajuste_mosfet.py", "ajuste de los MOSFET a sus hojas (A3B.14)"), ("ajuste_mosfet.json", "parámetros ajustados"),
+        ("mlcc_samsung.json", "entrada: curvas de MLCC de Samsung"),
+        ("simulacion_B.py", "simulación eléctrica (ngspice)"), ("simulacion_tablas_B.py", "figuras y tablas de la simulación"),
+        ("simulacion_B.json", "salida de la simulación"), ("simulacion_B_casos.jsonl", "cada caso simulado"),
+        ("simulacion_B_formas.json", "formas de onda del caso nominal"),
         ("LEEME_auditor.txt", "instrucciones para reproducir")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
 EMB = [f for f, _ in ARCH] + ["referencias_B.tex", "VARIANTES.md"]

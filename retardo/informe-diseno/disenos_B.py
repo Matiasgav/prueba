@@ -126,9 +126,13 @@ def c_llaves_bajo(st):
     bom_del(st, "Q4", "R7", "R8", "DZ", "C8")
     q = bom_get(st, "Q1")
     q.update(desc="N-MOS AO3400A, llave superior del par del lado bajo", lcsc="C20917", usd=0.0467, usd_src="LCSC",
-             red="G: G1 (WAKE por R11, R10 a GND); D: LOAD−; S: N_Q", por_que="Serie con el elemento calefactor.")
+             red="G: G1; D: LOAD−; S: N_Q", por_que="Serie con el elemento calefactor.")
     for ref in ("R11", "R10"):
         bom_get(st, ref)["desc"] = bom_get(st, ref)["desc"].replace("Q4", "Q1")
+    # redes (A3B.14: la simulación eléctrica encontró que la lista de A3B.12–13 dejaba N_Q, LOAD+ y G1 sin conectar)
+    bom_get(st, "R11")["red"] = "WAKE → G1"; bom_get(st, "R10")["red"] = "G1 – GND"
+    bom_get(st, "Q2")["red"] = "G: HAB; D: N_Q; S: GND"
+    bom_get(st, "J4")["red"] = "V_CF, LOAD−"
     rows_del(st, "Q4", "R7", "R8")
     r = row(st, "C8, C9", "Corto"); r["p"] *= 0.5; r["ref"] = "C9"; r["nota"] = "queda solo C9"
     r = row(st, "PCB", "drain de Q1"); r["modo"] = "Corto entre pistas: LOAD− a GND (puentea las dos llaves)"
@@ -143,6 +147,7 @@ def c_llaves_bajo(st):
 def c_sin_umbral(st):
     bom_del(st, "U_in", "Q_in", "R_U1", "R_U2", "R_G", "R_GS", "D6")
     rows_del(st, "Q_in (llave de carga)", "U_in TL431 (umbral de carga)", "Divisor y gate de Q_in", "D6 BAV70", "R_GS, R_U2")
+    bom_get(st, "D1")["red"] = "~: AC_A, IN_B; +: V_CF; −: GND"     # carga directa (A3B.14: antes quedaba en V_R, sin conexión)
     st["consumo_quita"] += [("TL431", 1.0), ("D1 → BAV70 → divisor", 0.5)]; st["mc"]["typ_quita"] += 0.1 + 0.01
     st["requisitos_que_no_cumple"].append("«No carga con 9,0 V»: sin el bloqueo, cualquier pulso que cargue C_F pone en marcha la cuenta")
     st["riesgos_sin_cuantificar"].append("R_s recibe la carga completa (½·C·V² ≈ 34 mJ con +20 %, τ ≈ 2,2 ms): debe ser un resistor "
@@ -151,6 +156,7 @@ def c_sin_umbral(st):
 
 def c_sin_prot(st):
     bom_del(st, "F1", "D3")
+    bom_get(st, "R_s")["red"] = "IN_A → AC_A"     # A3B.14: antes quedaba en N1, sin conexión
     rows_del(st, "F1 PTC", "D3")
     st["requisitos_que_no_cumple"].append("Protección de entrada: sin fusible ni supresor, una sobretensión de la línea llega a U2 (30 V máx.)")
     st["log"].append(("sin_prot", "Sin fusible F1 ni supresor D3", "modelo"))
