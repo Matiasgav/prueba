@@ -15,7 +15,8 @@ Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «fi
   3. python3 tablas_B.py           -> tablas tab_B_*.tex
   4. python3 esquema_B.py          -> figuras del esquemático
   5. python3 variantes_B.py        -> variantes_B.json, VARIANTES.md (versiones V0-V6)
-  6. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
+  6. python3 disenos_B.py         -> disenos_B.json, tablas tab_B_disenos*.tex (diseños A, B, C y D)
+  7. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
 modelo_fmea_A3_neutro.json es el modelo FMEA de A3 con todos sus factores; es una entrada y no se regenera.
 
 Comprobación: las huellas SHA-256 de la tabla «Archivos» del informe deben coincidir con las de

@@ -1,0 +1,29 @@
+\paragraph{Diseño A.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{No cumple:} «No carga con 9,0 V»: sin el bloqueo, cualquier pulso que cargue $C_F$ pone en marcha la cuenta
+\item \textbf{No cumple:} Protección de entrada: sin fusible ni supresor, una sobretensión de la línea llega a U2 (30 V máx.)
+\item \textbf{Sin cuantificar:} fuga de $C_F$ al primer uso tras almacenamiento: el fabricante admite hasta 200 \% del límite inicial después de 1000 h a 105 °C sin tensión (el híbrido y FK: dentro del límite)
+\item \textbf{Sin cuantificar:} «precisión degradada hacia corto» de U4 (2,1$\cdot$10$^{-6}$) queda en P2; sin el retardo discreto, la parte que accione antes de 4 s sería P1 (sin dato del reparto)
+\item \textbf{Sin cuantificar:} las dos llaves quedan del lado bajo: los cables del elemento calefactor están a $V_{CF}$ desde la carga; una fuga del cable LOAD− a masa (agua, aislación) acciona sin orden. V3 lo evita con la llave del lado alto
+\item \textbf{Sin cuantificar:} Q1 y Q2 pasan a ser el mismo número de parte y lote: se pierde la diversidad P-MOS / N-MOS (causa común no modelada)
+\item \textbf{Sin cuantificar:} $R_s$ recibe la carga completa (1/2$\cdot$C$\cdot$V$^2$ $\approx$ 34 mJ con +20 \%, τ $\approx$ 2,2 ms): debe ser un resistor antipulso con esa capacidad (a elegir, como en V3)
+\end{itemize}
+\paragraph{Diseño A$'$.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Sin cuantificar:} fuga de $C_F$ al primer uso tras almacenamiento: el fabricante admite hasta 200 \% del límite inicial después de 1000 h a 105 °C sin tensión (el híbrido y FK: dentro del límite)
+\item \textbf{Sin cuantificar:} «precisión degradada hacia corto» de U4 (2,1$\cdot$10$^{-6}$) queda en P2; sin el retardo discreto, la parte que accione antes de 4 s sería P1 (sin dato del reparto)
+\item \textbf{Sin cuantificar:} las dos llaves quedan del lado bajo: los cables del elemento calefactor están a $V_{CF}$ desde la carga; una fuga del cable LOAD− a masa (agua, aislación) acciona sin orden. V3 lo evita con la llave del lado alto
+\item \textbf{Sin cuantificar:} Q1 y Q2 pasan a ser el mismo número de parte y lote: se pierde la diversidad P-MOS / N-MOS (causa común no modelada)
+\end{itemize}
+\paragraph{Diseño B.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Sin cuantificar:} fuga de $C_F$ al primer uso tras almacenamiento: el fabricante admite hasta 200 \% del límite inicial después de 1000 h a 105 °C sin tensión (el híbrido y FK: dentro del límite)
+\end{itemize}
+\paragraph{Diseño C.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Sin cuantificar:} fuga de $C_F$ al primer uso tras almacenamiento: el catálogo FK da la vida en estante dentro del límite inicial (igual que el híbrido); el ensayo de lote sigue siendo condición
+\end{itemize}
+\paragraph{Diseño D.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Cumple todos los requisitos; no agrega riesgos sin cuantificar respecto de V3.
+\end{itemize}

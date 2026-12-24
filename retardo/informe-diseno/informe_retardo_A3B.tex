@@ -75,14 +75,14 @@ Almacenamiento & hasta 3 años sin tensión, sin prueba antes del uso\\
 Energía & 1 capacitor híbrido Panasonic EEHZK1E471P, 470~µF 25~V\\
 Habilitación & retardo Q5A–Q5B y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 24/12/2026 (revisión A3B.11)\\
+Fecha & 24/12/2026 (revisión A3B.12)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
 \end{titlepage}
 
 \section*{Registro de revisiones}
-\begin{tabular}{@{}llp{11.5cm}@{}}
+{\small\begin{tabular}{@{}llp{12.2cm}@{}}
 \toprule Rev. & Fecha & Cambios\\\midrule
 A3 & 21/12/2026 & Primera edición: un capacitor híbrido de 470~µF, U3, lazo J5.\\
 A3B & 23/12/2026 & Responde la auditoría \cite{audit} punto por punto (anexo~\ref{sec:auditoria}). Corrige dos defectos de diseño encontrados al revisarla: el primer WAKE del TPL5010-Q1 puede no salir con DONE a masa, y el bloqueo de carga quedaba alimentado desde $C_F$. Rehace el modelo de juntas de soldadura sin el dato mal atribuido. Agrega esquemático completo y lista de conexiones. Quita el encapsulado por potting y la descarga manual.\\
@@ -97,8 +97,9 @@ A3B.8 & 24/12/2026 & Optimización por versiones (sección~\ref{sec:versiones});
 A3B.9 & 24/12/2026 & $k_1 = 10^6$, $k_2 = k_3 = k_4 = 10^4$~USD; V6; propuesta V3; courier 100~USD por envío.\\
 A3B.10 & 24/12/2026 & Implementa V3: Q5A–Q5B en serie, $R_H$ 1,3~MΩ, cables con terminación mecánica, courier.\\
 A3B.11 & 24/12/2026 & Responde la auditoría de arquitectura A3B.10 \cite{audit11} (anexo~\ref{sec:audit11}); archivos adjuntos al PDF, con el modelo de A3 en el vocabulario del informe.\\
+A3B.12 & 24/12/2026 & Diseños A, B, C y D por nivel de costo (sección~\ref{sec:disenos}), con el mismo modelo fila por fila. Corrige la referencia \cite{zkp} (desde A3B.6 la versión P es la de la lista).\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \tableofcontents
 \newpage
@@ -141,6 +142,7 @@ Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 +
 \item \textbf{La energía alcanza con el consumo de catálogo, no con cualquier fuga de $C_F$.} En el peor caso (pulso de 10,8~V, 338~µF efectivos, 2,33~Ω, 55~s) la corriente total admisible es 22~µA para 2~\Asms{} y 11,4~µA para 3,7~\Asms{}. Las piezas suman 9,9~µA como máximo de catálogo a 25~°C. El catálogo de $C_F$ no da la fuga al primer uso tras almacenamiento y advierte que aumenta \cite{zk}: es el riesgo físico de P3 sin cuantificar.
 \item \textbf{Las juntas de soldadura son el 49~\% de P3 y su cálculo de A3 no estaba justificado.} La cifra «200–600 por millón de juntas» no está en la fuente citada, y el factor de fabricación ×0,1 no tenía respaldo. Con el modelo nuevo (62 juntas SMD y 4 a mano que impiden el accionamiento, 572 defectos por millón de juntas, del estudio de 2007 sobre 3700 millones de juntas \cite{oresjo07}; la fracción que pasa la prueba, de su tabla de tipos de defecto; y la fracción que se abre en campo, supuesta; J1 y J4 con terminación mecánica \cite{mil217n1}), P3 queda en $1{,}2\cdot10^{-4}$ (A3: $6{,}5\cdot10^{-5}$). Con 300 por millón, un proceso actual con control de pasta e inspección óptica (estimación, no dato publicado), sería $9{,}1\cdot10^{-5}$. Si un cribado ambiental eliminara el 90~\% de los defectos que pasan la prueba (eficacia \emph{supuesta}, sin dato propio), P3 bajaría a $6{,}6\cdot10^{-5}$; y con un lote piloto que mida menos de 250 defectos por millón, a $6{,}3\cdot10^{-5}$ (tabla~\ref{tab:mejoras}). El lote piloto no elimina defectos: reemplaza un dato publicado por uno medido.
 
+\item \textbf{Diseños por nivel de costo (sección~\ref{sec:disenos}), por placa aceptada:} A 1,18~USD (objetivo 1,0; no cumple el bloqueo de carga ni la protección de entrada; P1 $4{,}3\cdot10^{-7}$), A$'$ 1,45 (A con todos los requisitos), B 1,69 (P3 $1{,}32\cdot10^{-4}$), C 1,95 (P3 $1{,}22\cdot10^{-4}$), D 2,47 (P3 $8{,}7\cdot10^{-5}$). 1~USD no se alcanza a 1000~u: los costos fijos son 0,33~USD por placa; A llega a 0,96 a 5000~u. B y C usan $C_F$ electrolítico de aluminio y entregan menos energía en el peor caso (2,88 y 2,98~\Asms{} a 55~s).
 \item \textbf{Costo: 2,14~USD por placa puesta a 1000~u (V3).} Al cotizar en LCSC (A3B.5), U3 (TPS3808G01, 1,12~USD), U4 (TPL5010-Q1, 0,81) y $C_F$ (0,78) llevaban la placa a 4,88~USD; TI directo tampoco es más barato (0,84 y 0,73 \cite{tiprecio}). A3B.6 cambia las tres: U4 por el TPL5010DDCR (0,19~USD, misma hoja de datos sin calificación automotriz \cite{snas651}), U3 por un retardo discreto (Q5, $R_H$, $C_H$: 0,09~USD) y $C_F$ por la versión estándar (0,39). A3B.10 implementa la versión V3 (sección~\ref{sec:versiones}): importación por courier sin despachante \cite{rg5608,dhl26}, J1 y J4 con terminación mecánica \cite{mil217n1} y el retardo como par en serie Q5A–Q5B (0,05~USD más). El retardo discreto tiene más margen sobre 4~s que U3 (0,20 frente a 0,1~s, sección~\ref{sec:tiempo}) y quita 2,4–5~µA de consumo.
 \item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010 con el RC de DONE y del retardo de Q5A–Q5B, en especial la $V_{DS}$ de Q5B (sección~\ref{sec:pendientes}).
 \end{itemize}
@@ -224,7 +226,7 @@ donde $k_i$ es el costo, en USD, de que la falla $i$ ocurra una vez. Se elige el
 \]
 Un costo único (herramental, lote piloto) se reparte entre las placas de la producción. Si alguna falla no admite un valor en dinero, se le fija en cambio un \textbf{límite máximo} (por ejemplo $P_1 < 10^{-8}$), y $J$ se minimiza entre los diseños que lo cumplen.
 
-\textbf{Valores fijados por el usuario (24/12/2026):} $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD. \textbf{Objetivo de costo} (usuario, A3B.5): 2~USD por placa puesta en Argentina, máximo 2,5. V3 cuesta 2,14~USD por placa fabricada y 2,20 por aceptada (3~\% de rechazo): cumple el máximo y supera el objetivo en 0,20~USD. La auditoría de arquitectura A3B.10 \cite{audit11} toma un objetivo de 1,70~USD por aceptada, que no figura entre los requisitos del usuario y queda a confirmar. Con PCB y ensamblado en cero la placa costaría 1,80~USD por aceptada (verificado: $(1{,}2873 \times 1{,}02 \times 1{,}19 + 0{,}070 \times 1{,}19 + 0{,}100)/0{,}97$), de modo que 1,70 no se alcanza sin bajar materiales, flete o derechos. Antes, el texto decía: los valores de $k_1$ a $k_4$, o los límites, todavía no están definidos. Hasta entonces el informe da las cinco magnitudes por separado y la condición de conveniencia de cada mejora en función de $k_3$.
+\textbf{Valores fijados por el usuario (24/12/2026):} $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD. \textbf{Objetivo de costo} (usuario, A3B.5): 2~USD por placa puesta en Argentina, máximo 2,5. V3 cuesta 2,14~USD por placa fabricada y 2,20 por aceptada (3~\% de rechazo): cumple el máximo y supera el objetivo en 0,20~USD. La auditoría de arquitectura A3B.10 \cite{audit11} tomaba un objetivo de 1,70~USD por aceptada. \textbf{El usuario fijó después (24/12/2026) cuatro niveles}: 1,0; 1,7; 2,0 y 2,5~USD, con un diseño para cada uno (A, B, C y D, sección~\ref{sec:disenos}). Con PCB y ensamblado en cero la placa costaría 1,80~USD por aceptada (verificado: $(1{,}2873 \times 1{,}02 \times 1{,}19 + 0{,}070 \times 1{,}19 + 0{,}100)/0{,}97$), de modo que 1,70 no se alcanza sin bajar materiales, flete o derechos. Antes, el texto decía: los valores de $k_1$ a $k_4$, o los límites, todavía no están definidos. Hasta entonces el informe da las cinco magnitudes por separado y la condición de conveniencia de cada mejora en función de $k_3$.
 
 \subsection{Estado actual}
 \begin{table}[H]\centering
@@ -776,6 +778,68 @@ Con los $k$ del usuario y el costo por placa aceptada (misma base que P1–P4; c
 \textbf{Propuesta: V3} (V1 + V2b + Q5 en serie): 2,14~USD por placa (2,20 por aceptada), P3 $1{,}2\cdot10^{-4}$ (\unoen{8500}), esperado 3,43~USD. Las llaves dobles se deciden con el cribado: si se cotiza un cribado por menos de 0,42~USD por placa, rinde más que V4–V6 juntas.
 
 % =====================================================================
+\section{Diseños A, B, C y D por nivel de costo}\label{sec:disenos}
+\textbf{Pedido del usuario (24/12/2026):} cuatro diseños que cambien costo por probabilidad, de A (el más barato) a D, con objetivos de 1,0; 1,7; 2,0 y 2,5~USD por placa. \textbf{Lo que no cambia en ninguno:} un único pulso de entrada carga $C_F$, la placa cuenta el retardo y al cumplirse descarga $C_F$ sobre el elemento calefactor que corta el hilo. Los cuatro tienen $C_F$ de 470~µF, U2 (HT7533-1), U4 (TPL5010 con $R_T$, mismo presupuesto de tiempo de la sección~\ref{sec:tiempo}), el RC de DONE, el lazo J5 y la llave Q2. Los objetivos se toman \textbf{por placa aceptada} (÷ 0,97), la misma base de P1–P4 y de $J$; la tabla da también el costo por placa fabricada.
+
+\subsection{Método}
+\begin{itemize}
+\item \textbf{Mismo modelo, sin atajos.} \texttt{disenos\_B.py} parte de la lista de materiales completa (\texttt{datos\_placa.py}) y del modelo fila por fila de V3 (\texttt{filas\_B\_geo.json}). Cada cambio quita o agrega piezas, juntas, juntas críticas y tipos, y quita, duplica o cambia de efecto las filas del modelo. El término de juntas se recalcula con las juntas críticas de cada diseño (sección~\ref{sec:juntas}) y P1 de la combinación Q1 + Q2 con las probabilidades latentes de cada rama. \textbf{Control:} con la lista de cambios vacía el script reproduce exactamente P1–P4, los materiales, las juntas críticas, los tipos y el costo de V3; D reproduce P3 de V6 del registro de versiones ($8{,}746\cdot10^{-5}$).
+\item \textbf{Costo} con el modelo de la sección~\ref{sec:costo} (1000~u, courier 100~USD por envío). Precios nuevos leídos en LCSC el 24/12/2026 \cite{lcsc2}.
+\item \textbf{Energía} con las ecuaciones de la sección~\ref{sec:energia} (pulso de 10,8~V, 338~µF efectivos, corte a 2,75~V), con la ESR del capacitor de cada diseño y su consumo máximo de catálogo.
+\item \textbf{Regla para elegir los cambios de cada nivel:} primero los cambios cuyo efecto está cuantificado y que cuestan menos $J$ por dólar ahorrado (la calidad de $C_F$); después las barreras (Q5); los cambios que quitan un requisito o agregan un riesgo que el modelo no mide se usan solo si el objetivo no se alcanza sin ellos (solo en A).
+\end{itemize}
+
+\subsection{Cambios disponibles}
+\begin{table}[H]\centering
+\caption{Cada cambio aplicado solo sobre V3 (\texttt{disenos\_B.py}; costo por placa aceptada; $J$ con los $k$ del usuario). Un $\Delta J$ negativo no significa que el cambio convenga: $J$ no incluye los requisitos que se pierden ni los riesgos sin cuantificar (sección~\ref{sec:dis_riesgos}).}\label{tab:dis_cambios}
+\input{tab_B_disenos_cambios.tex}
+\end{table}
+\begin{itemize}
+\item \textbf{$C_F$ de aluminio.} El híbrido ZK (0,385~USD) es la pieza más cara. Panasonic FK EEEFK1E471P (C248607, 0,189~USD): AEC-Q200, −55 a +105~°C, fuga ≤ 0,01·C·V a 2~min, vida en estante de 1000~h a 105~°C con la fuga dentro del límite inicial, Z 0,08~Ω a 100~kHz, tan~$\delta$ 0,14 \cite{fk}. KNSCHA RST470UF25V032 (C4747956, 0,044~USD): uso general, −40 a +105~°C, misma fuga inicial, tan~$\delta$ ≤ 0,16, y tras 1000~h a 105~°C sin tensión la fuga puede llegar al 200~\% del límite \cite{rst}. Tasa: MIL-HDBK-217F Notice 2, p.~A-8, aluminio (CU) 0,0013 fallas/$10^6$~h en $G_B$ con $\pi_Q$ = 10 → 13~FIT \cite{mil217}, diez veces la central del híbrido (1,3~FIT, apoyada en el dato de campo de Panasonic para polímero \cite{pana}, que no se aplica a un electrolítico). Sin dato del fabricante, no se toma un límite bajo. La ESR se toma de tan~$\delta$ a 120~Hz (0,40 y 0,45~Ω) por el cociente de impedancia a −25~°C (≤ 2 en las dos hojas): 0,79 y 0,90~Ω. Es conservador para una descarga de ≈ 1~ms.
+\item \textbf{Q5 simple} (como A3B.9, $R_H$ 1,2~MΩ: habilitación mínima 4,48~s y liberación máxima 24,97~s, cálculo de A3B.9 en \texttt{resultados\_V0.json}). Vuelve el corto de Q5 a P3: es la V3 al revés.
+\item \textbf{Sin retardo discreto} (sin Q5, $R_H$, $C_H$). El WAKE forzado de U4 («pin de salida en corto al nivel activo», $4{,}3\cdot10^{-7}$) pasa entero a P1: con $k_1 = 10^6$ cuesta 0,43~USD esperados contra 0,21 de ahorro.
+\item \textbf{Dos N-MOS del lado bajo.} Q1 pasa a ser un AO3400A en serie con Q2, con la gate desde WAKE por R11 (R10 a masa); salen Q4, R7, R8, DZ y $C_8$. Con 3,3~V de gate el AO3400A tiene $R_{DS(on)}$ ≤ 48~mΩ a 2,5~V \cite{aods}. Siguen siendo dos llaves con mandos distintos (WAKE directo y HAB), pero del mismo número de parte, y los cables del elemento quedan a $V_{CF}$ desde la carga.
+\item \textbf{Sin bloqueo de carga} (sin TL431, Q\_in, divisor y D6) y \textbf{sin protecciones} (sin F1 y D3): bajan P3 porque salen piezas en serie con la carga, pero se pierden requisitos (sección~\ref{sec:dis_riesgos}).
+\item \textbf{Llaves dobles en paralelo} (Q2, Q1, Q4, Q\_in): el abierto de una no impide el accionamiento; los cortos se duplican (sección~\ref{sec:versiones}).
+\end{itemize}
+
+\subsection{Composición y resultados}
+\begin{table}[H]\centering
+\caption{Qué sale y qué entra respecto de V3 (\texttt{disenos\_B.json}).}\label{tab:dis_bom}
+\input{tab_B_disenos_bom.tex}
+\end{table}
+\begin{table}[H]\centering
+\caption{Diseños A a D (\texttt{disenos\_B.py}). Costo a 1000~u; «Aceptada» = fabricada / 0,97. $J$ = costo por aceptada + $\sum k_i P_i$ con los $k$ del usuario. \Itt{} V50: peor caso a 55~s con el consumo máximo de catálogo. A$'$ es A con el bloqueo de carga y las protecciones.}\label{tab:disenos}
+\input{tab_B_disenos.tex}
+\end{table}
+\begin{itemize}
+\item \textbf{D (2,47~USD, objetivo 2,5).} V3 con las cuatro llaves dobles (V6). Es el de menor P3 ($8{,}7\cdot10^{-5}$, \unoen{11400}) y no agrega riesgos sin cuantificar. Paga con energía: el consumo máximo de catálogo sube 4~µA (fuga de las cuatro llaves nuevas) y el peor caso a 55~s baja de 3,97 a 3,25~\Asms.
+\item \textbf{C (1,95~USD, objetivo 2,0).} V3 con $C_F$ Panasonic FK. Sube P3 en $4{,}4\cdot10^{-6}$ (de \unoen{8500} a \unoen{8200}) y el peor caso a 55~s baja a 2,98~\Asms{} por la ESR.
+\item \textbf{B (1,69~USD, objetivo 1,7).} V3 con $C_F$ KNSCHA y Q5 simple. P3 $1{,}32\cdot10^{-4}$ (\unoen{7600}); peor caso a 55~s 2,88~\Asms. Es el único que admite, por catálogo, el doble de fuga tras almacenamiento.
+\item \textbf{A (1,18~USD, objetivo 1,0).} $C_F$ KNSCHA, sin retardo discreto, dos llaves del lado bajo, sin bloqueo de carga y sin protecciones. P1 sube unas 90 veces ($4{,}3\cdot10^{-7}$, \unoen{2,3 millones}). P3 baja a $8{,}2\cdot10^{-5}$ porque tiene 40 juntas críticas en lugar de 62 y menos piezas en serie con la carga. No cumple dos requisitos.
+\item \textbf{A$'$ (1,45~USD)} es el diseño más barato que cumple todos los requisitos: A con el bloqueo de carga y las protecciones.
+\item \textbf{1~USD no se alcanza a 1000~u.} Solo los costos fijos por placa (PCB, preparación, plantilla, flete, courier y derechos) suman 0,33~USD por aceptada; U4 y U2, que son parte de la función, otros 0,35 con merma y derechos. A 5000~u, con los mismos precios de piezas, A cuesta 0,96~USD por aceptada (a esa cantidad las piezas también bajan; no se cotizó).
+\end{itemize}
+
+\subsection{Energía de cada diseño}
+\begin{table}[H]\centering
+\caption{Peor caso de energía (sección~\ref{sec:energia}) con la ESR del $C_F$ de cada diseño y su consumo máximo de catálogo; A sin TL431 ni Q4 consume menos. $I_{adm}$: corriente total que todavía deja 3~\Asms{} a 55~s.}\label{tab:dis_energia}
+\input{tab_B_disenos_energia.tex}
+\end{table}
+El valor que corta el hilo sumergido no está medido (entre 2 y 3,7~\Asms, sección~\ref{sec:aplicacion}). Con 2~\Asms{} los seis diseños alcanzan. Con 3~\Asms{} B y C no alcanzan a 55~s con el consumo máximo de catálogo (su $I_{adm}$ queda bajo el consumo); A, A$'$, V3 y D sí. Con 3,7~\Asms{} solo V3 alcanza a 55~s. Por eso B y C dependen del ensayo de corte sumergido más que V3.
+
+\subsection{Requisitos y riesgos que el modelo no mide}\label{sec:dis_riesgos}
+\input{tab_B_disenos_riesgos.tex}
+
+\subsection{Lectura}
+\begin{itemize}
+\item \textbf{Con los $k$ del usuario, $J$ baja con el costo} (A 2,47; A$'$ 3,02; B 3,06; C 3,22; D 3,40; V3 3,43~USD): las probabilidades modeladas son chicas frente a los centavos que se ahorran. Pero $J$ no cobra lo que A pierde: el bloqueo de carga a 9~V, la protección de entrada y el aislamiento de los cables del elemento hasta la orden. Esa comparación no la puede hacer el modelo y es una decisión del usuario.
+\item \textbf{Entre los que cumplen todos los requisitos y no agregan riesgos nuevos de topología} (B, C, V3, D), C es el de menor $J$ que conserva un capacitor calificado (AEC-Q200, vida en estante dentro del límite inicial). Conviene si el ensayo de corte sumergido confirma ≤ 2,98~\Asms; si hacen falta 3,7, queda V3 o D.
+\item \textbf{D compra P3 con energía:} si se elige D, el consumo de las llaves nuevas se tiene que medir (el máximo de catálogo de 1~µA por llave es a 30~V; a 11~V la fuga es menor, sin dato).
+\item \textbf{Ensayos que deciden entre diseños:} corte sumergido (energía), fuga de $C_F$ tras estante acelerado para el capacitor elegido (los dos electrolíticos tienen el mismo límite inicial que el híbrido, y RST admite el doble tras estante), y $R_{DS(on)}$ y fuga de las llaves en banco.
+\end{itemize}
+
+% =====================================================================
 \section{Pendientes y ensayos}\label{sec:pendientes}
 
 Cada afirmación del informe tiene uno de cuatro estados de evidencia, que no se mezclan: \textbf{texto corregido} (se cambió la redacción o un dato de identificación), \textbf{cálculo reproducido} (sale de un script con datos de catálogo y supuestos declarados), \textbf{ensayo realizado} (hay una medición registrada) y \textbf{requisito demostrado} (un ensayo con criterio de aceptación cubre el requisito en todo su rango). Hoy ningún requisito está demostrado: los números de este informe son cálculos reproducidos, y el único ensayo realizado \cite{prueba} no tiene registro de condiciones.
@@ -960,6 +1024,7 @@ Escenario geo. $\star$: fila nueva o cambiada en la revisión B. «S»: no cuant
 \texttt{esquema\_B.py}, \texttt{tablas\_B.py} & esquemático y tablas\\
 \texttt{costo\_B.py} & modelo de precio por placa puesta\\
 \texttt{variantes\_B.py} → \texttt{variantes\_B.json}, \texttt{VARIANTES.md} & registro de versiones V0–V6 (lee \texttt{filas\_V0.json} y \texttt{resultados\_V0.json})\\
+\texttt{disenos\_B.py} → \texttt{disenos\_B.json} & diseños A, B, C y D (lee \texttt{filas\_B\_geo.json}, \texttt{resultados\_B.json} y \texttt{filas\_V0.json})\\
 \texttt{LEEME\_auditor.txt} & requisitos y orden de ejecución\\
 \texttt{hashes\_B.py} → \texttt{tab\_B\_hash.tex} & huellas de entradas, scripts y salidas\\
 \end{tabular}
