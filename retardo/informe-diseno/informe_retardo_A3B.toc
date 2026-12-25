@@ -73,7 +73,7 @@
 \contentsline {subsection}{\numberline {16.11}¿Son óptimos? Búsqueda exhaustiva y variantes nuevas}{46}{subsection.16.11}%
 \contentsline {subsection}{\numberline {16.12}Más capacidad en lugar de un capacitor de baja ESR}{47}{subsection.16.12}%
 \contentsline {subsection}{\numberline {16.13}Lectura}{49}{subsection.16.13}%
-\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{49}{section.17}%
+\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{50}{section.17}%
 \contentsline {subsection}{\numberline {17.1}Método}{50}{subsection.17.1}%
 \contentsline {subsection}{\numberline {17.2}Validación de los modelos}{51}{subsection.17.2}%
 \contentsline {subsection}{\numberline {17.3}Resultados}{51}{subsection.17.3}%
