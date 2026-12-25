@@ -63,6 +63,15 @@ def _tipo(bom):
 def _esr(t, T, u):
     return esr(t, T, u) if t in CF else _esr0(t, T, u)
 S.tipo_cf = _tipo; S.esr_cf = _esr
+# Opción de solver adicional (solo se usa si las cuatro de simulacion_B no convergen): gmin y rshunt mayores.
+S.OPCIONES.append(".options tnom=25 method=gear reltol=1e-3 abstol=1e-8 vntol=1e-5 itl4=500 gmin=1e-9 rshunt=1e12")
+# Si aun así no converge, se repite el caso con paso máximo de 50 µs en la fase de carga (en vez de 1 ms).
+_armar = S.armar
+def _armar_paso(L, subs, tran, meas, control=None):
+    if getattr(ACTUAL, "paso_fino", False):
+        tran = tran.replace(" 0 1m uic", " 0 50u uic")
+    return _armar(L, subs, tran, meas, control)
+S.armar = _armar_paso
 
 def bom_de(cf):
     b = json.loads(json.dumps(S.boms()["V3"]))
@@ -92,6 +101,14 @@ def uno(clave, args):
         return h[clave]
     try:
         res = S.caso(args)
+        if any("too small" in e.lower() for x in res for e in x.get("err", [])):
+            ACTUAL.paso_fino = True
+            try:
+                res = S.caso(args)
+                for x in res:
+                    x["paso_fino"] = True
+            finally:
+                ACTUAL.paso_fino = False
     except Exception as e:
         res = [dict(err=[f"excepción: {e!r}"])]
     with _LOCK, open(CHK, "a", encoding="utf-8") as f:
@@ -114,6 +131,70 @@ def tareas(cf):
         p = escala(S.muestra(np.random.default_rng([h, 1000 + i]), "V3", "V30"), cf)
         t.append((f"mc|{cf}|{i}", (b, p, "normal", S.VARS)))
     return t
+
+# ----------------------------------------------------------------- PTC de menor resistencia (F1)
+# Hoja Bourns MF-MSMF (tabla de características a 23 °C): R_min y R_1max; precio LCSC por 1500 (verificado 25/12/2026).
+PTC = {  # id: (modelo, LCSC, R_min Ω, R_1max Ω, I_hold A, I_trip A, V_max V, USD)
+    "MSMF010": ("MF-MSMF010-2", "C12430", 0.70, 15.0, 0.10, 0.30, 60, 0.0383),
+    "MSMF020": ("MF-MSMF020-2", "C35456", 0.40, 6.0, 0.20, 0.40, 30, 0.0414),
+    "MSMF030": ("MF-MSMF030-2", "C12604", 0.30, 3.0, 0.30, 0.60, 30, 0.0483),
+}
+CF_PTC = ["ZK470", "RST470", "RV32_680", "2xRST470", "RV34_1000"]
+N_MC_PTC = int(os.environ.get("N_MC_PTC", "5"))
+
+def r_ptc(r, ptc):
+    """Lleva un valor sorteado log-uniforme en [0,7; 15] Ω al mismo cuantil del rango de la otra PTC."""
+    _, _, a, b, *_ = PTC[ptc]
+    u = math.log(r / 0.7) / math.log(15.0 / 0.7)
+    return a * (b / a) ** min(max(u, 0.0), 1.0)
+
+def tareas_ptc(cf, ptc):
+    b = bom_de(cf); h = int(hashlib.sha256("V3".encode()).hexdigest()[:6], 16); t = []
+    _, _, rmin, rmax, *_ = PTC[ptc]
+    if ptc != "MSMF010":                             # con MSMF010 son las esquinas esq10_8 ya corridas
+        for i, T in enumerate((-20.0, 35.0)):
+            ex = dict(Vp=10.8, Tp=0.300, tl=dict(vref=2.524, kvka=0.0027, ioff=5e-7, iref=6.5e-6), CF=470e-6 * 1.2, R_F1=rmax,
+                      d=dict(D1=1.0, D6=1.0, D2=1.0))
+            p = escala(S.esquina("V3", "V30", [h, 3000 + i], ex, T=T), cf)
+            t.append((f"ptc|{ptc}|esq10_8|{cf}|{i}", (b, p, "normal", S.VARS)))
+        for i in range(N_MC_PTC):
+            p = escala(S.muestra(np.random.default_rng([h, 1000 + i]), "V3", "V30"), cf)
+            p["R_F1"] = r_ptc(p["R_F1"], ptc)
+            t.append((f"ptc|{ptc}|mc|{cf}|{i}", (b, p, "normal", S.VARS)))
+    for i, T in enumerate((-20.0, 35.0)):           # 9,0 V con umbral mínimo y PTC en R_min: no debe cargar
+        ex = dict(Vp=9.0, Tp=0.300, tl=dict(vref=2.466, kvka=0.0014, ioff=5e-7, iref=0.0), R_F1=rmin)
+        p = escala(S.esquina("V3", "V30", [h, 2000 + i], ex, T=T), cf)
+        t.append((f"ptc|{ptc}|no9|{cf}|{i}", (b, p, "solo_carga", S.VARS)))
+    return t
+
+def main_ptc():
+    T = [t for ptc in PTC for cf in CF_PTC for t in tareas_ptc(cf, ptc)]
+    with ThreadPoolExecutor(4) as ex:
+        res = dict(zip([k for k, _ in T], ex.map(lambda kv: uno(*kv), T)))
+    base = json.load(open(os.path.join(HERE, "variantes_cf_B.json")))["resultados"]
+    R = {}
+    for ptc in PTC:
+        for cf in CF_PTC:
+            def g(k, var="V50", campo="i2t"):
+                return next((x.get(campo) for x in res.get(k, []) if x.get("var") == var), None)
+            if ptc == "MSMF010":
+                esq = [dict(vcf_fin=e["vcf_fin"], i2t_V50=e["i2t_V50"]) for e in base[cf]["esquina_10_8"]]
+                mcmin = base[cf]["mc"]["i2t_min"]["V50"]
+            else:
+                esq = [dict(vcf_fin=g(f"ptc|{ptc}|esq10_8|{cf}|{i}", campo="vcf_fin"), i2t_V50=g(f"ptc|{ptc}|esq10_8|{cf}|{i}"))
+                       for i in range(2)]
+                mcmin = min((g(f"ptc|{ptc}|mc|{cf}|{i}") or 0) for i in range(N_MC_PTC))
+            no9 = [dict(vcf_fin=g(f"ptc|{ptc}|no9|{cf}|{i}", campo="vcf_fin"), tpor=g(f"ptc|{ptc}|no9|{cf}|{i}", campo="tpor"))
+                   for i in range(2)]
+            err = sum(1 for k, v in res.items() if f"|{ptc}|" in k and k.endswith(tuple(f"|{cf}|{i}" for i in range(20)))
+                      for x in v if x.get("err"))
+            R[f"{ptc}|{cf}"] = dict(ptc=ptc, cf=cf, esquina_10_8=esq, mc_i2t_min_V50=mcmin, no_carga_9V=no9, errores=err,
+                                    usd=base[cf]["usd_CF"] + PTC[ptc][7] - PTC["MSMF010"][7])
+            r = R[f"{ptc}|{cf}"]
+            print(f"{ptc} {cf:10s} esq {[(e['vcf_fin'], e['i2t_V50']) for e in esq]} mcmin {mcmin} "
+                  f"9V {[(n['vcf_fin'], n['tpor']) for n in no9]} err {err}", flush=True)
+    json.dump(dict(ptc=PTC, cf=CF_PTC, n_mc=N_MC_PTC, resultados=R), open(os.path.join(HERE, "variantes_ptc_B.json"), "w"),
+              indent=1, ensure_ascii=False, default=float)
 
 def biseccion(f_ok, lo, hi, n, log=False):
     hist = []
@@ -197,4 +278,7 @@ def main(cfs):
               f"fuga {r['biseccion']['fuga_critica']['limite_cumple']:.1f} err {r['errores']}")
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ORDEN)
+    if sys.argv[1:] == ["ptc"]:
+        main_ptc()
+    else:
+        main(sys.argv[1:] or ORDEN)
