@@ -21,7 +21,7 @@ SEM = json.load(open(os.path.join(HERE, "mlcc_samsung.json")))
 CASOS = {}
 for ln in open(os.path.join(HERE, "simulacion_B_casos.jsonl"), encoding="utf-8"):
     d = json.loads(ln); CASOS[d["clave"]] = d["res"]          # la última corrida de cada clave
-DIS = ["V3", "A", "A′", "B", "C", "D", "N2"]
+DIS = ["V3", "A", "A′", "B", "C", "D", "N2", "N5"]
 TV = {"V30": 30.0, "V50": 50.0}
 
 def c(x, n=2):
@@ -148,8 +148,8 @@ o.append(r"\bottomrule\end{tabular}")
 open(os.path.join(HERE, "tab_B_comparacion.tex"), "w").write("\n".join(o) + "\n")
 print("\n".join(o))
 
-# ---- resumen de N2, la configuración vigente (A3B.15): cada número sale de disenos_B.json, resultados_B.json y simulacion_B.json
-n = DB["N2"]; s = S["resumen"]["N2"]; bi = S["biseccion"]["N2"]
+# ---- resumen de N5 (vigente, A3B.17) y de N2 (alternativa): cada número sale de disenos_B.json, resultados_B.json y simulacion_B.json;
+#      cada veredicto se decide aquí con el número, no a mano
 RB_ = json.load(open(os.path.join(HERE, "resultados_B.json")))["energia"]
 def i2t_peor(V0, dis):
     """Peor caso de las ecuaciones de disenos_B (338 µF efectivos, consumo máximo 55 s, corte 2,75 V, R_w con ESR) con otro V0."""
@@ -157,19 +157,27 @@ def i2t_peor(V0, dis):
     return max(Vf ** 2 - RB_["V_corte_spec_V"] ** 2, 0) * Ce / (2 * DB[dis]["Rw_ohm"]) * 1e3
 def sci_(x):
     m, e = f"{x:.1e}".split("e"); return f"${m.replace('.', '{,}')}\\cdot10^{{{int(e)}}}$"
-o = [r"{\small\begin{tabular}{>{\raggedright}p{4.4cm}>{\raggedright}p{6.4cm}>{\raggedright\arraybackslash}p{4.4cm}}",
-     r"\toprule Magnitud & N2 (\texttt{" + S["configuracion"]["N2"] + r"}) & Método y veredicto\\\midrule",
-     f"Costo por placa, 1000~u & {c(n['costo'], 3)}~USD puesta; {c(n['costo_aceptada'], 4)} por aceptada & calculado; parcial (sin prueba, cribado, cables)\\\\",
-     f"$J$ con los $k$ del usuario & {c(n['esperado_usuario'], 3)}~USD por aceptada & calculado\\\\"]
-for e, q in (("P1", "antes de 4~s"), ("P2", "temprano"), ("P3", "no acciona"), ("P4", "tardío")):
-    o.append(f"{e} ({q}) & {sci_(n['P'][e])} ({unoen(n['P'][e])}) & calculado; no es una tasa observada\\\\")
-o += [f"Riesgos sin cuantificar & {len(n['riesgos_sin_cuantificar'])}: fuga de $C_F$ tras estante; cables del elemento a $V_{{CF}}$; Q1 y Q2 del mismo lote & sin cota del efecto agregado\\\\",
-      f"Monte Carlo eléctrico & {s['mc']['V30']['n']} sorteos × V30 y V50: {sum(s['mc'][v]['clases'].get('ventana', 0) for v in ('V30', 'V50'))}/{sum(s['mc'][v]['n'] for v in ('V30', 'V50'))} en la ventana; \\Itt{{}} mín. {c(s['mc']['V50']['i2t_min'], 1)}~\\Asms & \\textbf{{cumple en simulación}}\\\\",
-      f"Pulso de 9,0~V & $V_{{CF}}$ máx. {c(s['no_carga_9V']['vcf_max'] * 1e3, 1)}~mV; U4 no arranca & \\textbf{{cumple en simulación}}\\\\",
-      f"Pulso de 10,8~V ($\\ge$ 9,5~V) & {c(s['carga_10_8V']['vcf_fin_min'])}~V en la esquina; {c(s['mc']['V30']['vcf_fin_min'])}~V mín. en el MC & \\textbf{{no cumple en simulación}}\\\\",
-      f"Peor caso de las ecuaciones & {c(n['energia']['V50']['I2t_peor_A2ms'])}~\\Asms{{}} con $V_0$ = 9,5~V; {c(i2t_peor(s['carga_10_8V']['vcf_fin_min'], 'N2'))}~\\Asms{{}} con la carga simulada de la esquina & \\textbf{{no cumple}} con 2~\\Asms{{}} en la esquina\\\\",
-      f"WAKE alto desde el arranque & primer accionamiento a {c(min(t for t in s['wake_forzado']['tact'] if t), 1)}~s & \\textbf{{cumple en simulación}} ($\\ge$ 4~s)\\\\",
-      f"Fuga de $C_F$ que baja V50 a 3~\\Asms & {c(bi['fuga_critica']['limite_cumple'], 0)}–{c(bi['fuga_critica']['limite_no_cumple'], 0)}~µA (piezas típicas) & \\textbf{{indeterminado}}: falta la fuga tras estante\\\\",
-      r"Verificado en placa & ninguno & lote piloto pendiente\\",
-      r"\bottomrule\end{tabular}}"]
-open(os.path.join(HERE, "tab_B_resumen_N2.tex"), "w").write("\n".join(o) + "\n")
+def resumen(dk, extra_riesgo=""):
+    n = DB[dk]; s = S["resumen"][dk]; bi = S["biseccion"][dk]
+    ven = sum(s['mc'][v]['clases'].get('ventana', 0) for v in ('V30', 'V50')); tot = sum(s['mc'][v]['n'] for v in ('V30', 'V50'))
+    ver = lambda ok: r"\textbf{cumple en simulación}" if ok else r"\textbf{no cumple en simulación}"
+    ip = i2t_peor(s['carga_10_8V']['vcf_fin_min'], dk)
+    o = [r"{\small\begin{tabular}{>{\raggedright}p{4.4cm}>{\raggedright}p{6.4cm}>{\raggedright\arraybackslash}p{4.4cm}}",
+         r"\toprule Magnitud & " + dk + r" (\texttt{" + S["configuracion"][dk] + r"}) & Método y veredicto\\\midrule",
+         f"Costo por placa, 1000~u & {c(n['costo'], 3)}~USD puesta; {c(n['costo_aceptada'], 4)} por aceptada & calculado; parcial (sin prueba, cribado, cables)\\\\",
+         f"$J$ con los $k$ del usuario & {c(n['esperado_usuario'], 3)}~USD por aceptada & calculado\\\\"]
+    for e, q in (("P1", "antes de 4~s"), ("P2", "temprano"), ("P3", "no acciona"), ("P4", "tardío")):
+        o.append(f"{e} ({q}) & {sci_(n['P'][e])} ({unoen(n['P'][e])}) & calculado; no es una tasa observada\\\\")
+    o += [f"Riesgos sin cuantificar & {len(n['riesgos_sin_cuantificar'])}: fuga de $C_F$ tras estante; cables del elemento a $V_{{CF}}$; Q1 y Q2 del mismo lote{extra_riesgo} & sin cota del efecto agregado\\\\",
+          f"Monte Carlo eléctrico & {s['mc']['V30']['n']} sorteos × V30 y V50: {sum(s['mc'][v]['clases'].get('ventana', 0) for v in ('V30', 'V50'))}/{sum(s['mc'][v]['n'] for v in ('V30', 'V50'))} en la ventana; \\Itt{{}} mín. {c(s['mc']['V50']['i2t_min'], 1)}~\\Asms & {ver(ven == tot)}\\\\",
+          f"Pulso de 9,0~V & $V_{{CF}}$ máx. {c(s['no_carga_9V']['vcf_max'] * 1e3, 1)}~mV; U4 {'no arranca' if s['no_carga_9V']['arranques_U4'] == 0 else 'arranca'} & {ver(s['no_carga_9V']['vcf_max'] < 1 and s['no_carga_9V']['arranques_U4'] == 0)}\\\\",
+          f"Pulso de 10,8~V ($\\ge$ 9,5~V) & {c(s['carga_10_8V']['vcf_fin_min'])}~V en la esquina; {c(s['mc']['V30']['vcf_fin_min'])}~V mín. en el MC & {ver(min(s['carga_10_8V']['vcf_fin_min'], s['mc']['V30']['vcf_fin_min']) >= 9.5)}\\\\",
+          f"Peor caso de las ecuaciones & {c(n['energia']['V50']['I2t_peor_A2ms'])}~\\Asms{{}} con $V_0$ = 9,5~V; {c(ip)}~\\Asms{{}} con la carga simulada de la esquina & con esa carga, \\textbf{{{'cumple' if ip >= 2 else 'no cumple'}}} con 2~\\Asms{{}} y \\textbf{{{'cumple' if ip >= 3.7 else 'no cumple'}}} con 3,7\\\\",
+          f"WAKE alto desde el arranque & primer accionamiento a {c(min(t for t in s['wake_forzado']['tact'] if t), 1)}~s & {ver(min(t for t in s['wake_forzado']['tact'] if t) >= 4)} ($\\ge$ 4~s)\\\\",
+          f"Fuga de $C_F$ que baja V50 a 3~\\Asms & {c(bi['fuga_critica']['limite_cumple'], 0)}–{c(bi['fuga_critica']['limite_no_cumple'], 0)}~µA (piezas típicas) & \\textbf{{indeterminado}}: falta la fuga tras estante\\\\",
+          r"Verificado en placa & ninguno & lote piloto pendiente\\",
+          r"\bottomrule\end{tabular}}"]
+    open(os.path.join(HERE, f"tab_B_resumen_{dk}.tex"), "w").write("\n".join(o) + "\n")
+resumen("N5", "; F1 de 0,3~A y 30~V con D3 sin verificar para esa energía")
+resumen("N2")
+

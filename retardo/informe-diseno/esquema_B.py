@@ -5,9 +5,9 @@ habilitación (par en serie Q5A–Q5B con R_H y C_H, y lazo J5). Hoja 3: llaves 
 AC_A, IN_B, K) están unidas. Las conexiones coinciden con la columna «red» de datos_placa.py.
 En violeta: piezas nuevas o con valor cambiado respecto de A3.
 Escribe las hojas de cada diseño (A3B.16), con el sufijo de la variante de la hoja:
-  hoja 1: B_esq_entrada.png (V3), _N2 (N2, A′, B: RST), _C (FK), _D (Q_in doble), _A (sin bloqueo ni protección);
+  hoja 1: B_esq_entrada.png (V3), _N2 (N2, A′, B: RST), _N5 (RST y PTC MF-MSMF030), _C (FK), _D (Q_in doble), _A (sin bloqueo ni protección);
   hoja 2: B_esq_control.png (par Q5A–Q5B: V3, N2, C, D), _B (Q5 simple), _A (sin habilitación: A, A′);
-  hoja 3: B_esq_llaves.png (P alto: V3, B, C), _D (llaves dobles), _N2 (N + N bajo: N2), _A (N + N bajo sin Q5: A, A′).
+  hoja 3: B_esq_llaves.png (P alto: V3, B, C), _D (llaves dobles), _N2 (N + N bajo: N2 y N5), _A (N + N bajo sin Q5: A, A′).
 """
 import os
 import schemdraw
@@ -44,13 +44,13 @@ def ictitle(d, ic, text):
     d += elm.Label().at((ic.center[0], ic.center[1])).label(text, fontsize=9, valign="center")
 
 # ================================================================ hoja 1
-def hoja1(archivo, cf_txt, cf_color=K_, bloqueo=True, proteccion=True, qin_doble=False):
+def hoja1(archivo, cf_txt, cf_color=K_, bloqueo=True, proteccion=True, qin_doble=False, f1_txt=None):
   """Hoja 1. bloqueo=False: sin TL431, Q_in, divisor ni D6 (carga directa por R_s, diseño A). proteccion=False: sin F1 ni D3.
   qin_doble: Q_in y Q_inb en paralelo (D)."""
   with schemdraw.Drawing(file=os.path.join(FIG, archivo), dpi=220, show=False) as d:
     tag(d, (0, 9), "IN A", "left"); tag(d, (0, 0), "IN B", "left")
     if proteccion:
-        part(d, elm.Fuse(), (0, 9), (3, 9), "F1 PTC\n30 V, 0,1 A", "top")
+        part(d, elm.Fuse(), (0, 9), (3, 9), f1_txt or "F1 PTC\n30 V, 0,1 A", "top", NEW if f1_txt else K_)
     else:
         W(d, (0, 9), (3, 9))
     part(d, elm.Resistor(), (3, 9), (6, 9), "R_s 4,7 Ω\nanti-pulso", "top")
@@ -124,6 +124,7 @@ hoja1("B_esq_entrada_N2.png", RST, NEW)                                         
 hoja1("B_esq_entrada_C.png", "C_F\n470 µF 25 V\nEEEFK1E471P (AEC-Q200)", NEW)     # C
 hoja1("B_esq_entrada_D.png", "C_F\n470 µF 25 V\nEEHZK1E471P", qin_doble=True)     # D
 hoja1("B_esq_entrada_A.png", RST, NEW, bloqueo=False, proteccion=False)           # A
+hoja1("B_esq_entrada_N5.png", RST, NEW, f1_txt="F1 MF-MSMF030-2\n30 V, 0,3 A, ≤ 3 Ω")   # N5 (vigente)
 
 # ================================================================ hoja 2
 def hoja2(archivo, hab="par"):

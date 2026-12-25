@@ -8,7 +8,7 @@
   "MB10S": "onsemi MB10S rev. 3: V_F ≤ 1,0 V a 0,5 A; figura 5 (típica); fuga figura 2 (≈ 0,03 µA típ. a 25 °C) a 5 µA (máx. a 1000 V)",
   "BAV70": "onsemi BAV70L: V_F ≤ 715/855/1000/1250 mV a 1/10/50/150 mA; figura 2 típica; I_R figura 3 (≈ 2,5 nA a 25 °C)",
   "BAS116H": "Nexperia BAS116H rev. 3: V_F ≤ 0,90/1,00/1,10/1,25 V a 1/10/50/150 mA; figura 1 típica; I_R 3 pA típ., 5 nA máx.",
-  "PTC": "Bourns MF-MSMF010/33X (representativo de «PTC 30 V, I_hold 0,1 A», a elegir): R_min 0,7 Ω, R_1max 15 Ω; paso a alta resistencia en ≤ 1,5 s a 0,5 A",
+  "PTC": "Bourns MF-MSMF010/33X (representativo de «PTC 30 V, I_hold 0,1 A», a elegir): R_min 0,7 Ω, R_1max 15 Ω; paso a alta resistencia en ≤ 1,5 s a 0,5 A. N5: MF-MSMF030-2, R_min 0,30 Ω, R_1max 3,0 Ω",
   "MLCC": "Samsung Electro-Mechanics, curvas de polarización y temperatura de CL21A106KAYNNN, CL31A106KBHNNN, CL10A105KB8NNN y CL21B475KOFNNN (esta última como representativa de C_DN, a elegir); tolerancia ±10 % (código K); aislamiento ≥ 500 MΩ·µF (supuesto de catálogo, como en el informe)",
   "ZK": "Panasonic ZK (ABA0000C1229): 470 µF ±20 %; ESR 20 mΩ a 100 kHz; tan δ 0,14 a 120 Hz (0,395 Ω equivalentes); −40 °C: ESR ≤ 0,3 Ω a 100 kHz tras ensayo de vida",
   "FK": "Panasonic FK EEEFK1E471P: Z 0,08 Ω a 100 kHz; tan δ 0,14 a 120 Hz; Z(−25 °C)/Z(20 °C) ≤ 2",
@@ -190,6 +190,10 @@
   "N2": {
    "redes": 25,
    "sueltas": {}
+  },
+  "N5": {
+   "redes": 25,
+   "sueltas": {}
   }
  },
  "n_mc": 40,
@@ -200,11 +204,12 @@
   "B": "90dadb5d",
   "C": "9f024e5f",
   "D": "945ad4ec",
-  "N2": "f2036289"
+  "N2": "f2036289",
+  "N5": "a4d2c9b8"
  },
  "registro": {
-  "lineas": 619,
-  "claves": 616,
+  "lineas": 711,
+  "claves": 704,
   "reintentos": [
    {
     "clave": "mc|V3|1",
@@ -232,49 +237,82 @@
      0
     ],
     "se_usa": "el último intento"
+   },
+   {
+    "clave": "mc|N5|3",
+    "intentos": 3,
+    "errores_por_intento": [
+     2,
+     2,
+     0
+    ],
+    "se_usa": "el último intento"
+   },
+   {
+    "clave": "lazo|N5|3",
+    "intentos": 3,
+    "errores_por_intento": [
+     1,
+     1,
+     0
+    ],
+    "se_usa": "el último intento"
    }
   ],
   "por_escenario": {
    "mc": {
-    "claves": 280,
-    "resultados": 560
+    "claves": 320,
+    "resultados": 640
    },
    "nominal": {
-    "claves": 14,
-    "resultados": 28
+    "claves": 16,
+    "resultados": 32
    },
    "no_carga_9V": {
-    "claves": 42,
-    "resultados": 84
+    "claves": 48,
+    "resultados": 96
    },
    "carga_10_8V": {
-    "claves": 42,
-    "resultados": 84
+    "claves": 48,
+    "resultados": 96
    },
    "j5_cerrado": {
-    "claves": 21,
-    "resultados": 21
+    "claves": 24,
+    "resultados": 24
    },
    "wake_forzado": {
-    "claves": 35,
-    "resultados": 35
+    "claves": 40,
+    "resultados": 40
    },
    "pulso_min": {
-    "claves": 49,
-    "resultados": 49
+    "claves": 56,
+    "resultados": 56
    },
    "fuga_critica": {
-    "claves": 49,
-    "resultados": 49
+    "claves": 56,
+    "resultados": 56
    },
    "carga_10_8V_uso": {
-    "claves": 14,
-    "resultados": 28
+    "claves": 16,
+    "resultados": 32
    },
    "lazo": {
-    "claves": 70,
-    "resultados": 70
+    "claves": 80,
+    "resultados": 80
    }
+  },
+  "convergencia": {
+   "corridas": 1513,
+   "por_opcion": {
+    "0": 1428,
+    "1": 31,
+    "2": 50,
+    "3": 2,
+    "4": 2
+   },
+   "con_opcion_no_base": 85,
+   "sin_resultado": 0,
+   "nota": "opción 0: OPCIONES[0]; 1–3: OPCIONES[1:]; 4: paso máximo de 100 µs en la fase 1 (PASO_RESPALDO)"
   },
   "nota": "mc: cada clave es un sorteo y da un resultado por variante (V30 y V50) con el mismo sorteo; no son placas ni observaciones independientes"
  },
@@ -311,6 +349,11 @@
   },
   "N2": {
    "config": "f2036289",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "N5": {
+   "config": "a4d2c9b8",
    "diferencia_max": 0.0,
    "coincide": true
   }
@@ -2478,6 +2521,315 @@
     "antes_4s": 0,
     "err": 0
    }
+  },
+  "N5": {
+   "nominal": [
+    {
+     "var": "V30",
+     "pol": 1,
+     "vcf_fin": 10.77077,
+     "tpor": 0.005912414,
+     "i_carga_pk": 0.8422024,
+     "i_carga_pp": 0.5331014,
+     "tw_prog": 30.038071414,
+     "tact": 30.0381,
+     "i2t": 13.1606,
+     "ipk": 5.260711,
+     "vcf_act": 10.4019,
+     "vcf_w": 10.43622,
+     "vdd_w": 3.3,
+     "tdone": 3.290209,
+     "done_ok": true,
+     "vcf_end": -4.557156e-07,
+     "err": []
+    },
+    {
+     "var": "V50",
+     "pol": 1,
+     "vcf_fin": 10.77077,
+     "tpor": 0.005912414,
+     "i_carga_pk": 0.8422024,
+     "i_carga_pp": 0.5331014,
+     "tw_prog": 50.56316341399998,
+     "tact": 50.5632,
+     "i2t": 12.735700000000001,
+     "ipk": 5.174241,
+     "vcf_act": 10.23021,
+     "vcf_w": 10.26455,
+     "vdd_w": 3.3,
+     "tdone": 3.290209,
+     "done_ok": true,
+     "vcf_end": -1.050243e-06,
+     "err": []
+    },
+    {
+     "var": "V30",
+     "pol": -1,
+     "vcf_fin": 10.77077,
+     "tpor": 0.005911932,
+     "i_carga_pk": 0.8432895,
+     "i_carga_pp": 0.5368199,
+     "tw_prog": 30.038070932000004,
+     "tact": 30.0381,
+     "i2t": 13.1606,
+     "ipk": 5.260711,
+     "vcf_act": 10.4019,
+     "vcf_w": 10.43622,
+     "vdd_w": 3.3,
+     "tdone": 3.290209,
+     "done_ok": true,
+     "vcf_end": -4.557163e-07,
+     "err": []
+    },
+    {
+     "var": "V50",
+     "pol": -1,
+     "vcf_fin": 10.77077,
+     "tpor": 0.005911932,
+     "i_carga_pk": 0.8432895,
+     "i_carga_pp": 0.5368199,
+     "tw_prog": 50.563162931999976,
+     "tact": 50.5632,
+     "i2t": 12.735700000000001,
+     "ipk": 5.174242,
+     "vcf_act": 10.23021,
+     "vcf_w": 10.26455,
+     "vdd_w": 3.3,
+     "tdone": 3.290209,
+     "done_ok": true,
+     "vcf_end": -4.561643e-07,
+     "err": []
+    }
+   ],
+   "mc": {
+    "V30": {
+     "n": 40,
+     "clases": {
+      "ventana": 40
+     },
+     "con_error": 0,
+     "tact_min": 29.502930000000003,
+     "tact_max": 30.36739,
+     "retardo_tact_menos_wake_ms": [
+      0.023129414071121346,
+      0.06544170332389854
+     ],
+     "i2t_min": 5.7664,
+     "i2t_med": 11.322600000000001,
+     "i2t_max": 14.796,
+     "n_i2t_bajo_3": 0,
+     "n_i2t_bajo_2": 0,
+     "vcf_fin_min": 9.339259,
+     "vdd_w_min": 3.189921,
+     "done_ok": 40,
+     "ipk_max": 6.89212,
+     "i_carga_pk_max": 1.050809
+    },
+    "V50": {
+     "n": 40,
+     "clases": {
+      "ventana": 40
+     },
+     "con_error": 0,
+     "tact_min": 49.66996,
+     "tact_max": 51.10783,
+     "retardo_tact_menos_wake_ms": [
+      0.021434578926005088,
+      0.05897516526687241
+     ],
+     "i2t_min": 5.307,
+     "i2t_med": 10.41565,
+     "i2t_max": 14.0223,
+     "n_i2t_bajo_3": 0,
+     "n_i2t_bajo_2": 0,
+     "vcf_fin_min": 9.339259,
+     "vdd_w_min": 3.192627,
+     "done_ok": 40,
+     "ipk_max": 6.626803,
+     "i_carga_pk_max": 1.050809
+    }
+   },
+   "no_carga_9V": {
+    "n": 6,
+    "vcf_max": 0.0007196365,
+    "arranques_U4": 0,
+    "err": 0,
+    "cumple": true
+   },
+   "carga_10_8V": {
+    "n": 6,
+    "vcf_fin_min": 9.227964,
+    "err": 0,
+    "cumple": false
+   },
+   "lazo": [
+    {
+     "T": -19.914279045349517,
+     "Vp": 10.800272208294004,
+     "gq_pp0": 0.0,
+     "gq_pp1": 0.0,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 9.339259,
+     "err": []
+    },
+    {
+     "T": -14.017056677956079,
+     "Vp": 11.896310009088737,
+     "gq_pp0": 5.756385,
+     "gq_pp1": 5.693126,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 10.37953,
+     "err": []
+    },
+    {
+     "T": -4.731265642164686,
+     "Vp": 13.042000710580819,
+     "gq_pp0": 5.68873,
+     "gq_pp1": 0.0,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 11.50836,
+     "err": []
+    },
+    {
+     "T": -7.561631293080923,
+     "Vp": 12.072113973449351,
+     "gq_pp0": 6.470488,
+     "gq_pp1": 6.380017,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 10.60565,
+     "err": []
+    },
+    {
+     "T": 27.276762799214588,
+     "Vp": 11.919663811915322,
+     "gq_pp0": 6.030002,
+     "gq_pp1": 0.9521906,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 10.67262,
+     "err": []
+    },
+    {
+     "T": 21.068997443824827,
+     "Vp": 12.401519015917113,
+     "gq_pp0": 6.112887,
+     "gq_pp1": 5.918871,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 11.07695,
+     "err": []
+    },
+    {
+     "T": -8.38644315396901,
+     "Vp": 12.6510560624658,
+     "gq_pp0": 5.746502,
+     "gq_pp1": 5.247532,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 11.1793,
+     "err": []
+    },
+    {
+     "T": 15.294259743657754,
+     "Vp": 11.401173758750119,
+     "gq_pp0": 4.809905,
+     "gq_pp1": 5.384554,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 10.11686,
+     "err": []
+    },
+    {
+     "T": 2.6293137955667945,
+     "Vp": 11.984322349294779,
+     "gq_pp0": 6.204449,
+     "gq_pp1": 5.328177,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 10.63567,
+     "err": []
+    },
+    {
+     "T": 0.3581812360944028,
+     "Vp": 12.44686515395169,
+     "gq_pp0": 5.729298,
+     "gq_pp1": 5.522536,
+     "gq_pp2": 0.0,
+     "gq_pp3": 0.0,
+     "gq_pp4": 0.0,
+     "vcf_fin": 10.94405,
+     "err": []
+    }
+   ],
+   "carga_10_8V_uso": [
+    {
+     "var": "V30",
+     "T": -20.0,
+     "vcf_fin": 9.227964,
+     "tact": 29.838070000000002,
+     "i2t": 8.06424,
+     "vcf_w": 8.870494,
+     "err": []
+    },
+    {
+     "var": "V50",
+     "T": -20.0,
+     "vcf_fin": 9.227964,
+     "tact": 50.19404,
+     "i2t": 7.70754,
+     "vcf_w": 8.670579,
+     "err": []
+    },
+    {
+     "var": "V30",
+     "T": 35.0,
+     "vcf_fin": 9.405076,
+     "tact": 30.31921,
+     "i2t": 9.28384,
+     "vcf_w": 8.79234,
+     "err": []
+    },
+    {
+     "var": "V50",
+     "T": 35.0,
+     "vcf_fin": 9.405076,
+     "tact": 51.0112,
+     "i2t": 8.515649999999999,
+     "vcf_w": 8.420389,
+     "err": []
+    }
+   ],
+   "j5_cerrado": {
+    "n": 3,
+    "accionamientos": 0,
+    "i2t_max": 7.9441e-09,
+    "err": 0
+   },
+   "wake_forzado": {
+    "n": 5,
+    "tact": [
+     14.57192,
+     9.614004,
+     14.92748,
+     11.19722,
+     13.77403
+    ],
+    "antes_4s": 0,
+    "err": 0
+   }
   }
  },
  "biseccion": {
@@ -2970,8 +3322,78 @@
      }
     ]
    }
+  },
+  "N5": {
+   "fuga_critica": {
+    "limite_cumple": 38.190744264067725,
+    "limite_no_cumple": 39.804751672799675,
+    "pasos": [
+     {
+      "x": 14.142135623730951,
+      "cumple": true
+     },
+     {
+      "x": 53.182958969449885,
+      "cumple": false
+     },
+     {
+      "x": 27.42481756762073,
+      "cumple": true
+     },
+     {
+      "x": 38.190744264067725,
+      "cumple": true
+     },
+     {
+      "x": 45.06769114574949,
+      "cumple": false
+     },
+     {
+      "x": 41.48696984740279,
+      "cumple": false
+     },
+     {
+      "x": 39.804751672799675,
+      "cumple": false
+     }
+    ]
+   },
+   "pulso_minimo": {
+    "limite_cumple": 0.06953125,
+    "limite_no_cumple": 0.0672265625,
+    "pasos": [
+     {
+      "x": 0.1525,
+      "cumple": true
+     },
+     {
+      "x": 0.07875,
+      "cumple": true
+     },
+     {
+      "x": 0.041875,
+      "cumple": false
+     },
+     {
+      "x": 0.060312500000000005,
+      "cumple": false
+     },
+     {
+      "x": 0.06953125,
+      "cumple": true
+     },
+     {
+      "x": 0.064921875,
+      "cumple": false
+     },
+     {
+      "x": 0.0672265625,
+      "cumple": false
+     }
+    ]
+   }
   }
  },
- "minutos_esta_corrida": 1.6458724816640218,
+ "minutos_esta_corrida": 1.7244008262952168,
  "nota_tiempo": "los casos ya presentes en simulacion_B_casos.jsonl no se recalculan; la corrida completa tomó unos 75 min en 4 núcleos"
 }

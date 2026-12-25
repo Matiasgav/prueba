@@ -10,30 +10,31 @@ Requisitos: Python 3.11 o posterior con numpy, scipy, matplotlib y schemdraw
 Para la simulación eléctrica: ngspice 42 (probado con el paquete Debian ngspice 42).
 Para el informe: pdflatex (TeX Live) con los paquetes del preámbulo.
 
-Secuencia vigente de la revisión A3B.16 (la única; el informe la reproduce desde este archivo).
+Secuencia vigente de la revisión A3B.17 (la única; el informe la reproduce desde este archivo).
 Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «figuras»):
   1. python3 calculo_B.py          -> resultados_B.json (tiempos, consumo, energía, Monte Carlo, costo)
   2. python3 probabilidades_B.py   -> resultados_prob_B.json, filas_B_geo.json (P1-P4, juntas)
   3. python3 tablas_B.py           -> tablas tab_B_*.tex
-  4. python3 esquema_B.py          -> figuras del esquemático de los siete diseños (12 hojas)
+  4. python3 esquema_B.py          -> figuras del esquemático de los ocho diseños (13 hojas)
   5. python3 variantes_B.py        -> variantes_B.json, VARIANTES.md (versiones V0-V6)
-  6. python3 disenos_B.py         -> disenos_B.json, tablas tab_B_disenos*.tex (diseños A, A', B, C, D y N2, el adoptado)
+  6. python3 disenos_B.py         -> disenos_B.json, tablas tab_B_disenos*.tex (diseños A, A', B, C, D, N2 y N5, el vigente)
                                       y, por diseño, tab_B_bom_<d>.tex, tab_B_mem_<d>.tex y tab_B_disenos_arq.tex
-                                      (<d> = A, Ap, B, C, D, N2; comprueba que V3 + diferencias = total)
+                                      (<d> = A, Ap, B, C, D, N2, N5; comprueba que V3 + diferencias = total)
   7. python3 ajuste_mosfet.py      -> ajuste_mosfet.json (MOSFET ajustados a sus hojas; requiere ngspice)
-  8. python3 simulacion_B.py       -> simulacion_B.json, simulacion_B_casos.jsonl (simulación eléctrica de los siete
+  8. python3 simulacion_B.py       -> simulacion_B.json, simulacion_B_casos.jsonl (simulación eléctrica de los ocho
                                       diseños; requiere ngspice; unos 60 min en 4 núcleos; retoma desde
                                       simulacion_B_casos.jsonl si existe: borrarlo para repetir todo; cada línea
                                       del registro lleva el código de configuración y el número de intento; al final
                                       repite sin registro el caso nominal de cada diseño y lo compara con el registrado)
      python3 -c "import simulacion_B as S; S.formas()"  -> simulacion_B_formas.json
-  9. python3 simulacion_tablas_B.py -> figuras fig_sim_*.png y tab_B_sim_res.tex (no requiere ngspice)
+  9. python3 simulacion_tablas_B.py -> figuras fig_sim_*.png, tab_B_sim_res.tex y tab_B_resumen_N5.tex,
+                                      tab_B_resumen_N2.tex (no requiere ngspice)
  10. python3 optimizacion_B.py    -> optimizacion_B.json, tab_B_opt.tex (todas las combinaciones de cambios; usa disenos_B.py)
  11. N_MC_CF=10 python3 variantes_cf_B.py -> variantes_cf_B.json (8 opciones de C_F con la topología de V3;
                                       requiere ngspice; unos 75 min; retoma desde variantes_cf_B_casos.jsonl)
      python3 variantes_cf_B.py ptc    -> variantes_ptc_B.json (C_F × PTC F1; unos 40 min)
      python3 variantes_cf_B.py sens   -> variantes_sens_B.json (un factor por vez en la esquina de 10,8 V)
-     python3 variantes_cf_B.py dis N2 -> variantes_ptc_N2.json (C_F × PTC sobre N2, el diseño adoptado)
+     python3 variantes_cf_B.py dis N2 -> variantes_ptc_N2.json (C_F × PTC sobre N2; N5 es N2 con la PTC MF-MSMF030)
      python3 variantes_cf_B.py tablas -> tab_B_cf.tex, tab_B_ptc.tex, tab_B_ptc_N2.tex
  12. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
 modelo_fmea_A3_neutro.json es el modelo FMEA de A3 con todos sus factores; es una entrada y no se regenera.

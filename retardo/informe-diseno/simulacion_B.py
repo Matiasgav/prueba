@@ -59,7 +59,7 @@ MOD = {
     "MB10S": "onsemi MB10S rev. 3: V_F ≤ 1,0 V a 0,5 A; figura 5 (típica); fuga figura 2 (≈ 0,03 µA típ. a 25 °C) a 5 µA (máx. a 1000 V)",
     "BAV70": "onsemi BAV70L: V_F ≤ 715/855/1000/1250 mV a 1/10/50/150 mA; figura 2 típica; I_R figura 3 (≈ 2,5 nA a 25 °C)",
     "BAS116H": "Nexperia BAS116H rev. 3: V_F ≤ 0,90/1,00/1,10/1,25 V a 1/10/50/150 mA; figura 1 típica; I_R 3 pA típ., 5 nA máx.",
-    "PTC": "Bourns MF-MSMF010/33X (representativo de «PTC 30 V, I_hold 0,1 A», a elegir): R_min 0,7 Ω, R_1max 15 Ω; paso a alta resistencia en ≤ 1,5 s a 0,5 A",
+    "PTC": "Bourns MF-MSMF010/33X (representativo de «PTC 30 V, I_hold 0,1 A», a elegir): R_min 0,7 Ω, R_1max 15 Ω; paso a alta resistencia en ≤ 1,5 s a 0,5 A. N5: MF-MSMF030-2, R_min 0,30 Ω, R_1max 3,0 Ω",
     "MLCC": "Samsung Electro-Mechanics, curvas de polarización y temperatura de CL21A106KAYNNN, CL31A106KBHNNN, CL10A105KB8NNN y "
             "CL21B475KOFNNN (esta última como representativa de C_DN, a elegir); tolerancia ±10 % (código K); aislamiento "
             "≥ 500 MΩ·µF (supuesto de catálogo, como en el informe)",
@@ -236,6 +236,8 @@ def validar_tl431():
     return out
 
 # ------------------------------------------------------------------ parámetros de un caso
+PTC_RANGO = {"N5": (0.30, 3.0)}   # MF-MSMF030-2: R_min, R_1max (Ω) [bournsb]; los demás usan [0,7; 15] Ω
+
 def muestra(rng, dis, var, T=None, nominal=False, extra=None):
     """Sortea (o fija en típico) todos los parámetros del caso. Distribución uniforme entre los límites de la hoja
     (o del supuesto) salvo donde se indica."""
@@ -282,6 +284,9 @@ def muestra(rng, dis, var, T=None, nominal=False, extra=None):
     p["seed"] = int(rng.integers(0, 2 ** 31)) if not nominal else 1
     if extra:
         p.update(extra)
+    if dis in PTC_RANGO:      # otra PTC: el mismo cuantil log del rango [0,7; 15] Ω llevado al rango de su hoja [bournsb]
+        lo, hi = PTC_RANGO[dis]; u = math.log(p["R_F1"] / 0.7) / math.log(15.0 / 0.7)
+        p["R_F1"] = lo * (hi / lo) ** min(max(u, 0.0), 1.0)
     return p
 
 def esr_cf(tipo_cf, T, u):
@@ -455,11 +460,20 @@ OPCIONES = [".options tnom=25 method=gear reltol=2e-4 abstol=1e-9 vntol=1e-6 itl
             ".options tnom=25 method=trap trtol=3 reltol=1e-3 abstol=1e-8 vntol=1e-5 itl4=300 gmin=1e-10",
             ".options tnom=25 method=gear reltol=2e-4 abstol=1e-8 vntol=1e-5 itl4=100"]
 
+PASO_RESPALDO = (" 0 1m uic", " 0 100u uic")   # última opción (A3B.17): paso máximo de 100 µs en la fase 1, con OPCIONES[0]
+
 def correr(texto, timeout=1800):
+    """Prueba OPCIONES en orden; si todas fallan por paso de tiempo y es la fase 1 (paso máximo 1 ms), la repite con paso
+    máximo de 100 µs (opción 4). Agregada por mc|N5|3: con 100 y con 20 µs el resultado coincide (11,808 A²ms en V30)."""
+    falla = lambda e: any("too small" in x.lower() or x == "timeout" for x in e)
     for k, op in enumerate(OPCIONES):
         m, f, e = _correr(texto.replace(OPCIONES[0], op), timeout)
-        if not any("too small" in x.lower() or x == "timeout" for x in e):
+        if not falla(e):
             break
+    else:
+        if PASO_RESPALDO[0] in texto:
+            k = len(OPCIONES)
+            m, f, e = _correr(texto.replace(PASO_RESPALDO[0], PASO_RESPALDO[1]), timeout)
     if k:
         m["_opcion"] = k
     return m, f, e
@@ -597,7 +611,7 @@ def clasificar(r):
 
 
 # ------------------------------------------------------------------ escenarios
-DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2"]
+DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2", "N5"]
 VARS = ["V30", "V50"]
 N_MC = int(os.environ.get("N_MC", "40"))
 CHK = os.path.join(HERE, "simulacion_B_casos.jsonl")      # registro de casos (permite retomar)
@@ -645,7 +659,18 @@ def resumen_registro():
     por = defaultdict(lambda: dict(claves=0, resultados=0))
     for k, d in ult.items():
         esc = k.split("|")[0]; por[esc]["claves"] += 1; por[esc]["resultados"] += len(d["res"])
-    return dict(lineas=len(L), claves=len(ult), reintentos=rep, por_escenario=dict(por),
+    # corridas de ngspice del último intento de cada clave: la fase 1 una vez por clave, la fase 2 una por resultado
+    cor = Counter()
+    for d in ult.values():
+        if d["res"] and d["res"][0].get("opcion"):
+            cor[d["res"][0]["opcion"][0]] += 1
+        for x in d["res"]:
+            if len(x.get("opcion", [])) > 1:
+                cor[x["opcion"][1]] += 1
+    conv = dict(corridas=sum(cor.values()), por_opcion={str(k): v for k, v in sorted(cor.items())},
+                con_opcion_no_base=sum(v for k, v in cor.items() if k), sin_resultado=sum(bool(x.get("err")) for d in ult.values() for x in d["res"]),
+                nota="opción 0: OPCIONES[0]; 1–3: OPCIONES[1:]; 4: paso máximo de 100 µs en la fase 1 (PASO_RESPALDO)")
+    return dict(lineas=len(L), claves=len(ult), reintentos=rep, por_escenario=dict(por), convergencia=conv,
                 nota="mc: cada clave es un sorteo y da un resultado por variante (V30 y V50) con el mismo sorteo; "
                      "no son placas ni observaciones independientes")
 

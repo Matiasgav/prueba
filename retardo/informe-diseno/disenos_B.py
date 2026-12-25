@@ -144,6 +144,19 @@ def c_llaves_bajo(st):
                                          "(causa común no modelada)")
     st["log"].append(("llaves_bajo", "Dos N-MOS en serie del lado bajo en lugar de P-MOS alto + mando Q4 (sin Q4, R7, R8, DZ, C8)", "[ao]"))
 
+def c_ptc030(st):
+    """F1: Bourns MF-MSMF030-2 en lugar de la PTC de 0,1 A (A3B.17, usuario 25/12/2026). Datos de [bournsb], precio de [lcsc25].
+    La tasa de falla de F1 no cambia (misma familia); cambia la resistencia en frío, que en la simulación limita la carga."""
+    f = bom_get(st, "F1")
+    f.update(desc="PTC reajustable Bourns MF-MSMF030-2: 30 V, I_hold 0,30 A, I_trip 0,60 A, R 0,30–3,0 Ω, I_max 10 A",
+             lcsc="C12604", usd=0.0483, usd_src="LCSC", pkg="1812")
+    for r in st["rows"]:
+        if r["ref"] == "F1 PTC" and r["p"]:
+            r["nota"] = "misma tasa que la PTC de V3 (familia PTC); MF-MSMF030-2"
+    st["riesgos_sin_cuantificar"].append("F1 de 0,3 A y 30 V: ante una sobretensión sostenida pasa a alta resistencia con más corriente "
+                                         "que la de 0,1 A, y su tensión máxima es 30 V en lugar de 60 V; D3 no está verificado para esa energía")
+    st["log"].append(("ptc030", "F1: PTC de 0,1 A → Bourns MF-MSMF030-2 (0,3 A, 3,0 Ω máx.)", "[bournsb] [lcsc25]"))
+
 def c_sin_umbral(st):
     bom_del(st, "U_in", "Q_in", "R_U1", "R_U2", "R_G", "R_GS", "D6")
     rows_del(st, "Q_in (llave de carga)", "U_in TL431 (umbral de carga)", "Divisor y gate de Q_in", "D6 BAV70", "R_GS, R_U2")
@@ -270,12 +283,14 @@ DIS = [
     ("D", "V3 con Q2, Q1, Q4 y Q_in dobles en paralelo (versión V6)",
      [lambda s: c_paralelo(s, "Q2", "Q2"), lambda s: c_paralelo(s, "Q1", "Q1"), lambda s: c_paralelo(s, "Q4", "Q4"),
       lambda s: c_paralelo(s, "Q_in", "Q_in (llave de carga)")]),
-    ("N2", "adoptado (25/12/2026): A′ con el par Q5A–Q5B de V3 (electrolítico de uso general, dos llaves N del lado bajo)",
+    ("N2", "elegido el 25/12/2026 y reemplazado por N5 el mismo día: A′ con el par Q5A–Q5B de V3 (electrolítico de uso general, dos llaves N del lado bajo)",
      [lambda s: c_cf(s, "gen"), c_llaves_bajo]),
+    ("N5", "vigente (usuario, 25/12/2026): N2 con la PTC Bourns MF-MSMF030-2 (3,0 Ω máx.) para cargar con 10,8 V",
+     [lambda s: c_cf(s, "gen"), c_llaves_bajo, c_ptc030]),
 ]
 OBJ = {"A": 1.0, "A′": 1.0, "B": 1.7, "C": 2.0, "D": 2.5}
 
-ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2"}   # sufijo de archivo de cada diseño
+ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2", "N5": "N5"}   # sufijo de archivo de cada diseño
 
 def _t(s):
     s = str(s)
@@ -378,7 +393,7 @@ if __name__ == "__main__":
             nmem[k] = tabla_memoria(k, ST[k], out[k], st3, out["V3"])
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{1.3cm}>{\raggedright}p{1.5cm}>{\raggedright}p{1.7cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.4cm}rl}",
          r"\toprule Diseño & Bloqueo de carga & Protección de entrada & Retardo de habilitación & Llaves de potencia & $C_F$ & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "N2", "B", "C", "V3", "D"]:
+    for k in ["A", "A′", "N2", "N5", "B", "C", "V3", "D"]:
         a_ = out[k]["arquitectura"]
         L.append(f"{k} & {'sí' if a_['bloqueo'] else 'no'}{' (Q\\_in doble)' if a_['q_in_doble'] else ''} & {'sí' if a_['proteccion'] else 'no'} & "
                  f"{ {'par': 'par Q5A--Q5B', 'simple': 'Q5 simple', 'no': 'no'}[a_['habilitacion']]} & {a_['llaves']} & {a_['cf']} & "
@@ -439,7 +454,7 @@ if __name__ == "__main__":
         for a_, b_ in (("_", r"\_"), ("%", r"\%"), ("≈", r"$\approx$"), ("→", r"$\to$"), ("½", "1/2"), ("·", r"$\cdot$"), ("⁻⁶", r"$^{-6}$")):
             t = t.replace(a_, b_)
         return t
-    orden = ["A", "A′", "N2", "B", "C", "V3", "D"]
+    orden = ["A", "A′", "N2", "N5", "B", "C", "V3", "D"]
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrrrrrr}",
          r"\toprule Diseño & Objetivo & Puesta & Aceptada & P1 & P2 & P3 & P4 & $J$ (USD) & \Itt{} V50\\",
          r" & (USD) & (USD) & (USD) & & & & & & (\Asms)\\\midrule"]
@@ -460,7 +475,7 @@ if __name__ == "__main__":
     refs3 = {c["ref"]: c for c in out["V3"]["bom"]}
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{3.6cm}>{\raggedright}p{2.3cm}rrrrrl}",
          r"\toprule Diseño & Sale de V3 & Entra o cambia & Mat. (USD) & Juntas SMD & Críticas & Tipos & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "N2", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "N5", "B", "C", "D"]:
         v = out[k]; rk = {c["ref"]: c for c in v["bom"]}
         sale = [r for r in refs3 if r not in rk]
         entra = [r for r in rk if r not in refs3 or rk[r]["desc"] != refs3[r]["desc"]]
@@ -492,7 +507,7 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "tab_B_disenos_mc.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
 
     L = []
-    for k in ["A", "A′", "N2", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "N5", "B", "C", "D"]:
         v = out[k]
         def txm(x):
             for a_, b_ in (("V_CF", "@VCF@"), ("C_F", "@CF@"), ("R_s", "@RS@")):

@@ -1,0 +1,22 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.25cm}>{\raggedright}p{2.0cm}>{\raggedright}p{3.8cm}lrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Memoria de cálculo de N5 (\texttt{a4d2c9b8}): diferencias fila por fila con la de V3 (anexo~\ref{sec:memoria}). $p$ por placa y por uso. «Ef.»: efecto en V3 $\to$ en N5. Generada por \texttt{disenos\_B.py}, que comprueba que V3 más estas diferencias da el total de N5.}\label{tab:mem_N5}\\
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en N5 & Nota\\\midrule\endfirsthead
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en N5 & Nota\\\midrule\endhead
+cambia & C\_F & Abierto & P3 & $2{,}85\cdot10^{-7}$ & $2{,}85\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Corto & P3 & $1{,}71\cdot10^{-7}$ & $1{,}71\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Pérdida de capacidad o ESR alta & P3 & $3{,}42\cdot10^{-8}$ & $3{,}42\cdot10^{-7}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+sale & R7 & Corto & P3 & $5{,}33\cdot10^{-10}$ & — & la pieza no está\\
+sale & Q4 & Corto drain-source & L & $9{,}36\cdot10^{-6}$ & — & la pieza no está\\
+sale & Q4 & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & — & la pieza no está\\
+sale & R7 & Abierto & L & $3{,}14\cdot10^{-9}$ & — & la pieza no está\\
+sale & R8 & Abierto & P3 & $6{,}29\cdot10^{-9}$ & — & la pieza no está\\
+cambia & C9 & Corto & P3 & $2{,}90\cdot10^{-7}$ & $1{,}45\cdot10^{-7}$ & queda solo C9\\
+cambia & PCB & Corto entre pistas: LOAD$-$ a GND (puentea las dos llaves) & P1 & $2{,}51\cdot10^{-10}$ & $2{,}51\cdot10^{-10}$ & \\
+recalcula & Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $5{,}74\cdot10^{-5}$ & $5{,}29\cdot10^{-5}$ & 62+4 $\to$ 57+4 juntas críticas\\
+recalcula & Q1 + Q2 & cortos latentes independientes (producto) & P1 & $1{,}84\cdot10^{-10}$ & $9{,}37\cdot10^{-11}$ & $P_{Q1} \cdot P_{Q2}$\\
+\midrule
+total & & & P1 & $4{,}73\cdot10^{-9}$ & $4{,}64\cdot10^{-9}$ & diferencia $-$$9{,}06\cdot10^{-11}$\\
+total & & & P2 & $2{,}61\cdot10^{-6}$ & $2{,}61\cdot10^{-6}$ & diferencia 0\\
+total & & & P3 & $1{,}18\cdot10^{-4}$ & $1{,}13\cdot10^{-4}$ & diferencia $-$$4{,}78\cdot10^{-6}$\\
+total & & & P4 & $2{,}19\cdot10^{-6}$ & $2{,}19\cdot10^{-6}$ & diferencia 0\\
+\bottomrule\end{longtable}}
