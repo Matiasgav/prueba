@@ -22,20 +22,23 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("variantes_cf_B.py", "variantes de C\\_F y de la PTC F1 (ngspice)"),
         ("variantes_cf_B.json", "salida de las opciones de C\\_F"), ("variantes_ptc_B.json", "salida de C\\_F × PTC"),
         ("variantes_sens_B.json", "sensibilidad de la esquina de 10,8 V"), ("variantes_ptc_N2.json", "salida de C\\_F × PTC sobre N2"), ("variantes_cf_B_casos.jsonl", "cada caso simulado de las variantes"),
-        ("LEEME_auditor.txt", "instrucciones para reproducir")]
+        ("LEEME_auditor.txt", "instrucciones para reproducir (secuencia vigente)"),
+        ("VARIANTES.md", "registro de versiones (salida de variantes\\_B.py)"), ("referencias_B.tex", "referencias del informe"),
+        ("hashes_B.py", "este script (no se modifica al correr)")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
-EMB = [f for f, _ in ARCH] + ["referencias_B.tex", "VARIANTES.md"]
+EMB = [f for f, _ in ARCH]
 def sha(p):
     return hashlib.sha256(open(os.path.join(HERE, p), "rb").read()).hexdigest()
 try:
     base = subprocess.run(["git", "-C", HERE, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
 except Exception:
     base = "?"
-o = [r"{\small\begin{tabular}{@{}>{\raggedright}p{5.5cm}>{\raggedright}p{3.6cm}l@{}}", r"\toprule Archivo & Función & SHA-256 (primeros 16)\\\midrule"]
+o = [r"{\small\begin{longtable}{@{}>{\raggedright}p{5.5cm}>{\raggedright}p{4.2cm}l@{}}", r"\toprule Archivo & Función & SHA-256 (primeros 16)\\\midrule\endhead"]
 for f, d in ARCH:
     o.append(r"\texttt{" + f.replace("_", r"\_") + "} & " + d + r" & \texttt{" + sha(f)[:16] + r"}\\")
-o.append(r"\bottomrule\end{tabular}}")
+o.append(r"\bottomrule\end{longtable}}")
 open(os.path.join(HERE, "tab_B_hash.tex"), "w").write("\n".join(o))
 open(os.path.join(HERE, "tab_B_hash_base.tex"), "w").write(base)
-open(os.path.join(HERE, "tab_B_embed.tex"), "w").write("\n".join(r"\embedfile[desc={" + d + "}]{" + f + "}" for f, d in ARCH + [("referencias_B.tex", "referencias"), ("VARIANTES.md", "registro de versiones"), ("hashes_B.py", "huellas SHA-256 (este script no se huella a sí mismo)")]) + "\n")
+open(os.path.join(HERE, "tab_B_embed.tex"), "w").write("\n".join(r"\embedfile[desc={" + d + "}]{" + f + "}" for f, d in ARCH) + "\n")
+assert len(set(EMB)) == len(EMB)
 print(base)

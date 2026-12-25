@@ -101,13 +101,16 @@ def fila(nombre, f):
 def nomv(r, var, k, n=2):
     v = [x.get(k) for x in r["nominal"] if x["var"] == var and x["pol"] == 1]
     return c(v[0], n) if v else "—"
+o.append(r"Código de configuración & " + " & ".join(r"{\scriptsize\texttt{" + S["configuracion"][d] + "}}" for d in DIS) + r"\\")
+o.append(r"Registro verificado (nominal repetido) & " + " & ".join("sí" if S["verificacion_registro"][d]["coincide"] else "no" for d in DIS) + r"\\\midrule")
 fila(r"Nominal: $V_{CF}$ al fin del pulso (V)", lambda r, b: nomv(r, "V30", "vcf_fin"))
 fila(r"Nominal V30: accionamiento (s)", lambda r, b: nomv(r, "V30", "tact"))
 fila(r"Nominal V50: accionamiento (s)", lambda r, b: nomv(r, "V50", "tact"))
 fila(r"Nominal V50: $I^2t$ (\Asms)", lambda r, b: nomv(r, "V50", "i2t", 1))
 fila(r"Polaridad invertida: igual al nominal", lambda r, b: "sí" if all(
     abs((x.get("tact") or 0) - (y.get("tact") or 0)) < 0.01 for x in r["nominal"] for y in r["nominal"] if x["var"] == y["var"]) else "no")
-fila(r"MC: casos en la ventana / total", lambda r, b: f"{sum(r['mc'][v]['clases'].get('ventana', 0) for v in ('V30', 'V50'))}/{sum(r['mc'][v]['n'] for v in ('V30', 'V50'))}")
+fila(r"MC: sorteos (cada uno con V30 y V50)", lambda r, b: str(r["mc"]["V30"]["n"]))
+fila(r"MC: resultados en la ventana / total", lambda r, b: f"{sum(r['mc'][v]['clases'].get('ventana', 0) for v in ('V30', 'V50'))}/{sum(r['mc'][v]['n'] for v in ('V30', 'V50'))}")
 fila(r"MC: accionamiento − WAKE (ms, máx.)", lambda r, b: c(max(r["mc"][v]["retardo_tact_menos_wake_ms"][1] for v in ("V30", "V50")) if all(r["mc"][v]["retardo_tact_menos_wake_ms"] for v in ("V30", "V50")) else None, 1))
 fila(r"MC: $I^2t$ mínimo V50 (\Asms)", lambda r, b: c(r["mc"]["V50"]["i2t_min"], 1))
 fila(r"MC: $V_{CF}$ mínimo al fin del pulso (V)", lambda r, b: c(r["mc"]["V30"]["vcf_fin_min"]))
@@ -144,3 +147,29 @@ for d in orden:
 o.append(r"\bottomrule\end{tabular}")
 open(os.path.join(HERE, "tab_B_comparacion.tex"), "w").write("\n".join(o) + "\n")
 print("\n".join(o))
+
+# ---- resumen de N2, la configuración vigente (A3B.15): cada número sale de disenos_B.json, resultados_B.json y simulacion_B.json
+n = DB["N2"]; s = S["resumen"]["N2"]; bi = S["biseccion"]["N2"]
+RB_ = json.load(open(os.path.join(HERE, "resultados_B.json")))["energia"]
+def i2t_peor(V0, dis):
+    """Peor caso de las ecuaciones de disenos_B (338 µF efectivos, consumo máximo 55 s, corte 2,75 V, R_w con ESR) con otro V0."""
+    Ce = RB_["Ce_peor_uF"] * 1e-6; Vf = V0 - DB[dis]["consumo_max_uA"] * 1e-6 * 55 / Ce
+    return max(Vf ** 2 - RB_["V_corte_spec_V"] ** 2, 0) * Ce / (2 * DB[dis]["Rw_ohm"]) * 1e3
+def sci_(x):
+    m, e = f"{x:.1e}".split("e"); return f"${m.replace('.', '{,}')}\\cdot10^{{{int(e)}}}$"
+o = [r"{\small\begin{tabular}{>{\raggedright}p{4.4cm}>{\raggedright}p{6.4cm}>{\raggedright\arraybackslash}p{4.4cm}}",
+     r"\toprule Magnitud & N2 (\texttt{" + S["configuracion"]["N2"] + r"}) & Método y veredicto\\\midrule",
+     f"Costo por placa, 1000~u & {c(n['costo'], 3)}~USD puesta; {c(n['costo_aceptada'], 4)} por aceptada & calculado; parcial (sin prueba, cribado, cables)\\\\",
+     f"$J$ con los $k$ del usuario & {c(n['esperado_usuario'], 3)}~USD por aceptada & calculado\\\\"]
+for e, q in (("P1", "antes de 4~s"), ("P2", "temprano"), ("P3", "no acciona"), ("P4", "tardío")):
+    o.append(f"{e} ({q}) & {sci_(n['P'][e])} ({unoen(n['P'][e])}) & calculado; no es una tasa observada\\\\")
+o += [f"Riesgos sin cuantificar & {len(n['riesgos_sin_cuantificar'])}: fuga de $C_F$ tras estante; cables del elemento a $V_{{CF}}$; Q1 y Q2 del mismo lote & sin cota del efecto agregado\\\\",
+      f"Monte Carlo eléctrico & {s['mc']['V30']['n']} sorteos × V30 y V50: {sum(s['mc'][v]['clases'].get('ventana', 0) for v in ('V30', 'V50'))}/{sum(s['mc'][v]['n'] for v in ('V30', 'V50'))} en la ventana; \\Itt{{}} mín. {c(s['mc']['V50']['i2t_min'], 1)}~\\Asms & \\textbf{{cumple en simulación}}\\\\",
+      f"Pulso de 9,0~V & $V_{{CF}}$ máx. {c(s['no_carga_9V']['vcf_max'] * 1e3, 1)}~mV; U4 no arranca & \\textbf{{cumple en simulación}}\\\\",
+      f"Pulso de 10,8~V ($\\ge$ 9,5~V) & {c(s['carga_10_8V']['vcf_fin_min'])}~V en la esquina; {c(s['mc']['V30']['vcf_fin_min'])}~V mín. en el MC & \\textbf{{no cumple en simulación}}\\\\",
+      f"Peor caso de las ecuaciones & {c(n['energia']['V50']['I2t_peor_A2ms'])}~\\Asms{{}} con $V_0$ = 9,5~V; {c(i2t_peor(s['carga_10_8V']['vcf_fin_min'], 'N2'))}~\\Asms{{}} con la carga simulada de la esquina & \\textbf{{no cumple}} con 2~\\Asms{{}} en la esquina\\\\",
+      f"WAKE alto desde el arranque & primer accionamiento a {c(min(t for t in s['wake_forzado']['tact'] if t), 1)}~s & \\textbf{{cumple en simulación}} ($\\ge$ 4~s)\\\\",
+      f"Fuga de $C_F$ que baja V50 a 3~\\Asms & {c(bi['fuga_critica']['limite_cumple'], 0)}–{c(bi['fuga_critica']['limite_no_cumple'], 0)}~µA (piezas típicas) & \\textbf{{indeterminado}}: falta la fuga tras estante\\\\",
+      r"Verificado en placa & ninguno & lote piloto pendiente\\",
+      r"\bottomrule\end{tabular}}"]
+open(os.path.join(HERE, "tab_B_resumen_N2.tex"), "w").write("\n".join(o) + "\n")

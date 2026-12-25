@@ -58,6 +58,7 @@
 \newcommand{\unoen}[1]{1~en~#1}
 
 \usepackage{rotating}
+\usepackage{fancyvrb}
 \begin{document}
 
 \begin{titlepage}
@@ -68,14 +69,16 @@
 \vspace{3mm}
 {\large Temporizador autónomo que, a partir de un pulso de entrada, almacena energía y la entrega a un elemento calefactor resistivo al cumplirse un retardo fijo. Diseño, cálculo, confiabilidad y costo\par}
 \vspace{2cm}
-\begin{tabular}{@{}ll}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{11.5cm}}
 Variantes & V30: 30~s · V50: 50~s (ventana ±5~s)\\
 Carga & elemento calefactor resistivo, 1–2~Ω\\
 Almacenamiento & hasta 3 años sin tensión, sin prueba antes del uso\\
-Energía & 1 capacitor híbrido Panasonic EEHZK1E471P, 470~µF 25~V\\
+Configuración vigente & \textbf{N2}, código \texttt{f2036289} (decisión del usuario del 25/12/2026)\\
+Energía & 1 electrolítico KNSCHA RST470UF25V032, 470~µF 25~V (V3, antecedente: híbrido EEHZK1E471P)\\
+Estado & elegida, \textbf{no aceptada}: no cumple en simulación la carga con 10,8~V (sección~\ref{sec:dis_req_ref})\\
 Habilitación & retardo Q5A–Q5B y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 24/12/2026 (revisión A3B.14)\\
+Fecha & 25/12/2026 (revisión A3B.15)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
@@ -100,6 +103,7 @@ A3B.11 & 24/12/2026 & Responde la auditoría de arquitectura A3B.10 \cite{audit1
 A3B.12 & 24/12/2026 & Diseños A, B, C y D por nivel de costo (sección~\ref{sec:disenos}), con el mismo modelo fila por fila. Corrige la referencia \cite{zkp} (desde A3B.6 la versión P es la de la lista).\\
 A3B.13 & 24/12/2026 & Responde la revisión de A3B.12 \cite{rev12} (anexo~\ref{sec:rev12}): registro de versiones conciliado con el modelo completo, Monte Carlo por configuración, estado de requisitos y dependencias por diseño, $P_{ind}$, balance de lote.\\
 A3B.14 & 24/12/2026 & Simulación eléctrica de los seis diseños con modelos de hoja de datos e incertidumbre (sección~\ref{sec:sim}, anexo~\ref{sec:sim_modelos}). Corrige conexiones incompletas de A y A$'$ en la lista de materiales. Agrega la comparación de probabilidades por diseño como «1 en $x$» (sección~\ref{sec:dis_comp}). Búsqueda exhaustiva de 648 combinaciones de diseño (sección~\ref{sec:dis_opt}): B, C, V3 y D no son óptimos dentro del modelo; candidatos N1–N4. Opciones de $C_F$ de mayor capacidad y de PTC F1 simuladas (sección~\ref{sec:dis_cf}): con una PTC de 3~Ω, un electrolítico de 680~µF da más energía que el híbrido por menos costo. Encuentra que con 10,8~V la carga queda bajo 9,5~V (diodos en frío), que el lazo TL431–Q\_in oscila durante la carga en el modelo y el consumo de lectura de $R_{EXT}$ del TPL5010.\\
+A3B.15 & 25/12/2026 & Responde la revisión de A3B.14 \cite{rev14} (anexo~\ref{sec:rev14}): N2 como configuración vigente en portada, esquemático (hojas de N2) y lista de materiales impresa de 41 posiciones; resumen de N2 con método y veredicto; requisitos con veredicto separado del método («no cumple en simulación» la carga con 10,8~V en todos los diseños); código de configuración, intento y motivo en el registro de la simulación, con verificación del registro; sorteos y resultados emparejados contados aparte; tabla de costo con la gestión de 100~USD; huellas de los 36 adjuntos; una sola secuencia de ejecución.\\
 \bottomrule
 \end{tabular}}
 
@@ -110,10 +114,15 @@ A3B.14 & 24/12/2026 & Simulación eléctrica de los seis diseños con modelos de
 % =====================================================================
 \section{Resultados}\label{sec:resultados}
 
-Las probabilidades son \textbf{por placa y por uso} (una variante, un elemento calefactor conectado), excluyen el elemento calefactor y no acreditan el lazo J5 (no está cuantificado). Son un \textbf{modelo parcial de la placa}: no cubren el corte real del hilo, el mecanismo de liberación, el cableado ni el regreso del vehículo, ni las situaciones sin cuantificar (filas S). P3 = $1{,}2\cdot10^{-4}$ no es la frecuencia de vehículos a recuperar. No se calcula la probabilidad de un conjunto de varias placas: requeriría justificar la independencia entre placas que comparten línea, ambiente y lote.
+Las probabilidades son \textbf{por placa y por uso} (una variante, un elemento calefactor conectado), excluyen el elemento calefactor y no acreditan el lazo J5 (no está cuantificado). Son un \textbf{modelo parcial de la placa}: no cubren el corte real del hilo, el mecanismo de liberación, el cableado ni el regreso del vehículo, ni las situaciones sin cuantificar (filas S). P3 (N2: $1{,}1\cdot10^{-4}$; V3: $1{,}2\cdot10^{-4}$) no es la frecuencia de vehículos a recuperar. No se calcula la probabilidad de un conjunto de varias placas: requeriría justificar la independencia entre placas que comparten línea, ambiente y lote.
+
+\begin{table}[H]\centering
+\caption{\textbf{N2, la configuración vigente} (\texttt{f2036289}): resumen con método y veredicto (generada por \texttt{simulacion\_tablas\_B.py} desde \texttt{disenos\_B.json}, \texttt{resultados\_B.json} y \texttt{simulacion\_B.json}). \textbf{Elegida por el usuario, no aceptada}: la aceptación funcional espera la carga con 10,8~V y las pruebas en placa.}\label{tab:resumen_n2}
+\input{tab_B_resumen_N2.tex}
+\end{table}
 
 \begin{table}[H]\centering\small
-\caption{Resumen con el estado de cada número. «Calculado»: sale del modelo con datos de catálogo; «catálogo»: valor de hoja de datos; «supuesto»: sin respaldo publicado; «ensayo sin registro»: hubo un ensayo, pero sin registro trazable de condiciones.}\label{tab:resumen}
+\caption{\textbf{Antecedente: V3} (\texttt{cf1381d5}), no N2. Resumen con el estado de cada número. «Calculado»: sale del modelo con datos de catálogo; «catálogo»: valor de hoja de datos; «supuesto»: sin respaldo publicado; «ensayo sin registro»: hubo un ensayo, pero sin registro trazable de condiciones.}\label{tab:resumen}
 \begin{tabular}{>{\raggedright}p{5.4cm}>{\raggedright}p{5.8cm}>{\raggedright\arraybackslash}p{3.6cm}}
 \toprule Magnitud & Valor & Estado\\\midrule
 Primer accionamiento, V30 & 30,04~s nominal; 28,5–31,5~s peor caso & calculado (catálogo + supuesto térmico)\\
@@ -140,7 +149,9 @@ Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 +
 
 \begin{itemize}
 \item \textbf{Aplicación:} liberación de lastre por tiempo en un vehículo sumergible de observación para lagos (sección~\ref{sec:aplicacion}). La falla cara es P3 (el lastre no se suelta y hay que buscar el vehículo con un buzo). El mismo diseño cubre retardos de 30 a 60~s cambiando solo $R_T$; el peor caso entrega más de 3,7~\Asms{} hasta 55~s y 3,65 a 60~s. El corte sumergido no está ensayado en ningún punto del rango.
-\item \textbf{Diseño adoptado (usuario, 25/12/2026): N2} (V3 con dos llaves N-MOS del lado bajo y electrolítico RST de 470~µF): 1,65~USD por placa aceptada, P3 \unoen{8\,870}, $J$ = 2,83~USD. Simulado: acciona en la ventana en los 80 casos de Monte Carlo y no carga con 9,0~V. Con la carga de la esquina de 10,8~V (8,05~V) el peor caso de las ecuaciones da 1,92~\Asms; con la PTC de 3~Ω y 2 × RST470 o 189RV0032, 7,66 o 4,92 (sección~\ref{sec:dis_cf}). Decisiones, alternativas y lo que queda abierto ($C_F$ y PTC): sección~\ref{sec:decisiones}.
+\item \textbf{Diseño adoptado (usuario, 25/12/2026): N2} (V3 con dos llaves N-MOS del lado bajo y electrolítico RST de 470~µF): 1,65~USD por placa aceptada, P3 \unoen{8\,870}, $J$ = 2,83~USD. Simulado: acciona en la ventana en los 40 sorteos de Monte Carlo (80 resultados emparejados, V30 y V50 con el mismo sorteo) y no carga con 9,0~V; con 10,8~V queda bajo 9,5~V en la esquina (\textbf{no cumple en simulación}, tabla~\ref{tab:dis_req}): aceptación funcional pendiente. Con la carga de la esquina de 10,8~V (8,05~V) el peor caso de las ecuaciones da 1,92~\Asms; con la PTC de 3~Ω y 2 × RST470 o 189RV0032, 7,66 o 4,92 (sección~\ref{sec:dis_cf}). Decisiones, alternativas y lo que queda abierto ($C_F$ y PTC): sección~\ref{sec:decisiones}.
+\item \textbf{Qué cubren P1–P4 de N2} (tabla~\ref{tab:dis_cc}). \emph{Incluido} en las cifras: fallas de cada pieza y junta (suma de filas), la salida alta de U2 como causa común con fila propia, el corto de pista que puentea las llaves y la única hipótesis de independencia (cortos latentes de Q1 y Q2, que se multiplican). \emph{Excluido} del modelo: el elemento calefactor, el corte del hilo, el mecanismo, el cableado y el regreso del vehículo. \emph{Sin probabilidad asignada}: los tres riesgos sin cuantificar de N2 (fuga de $C_F$ tras estante, cables del elemento a $V_{CF}$ con un conductor en el agua, Q1 y Q2 del mismo lote), las filas S (tabla~\ref{tab:filasS}) y $P_{ind}$. No hay cota del efecto agregado de lo que no tiene probabilidad.
+\item \textbf{Presupuesto.} El objetivo del usuario es 2~USD por placa puesta, máximo 2,5 (A3B.5); B tiene además un nivel de 1,70 por aceptada (pedido de diseños por costo, A3B.12). N2 no tiene un nivel propio: la revisión de A3B.14 \cite{rev14} le aplica el de B. N2 queda en 1,604 puesta y 1,6537 por aceptada: bajo los dos, con 0,0463~USD por aceptada (44,96~USD en 970 aceptadas) de margen respecto de 1,70. Ese costo es \textbf{parcial}: incluye materiales con merma, ensamblado, PCB y varios, comisión, flete, derechos y gestión del courier; no incluye la prueba al 100~\% (tiempo y banco), el cribado, los cables, el adhesivo, el barniz ni las etiquetas. Con 0,05~USD más por aceptada en esas partidas pasa 1,70.
 \item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy (versión V3): 2,14~USD por placa puesta a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $1{,}2\cdot10^{-4}$, P4 $2{,}2\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$, con los costos por falla fijados por el usuario: $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD; $J$ = 3,43~USD por placa aceptada (sección~\ref{sec:versiones}). \textbf{El costo supera el objetivo de 2~USD} que fijó el usuario (máximo 2,5): 2,14~USD por placa fabricada y 2,20 por aceptada (sección~\ref{sec:objetivo}).
 \item \textbf{A3 tenía dos defectos que podían impedir el accionamiento, y la revisión B los corrige.} (1) Con DONE a masa, el TPL5010-Q1 no garantiza el primer WAKE: la hoja de datos dice que el WAKE no sale si en el intervalo anterior no se recibió DONE \cite{snas679}. La revisión B da un único flanco de DONE con un RC (1~MΩ, 4,7~µF), entre 1,0 y 6,3~s después del arranque. (2) En A3, después del pulso, $C_F$ seguía alimentando el divisor y el TL431 por el diodo de cuerpo de Q\_in: estimado, cae de 11 a 8,4~V en 1~s y sigue perdiendo unos 25~µA. La revisión B sensa el umbral desde los nodos de alterna con un BAV70: después del pulso el TL431 queda sin tensión.
 \item \textbf{Los tiempos cumplen la ventana con margen.} El peor caso suma 5,0~\% (V30) y 5,9~\% (V50) con 55~°C de excursión térmica; la ventana admite 16,7~\% y 10~\%. El primer WAKE sale 0,42~s más tarde que el intervalo programado (lectura de $R_{EXT}$ y pulso de RSTn); $R_T$ se recalculó por eso.
@@ -149,7 +160,7 @@ Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 +
 
 \item \textbf{Diseños por nivel de costo (sección~\ref{sec:disenos}), por placa aceptada:} A 1,18~USD (objetivo 1,0; por diseño no tiene bloqueo de carga ni protección de entrada; P1 $4{,}3\cdot10^{-7}$), A$'$ 1,45 (A con bloqueo y protecciones), B 1,69 (P3 $1{,}32\cdot10^{-4}$), C 1,95 (P3 $1{,}22\cdot10^{-4}$), D 2,47 (P3 $8{,}7\cdot10^{-5}$). 1~USD no se alcanza a 1000~u: los costos fijos son 0,33~USD por placa; A llega a 0,96 a 5000~u. B y C usan $C_F$ electrolítico de aluminio y entregan menos energía en el peor caso (2,88 y 2,98~\Asms{} a 55~s).
 \item \textbf{Costo: 2,14~USD por placa puesta a 1000~u (V3).} Al cotizar en LCSC (A3B.5), U3 (TPS3808G01, 1,12~USD), U4 (TPL5010-Q1, 0,81) y $C_F$ (0,78) llevaban la placa a 4,88~USD; TI directo tampoco es más barato (0,84 y 0,73 \cite{tiprecio}). A3B.6 cambia las tres: U4 por el TPL5010DDCR (0,19~USD, misma hoja de datos sin calificación automotriz \cite{snas651}), U3 por un retardo discreto (Q5, $R_H$, $C_H$: 0,09~USD) y $C_F$ por la versión estándar (0,39). A3B.10 implementa la versión V3 (sección~\ref{sec:versiones}): importación por courier sin despachante \cite{rg5608,dhl26}, J1 y J4 con terminación mecánica \cite{mil217n1} y el retardo como par en serie Q5A–Q5B (0,05~USD más). El retardo discreto tiene más margen sobre 4~s que U3 (0,20 frente a 0,1~s, sección~\ref{sec:tiempo}) y quita 2,4–5~µA de consumo.
-\item \textbf{Simulación eléctrica (A3B.14, sección~\ref{sec:sim}):} los siete diseños (A–D, A$'$, V3 y N2, el adoptado), con cada pieza modelada según su hoja y 40 sorteos de tolerancias y temperatura cada uno, accionan en la ventana en los 560 casos y entregan más de 5~\Asms. Con 10,8~V la carga queda en 9,24–9,62~V en los diseños con bloqueo (8,2–9,3 en las esquinas de umbral alto, 7,0 en A$'$ y 7,1 en D): \textbf{no cumple el requisito de 9,5~V}, por la caída de los diodos del puente; la energía igual alcanza en lo simulado. En el modelo, el lazo TL431–Q\_in oscila mientras carga (sin impedir la carga): se verifica en banco.
+\item \textbf{Simulación eléctrica (A3B.14, sección~\ref{sec:sim}):} los siete diseños (A–D, A$'$, V3 y N2, el adoptado), con cada pieza modelada según su hoja y 40 sorteos de tolerancias y temperatura cada uno, accionan en la ventana en los 280 sorteos (560 resultados emparejados V30/V50) y entregan más de 5~\Asms. Con 10,8~V la carga queda en 9,24–9,62~V en los diseños con bloqueo (8,2–9,3 en las esquinas de umbral alto, 7,0 en A$'$ y 7,1 en D): \textbf{no cumple el requisito de 9,5~V}, por la caída de los diodos del puente; la energía igual alcanza en lo simulado. En el modelo, el lazo TL431–Q\_in oscila mientras carga (sin impedir la carga): se verifica en banco.
 \item \textbf{Más capacidad en lugar de baja ESR (sección~\ref{sec:dis_cf}):} con la PTC actual (15~Ω máx.), un electrolítico de 680–1000~µF no termina de cargar con 10,8~V en la esquina peor y entrega menos que el de 470~µF. Con la PTC MF-MSMF030 (3~Ω máx., +0,010~USD), 189RV0032 de 680~µF (0,090~USD) entrega 12,4~\Asms{} en esa esquina contra 5,9 del híbrido (0,385~USD), y 4,72 contra 3,97 con el peor caso de las ecuaciones; en V3 la placa aceptada baja de 2,20 a 1,83~USD. Sobre N2 (adoptado) se repitió: con la PTC de 3~Ω, 2 × RST470 da 7,66~\Asms{} y 189RV0032 4,92 en el peor caso de las ecuaciones, contra 1,92 de N2 con la PTC actual. Pendiente: elegir $C_F$ y F1 con el corte sumergido y verificar el TVS D3 con la PTC nueva.
 \item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010 con el RC de DONE y del retardo de Q5A–Q5B, en especial la $V_{DS}$ de Q5B (sección~\ref{sec:pendientes}).
 \end{itemize}
@@ -408,7 +419,7 @@ Prueba de fábrica & + cribado ambiental, medición de 4 hilos del camino de pot
 % =====================================================================
 \section{Circuito}\label{sec:circuito}
 
-El esquemático completo está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:esq3}). Las redes con el mismo nombre están unidas. La lista de conexiones pieza por pieza está en la tabla~\ref{tab:bom} (anexo~\ref{sec:bom}); figuras y tabla salen del mismo registro. En violeta: piezas nuevas o con valor cambiado.
+\textbf{Configuración vigente: N2} (\texttt{f2036289}, adoptada el 25/12/2026, sección~\ref{sec:decisiones}). Su esquemático es la hoja 1 de N2 (figura~\ref{fig:esq1n2}), la hoja 2 común (figura~\ref{fig:esq2}) y la hoja 3 de N2 (figura~\ref{fig:esq3n2}); su lista de materiales es la tabla~\ref{tab:bom_n2}. Las hojas 1 y 3 de V3 (\texttt{cf1381d5}) y la tabla~\ref{tab:bom} se conservan como \textbf{antecedente}: el texto de esta sección y gran parte del cálculo detallado se escribieron sobre V3, y N2 difiere solo en las posiciones marcadas con $\star$ en la tabla~\ref{tab:bom_n2}. El esquemático de V3 está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:esq3}). Las redes con el mismo nombre están unidas. La lista de conexiones pieza por pieza está en la tabla~\ref{tab:bom} (anexo~\ref{sec:bom}); figuras y tabla salen del mismo registro. En violeta: piezas nuevas o con valor cambiado.
 
 \subsection{Funcionamiento paso a paso}
 \begin{enumerate}
@@ -417,19 +428,27 @@ El esquemático completo está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:
 \item \textbf{Fin del pulso.} Los nodos de alterna quedan sin excitación, el divisor lleva $V_{SEN}$ a 0 y el TL431 se apaga. $C_F$ retiene la carga; solo alimenta el control y las fugas.
 \item \textbf{Control.} $C_F$ alimenta U2 por $R_{D2}$ y D2; $C_{loc}$ sostiene VDD durante la descarga. U4 lee $R_T$ (100~ms), emite RSTn (320~ms) y empieza el primer intervalo. $C_{DN}$ se carga por $R_{DN}$ y da un único flanco de DONE entre 1,0 y 6,3~s.
 \item \textbf{Habilitación.} Al subir VDD, $C_H$ lleva las gates de Q5A y Q5B a VDD; los dos conducen y mantienen HAB, la gate de Q2, a masa. Las gates se descargan por $R_H$ ($\tau$ = 13~s) y el par libera HAB entre 4,20 y 27,0~s desde $t_0$. El lazo J5 la mantiene a masa por $R_L$ hasta que la condición externa lo abre.
-\item \textbf{Accionamiento.} Al final del primer intervalo U4 emite WAKE (20~ms). WAKE enciende Q4, que enciende Q1, y por R12 y R9 enciende Q2 si Q5A–Q5B y el lazo ya la liberaron. $C_F$ se descarga sobre el elemento calefactor.
+\item \textbf{Accionamiento.} Al final del primer intervalo U4 emite WAKE (20~ms). En V3, WAKE enciende Q4, que enciende Q1, y por R12 y R9 enciende Q2 si Q5A–Q5B y el lazo ya la liberaron. En N2, WAKE enciende directamente Q1 (N-MOS, por R11) y Q2 del mismo modo que en V3; el elemento está entre $V_{CF}$ y LOAD$-$. $C_F$ se descarga sobre el elemento calefactor.
 \end{enumerate}
 
 \begin{sidewaysfigure}\centering
 \includegraphics[width=\linewidth]{B_esq_entrada.png}
-\caption{Hoja 1: entrada, bloqueo de carga y almacenamiento.}\label{fig:esq1}
+\caption{Hoja 1 de V3 (antecedente): entrada, bloqueo de carga y almacenamiento.}\label{fig:esq1}
 \vspace{8mm}
 \includegraphics[width=\linewidth]{B_esq_control.png}
-\caption{Hoja 2: alimentación del control, temporizador U4 con el RC de DONE, retardo de habilitación Q5A–Q5B (par en serie, V3) y lazo J5.}\label{fig:esq2}
+\caption{Hoja 2, común a V3 y N2: alimentación del control, temporizador U4 con el RC de DONE, retardo de habilitación Q5A–Q5B (par en serie) y lazo J5.}\label{fig:esq2}
 \end{sidewaysfigure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.55\linewidth]{B_esq_llaves.png}
-\caption{Hoja 3: llaves Q1 (lado alto, mandada por Q4) y Q2 (lado bajo), y elemento calefactor.}\label{fig:esq3}
+\caption{Hoja 3 de V3 (antecedente): llaves Q1 (lado alto, mandada por Q4) y Q2 (lado bajo), y elemento calefactor.}\label{fig:esq3}
+\end{figure}
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{B_esq_entrada_N2.png}
+\caption{Hoja 1 de N2 (\texttt{f2036289}, vigente): igual que la de V3 salvo $C_F$, electrolítico KNSCHA RST470UF25V032 (en violeta).}\label{fig:esq1n2}
+\end{sidewaysfigure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{B_esq_llaves_N2.png}
+\caption{Hoja 3 de N2 (\texttt{f2036289}, vigente): dos N-MOS AO3400A en serie del lado bajo; Q1 mandado por WAKE (R11, R10), Q2 por WAKE y HAB. Sin Q4, R7, R8, DZ ni C8. En violeta, lo que cambia respecto de V3.}\label{fig:esq3n2}
 \end{figure}
 
 
@@ -735,7 +754,7 @@ La lista completa, con encapsulados, juntas y conexiones, está en la tabla~\ref
 \item \textbf{Heredado} («A3»): precio de la tabla 15 de A3, sin re-verificar; son resistores básicos, F1, $R_s$, D3, el TL431, zeners y $R_T$, con código «a elegir» o «básica».
 \item \textbf{Sin cotizar} («sup», 3 posiciones): D6, R\_DN y C\_DN.
 \end{itemize}
-Con el 3~\% de merma da 1,239~USD. No incluye cables (J1, J4, J5 figuran a 0), adhesivo, barniz ni etiquetas: los aporta el cliente o quedan en «varios», que hoy no los cubre.
+Con el 3~\% de merma da 1,287~USD (1,2498 × 1,03; fila «Materiales» de la tabla~\ref{tab:costo}). No incluye cables (J1, J4, J5 figuran a 0), adhesivo, barniz ni etiquetas: los aporta el cliente o quedan en «varios», que hoy no los cubre.
 
 \subsection{Costo}\label{sec:costo}
 \textbf{Origen de los precios de A3.} Los precios de A3 se cargaron en sesiones anteriores (23/11/2026, rotulados «LCSC, consulta 11/2026»; $C_F$ el 21/12/2026), sin guardar capturas de las páginas. Comparados con LCSC el 24/12/2026:
@@ -760,7 +779,7 @@ Mismo modelo de precio que A3 \cite{jlc,docdis}, con 103 juntas SMD y 31 tipos d
 \end{table}
 Cálculo, igual que A3 \cite{docdis}: la comisión del 2~\% se aplica a materiales, ensamblado y PCB; se suma el flete (CIF); los derechos son el 19~\% del CIF; desde 1000~u se suman 100~USD de gestión del courier por envío (A3 sumaba 350~USD de despachante). Para 1000~u: $(1{,}287 + 0{,}246 + 0{,}075)\times1{,}02 + 0{,}070 = 1{,}710$; $\times 1{,}19 + 0{,}10 = 2{,}14$. La auditoría reconstruyó la misma fórmula con decimales supuestos \cite{audit2}; aquí sale del script.
 
-\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,246~USD a 1000~u) sale del tarifario de JLCPCB sin panelización ni oferta; según la revisión, el tarifario tiene un mínimo de 0,48~USD por placa en ciertos pedidos (no verificado aquí). Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante, con 100~USD de gestión del courier por envío (estimación del usuario, entre 50 y 100), el costo de V1 es 2,07~USD y el de V3, el diseño de este informe, 2,14. El 19~\% de derechos es un supuesto.
+\textbf{Lo que el modelo no resuelve} \cite{rev4}: el ensamblado (0,246~USD a 1000~u) sale del tarifario de JLCPCB, sin oferta. El modelo (\texttt{costo\_B.py}) arma paneles de 30 posiciones solo para el mínimo de 0,48~USD por posición de panel que según la revisión aplica en ciertos pedidos (no verificado aquí): 1000 placas ocupan 34 paneles, es decir 1020 posiciones, 20 sin placa. Ese mínimo (16,32~USD) queda bajo el costo de proceso (237,8~USD), así que no suma nada a 1000~u, y las cantidades variables (juntas, piezas, materiales) se cuentan por 1000 placas. Si JLCPCB factura PCB o ensamblado por posición de panel y no por placa, las 20 posiciones vacías suman hasta un 2~\% en esas partidas; falta la oferta para confirmarlo. Para la importación, el régimen PSP/Courier de ARCA admite mercadería con finalidad comercial hasta 3000~USD FOB por envío y 50~kg por pieza, y el courier tramita y paga los tributos (verificado en la RG 5608/2024 actualizada \cite{rg5608}; sección~\ref{sec:versiones}). 1000 placas suman unos 1500~USD FOB: sin despachante, con 100~USD de gestión del courier por envío (estimación del usuario, entre 50 y 100), el costo de V1 es 2,07~USD y el de V3, el diseño de este informe, 2,14. El 19~\% de derechos es un supuesto.
 
 \textbf{Merma y rechazo son cosas distintas:} el 3~\% sobre materiales cubre piezas perdidas en el ensamblado; el 3~\% de rechazo final (placas que no pasan la prueba y no se recuperan) da 2,14 / 0,97 = 2,20~USD por placa aceptada. El banco propio se cuenta una sola vez, por sus componentes.
 Los costos de fábrica e importación son estimaciones: falta una cotización de JLCPCB y de importación.
@@ -886,21 +905,23 @@ La revisión de A3B.12 \cite{rev12} señaló que el Monte Carlo de la sección~\
 \end{table}
 Con 3~\Asms{} ninguna configuración tiene casos; con 3,7~\Asms, B tiene 1 caso en $10^6$ a V50. El peor caso determinista (tabla~\ref{tab:dis_energia}) es más severo que el Monte Carlo porque combina todos los extremos a la vez.
 
-\subsection{Estado de cada requisito por diseño}
-Ningún requisito está demostrado en placa para ningún diseño (sección~\ref{sec:pendientes}). La tabla distingue lo \textbf{calculado} (previsión de diseño con datos de catálogo), lo \textbf{pendiente} de ensayo y lo que el diseño \textbf{no prevé}. Una celda sin «no prevé» no es un cumplimiento verificado.
+\subsection{Estado de cada requisito por diseño}\label{sec:dis_req_ref}
+Ningún requisito está demostrado en placa para ningún diseño (sección~\ref{sec:pendientes}). Desde A3B.15 cada celda da por separado el \textbf{veredicto} y el \textbf{método}. Veredictos: \textbf{cumple en simulación} (en los escenarios de la sección~\ref{sec:sim}), \textbf{no cumple en simulación}, \textbf{indeterminado} (sin cálculo ni simulación que lo decida), \textbf{no prevé} (el diseño no tiene la función) y \textbf{verificado en placa} (ninguno todavía). «Calculado» es un método, no un veredicto. Un «no cumple en simulación» es un resultado del modelo, no una falla física comprobada.
 \begin{table}[H]\centering
-\caption{Estado de los requisitos de la sección~\ref{sec:requisitos} por diseño.}\label{tab:dis_req}
-{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{2.9cm}>{\raggedright}p{3.1cm}>{\raggedright}p{2.2cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{2.0cm}}
-\toprule Requisito & V3, C, D & B & N2 (adoptado) & A$'$ & A\\\midrule
-No carga con 9,0~V & calculado (umbral 9,23–10,22~V); prueba al 100~\% prevista & igual que V3 & igual que V3 & igual que V3 & \textbf{no prevé}\\
-Carga con 10,8~V & calculado & calculado & calculado & calculado & calculado (carga directa por $R_s$)\\
-Retardo $T$ ±5~s & calculado en V30 y V50; extrapolado en el resto & igual que V3 & igual que V3 & igual que V3 & igual que V3\\
-Nada antes de 4~s & calculado: retardo discreto ≥ 4,20~s & calculado: ≥ 4,48~s (Q5 simple) & igual que V3 (par Q5A–Q5B) & sin barrera discreta: P1 $4{,}3\cdot10^{-7}$ & sin barrera discreta: P1 $4{,}3\cdot10^{-7}$\\
-Energía tras 3 años & pendiente: fuga de $C_F$ tras estante y corte sumergido & pendiente; RST admite el doble de fuga tras estante & pendiente; RST & pendiente; RST & pendiente; RST\\
-Protección de entrada & prevista; inmunidad pendiente & igual que V3 & igual que V3 & igual que V3 & \textbf{no prevé}\\
-Aislamiento de los cables del elemento hasta la orden & previsto (llave del lado alto) & igual que V3 & \textbf{no prevé} (dos llaves del lado bajo); sin otro conductor en el agua no hace falta (usuario, 25/12/2026) & \textbf{no prevé} & \textbf{no prevé}\\
+\caption{Veredicto y método de cada requisito de la sección~\ref{sec:requisitos}, por diseño (códigos de configuración de la tabla~\ref{tab:dis_bom}: V3 cf1381d5, B 90dadb5d, N2 f2036289). Valores de \texttt{simulacion\_B.json}.}\label{tab:dis_req}
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{2.4cm}>{\raggedright}p{3.1cm}>{\raggedright}p{2.3cm}>{\raggedright}p{2.7cm}>{\raggedright}p{2.15cm}>{\raggedright\arraybackslash}p{2.15cm}}
+\toprule Requisito (criterio) & V3, C, D & B & N2 (adoptado) & A$'$ & A\\\midrule
+No carga con 9,0~V & \textbf{cumple en simulación}: $V_{CF}$ ≤ 1,2~mV, U4 no arranca (6 casos por diseño); calculado: umbral 9,23–10,22~V & \textbf{cumple en simulación} (0,6~mV) & \textbf{cumple en simulación} (0,6~mV) & \textbf{cumple en simulación} (0,5~mV) & \textbf{no cumple en simulación}: 8,0~V, U4 arranca; \textbf{no prevé} bloqueo\\
+Carga con 10,8~V ($V_{CF}$ ≥ 9,5~V al final del pulso) & \textbf{no cumple en simulación}: 8,17 / 8,49 / 7,10~V en las esquinas; 9,43–9,50~V mín. en el Monte Carlo & \textbf{no cumple en simulación}: 8,83~V esquina; 9,36 MC & \textbf{no cumple en simulación}: 8,05~V esquina; 9,33 MC & \textbf{no cumple en simulación}: 6,95~V esquina & \textbf{no cumple en simulación}: 9,39~V esquina\\
+Energía con esa carga (\Itt{} V50 en la esquina, sin fuga) & \textbf{cumple en simulación} con 2–3,7~\Asms: 5,9 / 8,2 / 4,7 & \textbf{cumple en simulación}: 8,2 & \textbf{cumple en simulación}: 5,8; peor caso de las ecuaciones con 8,05~V: 1,92, \textbf{no cumple} con 2~\Asms{} & \textbf{cumple en simulación}: 5,1 & \textbf{cumple en simulación}: 8,3\\
+Retardo $T$ ±5~s & \textbf{cumple en simulación} en V30 y V50 (40 sorteos por diseño); calculado: 28,5–31,5 y 47,1–52,9~s; \textbf{indeterminado} en el resto (extrapolado) & igual que V3 & igual que V3 & igual que V3 & igual que V3\\
+Nada antes de 4~s & \textbf{cumple en simulación}: con WAKE forzado no acciona antes de 9,0~s; calculado: ≥ 4,20~s & \textbf{cumple en simulación} (≥ 9,2~s); calculado ≥ 4,48~s & \textbf{cumple en simulación} (≥ 12,7~s) & \textbf{no cumple en simulación}: 2,0~s con WAKE forzado (P1 $4{,}3\cdot10^{-7}$) & \textbf{no cumple en simulación}: 2,0~s\\
+Energía tras 3 años & \textbf{indeterminado}: falta la fuga de $C_F$ tras estante y el corte sumergido & \textbf{indeterminado}; RST admite el doble de fuga & \textbf{indeterminado}; RST & \textbf{indeterminado} & \textbf{indeterminado}\\
+Protección de entrada & \textbf{indeterminado}: prevista; inmunidad sin ensayo ni simulación & igual que V3 & igual que V3 & igual que V3 & \textbf{no prevé}\\
+Aislamiento de los cables del elemento hasta la orden & \textbf{indeterminado}: previsto por la llave del lado alto, sin ensayo & igual que V3 & \textbf{no prevé} (llaves del lado bajo); el usuario confirmó que no hay otro conductor en el agua (25/12/2026) & \textbf{no prevé} & \textbf{no prevé}\\
 \bottomrule\end{tabular}}
 \end{table}
+\textbf{Lectura:} todos los diseños quedan bajo 9,5~V con 10,8~V en alguna esquina de la simulación (sección~\ref{sec:sim}), aunque la energía simulada en esa esquina supera 2~\Asms. Para N2 el peor caso de las ecuaciones con esa carga no llega a 2~\Asms. La aceptación funcional de N2 queda \textbf{pendiente} hasta resolver ese punto (PTC de menor resistencia y $C_F$ más grande, sección~\ref{sec:dis_cf}, o un criterio de carga revisado) y medir en placa. Elegir N2 como diseño (sección~\ref{sec:decisiones}) no es aceptarlo.
 
 \subsection{Dependencias comunes e hipótesis de independencia por configuración}
 Que una condición lógica pida dos señales no prueba que sus fallas sean independientes. El modelo suma filas (fallas únicas) y solo multiplica probabilidades en un caso: los cortos latentes de la rama de Q1 y de la de Q2 (P1). Esa es la única hipótesis de independencia estadística del cálculo; las causas comunes conocidas tienen filas propias o quedan fuera.
@@ -1007,7 +1028,9 @@ Por eso se probaron PTC de la misma serie con menor $R_{1max}$ \cite{bournsb}: M
 \item \textbf{Modelos} (tabla~\ref{tab:sim_modelos}, anexo~\ref{sec:sim_modelos}): los MOSFET con el modelo VDMOS de ngspice \cite{ngspice} ajustado por mínimos cuadrados a las curvas de su hoja (\texttt{ajuste\_mosfet.py}); el TL431 con un modelo de comportamiento ajustado a su respuesta en frecuencia; los diodos ajustados a su característica directa típica, con la fuga de la hoja; los MLCC con su curva de capacidad contra tensión y temperatura del fabricante; el HT7533 y el TPL5010 con su comportamiento de hoja. AOS no publica modelos SPICE de estos MOSFET; el modelo PSpice de TI para el TL431 no converge en este circuito (paso de tiempo nulo al cerrar el lazo con Q\_in).
 \item \textbf{Dos pasadas por caso.} La primera simula de 0 al fin del pulso + 50~ms y mide cuándo VDD cruza el umbral de arranque del TPL5010. La segunda parte del estado final de la primera y simula hasta 100~ms después del WAKE, con el WAKE y el consumo de lectura de $R_{EXT}$ ubicados desde ese arranque. Así el intervalo de 30 o 50~s se resuelve con paso largo y la carga con paso de microsegundos.
 \item \textbf{Incertidumbre.} Cada parámetro se sortea uniforme entre los límites de la hoja (o del supuesto declarado), con semilla fija por diseño y caso: temperatura −20 a +35~°C (la misma para todas las piezas), pulso 10,8–13,2~V de polaridad al azar, línea abierta o en corto después del pulso, apertura de J5 entre 2 y 28,5~s, y todas las tolerancias de la tabla~\ref{tab:sim_modelos}. Los mismos sorteos se usan para V30 y V50 (solo cambia $R_T$).
-\item \textbf{Escenarios} (criterios de la sección~\ref{sec:requisitos}): nominal con las dos polaridades; 40 sorteos por diseño (80 casos con V30 y V50); pulso de 9,0~V (6 casos, dos con el umbral en su mínimo); pulso de 10,8~V (6 casos, dos en la esquina de umbral máximo, $C_F$ +20~\%, PTC de 15~Ω y diodos en su máximo); lazo J5 cerrado (3); WAKE alto desde el arranque con J5 abierto a 2~s, que es la falla que la habilitación debe cubrir (5); y dos búsquedas por bisección con piezas típicas: la fuga constante de $C_F$ que baja el \Itt{} de V50 a 3~\Asms{} y la duración mínima de un pulso de 10,8~V que carga 9,5~V. Accionamiento: corriente del elemento ≥ 0,1~A. En total 616 casos; unos 75~min en 4 núcleos para los seis primeros y 17~min más para N2, agregado el 25/12/2026 al adoptarlo (los casos de los otros seis no cambian: se toman del registro).
+\item \textbf{Escenarios} (criterios de la sección~\ref{sec:requisitos}): nominal con las dos polaridades; 40 sorteos por diseño, cada uno corrido con V30 y V50 (80 resultados emparejados, no 80 placas independientes); pulso de 9,0~V (6 casos, dos con el umbral en su mínimo); pulso de 10,8~V (6 casos, dos en la esquina de umbral máximo, $C_F$ +20~\%, PTC de 15~Ω y diodos en su máximo); lazo J5 cerrado (3); WAKE alto desde el arranque con J5 abierto a 2~s, que es la falla que la habilitación debe cubrir (5); y dos búsquedas por bisección con piezas típicas: la fuga constante de $C_F$ que baja el \Itt{} de V50 a 3~\Asms{} y la duración mínima de un pulso de 10,8~V que carga 9,5~V. Accionamiento: corriente del elemento ≥ 0,1~A. En total 616 casos; unos 75~min en 4 núcleos para los seis primeros y 17~min más para N2, agregado el 25/12/2026 al adoptarlo (los casos de los otros seis no cambian: se toman del registro).
+\item \textbf{Registro de casos} (\texttt{simulacion\_B\_casos.jsonl}): 619 líneas para 616 claves. Tres claves (\texttt{mc|V3|1}, \texttt{mc|D|21} y \texttt{wake\_forzado|D|4}) tienen dos intentos: el primero terminó con error de paso de tiempo de ngspice y se repitió; vale el último, sin error. Ninguna es de N2. Desde A3B.15 cada línea lleva el código de configuración, el número de intento y, en un reintento, el motivo; \texttt{simulacion\_B.json} resume líneas, claves, reintentos y resultados por escenario. En las líneas anteriores a A3B.15 el código se agregó después de repetir sin registro el caso nominal de cada diseño con su lista de materiales actual: los siete coinciden con lo registrado (diferencia 0). Que el simulador no dé error no significa que se cumpla el requisito.
+\item \textbf{Dos poblaciones distintas:} el Monte Carlo analítico (tabla~\ref{tab:dis_mc}, $10^6$ casos por configuración, solo tiempos y energía con fórmulas) y esta simulación eléctrica (40 sorteos por configuración, circuito completo). Ninguna aporta observaciones de placas fabricadas, y los 560 resultados no son evidencia de N2: los de N2 son sus 40 sorteos.
 \item \textbf{Convergencia.} Si ngspice no converge con las opciones de integración de base, el caso se repite con otras (tolerancias más amplias o integración trapezoidal; \texttt{OPCIONES} en el script) y se registra cuál se usó. Lo necesitaron 51 de las 1131 corridas; ninguna quedó sin resultado. Las opciones no cambian el circuito: en el caso que más lo necesitó, el $V_{CF}$ final con paso máximo de 2~µs y con tolerancias amplias coincide en 1~µV.
 \end{itemize}
 
@@ -1029,16 +1052,16 @@ Por eso se probaron PTC de la misma serie con menor $R_{1max}$ \cite{bournsb}: M
 \end{figure}
 \begin{table}[H]\centering\footnotesize
 \caption{Resultados de la simulación por diseño (\texttt{simulacion\_B.json}). «MC»: 40 sorteos por diseño, cada uno con V30 y V50. Entre paréntesis, el criterio. En las filas de bisección, el intervalo final (cumple–no cumple).}\label{tab:sim_res}
-\input{tab_B_sim_res.tex}
+\resizebox{\linewidth}{!}{\input{tab_B_sim_res.tex}}
 \end{table}
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{fig_sim_mc.png}
-\caption{Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) \Itt{} entregado al elemento. Los 560 casos accionan en la ventana y entregan más de 5~\Asms.}\label{fig:sim_mc}
+\caption{Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) \Itt{} entregado al elemento. Los 560 resultados (280 sorteos × V30 y V50) accionan en la ventana y entregan más de 5~\Asms.}\label{fig:sim_mc}
 \end{figure}
 
 \subsection{Lectura}
 \begin{itemize}
-\item \textbf{Los siete diseños funcionan en todos los casos sorteados.} Con las dos polaridades y en los 560 casos del Monte Carlo cargan, arrancan, reciben DONE en el intervalo válido, accionan dentro de la ventana (V30: 29,3–30,6~s; V50: 49,3–51,6~s) y entregan entre 5,2 y 22~\Asms. El accionamiento sigue al WAKE en menos de 0,1~ms. VDD no baja de 3,18~V durante el WAKE, con la pérdida de capacidad de $C_{loc}$ por polarización incluida. 40 sorteos por diseño no estiman probabilidades del orden de $10^{-4}$: muestran que el circuito funciona en el rango de tolerancias, no que P2–P4 sean bajas.
+\item \textbf{Los siete diseños funcionan en todos los casos sorteados.} Con las dos polaridades y en los 280 sorteos del Monte Carlo (560 resultados) cargan, arrancan, reciben DONE en el intervalo válido, accionan dentro de la ventana (V30: 29,3–30,6~s; V50: 49,3–51,6~s) y entregan entre 5,2 y 22~\Asms. El accionamiento sigue al WAKE en menos de 0,1~ms. VDD no baja de 3,18~V durante el WAKE, con la pérdida de capacidad de $C_{loc}$ por polarización incluida. 40 sorteos por diseño no estiman probabilidades del orden de $10^{-4}$: muestran que el circuito funciona en el rango de tolerancias, no que P2–P4 sean bajas.
 \item \textbf{Con 10,8~V la carga no llega a 9,5~V: el requisito no se cumple en la simulación.} V3 con piezas típicas carga 9,58~V a 25~°C y 9,41~V a −20~°C; con sorteos al azar a 10,8~V, 9,25–9,62~V; en la esquina de umbral máximo, $C_F$ +20~\% y PTC de 15~Ω, 8,17–8,97~V (A$'$: 6,95; D: 7,10; N2: 8,05). Causa: con la corriente que queda al final de la carga (≈ 1,4~mA: divisor, TL431 y U2) cada diodo del puente cae 0,61~V a 25~°C y 0,69~V a −20~°C, más que los 0,65~V del peor caso de la sección~\ref{sec:energia}, que no tenía en cuenta la temperatura; en la esquina, además, la carga no termina en 300~ms. \textbf{Consecuencia para la energía:} en la simulación de esas esquinas hasta el accionamiento, el \Itt{} de V50 fue ≥ 4,7~\Asms{} (elemento sorteado entre 1 y 2~Ω). Con las ecuaciones de peor caso (2,33~Ω, 338~µF, 9,9~µA, 55~s), $V_0$ = 9,41~V da 3,86~\Asms{} (en lugar de 3,96) y $V_0$ = 8,17~V daría 2,57~\Asms. La ecuación de peor caso de la sección~\ref{sec:energia} es optimista en frío; la caída del puente a −20~°C es un supuesto del modelo (dependencia térmica por defecto de SPICE; la hoja del MB10S no da $V_F$ contra temperatura) y entra en el ensayo de umbral de la tabla~\ref{tab:pendientes}.
 \item \textbf{Con 9,0~V no carga} ($V_{CF}$ < 2~mV, U4 no arranca) en los seis diseños con bloqueo. A, que por diseño no lo tiene, carga 7,7–8,0~V y arranca U4.
 \item \textbf{Con J5 cerrado ningún diseño acciona.}
@@ -1247,7 +1270,28 @@ Inmunidad de la entrada & Pendiente para todos los diseños; A no tiene protecci
 Al rehacer el Monte Carlo por configuración se encontró que el peor caso de D no dividía por dos la $R_{DS(on)}$ de las llaves en paralelo: pasa de 3,25 a 3,35~\Asms{} a 55~s. También se corrigió el número de posiciones verificadas en LCSC del resumen (14 → 16).
 
 % =====================================================================
+\section{Respuesta a la revisión de A3B.14}\label{sec:rev14}
+Revisión funcional de A3B.14 (25/12/2026) \cite{rev14}. Dictamen: mantener pendiente la aprobación de N2, por un resultado desfavorable de la propia simulación en el requisito de entrada y porque no hay requisitos demostrados en placa; distinguir la elección del diseño de su aceptación. \textbf{De acuerdo:} A3B.15 registra N2 como elegida y no aceptada (portada, tablas~\ref{tab:resumen_n2} y~\ref{tab:dis_req}).
+{\small\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{4.2cm}>{\raggedright}p{6.6cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule Observación & Verificación y respuesta & Cambio\\\midrule\endhead
+Tabla de requisitos dice «calculado» y la simulación no cumple con 10,8~V & \textbf{Correcto.} Con 10,8~V ningún diseño llega a 9,5~V en la esquina (N2: 8,05~V); para N2 el peor caso de las ecuaciones con esa carga da 1,92~\Asms & veredicto separado del método en la tabla~\ref{tab:dis_req}; resumen de N2 (tabla~\ref{tab:resumen_n2})\\
+Esquema y lista impresa de V3 (46 posiciones), N2 de 41 & \textbf{Correcto} & hojas 1 y 3 de N2 (figuras~\ref{fig:esq1n2} y~\ref{fig:esq3n2}), lista de N2 (tabla~\ref{tab:bom_n2}); V3 marcado como antecedente; N2 y su código en portada\\
+Código de N2 ausente del resumen eléctrico y del registro de casos & \textbf{Correcto} & código en \texttt{simulacion\_B.json}, en cada línea del registro y en la tabla~\ref{tab:sim_res}; el caso nominal repetido coincide con el registrado en los siete diseños\\
+Causas comunes: separar incluidos, excluidos y sin probabilidad & De acuerdo & viñeta en Resultados (sección~\ref{sec:resultados})\\
+Objetivo económico de N2 sin importe propio & \textbf{Correcto:} N2 no tiene nivel propio; 1,70 es el nivel de B & viñeta «Presupuesto» con los conceptos incluidos y excluidos; cifras verificadas (1,6537 por aceptada; 44,96~USD de margen en 970)\\
+40 sorteos de N2 contados como 80 casos & \textbf{Correcto:} son 40 sorteos con dos resultados emparejados & sorteos y resultados por separado en el texto y en la tabla~\ref{tab:sim_res}; dos poblaciones separadas (sección~\ref{sec:sim})\\
+619 líneas para 616 claves & Verificado: tres reintentos por error de ngspice (\texttt{mc|V3|1}, \texttt{mc|D|21}, \texttt{wake\_forzado|D|4}); vale el último; ninguno es de N2 & intento y motivo en el registro; recuento en \texttt{simulacion\_B.json}\\
+«Sin panelización» frente a 34 paneles en el modelo & \textbf{Correcto:} el texto no lo describía. Los paneles solo entran en el mínimo, que a 1000~u es 0 & texto corregido (sección~\ref{sec:costo}); la facturación de las 20 posiciones vacías queda para la oferta\\
+Tabla de costo con 350~USD de despachante; materiales 1,287 frente a 1,239 & \textbf{Correcto:} la tabla usaba 350 fijo y el total 100; 1,239 era un error del texto & tabla generada con el valor del cálculo; texto: 1,287\\
+Tres adjuntos sin huella & \textbf{Correcto} & 36 adjuntos, 36 huellas\\
+Secuencia abreviada distinta del instructivo & \textbf{Correcto} & el anexo~\ref{sec:archivos} reproduce \texttt{LEEME\_auditor.txt}, leído al compilar\\
+\bottomrule
+\end{longtable}}
+
+% =====================================================================
 \section{Lista de materiales y conexiones}\label{sec:bom}
+\textbf{Vigente: N2} (tabla~\ref{tab:bom_n2}). La tabla~\ref{tab:bom}, de V3, es el antecedente sobre el que se escribió el cálculo detallado.
+\input{tab_B_bom_N2.tex}
 \input{tab_B_bom.tex}
 
 % =====================================================================
@@ -1266,20 +1310,10 @@ Escenario geo. $\star$: fila nueva o cambiada en la revisión B. «S»: no cuant
 
 % =====================================================================
 \section{Archivos}\label{sec:archivos}
-\begin{tabular}{@{}>{\raggedright}p{8.2cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
-\texttt{datos\_placa.py} & piezas, conexiones, juntas críticas (fuente única)\\
-\texttt{calculo\_B.py} → \texttt{resultados\_B.json} & tiempos, consumo, energía, Monte Carlo, costo\\
-\texttt{probabilidades\_B.py} → \texttt{resultados\_prob\_B.json} & P1–P4, juntas, mejoras, tablas\\
-\texttt{modelo\_fmea\_A3\_neutro.json} & modelo FMEA de A3 con todos sus factores, con los textos en el vocabulario de este informe (los números son los de A3)\\
-\texttt{esquema\_B.py}, \texttt{tablas\_B.py} & esquemático y tablas\\
-\texttt{costo\_B.py} & modelo de precio por placa puesta\\
-\texttt{variantes\_B.py} → \texttt{variantes\_B.json}, \texttt{VARIANTES.md} & registro de versiones V0–V6 (lee \texttt{filas\_V0.json} y \texttt{resultados\_V0.json})\\
-\texttt{disenos\_B.py} → \texttt{disenos\_B.json} & diseños A, B, C y D (lee \texttt{filas\_B\_geo.json}, \texttt{resultados\_B.json} y \texttt{filas\_V0.json})\\
-\texttt{LEEME\_auditor.txt} & requisitos y orden de ejecución\\
-\texttt{hashes\_B.py} → \texttt{tab\_B\_hash.tex} & huellas de entradas, scripts y salidas\\
-\end{tabular}
+\textbf{Todos los archivos van adjuntos a este PDF} (panel de adjuntos del lector de PDF); no hace falta acceso a ningún repositorio. Las auditorías anteriores no recibieron los archivos \cite{audit2,rev4,audit11}. La tabla de huellas lista los 36 adjuntos, uno por uno, con su SHA-256: identifica la versión exacta de cada archivo. Los JSON guardan las cifras sin redondear.
 
-\textbf{Todos los archivos van adjuntos a este PDF} (panel de adjuntos del lector de PDF), con un archivo \texttt{LEEME\_auditor.txt} que da los requisitos y el orden de ejecución; no hace falta acceso a ningún repositorio. Las auditorías anteriores no recibieron los archivos \cite{audit2,rev4,audit11}. Para reproducir: correr en orden \texttt{calculo\_B.py}, \texttt{probabilidades\_B.py}, \texttt{tablas\_B.py}, \texttt{esquema\_B.py}, \texttt{variantes\_B.py} y \texttt{hashes\_B.py}. Las huellas SHA-256 de la tabla siguiente identifican la versión exacta de cada adjunto. Los JSON guardan las cifras sin redondear.
+\textbf{Secuencia vigente para reproducir A3B.15:} es la del adjunto \texttt{LEEME\_auditor.txt}, que se reproduce aquí sin cambios (se lee del mismo archivo al compilar, así que no puede diferir). Desde A3B.15 el informe no da otra secuencia abreviada.
+\VerbatimInput[fontsize=\scriptsize,frame=topline,framerule=0.4pt,framesep=2mm]{LEEME_auditor.txt}
 
 \input{tab_B_hash.tex}
 \input{tab_B_embed.tex}

@@ -11,7 +11,7 @@ def tex(s):
 def c(v, d=2):
     return f"{v:.{d}f}".replace(".", ",")
 o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.1cm}>{\raggedright}p{5.0cm}>{\raggedright}p{1.4cm}rrrr>{\raggedright\arraybackslash}p{3.6cm}}",
-     r"\caption{Lista de materiales y conexiones de la revisión B (de \texttt{datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización.}\label{tab:bom}\\",
+     r"\caption{Antecedente: lista de materiales y conexiones de V3, configuración \texttt{cf1381d5} (de \texttt{datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización.}\label{tab:bom}\\",
      r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead",
      r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead"]
 for x in COMPONENTES:
@@ -53,11 +53,12 @@ filas = [("Materiales (con 3~\\% de merma)", "materiales"), ("Ensamblado", "ensa
 out = [r"{\small\begin{tabular}{lrrrr}", r"\toprule & 10 u & 100 u & 1000 u & 5000 u\\\midrule"]
 for lab, k in filas:
     out.append(lab + " & " + " & ".join(f2(C[n][k]) for n in Ns) + r"\\")
-desp = {n: (350 / int(n) if int(n) >= 1000 else 0.0) for n in Ns}
+GEST = R["gestion_courier_usd"]                 # el mismo valor que usa calculo_B.py (100 USD por envío)
+desp = {n: (GEST / int(n) if int(n) >= 1000 else 0.0) for n in Ns}
 out.append("Derechos (19~\\% sobre CIF) & " + " & ".join(f2(C[n]["impuestos_despacho"] - desp[n]) for n in Ns) + r"\\")
-out.append("Despachante (350~USD por envío) & " + " & ".join(f2(desp[n]) if desp[n] else "—" for n in Ns) + r"\\\midrule")
+out.append(f"Gestión del courier ({GEST:.0f}~USD por envío, desde 1000~u) & " + " & ".join(f2(desp[n]) if desp[n] else "—" for n in Ns) + r"\\\midrule")
 out.append(r"\textbf{Puesta} & " + " & ".join(r"\textbf{" + f2(C[n]["puesta"]) + "}" for n in Ns) + r"\\")
-out.append("Puesta sin despachante & " + " & ".join(f2(C[n]["puesta"] - desp[n]) for n in Ns) + r"\\")
+out.append("Puesta sin gestión del courier & " + " & ".join(f2(C[n]["puesta"] - desp[n]) for n in Ns) + r"\\")
 out.append("Por placa buena, 3~\\% de rechazo final & " + " & ".join(f2(C[n]["puesta"] / 0.97) for n in Ns) + r"\\")
 out.append(r"\bottomrule\end{tabular}}")
 open(os.path.join(HERE, "tab_B_costo.tex"), "w").write("\n".join(out))

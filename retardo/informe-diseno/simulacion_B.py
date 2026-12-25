@@ -605,6 +605,67 @@ CHK = os.path.join(HERE, "simulacion_B_casos.jsonl")      # registro de casos (p
 def _key(esc, dis, k):
     return f"{esc}|{dis}|{k}"
 
+def config_id(bom):
+    """Código de configuración: el mismo que disenos_B.evaluar (SHA-256 de la lista de materiales, 8 caracteres)."""
+    clave = json.dumps(sorted([(c["ref"], c["desc"], c["lcsc"], c["cant"], c["usd"], c["juntas"], c["crit"], c["mano"]) for c in bom]),
+                       ensure_ascii=False)
+    return hashlib.sha256(clave.encode()).hexdigest()[:8]
+
+def _previos(clave):
+    """Intentos anteriores de una clave en el registro (para numerar el intento y guardar el motivo del reintento)."""
+    prev = []
+    if os.path.exists(CHK):
+        for ln in open(CHK, encoding="utf-8"):
+            d = json.loads(ln)
+            if d["clave"] == clave:
+                prev.append(d)
+    return prev
+
+def _registro(clave, args, res):
+    """Línea del registro: clave, código de configuración, número de intento y motivo si es un reintento."""
+    prev = _previos(clave)
+    reg = dict(clave=clave, config=config_id(args[0]), intento=len(prev) + 1, res=res)
+    if prev:
+        errs = [e for x in prev[-1]["res"] for e in x.get("err", [])]
+        reg["motivo"] = "reintento: el intento anterior terminó con error del simulador: " + (errs[0] if errs else "sin detalle")
+    return json.dumps(reg, ensure_ascii=False, default=float) + "\n"
+
+def resumen_registro():
+    """Recuento del registro: líneas, claves, reintentos y su motivo, sorteos y resultados por clase."""
+    L = [json.loads(ln) for ln in open(CHK, encoding="utf-8")]
+    from collections import Counter, defaultdict
+    cnt = Counter(d["clave"] for d in L)
+    rep = []
+    for k, n in cnt.items():
+        if n > 1:
+            xs = [d for d in L if d["clave"] == k]
+            rep.append(dict(clave=k, intentos=n, errores_por_intento=[sum(bool(x.get("err")) for x in d["res"]) for d in xs],
+                            se_usa="el último intento"))
+    ult = {d["clave"]: d for d in L}
+    por = defaultdict(lambda: dict(claves=0, resultados=0))
+    for k, d in ult.items():
+        esc = k.split("|")[0]; por[esc]["claves"] += 1; por[esc]["resultados"] += len(d["res"])
+    return dict(lineas=len(L), claves=len(ult), reintentos=rep, por_escenario=dict(por),
+                nota="mc: cada clave es un sorteo y da un resultado por variante (V30 y V50) con el mismo sorteo; "
+                     "no son placas ni observaciones independientes")
+
+def verificar_registro(B):
+    """Repite sin registro el caso nominal (polaridad +) de cada diseño con su lista de materiales actual y lo compara con el
+    registrado: si coinciden, los casos registrados corresponden a la configuración actual."""
+    out = {}
+    from concurrent.futures import ProcessPoolExecutor as PPE
+    T = [(d, (B[d], esquina(d, "V30", 1, dict(pol=1), nominal=True), "normal", VARS)) for d in DISENOS]
+    reg = {}
+    for ln in open(CHK, encoding="utf-8"):
+        x = json.loads(ln); reg[x["clave"]] = x["res"]
+    with PPE(4) as ex:
+        nuevos = dict(zip([d for d, _ in T], ex.map(caso, [a for _, a in T])))
+    for d, _ in T:
+        r0 = reg.get(_key("nominal", d, 1)); r1 = nuevos[d]
+        dif = max(abs((a.get(k) or 0) - (b.get(k) or 0)) for a, b in zip(r0, r1) for k in ("vcf_fin", "tact", "i2t"))
+        out[d] = dict(config=config_id(B[d]), diferencia_max=dif, coincide=dif < 1e-6)
+    return out
+
 def lote(tareas, workers=4):
     """tareas: lista de (clave, args de caso). Devuelve {clave: resultados}; guarda cada resultado en CHK al terminar."""
     hecho = {}
@@ -625,7 +686,7 @@ def lote(tareas, workers=4):
                 except Exception as e:                       # se registra y se informa
                     res = [dict(err=[f"excepción: {e!r}"])]
                 hecho[k] = res
-                f.write(json.dumps(dict(clave=k, res=res), ensure_ascii=False, default=float) + "\n"); f.flush()
+                f.write(_registro(k, dict(pend)[k], res)); f.flush()
                 print(f"  {n}/{len(pend)} {k} {time.strftime('%H:%M:%S')}", flush=True)
     return {k: hecho[k] for k, _ in tareas}
 
@@ -643,8 +704,10 @@ def uno(clave, args):
         res = caso(args)
     except Exception as e:
         res = [dict(err=[f"excepción: {e!r}"])]
-    with _LOCK, open(CHK, "a", encoding="utf-8") as f:
-        f.write(json.dumps(dict(clave=clave, res=res), ensure_ascii=False, default=float) + "\n")
+    with _LOCK:
+        linea = _registro(clave, args, res)
+        with open(CHK, "a", encoding="utf-8") as f:
+            f.write(linea)
     print(f"  {clave} {time.strftime('%H:%M:%S')}", flush=True)
     return res
 
@@ -793,7 +856,9 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         fu = {(d, k): ex.submit(f, B, d) for d in DISENOS for k, f in (("fuga_critica", fuga_critica), ("pulso_minimo", pulso_minimo))}
         bis = {d: {k: fu[(d, k)].result() for k in ("fuga_critica", "pulso_minimo")} for d in DISENOS}
+    cfg = {d: config_id(B[d]) for d in DISENOS}
     R = dict(modelos=MOD, mlcc_ajuste=MLCC_FIT, diodos=DFIT, tl431=validar_tl431(), conectividad=con, n_mc=N_MC,
+             configuracion=cfg, registro=resumen_registro(), verificacion_registro=verificar_registro(B),
              resumen=resumen(res, B), biseccion=bis, minutos_esta_corrida=(time.time() - t0) / 60,
              nota_tiempo="los casos ya presentes en simulacion_B_casos.jsonl no se recalculan; la corrida completa tomó unos 75 min en 4 núcleos")
     json.dump(R, open(os.path.join(HERE, "simulacion_B.json"), "w"), indent=1, ensure_ascii=False, default=float)

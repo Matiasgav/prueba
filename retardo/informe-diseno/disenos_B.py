@@ -283,6 +283,28 @@ if __name__ == "__main__":
         ev["bom"] = [dict(ref=c["ref"], desc=c["desc"], lcsc=c["lcsc"], usd=c["usd"], juntas=c["juntas"], crit=c["crit"], mano=c["mano"])
                      for c in st["bom"]]
         out[k] = ev
+        if k == "N2":                       # lista de materiales impresa del diseño adoptado (A3B.15)
+            def _t(s):
+                s = str(s)
+                for x, y in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("→", r"$\to$"), ("–", "--"), ("−", "$-$")):
+                    s = s.replace(x, y)
+                return s
+            def _c(v, d=4): return f"{v:.{d}f}".replace(".", ",")
+            pl = ev["placa"]
+            o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{5.4cm}>{\raggedright}p{1.3cm}rrrr>{\raggedright\arraybackslash}p{3.4cm}}",
+                 r"\caption{Lista de materiales y conexiones de N2, configuración \texttt{" + pl["config_id"] + r"} (" + str(pl["posiciones"]) +
+                 r" posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3.}\label{tab:bom_n2}\\",
+                 r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead",
+                 r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead"]
+            _v3 = {c["ref"]: c for c in disenar([])[0]["bom"]}
+            for c in st["bom"]:
+                cam = "" if c["ref"] in _v3 and all(_v3[c["ref"]].get(f) == c.get(f) for f in ("desc", "lcsc", "usd", "red")) else r" $\star$"
+                usd = _c(c["usd"]) + {"sup": " sup", "A3": " A3"}.get(c.get("usd_src"), "")
+                o.append(f"{_t(c['ref'])}{cam} & {_t(c['desc'])} & {_t(c.get('pkg', ''))} & {c['cant']} & {usd} & {c['juntas']}{'*' if c['mano'] else ''} & {c['crit']} & {_t(c.get('red', ''))}\\\\")
+            o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + _c(pl["materiales_usd"]) +
+                     f" & {pl['juntas_smd']}+{pl['juntas_mano']}* & {pl['criticas_smd']}+{pl['criticas_mano']}* & \\\\")
+            o.append(r"\bottomrule\end{longtable}}")
+            open(os.path.join(HERE, "tab_B_bom_N2.tex"), "w").write("\n".join(o) + "\n")
     # verificación: sin cambios se reproduce V3
     v3 = out["V3"]
     for e in EFS:

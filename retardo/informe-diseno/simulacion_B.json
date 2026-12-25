@@ -193,6 +193,128 @@
   }
  },
  "n_mc": 40,
+ "configuracion": {
+  "V3": "cf1381d5",
+  "A": "33408752",
+  "A′": "107408d6",
+  "B": "90dadb5d",
+  "C": "9f024e5f",
+  "D": "945ad4ec",
+  "N2": "f2036289"
+ },
+ "registro": {
+  "lineas": 619,
+  "claves": 616,
+  "reintentos": [
+   {
+    "clave": "mc|V3|1",
+    "intentos": 2,
+    "errores_por_intento": [
+     2,
+     0
+    ],
+    "se_usa": "el último intento"
+   },
+   {
+    "clave": "mc|D|21",
+    "intentos": 2,
+    "errores_por_intento": [
+     2,
+     0
+    ],
+    "se_usa": "el último intento"
+   },
+   {
+    "clave": "wake_forzado|D|4",
+    "intentos": 2,
+    "errores_por_intento": [
+     1,
+     0
+    ],
+    "se_usa": "el último intento"
+   }
+  ],
+  "por_escenario": {
+   "mc": {
+    "claves": 280,
+    "resultados": 560
+   },
+   "nominal": {
+    "claves": 14,
+    "resultados": 28
+   },
+   "no_carga_9V": {
+    "claves": 42,
+    "resultados": 84
+   },
+   "carga_10_8V": {
+    "claves": 42,
+    "resultados": 84
+   },
+   "j5_cerrado": {
+    "claves": 21,
+    "resultados": 21
+   },
+   "wake_forzado": {
+    "claves": 35,
+    "resultados": 35
+   },
+   "pulso_min": {
+    "claves": 49,
+    "resultados": 49
+   },
+   "fuga_critica": {
+    "claves": 49,
+    "resultados": 49
+   },
+   "carga_10_8V_uso": {
+    "claves": 14,
+    "resultados": 28
+   },
+   "lazo": {
+    "claves": 70,
+    "resultados": 70
+   }
+  },
+  "nota": "mc: cada clave es un sorteo y da un resultado por variante (V30 y V50) con el mismo sorteo; no son placas ni observaciones independientes"
+ },
+ "verificacion_registro": {
+  "V3": {
+   "config": "cf1381d5",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "A": {
+   "config": "33408752",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "A′": {
+   "config": "107408d6",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "B": {
+   "config": "90dadb5d",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "C": {
+   "config": "9f024e5f",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "D": {
+   "config": "945ad4ec",
+   "diferencia_max": 0.0,
+   "coincide": true
+  },
+  "N2": {
+   "config": "f2036289",
+   "diferencia_max": 0.0,
+   "coincide": true
+  }
+ },
  "resumen": {
   "V3": {
    "nominal": [
@@ -2850,6 +2972,6 @@
    }
   }
  },
- "minutos_esta_corrida": 16.998906775315604,
+ "minutos_esta_corrida": 1.6458724816640218,
  "nota_tiempo": "los casos ya presentes en simulacion_B_casos.jsonl no se recalculan; la corrida completa tomó unos 75 min en 4 núcleos"
 }
