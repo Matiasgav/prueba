@@ -140,6 +140,7 @@ Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 +
 
 \begin{itemize}
 \item \textbf{Aplicación:} liberación de lastre por tiempo en un vehículo sumergible de observación para lagos (sección~\ref{sec:aplicacion}). La falla cara es P3 (el lastre no se suelta y hay que buscar el vehículo con un buzo). El mismo diseño cubre retardos de 30 a 60~s cambiando solo $R_T$; el peor caso entrega más de 3,7~\Asms{} hasta 55~s y 3,65 a 60~s. El corte sumergido no está ensayado en ningún punto del rango.
+\item \textbf{Diseño adoptado (usuario, 25/12/2026): N2} (V3 con dos llaves N-MOS del lado bajo y electrolítico RST de 470~µF): 1,65~USD por placa aceptada, P3 \unoen{8\,870}, $J$ = 2,83~USD. Decisiones, alternativas y lo que queda abierto ($C_F$ y PTC): sección~\ref{sec:decisiones}.
 \item \textbf{Objetivo de diseño: minimizar el costo y P1–P4 a la vez} (sección~\ref{sec:objetivo}). Hoy (versión V3): 2,14~USD por placa puesta a 1000~u; P1 $4{,}7\cdot10^{-9}$, P2 $2{,}6\cdot10^{-6}$, P3 $1{,}2\cdot10^{-4}$, P4 $2{,}2\cdot10^{-6}$. El criterio para comparar diseños es el costo total esperado $J$, con los costos por falla fijados por el usuario: $k_1 = 10^6$~USD y $k_2 = k_3 = k_4 = 10^4$~USD; $J$ = 3,43~USD por placa aceptada (sección~\ref{sec:versiones}). \textbf{El costo supera el objetivo de 2~USD} que fijó el usuario (máximo 2,5): 2,14~USD por placa fabricada y 2,20 por aceptada (sección~\ref{sec:objetivo}).
 \item \textbf{A3 tenía dos defectos que podían impedir el accionamiento, y la revisión B los corrige.} (1) Con DONE a masa, el TPL5010-Q1 no garantiza el primer WAKE: la hoja de datos dice que el WAKE no sale si en el intervalo anterior no se recibió DONE \cite{snas679}. La revisión B da un único flanco de DONE con un RC (1~MΩ, 4,7~µF), entre 1,0 y 6,3~s después del arranque. (2) En A3, después del pulso, $C_F$ seguía alimentando el divisor y el TL431 por el diodo de cuerpo de Q\_in: estimado, cae de 11 a 8,4~V en 1~s y sigue perdiendo unos 25~µA. La revisión B sensa el umbral desde los nodos de alterna con un BAV70: después del pulso el TL431 queda sin tensión.
 \item \textbf{Los tiempos cumplen la ventana con margen.} El peor caso suma 5,0~\% (V30) y 5,9~\% (V50) con 55~°C de excursión térmica; la ventana admite 16,7~\% y 10~\%. El primer WAKE sale 0,42~s más tarde que el intervalo programado (lectura de $R_{EXT}$ y pulso de RSTn); $R_T$ se recalculó por eso.
@@ -152,6 +153,35 @@ Versión propuesta (V3) & V1 + soldadura con terminación mecánica en J1 y J4 +
 \item \textbf{Más capacidad en lugar de baja ESR (sección~\ref{sec:dis_cf}):} con la PTC actual (15~Ω máx.), un electrolítico de 680–1000~µF no termina de cargar con 10,8~V en la esquina peor y entrega menos que el de 470~µF. Con la PTC MF-MSMF030 (3~Ω máx., +0,010~USD), 189RV0032 de 680~µF (0,090~USD) entrega 12,4~\Asms{} en esa esquina contra 5,9 del híbrido (0,385~USD), y 4,72 contra 3,97 con el peor caso de las ecuaciones; en V3 la placa aceptada baja de 2,20 a 1,83~USD. Pendiente: verificar el TVS D3 con la PTC nueva y simular sobre el diseño elegido.
 \item \textbf{Pendiente:} ensayo de fuga de $C_F$ tras almacenamiento acelerado, lote piloto con conteo de defectos, ensayo del lazo J5, verificación del arranque del TPL5010 con el RC de DONE y del retardo de Q5A–Q5B, en especial la $V_{DS}$ de Q5B (sección~\ref{sec:pendientes}).
 \end{itemize}
+
+% =====================================================================
+\section{Decisiones y alternativas}\label{sec:decisiones}
+\textbf{Diseño adoptado (decisión del usuario, 25/12/2026): N2}, es decir V3 con dos llaves N-MOS del lado bajo y electrolítico de uso general (A$'$ con el par Q5A–Q5B). 1,60~USD por placa puesta a 1000~u (1,65 por aceptada); P1 \unoen{215 millones}, P2 \unoen{383\,000}, P3 \unoen{8\,870}, P4 \unoen{457\,000} por placa y por uso; $J$ = 2,83~USD, el menor de los diseños con bloqueo de carga y protección de entrada (tabla~\ref{tab:disenos}). El esquemático y la lista de materiales completos de los anexos son los de V3; N2 se obtiene con las diferencias de la tabla~\ref{tab:dis_bom} (sale Q4, R7, R8, DZ y $C_8$; Q1 pasa a AO3400A con R10 y R11; $C_F$ pasa a RST470UF25V032). La simulación eléctrica de N2 está en la sección~\ref{sec:sim}.
+
+La tabla~\ref{tab:decisiones} reúne cada cambio implementado o evaluado en la revisión B, con lo que se adoptó, las alternativas y el resultado que decidió. Lo que no está decidido queda marcado como \textbf{abierto}.
+{\small\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{2.3cm}>{\raggedright}p{3.1cm}>{\raggedright}p{5.9cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{1.4cm}}
+\caption{Registro de decisiones y alternativas evaluadas (revisión B).}\label{tab:decisiones}\\
+\toprule Tema & Adoptado & Alternativas y resultado & Decisión & Sección\\\midrule\endfirsthead
+\toprule Tema & Adoptado & Alternativas y resultado & Decisión & Sección\\\midrule\endhead
+Llaves de potencia & dos N-MOS AO3400A del lado bajo (Q1 por WAKE, Q2 por HAB) & P-MOS del lado alto + Q4 (V3, B, C, D): con las llaves N, P3 baja $9{,}2\cdot10^{-6}$ y $J$ 0,196~USD; P1, P2 y P4 casi iguales. Contra: el elemento queda a $V_{CF}$ hasta la orden y las dos llaves son del mismo número de parte y lote & usuario, 25/12/2026, con la condición de que no haya otro conductor en el agua & \ref{sec:dis_opt}\\
+Diseño base & N2 & V3, A, A$'$, B, C, D, N1, N3, N4 y las 648 combinaciones de la búsqueda exhaustiva: N2 es el de menor $J$ con bloqueo y protección; N1 (Q5 simple) cuesta 0,07~USD menos con $J$ 2,87 & usuario, 25/12/2026 & \ref{sec:dis_opt}\\
+Bloqueo de carga (TL431, Q\_in) & sí & sin bloqueo (A): 0,16~USD menos, pero carga con 9,0~V (simulado: 7,7–8,0~V y arranque de U4) & usuario, 24/12/2026: puede haber subtensión & \ref{sec:dis_comp}\\
+Protección de entrada (PTC F1 + TVS D3) & sí & sin protección (A): 0,11~USD menos, sin defensa ante sobretensión, ESD y cortos & usuario, 24/12/2026: puede haber sobretensión & \ref{sec:dis_comp}\\
+Sub y sobretensión: bloquear o acondicionar & bloquear la subtensión y recortar la sobretensión & regulador en serie (conduce 0,9–1,1~A de carga y agrega caída) o elevador (más piezas en serie, contradice no cargar con 9,0~V): más caros & propuesta aceptada & \ref{sec:dis_comp}\\
+Retardo de habilitación & par Q5A–Q5B en serie (V3) & Q5 simple (B, N1): P3 $+1{,}0\cdot10^{-5}$ por 0,064~USD menos; sin retardo (A, A$'$): P1 sube de \unoen{215 millones} a \unoen{2,34 millones}; U3 TPS3808 (A3B.5): 1,12~USD & V3 (A3B.10) & \ref{sec:versiones}, \ref{sec:tiempo}\\
+$C_F$ & RST470UF25V032, 470~µF (en N2) & híbrido ZK (V3, 0,385~USD, más energía y vida en estante dentro del límite); FK AEC-Q200 (C, 0,189); 680 y 1000~µF y bancos de 2 piezas: con la PTC actual no cargan en la esquina de 10,8~V; con la PTC de 3~Ω, 680~µF da 12,4~\Asms{} en esa esquina contra 5,6 del RST (con V3) & \textbf{abierto}: elegir con el corte sumergido y la simulación sobre N2 & \ref{sec:dis_cf}\\
+PTC F1 & MF-MSMF010 (15~Ω máx.) & MF-MSMF020 (6~Ω) y MF-MSMF030 (3~Ω), +0,003 y +0,010~USD: necesarias para que un $C_F$ grande cargue con 10,8~V; falta verificar D3 con ellas & \textbf{abierto}, junto con $C_F$ & \ref{sec:dis_cf}\\
+Llaves dobles en paralelo & no & V4–V6 y D: ganan 0,005–0,02~USD esperados cada una; el margen depende de la tasa de familia de los MOSFET & propuesta (A3B.10) & \ref{sec:versiones}\\
+Cables J1 y J4 & soldadura con terminación mecánica (V2b) & conector JST PH (V2a): +0,28~USD; mejora con el modelo del informe y empeora con 217F & propuesta aceptada (A3B.10) & \ref{sec:versiones}\\
+Importación & courier sin despachante (V1) & con despachante (V0): 0,25~USD más por placa & usuario, 24/12/2026 & \ref{sec:versiones}\\
+Cribado ambiental & \textbf{abierto} & conviene si cuesta menos de 0,42~USD por placa (sobre V6); falta cotizarlo & pendiente & \ref{sec:versiones}\\
+U4 & TPL5010DDCR & TPL5010QDDCRQ1: misma función, 0,81 frente a 0,19~USD & revisión B & \ref{tab:cambios_dis}\\
+Versión de $C_F$ ZK & EEHZK1E471P (estándar) & EEHZK1E471V (con terminales de soporte, 30~G): 0,78 frente a 0,39~USD; se fija con adhesivo. No aplica a N2 (RST) & A3B.6 & \ref{sec:cap}\\
+Protección mecánica & barniz conformal y adhesivo & potting: Panasonic lo prohíbe en $C_F$ & revisión B & \ref{tab:cambios_dis}\\
+Descarga manual de $C_F$ & se retira & mantenerla: el tiempo transcurrido no prueba estado seguro tras una falla & pedido de la auditoría & \ref{tab:cambios_dis}\\
+\bottomrule
+\end{longtable}}
+\textbf{Correcciones} (no son alternativas: arreglan defectos de A3 y de revisiones anteriores): DONE del TPL5010 con RC, $R_T$ recalculados, sensado del umbral desde los nodos de alterna, divisor de 24,9~k/10,0~k, código de U2 y gate de Q1 de V3 (tabla~\ref{tab:cambios_dis}); y los cambios del modelo de probabilidades (tabla~\ref{tab:cambios_mod}).
 
 % =====================================================================
 \section{Aplicación}\label{sec:aplicacion}
@@ -826,7 +856,7 @@ Con los $k$ del usuario y el costo por placa aceptada (misma base que P1–P4; c
 \input{tab_B_disenos_bom.tex}
 \end{table}
 \begin{table}[H]\centering
-\caption{Diseños A a D (\texttt{disenos\_B.py}). Costo a 1000~u; «Aceptada» = fabricada / 0,97. $J$ = costo por aceptada + $\sum k_i P_i$ con los $k$ del usuario. \Itt{} V50: peor caso a 55~s con el consumo máximo de catálogo. A$'$ es A con el bloqueo de carga y las protecciones.}\label{tab:disenos}
+\caption{Diseños A a D y N2, adoptado (\texttt{disenos\_B.py}). Costo a 1000~u; «Aceptada» = fabricada / 0,97. $J$ = costo por aceptada + $\sum k_i P_i$ con los $k$ del usuario. \Itt{} V50: peor caso a 55~s con el consumo máximo de catálogo. A$'$ es A con el bloqueo de carga y las protecciones.}\label{tab:disenos}
 \input{tab_B_disenos.tex}
 \end{table}
 \begin{itemize}
@@ -860,15 +890,15 @@ Con 3~\Asms{} ninguna configuración tiene casos; con 3,7~\Asms, B tiene 1 caso 
 Ningún requisito está demostrado en placa para ningún diseño (sección~\ref{sec:pendientes}). La tabla distingue lo \textbf{calculado} (previsión de diseño con datos de catálogo), lo \textbf{pendiente} de ensayo y lo que el diseño \textbf{no prevé}. Una celda sin «no prevé» no es un cumplimiento verificado.
 \begin{table}[H]\centering
 \caption{Estado de los requisitos de la sección~\ref{sec:requisitos} por diseño.}\label{tab:dis_req}
-{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{3.4cm}>{\raggedright}p{3.6cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}}
-\toprule Requisito & V3, C, D & B & A$'$ & A\\\midrule
-No carga con 9,0~V & calculado (umbral 9,23–10,22~V); prueba al 100~\% prevista & igual que V3 & igual que V3 & \textbf{no prevé}\\
-Carga con 10,8~V & calculado & calculado & calculado & calculado (carga directa por $R_s$)\\
-Retardo $T$ ±5~s & calculado en V30 y V50; extrapolado en el resto & igual que V3 & igual que V3 & igual que V3\\
-Nada antes de 4~s & calculado: retardo discreto ≥ 4,20~s & calculado: ≥ 4,48~s (Q5 simple) & sin barrera discreta: P1 $4{,}3\cdot10^{-7}$ & sin barrera discreta: P1 $4{,}3\cdot10^{-7}$\\
-Energía tras 3 años & pendiente: fuga de $C_F$ tras estante y corte sumergido & pendiente; RST admite el doble de fuga tras estante & pendiente; RST & pendiente; RST\\
-Protección de entrada & prevista; inmunidad pendiente & igual que V3 & igual que V3 & \textbf{no prevé}\\
-Aislamiento de los cables del elemento hasta la orden & previsto (llave del lado alto) & igual que V3 & \textbf{no prevé} (dos llaves del lado bajo) & \textbf{no prevé}\\
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{2.9cm}>{\raggedright}p{3.1cm}>{\raggedright}p{2.2cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule Requisito & V3, C, D & B & N2 (adoptado) & A$'$ & A\\\midrule
+No carga con 9,0~V & calculado (umbral 9,23–10,22~V); prueba al 100~\% prevista & igual que V3 & igual que V3 & igual que V3 & \textbf{no prevé}\\
+Carga con 10,8~V & calculado & calculado & calculado & calculado & calculado (carga directa por $R_s$)\\
+Retardo $T$ ±5~s & calculado en V30 y V50; extrapolado en el resto & igual que V3 & igual que V3 & igual que V3 & igual que V3\\
+Nada antes de 4~s & calculado: retardo discreto ≥ 4,20~s & calculado: ≥ 4,48~s (Q5 simple) & igual que V3 (par Q5A–Q5B) & sin barrera discreta: P1 $4{,}3\cdot10^{-7}$ & sin barrera discreta: P1 $4{,}3\cdot10^{-7}$\\
+Energía tras 3 años & pendiente: fuga de $C_F$ tras estante y corte sumergido & pendiente; RST admite el doble de fuga tras estante & pendiente; RST & pendiente; RST & pendiente; RST\\
+Protección de entrada & prevista; inmunidad pendiente & igual que V3 & igual que V3 & igual que V3 & \textbf{no prevé}\\
+Aislamiento de los cables del elemento hasta la orden & previsto (llave del lado alto) & igual que V3 & \textbf{no prevé} (dos llaves del lado bajo); sin otro conductor en el agua no hace falta (usuario, 25/12/2026) & \textbf{no prevé} & \textbf{no prevé}\\
 \bottomrule\end{tabular}}
 \end{table}
 
@@ -879,10 +909,10 @@ Que una condición lógica pida dos señales no prueba que sus fallas sean indep
 {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{3.3cm}>{\raggedright}p{2.6cm}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{3.6cm}}
 \toprule Recurso compartido & Configuraciones & Tratamiento & Evidencia\\\midrule
 Orden WAKE de U4 a las dos llaves & todas & modo propio de U4 (WAKE forzado), no dos fallas & cálculo; sin ensayo\\
-VDD de U2 para U4 y el retardo discreto & V3, B, C, D & «salida alta» de U2 como causa común (fila propia) & cálculo; sin ensayo\\
+VDD de U2 para U4 y el retardo discreto & V3, B, C, D, N2 & «salida alta» de U2 como causa común (fila propia) & cálculo; sin ensayo\\
 $C_F$: energía y alimentación del control & todas & filas de $C_F$; la fuga al primer uso es fila S (sin cuantificar) & sin evidencia\\
 Línea: energía y origen $t_0$ & todas & filas de rebote, ESD y sobretensión de la línea son S & sin evidencia\\
-Mismo número de parte y lote en las dos llaves & A, A$'$; en D, cada par en paralelo & no modelado: las fallas de cada pieza se suponen independientes & sin evidencia\\
+Mismo número de parte y lote en las dos llaves & A, A$'$, N2; en D, cada par en paralelo & no modelado: las fallas de cada pieza se suponen independientes & sin evidencia\\
 Cortos latentes de Q1 y Q2 & todas & \textbf{independencia supuesta}: P1 = $P_{Q1}\cdot P_{Q2}$ & cálculo; sin ensayo\\
 Masa y PCB & todas & corto de pista que puentea las llaves: fila propia (P1, condición 0,05 supuesta) & cálculo con supuesto\\
 \bottomrule\end{tabular}}

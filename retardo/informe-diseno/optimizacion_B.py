@@ -73,14 +73,15 @@ def nombre(c):
 
 if __name__ == "__main__":
     T = [evaluar(c) for c in combos()]
-    # control: las combinaciones de A–D reproducen disenos_B.json
+    # control: las combinaciones de V3, A–D y N2 (adoptado) reproducen disenos_B.json
     DB = json.load(open(os.path.join(HERE, "disenos_B.json")))
     ref = {"V3": dict(cf="ZK", hab="par", llaves_bajo=False, bloqueo=True, proteccion=True, paralelo=[]),
            "A": dict(cf="RST", hab="sin", llaves_bajo=True, bloqueo=False, proteccion=False, paralelo=[]),
            "A′": dict(cf="RST", hab="sin", llaves_bajo=True, bloqueo=True, proteccion=True, paralelo=[]),
            "B": dict(cf="RST", hab="simple", llaves_bajo=False, bloqueo=True, proteccion=True, paralelo=[]),
            "C": dict(cf="FK", hab="par", llaves_bajo=False, bloqueo=True, proteccion=True, paralelo=[]),
-           "D": dict(cf="ZK", hab="par", llaves_bajo=False, bloqueo=True, proteccion=True, paralelo=["Q2", "Q1", "Q4", "Q_in"])}
+           "D": dict(cf="ZK", hab="par", llaves_bajo=False, bloqueo=True, proteccion=True, paralelo=["Q2", "Q1", "Q4", "Q_in"]),
+           "N2": dict(cf="RST", hab="par", llaves_bajo=True, bloqueo=True, proteccion=True, paralelo=[])}
     for k, c in ref.items():
         x = next(t for t in T if all(t[a] == b for a, b in c.items()))
         assert abs(x["J"] - DB[k]["esperado_usuario"]) < 1e-9 and abs(x["costo"] - DB[k]["costo_aceptada"]) < 1e-9, k

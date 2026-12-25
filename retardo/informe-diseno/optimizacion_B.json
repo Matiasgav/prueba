@@ -111,6 +111,7 @@
    "consumo_max_uA": 8.86,
    "riesgos": 3,
    "requisitos_perdidos": [],
+   "diseno": "N2",
    "nombre": "C_F RST, Q5 par, llaves N lado bajo"
   },
   {
@@ -610,6 +611,7 @@
     "consumo_max_uA": 8.86,
     "riesgos": 3,
     "requisitos_perdidos": [],
+    "diseno": "N2",
     "nombre": "C_F RST, Q5 par, llaves N lado bajo"
    },
    {
@@ -658,6 +660,7 @@
     "consumo_max_uA": 8.86,
     "riesgos": 3,
     "requisitos_perdidos": [],
+    "diseno": "N2",
     "nombre": "C_F RST, Q5 par, llaves N lado bajo"
    },
    {
@@ -748,6 +751,7 @@
     "consumo_max_uA": 8.86,
     "riesgos": 3,
     "requisitos_perdidos": [],
+    "diseno": "N2",
     "nombre": "C_F RST, Q5 par, llaves N lado bajo"
    },
    {
@@ -848,7 +852,8 @@
     "requisitos_perdidos": [],
     "nombre": "C_F RST, Q5 par, llaves N lado bajo, paralelo Q1+Q_in"
    }
-  ]
+  ],
+  "N2": []
  },
  "todas": [
   {
@@ -12436,6 +12441,7 @@
    "consumo_max_uA": 8.86,
    "riesgos": 3,
    "requisitos_perdidos": [],
+   "diseno": "N2",
    "nombre": "C_F RST, Q5 par, llaves N lado bajo"
   },
   {

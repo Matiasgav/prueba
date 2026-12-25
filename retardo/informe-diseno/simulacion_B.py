@@ -597,7 +597,7 @@ def clasificar(r):
 
 
 # ------------------------------------------------------------------ escenarios
-DISENOS = ["V3", "A", "A′", "B", "C", "D"]
+DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2"]
 VARS = ["V30", "V50"]
 N_MC = int(os.environ.get("N_MC", "40"))
 CHK = os.path.join(HERE, "simulacion_B_casos.jsonl")      # registro de casos (permite retomar)

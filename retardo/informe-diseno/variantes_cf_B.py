@@ -81,8 +81,8 @@ def _armar_paso(L, subs, tran, meas, control=None):
     return _armar(L, subs, tran, meas, control)
 S.armar = _armar_paso
 
-def bom_de(cf):
-    b = json.loads(json.dumps(S.boms()["V3"]))
+def bom_de(cf, dis="V3"):
+    b = json.loads(json.dumps(S.boms()[dis]))
     c = [x for x in b if x["ref"] == "C_F"][0]
     c["desc"] = c["desc"] + f" [cf:{cf}]"
     return b
@@ -227,9 +227,13 @@ def fuga_critica(cf):
                 (lambda r: (S.i2t_de(r, "V50") or 0) >= 3.0 and r[0].get("tact") is not None))
     return biseccion(f, 1.0, 400.0, 8, log=True)
 
-def costo(cf, ptc=None):
-    """Costo por placa aceptada y P1–P4 con la topología de V3 y este C_F (modelo de disenos_B.py); ptc: cambia F1."""
+CAMBIOS_TOPOLOGIA = {"V3": [], "N2": [D.c_llaves_bajo]}   # cambios de cada diseño salvo el de C_F
+
+def costo(cf, ptc=None, dis="V3"):
+    """Costo por placa aceptada y P1–P4 con la topología de dis y este C_F (modelo de disenos_B.py); ptc: cambia F1."""
     st = D.base()
+    for f in CAMBIOS_TOPOLOGIA[dis]:
+        f(st)
     if ptc:
         m, lc, *_, usd = PTC[ptc]
         D.bom_get(st, "F1").update(desc=f"PTC Bourns {m}", lcsc=lc, usd=usd, usd_src="LCSC 25/12/2026", pkg="1812")
@@ -287,6 +291,55 @@ def main(cfs):
               f"t10.8 {r['tipico_10_8']} esq {[(e['vcf_fin'], e['i2t_V50']) for e in r['esquina_10_8']]} "
               f"mc {r['mc']['en_ventana']}/{r['mc']['n']} min {r['mc']['i2t_min']} pulso {r['biseccion']['pulso_minimo']['limite_cumple']:.3f} "
               f"fuga {r['biseccion']['fuga_critica']['limite_cumple']:.1f} err {r['errores']}")
+
+# ----------------------------------------------------------------- C_F × PTC sobre otro diseño (N2, adoptado)
+CF_DIS = ["RST470", "RV32_680", "2xRST470", "RV34_1000"]
+PTC_DIS = ["MSMF010", "MSMF030"]
+
+def tareas_dis(dis, cf, ptc):
+    b = bom_de(cf, dis); h = int(hashlib.sha256(dis.encode()).hexdigest()[:6], 16); t = []
+    _, _, rmin, rmax, *_ = PTC[ptc]
+    for i, T in enumerate((-20.0, 35.0)):           # esquinas de 10,8 V de simulacion_B (mismas semillas del diseño)
+        ex = dict(Vp=10.8, Tp=0.300, tl=dict(vref=2.524, kvka=0.0027, ioff=5e-7, iref=6.5e-6), CF=470e-6 * 1.2, R_F1=rmax,
+                  d=dict(D1=1.0, D6=1.0, D2=1.0))
+        p = escala(S.esquina(dis, "V30", [h, 3000 + i], ex, T=T), cf)
+        t.append((f"{dis}|{ptc}|esq10_8|{cf}|{i}", (b, p, "normal", S.VARS)))
+    for i in range(N_MC_PTC):                        # primeros sorteos del Monte Carlo del diseño
+        p = escala(S.muestra(np.random.default_rng([h, 1000 + i]), dis, "V30"), cf)
+        p["R_F1"] = r_ptc(p["R_F1"], ptc)
+        t.append((f"{dis}|{ptc}|mc|{cf}|{i}", (b, p, "normal", S.VARS)))
+    for i, T in enumerate((-20.0, 35.0)):           # 9,0 V con umbral mínimo y PTC en R_min: no debe cargar
+        ex = dict(Vp=9.0, Tp=0.300, tl=dict(vref=2.466, kvka=0.0014, ioff=5e-7, iref=0.0), R_F1=rmin)
+        p = escala(S.esquina(dis, "V30", [h, 2000 + i], ex, T=T), cf)
+        t.append((f"{dis}|{ptc}|no9|{cf}|{i}", (b, p, "solo_carga", S.VARS)))
+    return t
+
+def main_dis(dis):
+    T = [t for ptc in PTC_DIS for cf in CF_DIS for t in tareas_dis(dis, cf, ptc)]
+    with ThreadPoolExecutor(4) as ex:
+        res = dict(zip([k for k, _ in T], ex.map(lambda kv: uno(*kv), T)))
+    R = {}
+    for ptc in PTC_DIS:
+        for cf in CF_DIS:
+            pre = f"{dis}|{ptc}|"
+            def g(k, var="V50", campo="i2t"):
+                return next((x.get(campo) for x in res.get(pre + k, []) if x.get("var") == var), None)
+            esq = [dict(T=(-20.0, 35.0)[i], vcf_fin=g(f"esq10_8|{cf}|{i}", campo="vcf_fin"), i2t_V50=g(f"esq10_8|{cf}|{i}"),
+                        tact_V50=g(f"esq10_8|{cf}|{i}", campo="tact")) for i in range(2)]
+            mc = [x for i in range(N_MC_PTC) for x in res[pre + f"mc|{cf}|{i}"]]
+            no9 = [g(f"no9|{cf}|{i}", campo="vcf_fin") for i in range(2)]
+            err = sum(1 for k, v in res.items() if k.startswith(pre) and f"|{cf}|" in k for x in v if x.get("err"))
+            R[f"{ptc}|{cf}"] = dict(ptc=ptc, cf=cf, esquina_10_8=esq,
+                                    mc=dict(n=len(mc), i2t_min_V50=min((x.get("i2t") or 0) for x in mc if x["var"] == "V50"),
+                                            en_ventana=sum(1 for x in mc if x.get("tact") is not None and
+                                                           abs(x["tact"] - (30 if x["var"] == "V30" else 50)) <= 5)),
+                                    no_carga_9V_vcf=no9, errores=err, usd_CF_F1=CF[cf][2] * CF[cf][3] + PTC[ptc][7],
+                                    **costo(cf, ptc, dis))
+            r = R[f"{ptc}|{cf}"]
+            print(f"{dis} {ptc} {cf:10s} esq {[(e['vcf_fin'], e['i2t_V50']) for e in esq]} mc {r['mc']} 9V {no9} "
+                  f"J {r['J']:.3f} err {err}", flush=True)
+    json.dump(dict(diseno=dis, ptc=PTC_DIS, cf=CF_DIS, n_mc=N_MC_PTC, resultados=R),
+              open(os.path.join(HERE, f"variantes_ptc_{dis}.json"), "w"), indent=1, ensure_ascii=False, default=float)
 
 # ----------------------------------------------------------------- sensibilidad de la esquina de 10,8 V (35 °C)
 def main_sens():
@@ -347,6 +400,8 @@ def tablas():
 if __name__ == "__main__":
     if sys.argv[1:] == ["ptc"]:
         main_ptc()
+    elif len(sys.argv) == 3 and sys.argv[1] == "dis":
+        main_dis(sys.argv[2])
     elif sys.argv[1:] == ["sens"]:
         main_sens()
     elif sys.argv[1:] == ["tablas"]:

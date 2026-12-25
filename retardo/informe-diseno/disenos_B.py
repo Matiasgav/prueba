@@ -270,6 +270,8 @@ DIS = [
     ("D", "V3 con Q2, Q1, Q4 y Q_in dobles en paralelo (versión V6)",
      [lambda s: c_paralelo(s, "Q2", "Q2"), lambda s: c_paralelo(s, "Q1", "Q1"), lambda s: c_paralelo(s, "Q4", "Q4"),
       lambda s: c_paralelo(s, "Q_in", "Q_in (llave de carga)")]),
+    ("N2", "adoptado (25/12/2026): A′ con el par Q5A–Q5B de V3 (electrolítico de uso general, dos llaves N del lado bajo)",
+     [lambda s: c_cf(s, "gen"), c_llaves_bajo]),
 ]
 OBJ = {"A": 1.0, "A′": 1.0, "B": 1.7, "C": 2.0, "D": 2.5}
 
@@ -310,7 +312,7 @@ if __name__ == "__main__":
              ("llaves_bajo", "Dos N-MOS del lado bajo en lugar de P-MOS alto + Q4", [c_llaves_bajo]),
              ("sin_umbral", "Sin bloqueo de carga (TL431, Q_in)", [c_sin_umbral]),
              ("sin_prot", "Sin fusible ni supresor", [c_sin_prot]),
-             ("paralelos", "Q2, Q1, Q4 y Q_in dobles en paralelo", DIS[-1][2])]
+             ("paralelos", "Q2, Q1, Q4 y Q_in dobles en paralelo", next(c for k, _, c in DIS if k == "D"))]
     solos = {}
     for k, d, ch in SOLOS:
         _, ev = disenar(ch)
@@ -334,7 +336,7 @@ if __name__ == "__main__":
         for a_, b_ in (("_", r"\_"), ("%", r"\%"), ("≈", r"$\approx$"), ("→", r"$\to$"), ("½", "1/2"), ("·", r"$\cdot$"), ("⁻⁶", r"$^{-6}$")):
             t = t.replace(a_, b_)
         return t
-    orden = ["A", "A′", "B", "C", "V3", "D"]
+    orden = ["A", "A′", "N2", "B", "C", "V3", "D"]
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrrrrrr}",
          r"\toprule Diseño & Objetivo & Puesta & Aceptada & P1 & P2 & P3 & P4 & $J$ (USD) & \Itt{} V50\\",
          r" & (USD) & (USD) & (USD) & & & & & & (\Asms)\\\midrule"]
@@ -355,7 +357,7 @@ if __name__ == "__main__":
     refs3 = {c["ref"]: c for c in out["V3"]["bom"]}
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{3.6cm}>{\raggedright}p{2.3cm}rrrrrl}",
          r"\toprule Diseño & Sale de V3 & Entra o cambia & Mat. (USD) & Juntas SMD & Críticas & Tipos & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "B", "C", "D"]:
         v = out[k]; rk = {c["ref"]: c for c in v["bom"]}
         sale = [r for r in refs3 if r not in rk]
         entra = [r for r in rk if r not in refs3 or rk[r]["desc"] != refs3[r]["desc"]]
@@ -387,7 +389,7 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "tab_B_disenos_mc.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
 
     L = []
-    for k in ["A", "A′", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "B", "C", "D"]:
         v = out[k]
         def txm(x):
             for a_, b_ in (("V_CF", "@VCF@"), ("C_F", "@CF@"), ("R_s", "@RS@")):

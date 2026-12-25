@@ -3157,6 +3157,522 @@
    }
   ]
  },
+ "N2": {
+  "placa": {
+   "juntas_smd": 90,
+   "juntas_mano": 6,
+   "criticas_smd": 57,
+   "criticas_mano": 4,
+   "piezas_smd": 38,
+   "materiales_usd": 0.8463999999999999,
+   "tipos": 30,
+   "posiciones": 41,
+   "config_id": "f2036289"
+  },
+  "P": {
+   "P1": 4.641088494130566e-09,
+   "P2": 2.6089781263615814e-06,
+   "P3": 0.00011272496777308719,
+   "P4": 2.185793941236e-06
+  },
+  "PQ": {
+   "Q1": 9.678897378564618e-06,
+   "Q2": 9.675753483826683e-06
+  },
+  "costo": 1.6040431896000003,
+  "costo_aceptada": 1.6536527727835055,
+  "precio": {
+   "materiales": 0.871792,
+   "ensamblado": 0.22369999999999998,
+   "pcb_varios": 0.075,
+   "comision_2": 0.023409840000000032,
+   "flete": 0.07,
+   "impuestos_despacho": 0.34014134960000003,
+   "puesta": 1.6040431896000003
+  },
+  "esperado_usuario": 2.8334912596844837,
+  "esperado_partes": {
+   "P1": 0.004641088494130566,
+   "P2": 0.026089781263615813,
+   "P3": 1.1272496777308718,
+   "P4": 0.02185793941236
+  },
+  "Rw_ohm": 3.1790067693157185,
+  "Rw": {
+   "RB_R": 2.0,
+   "Q1": 0.048,
+   "Q2": 0.048,
+   "pistas": 0.08,
+   "esr": 0.9030067693157183,
+   "reserva": 0.1
+  },
+  "esr": "RST: tan δ 0,16 a 120 Hz → 0,45 Ω a 20 °C; × 2 por Z(−25 °C)/Z(20 °C) → 0,90 Ω [rst]",
+  "consumo_max_uA": 8.86,
+  "energia": {
+   "V30": {
+    "espera_s": 35.0,
+    "Vf": 8.58,
+    "I2t_peor_A2ms": 3.51,
+    "I_adm_uA": {
+     "2.0": 26.8,
+     "3.0": 14.5,
+     "3.7": 6.9
+    }
+   },
+   "V50": {
+    "espera_s": 55.0,
+    "Vf": 8.06,
+    "I2t_peor_A2ms": 3.05,
+    "I_adm_uA": {
+     "2.0": 17.1,
+     "3.0": 9.2,
+     "3.7": 4.4
+    }
+   }
+  },
+  "juntas_p": 5.291366233121437e-05,
+  "cambios": [
+   [
+    "cf_gen",
+    "C_F: híbrido ZK → Electrolítico de aluminio KNSCHA RST470UF25V032",
+    "[lcsc2] [rst] [217N2]"
+   ],
+   [
+    "llaves_bajo",
+    "Dos N-MOS en serie del lado bajo en lugar de P-MOS alto + mando Q4 (sin Q4, R7, R8, DZ, C8)",
+    "[ao]"
+   ]
+  ],
+  "requisitos_que_no_cumple": [],
+  "riesgos_sin_cuantificar": [
+   "fuga de C_F al primer uso tras almacenamiento: el fabricante admite hasta 200 % del límite inicial después de 1000 h a 105 °C sin tensión (el híbrido y FK: dentro del límite)",
+   "las dos llaves quedan del lado bajo: los cables del elemento calefactor están a V_CF desde la carga; una fuga del cable LOAD− a masa (agua, aislación) acciona sin orden. V3 lo evita con la llave del lado alto",
+   "Q1 y Q2 pasan a ser el mismo número de parte y lote: se pierde la diversidad P-MOS / N-MOS (causa común no modelada)"
+  ],
+  "montecarlo": {
+   "N": 1000000,
+   "semilla": 11,
+   "consumo_tipico_uA": 3.86,
+   "consumo_max_uA": 8.86,
+   "resultados": {
+    "V30": {
+     "mediana": 10.21,
+     "min": 4.29,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 298,
+      "cota_sup_unilateral_95": 0.0003279943246670469
+     }
+    },
+    "V50": {
+     "mediana": 9.63,
+     "min": 3.85,
+     "P_menor_2.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.0": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_3.7": {
+      "casos": 0,
+      "cota_sup_unilateral_95": 2.9957277863923437e-06
+     },
+     "P_menor_5.0": {
+      "casos": 2611,
+      "cota_sup_unilateral_95": 0.002696513870615091
+     }
+    }
+   },
+   "pregunta": "placa sin fallas que acciona dentro de la ventana: fracción con I²t bajo cada valor por tolerancias de catálogo",
+   "no_incluye": "fuga extra de C_F tras almacenamiento; salida de la ventana (P2, P4); fallas de piezas (P3)"
+  },
+  "descripcion": "adoptado (25/12/2026): A′ con el par Q5A–Q5B de V3 (electrolítico de uso general, dos llaves N del lado bajo)",
+  "objetivo_usd": null,
+  "bom": [
+   {
+    "ref": "J1",
+    "desc": "Cables de línea IN A, IN B pasados y doblados en agujero pasante (terminación mecánica) y soldados",
+    "lcsc": "—",
+    "usd": 0.0,
+    "juntas": 2,
+    "crit": 2,
+    "mano": true
+   },
+   {
+    "ref": "F1",
+    "desc": "Fusible reponible PTC 30 V, I_hold ≈ 0,1 A",
+    "lcsc": "a elegir",
+    "usd": 0.04,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "R_s",
+    "desc": "4,7 Ω anti-pulso",
+    "lcsc": "a elegir",
+    "usd": 0.01,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "D3",
+    "desc": "TVS bidireccional SMBJ15CA, 600 W",
+    "lcsc": "a elegir",
+    "usd": 0.035,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "D1",
+    "desc": "Puente rectificador MB10S (MDD, MB10S-50MIL); la fuga del informe es de la hoja onsemi",
+    "lcsc": "C2488",
+    "usd": 0.0187,
+    "juntas": 4,
+    "crit": 4,
+    "mano": false
+   },
+   {
+    "ref": "D6",
+    "desc": "Doble diodo de cátodo común BAV70 (sensado del umbral)",
+    "lcsc": "a elegir",
+    "usd": 0.005,
+    "juntas": 3,
+    "crit": 3,
+    "mano": false
+   },
+   {
+    "ref": "R_U1",
+    "desc": "24,9 kΩ 1 % (divisor del umbral, superior)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "R_U2",
+    "desc": "10,0 kΩ 1 % (divisor del umbral, inferior)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "U_in",
+    "desc": "Referencia TL431B (±0,5 %), umbral de carga",
+    "lcsc": "a elegir",
+    "usd": 0.03,
+    "juntas": 3,
+    "crit": 3,
+    "mano": false
+   },
+   {
+    "ref": "R_GS",
+    "desc": "3,3 kΩ (gate–source de Q_in)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "R_G",
+    "desc": "3,3 kΩ (gate de Q_in al TL431)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "Q_in",
+    "desc": "P-MOS AO3401A, llave de carga",
+    "lcsc": "C15127",
+    "usd": 0.0469,
+    "juntas": 3,
+    "crit": 3,
+    "mano": false
+   },
+   {
+    "ref": "C_F",
+    "desc": "Electrolítico de aluminio KNSCHA RST470UF25V032, 470 µF 25 V, serie RST (uso general)",
+    "lcsc": "C4747956",
+    "usd": 0.0443,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "R_bleed",
+    "desc": "10 MΩ",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "R_D2",
+    "desc": "100 Ω (limita la corriente de carga de C_loc)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "D2",
+    "desc": "Diodo Nexperia BAS116H,115 (fuga de pA)",
+    "lcsc": "C74210",
+    "usd": 0.0401,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "C_loc",
+    "desc": "10 µF 25 V X5R (Samsung CL21A106KAYNNNE)",
+    "lcsc": "C15850",
+    "usd": 0.0143,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "U2",
+    "desc": "LDO Holtek HT7533-1, 3,3 V, 100 mA",
+    "lcsc": "C14289",
+    "usd": 0.0764,
+    "juntas": 3,
+    "crit": 3,
+    "mano": false
+   },
+   {
+    "ref": "C4",
+    "desc": "1 µF 50 V X5R (salida del LDO; Samsung CL10A105KB8NNNC)",
+    "lcsc": "C15849",
+    "usd": 0.0067,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "C5",
+    "desc": "100 nF 50 V X7R (Yageo CC0603KRX7R9BB104)",
+    "lcsc": "C14663",
+    "usd": 0.0035,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "D5",
+    "desc": "Zener 4,7 V de baja fuga (clamp de VDD)",
+    "lcsc": "a elegir",
+    "usd": 0.011,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "U4",
+    "desc": "Temporizador TI TPL5010DDCR (−40 a +105 °C)",
+    "lcsc": "C473912",
+    "usd": 0.1949,
+    "juntas": 6,
+    "crit": 5,
+    "mano": false
+   },
+   {
+    "ref": "C_U4",
+    "desc": "100 nF 50 V X7R (desacople de U4; Yageo CC0603KRX7R9BB104)",
+    "lcsc": "C14663",
+    "usd": 0.0035,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "R_T",
+    "desc": "Resistor de tiempo, 0,1 %, 25 ppm/°C (valor por variante)",
+    "lcsc": "a elegir",
+    "usd": 0.008,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "R_DN",
+    "desc": "1 MΩ 1 % (flanco único de DONE)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "C_DN",
+    "desc": "4,7 µF X7R 16 V 10 % (flanco único de DONE)",
+    "lcsc": "a elegir",
+    "usd": 0.006,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "Q5A",
+    "desc": "N-MOS AO3400A, retardo de habilitación, superior del par en serie (V3, A3B.10)",
+    "lcsc": "C20917",
+    "usd": 0.0467,
+    "juntas": 3,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "Q5B",
+    "desc": "N-MOS AO3400A, retardo de habilitación, inferior del par en serie (V3, A3B.10)",
+    "lcsc": "C20917",
+    "usd": 0.0467,
+    "juntas": 3,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "R_H",
+    "desc": "1,3 MΩ 1 % (descarga de las gates de Q5A y Q5B)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "C_H",
+    "desc": "10 µF 25 V X5R 1206 (acople VDD → gates de Q5A y Q5B; Samsung CL31A106KBHNNNE)",
+    "lcsc": "C13585",
+    "usd": 0.0465,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "J5",
+    "desc": "Lazo de habilitación: dos cables pasados y doblados en agujero pasante y soldados",
+    "lcsc": "—",
+    "usd": 0.0,
+    "juntas": 2,
+    "crit": 0,
+    "mano": true
+   },
+   {
+    "ref": "R_L",
+    "desc": "100 Ω (serie del lazo)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "R6",
+    "desc": "100 kΩ (pull-down de la gate de Q2)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "C9",
+    "desc": "4,7 nF X7R (gate–source de Q2)",
+    "lcsc": "básica",
+    "usd": 0.002,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "R11",
+    "desc": "1 kΩ (WAKE a la gate de Q1)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "R10",
+    "desc": "100 kΩ (pull-down de la gate de Q1)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 0,
+    "mano": false
+   },
+   {
+    "ref": "Q1",
+    "desc": "N-MOS AO3400A, llave superior del par del lado bajo",
+    "lcsc": "C20917",
+    "usd": 0.0467,
+    "juntas": 3,
+    "crit": 3,
+    "mano": false
+   },
+   {
+    "ref": "R12",
+    "desc": "10 kΩ (WAKE hacia ACT_B)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "R9",
+    "desc": "1 kΩ (ACT_B a la gate de Q2)",
+    "lcsc": "básica",
+    "usd": 0.0012,
+    "juntas": 2,
+    "crit": 2,
+    "mano": false
+   },
+   {
+    "ref": "Q2",
+    "desc": "N-MOS AO3400A, llave del lado bajo",
+    "lcsc": "C20917",
+    "usd": 0.0467,
+    "juntas": 3,
+    "crit": 3,
+    "mano": false
+   },
+   {
+    "ref": "J4",
+    "desc": "Cables del elemento calefactor pasados y doblados en agujero pasante (terminación mecánica) y soldados",
+    "lcsc": "—",
+    "usd": 0.0,
+    "juntas": 2,
+    "crit": 2,
+    "mano": true
+   }
+  ]
+ },
  "_verificacion": "sin cambios, el script reproduce P1–P4, materiales, juntas críticas y tipos de V3; V3 del registro de versiones (variantes_B.json) coincide con el modelo completo antes de redondear",
  "_cambios_solos": {
   "cf_fk": {
