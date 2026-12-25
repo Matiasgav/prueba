@@ -27,6 +27,14 @@ def v0(E, t):
 out = dict(diseno=DIS, Ce_F=Ce, V_corte_V=Vc, Rw_ohm=Rw, consumo_A=I, V_diodo_V=V_DIODO,
            U_SUB={f"{E}": {f"{t:g}": dict(V_CF=v0(E, t), linea=v0(E, t) + 2 * V_DIODO) for t in T_MAX} for E in E_MIN},
            umbral_actual_V=[9.23, 10.22])
+# Consigna C1.2 (usuario, 25/12/2026): «El valor de subtensión debe ser fijo». Un único U_SUB para toda la placa y todas
+# las variantes: el del peor caso del rango, tiempo máximo 65 s y energía 3,7 A²·ms (el máximo del rango supuesto,
+# mientras el corte sumergido no esté medido).
+out["U_SUB_fijo"] = dict(E_A2ms=max(E_MIN), t_s=max(T_MAX), linea_V=v0(max(E_MIN), max(T_MAX)) + 2 * V_DIODO)
+# Mismo cálculo con dos C_F en paralelo (2 × RST470): C_e al doble; R_w y consumo los del diseño (la ESR en paralelo
+# baja y R_w real es menor, así que el valor es conservador). Estimación: 2 × RST470 no es un diseño de disenos_B.
+Ce2 = 2 * Ce
+out["U_SUB_fijo_2xC"] = dict(C_e_F=Ce2, linea_V=(2 * Rw * max(E_MIN) * 1e-3 / Ce2 + Vc ** 2) ** 0.5 + I * max(T_MAX) / Ce2 + 2 * V_DIODO)
 json.dump(out, open(os.path.join(HERE, "consigna_B.json"), "w"), indent=1, ensure_ascii=False)
 
 c = lambda x: f"{x:.2f}".replace(".", ",")
@@ -35,6 +43,7 @@ o = [r"\begin{tabular}{@{}lccc@{}}",
      r"(\Asms) & 35~s (V30) & 55~s (V50) & 65~s (60~s + 5)\\\midrule"]
 for E in E_MIN:
     o.append(f"{c(E).rstrip('0').rstrip(',')} & " + " & ".join(c(out['U_SUB'][f'{E}'][f'{t:g}']['linea']) for t in T_MAX) + r"\\")
+o.append(r"\midrule\multicolumn{4}{@{}l}{\textbf{U\_SUB fijo} (3,7~\Asms, 65~s): " + c(out["U_SUB_fijo"]["linea_V"]) + r"~V con un RST470; " + c(out["U_SUB_fijo_2xC"]["linea_V"]) + r"~V con 2 × RST470 (estimación)}\\")
 o.append(r"\bottomrule\end{tabular}")
 open(os.path.join(HERE, "tab_B_usub.tex"), "w").write("\n".join(o) + "\n")
 print("\n".join(o))
