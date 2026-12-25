@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  25 DEC 2026 12:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  25 DEC 2026 13:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -894,27 +894,27 @@ LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
  [45]
 (./tab_B_comparacion.tex) [46] (./tab_B_opt.tex) [47] [48] (./tab_B_cf.tex)
 [49] (./tab_B_ptc.tex) [50] [51]
-<figuras/fig_sim_modelos.png, id=1156, 903.375pt x 260.172pt>
+<figuras/fig_sim_modelos.png, id=1157, 903.375pt x 260.172pt>
 File: figuras/fig_sim_modelos.png Graphic file (type png)
 <use figuras/fig_sim_modelos.png>
 Package pdftex.def Info: figuras/fig_sim_modelos.png  used on input line 1005.
 (pdftex.def)             Requested size: 472.31595pt x 136.0286pt.
  [52 <./figuras/fig_sim_modelos.png>]
-<figuras/fig_sim_formas.png, id=1169, 903.375pt x 462.528pt>
+<figuras/fig_sim_formas.png, id=1170, 903.375pt x 462.528pt>
 File: figuras/fig_sim_formas.png Graphic file (type png)
 <use figuras/fig_sim_formas.png>
 Package pdftex.def Info: figuras/fig_sim_formas.png  used on input line 1016.
 (pdftex.def)             Requested size: 472.31595pt x 241.82864pt.
 
 (./tab_B_sim_res.tex)
-<figuras/fig_sim_mc.png, id=1170, 903.375pt x 274.626pt>
+<figuras/fig_sim_mc.png, id=1171, 903.375pt x 274.626pt>
 File: figuras/fig_sim_mc.png Graphic file (type png)
 <use figuras/fig_sim_mc.png>
 Package pdftex.def Info: figuras/fig_sim_mc.png  used on input line 1024.
 (pdftex.def)             Requested size: 472.31595pt x 143.58575pt.
  [53 <./figuras/fig_sim_formas.png>] [54 <./figuras/fig_sim_mc.png>] [55] [56] 
-[57] [58] [59] [60] [61] [62] [63] (./tab_B_bom.tex
-[64] [65]) [66] (./tab_B_sim_modelos.tex [67
+[57] [58] [59] [60] [61] [62] [63] [64] (./tab_B_bom.tex
+[65]) [66] (./tab_B_sim_modelos.tex [67
 
 ]) (./tab_B_conteo.tex)
 (./tab_B_memoria.tex [68] [69] [70]) [71] (./tab_B_hash.tex) (./tab_B_embed.tex
@@ -1160,7 +1160,7 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `informe_retardo_A3B.out' has not changed.
-(rerunfilecheck)             Checksum: 9B0C86EF70ED46D229DCEA4211E4361D;16568.
+(rerunfilecheck)             Checksum: E6DC825DDBADDA792867EFFAF97FC022;16573.
  ) 
 Here is how much of TeX's memory you used:
  16740 strings out of 476120
@@ -1191,10 +1191,10 @@ type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0
 900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb></usr/share/
 texmf/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on informe_retardo_A3B.pdf (80 pages, 2869997 bytes).
+Output written on informe_retardo_A3B.pdf (80 pages, 2895699 bytes).
 PDF statistics:
- 1773 PDF objects out of 2073 (max. 8388607)
- 1550 compressed objects within 16 object streams
+ 1774 PDF objects out of 2073 (max. 8388607)
+ 1551 compressed objects within 16 object streams
  346 named destinations out of 1000 (max. 500000)
  1042 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -21,7 +21,7 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("optimizacion_B.py", "búsqueda exhaustiva de combinaciones de diseño"), ("optimizacion_B.json", "salida de la búsqueda"),
         ("variantes_cf_B.py", "variantes de C\\_F y de la PTC F1 (ngspice)"),
         ("variantes_cf_B.json", "salida de las opciones de C\\_F"), ("variantes_ptc_B.json", "salida de C\\_F × PTC"),
-        ("variantes_sens_B.json", "sensibilidad de la esquina de 10,8 V"), ("variantes_cf_B_casos.jsonl", "cada caso simulado de las variantes"),
+        ("variantes_sens_B.json", "sensibilidad de la esquina de 10,8 V"), ("variantes_ptc_N2.json", "salida de C\\_F × PTC sobre N2"), ("variantes_cf_B_casos.jsonl", "cada caso simulado de las variantes"),
         ("LEEME_auditor.txt", "instrucciones para reproducir")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
 EMB = [f for f, _ in ARCH] + ["referencias_B.tex", "VARIANTES.md"]

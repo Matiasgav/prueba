@@ -21,7 +21,7 @@ SEM = json.load(open(os.path.join(HERE, "mlcc_samsung.json")))
 CASOS = {}
 for ln in open(os.path.join(HERE, "simulacion_B_casos.jsonl"), encoding="utf-8"):
     d = json.loads(ln); CASOS[d["clave"]] = d["res"]          # la última corrida de cada clave
-DIS = ["V3", "A", "A′", "B", "C", "D"]
+DIS = ["V3", "A", "A′", "B", "C", "D", "N2"]
 TV = {"V30": 30.0, "V50": 50.0}
 
 def c(x, n=2):

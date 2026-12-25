@@ -396,6 +396,23 @@ def tablas():
         o.append(r"\addlinespace" if cf != CF_PTC[-1] else "")
     o += [r"\bottomrule", r"\end{tabular}"]
     open(os.path.join(HERE, "tab_B_ptc.tex"), "w").write("\n".join(o).replace("\n\n", "\n") + "\n")
+    f = os.path.join(HERE, "variantes_ptc_N2.json")
+    if os.path.exists(f):
+        N = json.load(open(f))["resultados"]
+        o = [r"\begin{tabular}{@{}llrrrrrrrr@{}}",
+             r"\toprule $C_F$ & F1 ($R_{1max}$) & $C_F$ + F1 & Aceptada & $J$ & \multicolumn{2}{c}{Esquina 10,8~V (peor)} & \multicolumn{2}{c}{MC (5 sorteos)} & 9,0~V\\",
+             r"\cmidrule(lr){6-7}\cmidrule(lr){8-9} & & (USD) & (USD) & (USD) & $V_{CF}$ (V) & \Itt{} V50 (\Asms) & ventana & \Itt{} mín. (\Asms) & $V_{CF}$ máx. (mV)\\\midrule"]
+        for cf in CF_DIS:
+            for ptc in PTC_DIS:
+                r = N[f"{ptc}|{cf}"]
+                e = min(r["esquina_10_8"], key=lambda x: x["i2t_V50"] or 0)
+                o.append(f"{CF[cf][0].replace(' (B)', '') if ptc == PTC_DIS[0] else ''} & {PTC[ptc][0]} ({_f(PTC[ptc][3], 0)}~Ω) & "
+                         f"{_f(r['usd_CF_F1'], 3)} & {_f(r['costo_aceptada'])} & {_f(r['J'])} & {_f(e['vcf_fin'])} & {_f(e['i2t_V50'], 1)} & "
+                         f"{r['mc']['en_ventana']}/{r['mc']['n']} & {_f(r['mc']['i2t_min_V50'], 1)} & {_f(max(r['no_carga_9V_vcf']) * 1e3, 1)}\\\\")
+            if cf != CF_DIS[-1]:
+                o.append(r"\addlinespace")
+        o += [r"\bottomrule", r"\end{tabular}"]
+        open(os.path.join(HERE, "tab_B_ptc_N2.tex"), "w").write("\n".join(o) + "\n")
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["ptc"]:

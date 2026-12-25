@@ -1,21 +1,21 @@
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule Escenario (criterio) & V3 & A & A$'$ & B & C & D\\\midrule
-Nominal: $V_{CF}$ al fin del pulso (V) & 10,77 & 10,98 & 10,77 & 10,77 & 10,77 & 10,77\\
-Nominal V30: accionamiento (s) & 30,04 & 30,03 & 30,04 & 30,04 & 30,04 & 30,04\\
-Nominal V50: accionamiento (s) & 50,56 & 50,56 & 50,56 & 50,56 & 50,56 & 50,56\\
-Nominal V50: $I^2t$ (\Asms) & 13,2 & 13,4 & 12,9 & 12,3 & 12,9 & 13,4\\
-Polaridad invertida: igual al nominal & sí & sí & sí & sí & sí & sí\\
-MC: casos en la ventana / total & 80/80 & 80/80 & 80/80 & 80/80 & 80/80 & 80/80\\
-MC: accionamiento − WAKE (ms, máx.) & 0,1 & 0,1 & 0,1 & 0,1 & 0,1 & 0,1\\
-MC: $I^2t$ mínimo V50 (\Asms) & 6,6 & 6,0 & 6,0 & 5,2 & 6,0 & 7,0\\
-MC: $V_{CF}$ mínimo al fin del pulso (V) & 9,49 & 9,62 & 9,41 & 9,36 & 9,43 & 9,50\\
-MC: VDD mínimo durante el WAKE (V) & 3,19 & 3,19 & 3,19 & 3,21 & 3,20 & 3,18\\
-MC: DONE válido / total & 80/80 & 80/80 & 80/80 & 80/80 & 80/80 & 80/80\\
-9,0~V: $V_{CF}$ máx. (V) ($<1$) & 0,001 & 8,019 & 0,001 & 0,001 & 0,001 & 0,001\\
-9,0~V: arranques de U4 (0) & 0 & 6 & 0 & 0 & 0 & 0\\
-10,8~V: $V_{CF}$ mín. (V) ($\ge 9{,}5$) & 8,17 & 9,39 & 6,95 & 8,83 & 8,49 & 7,10\\
-J5 cerrado: accionamientos (0) & 0/3 & 0/3 & 0/3 & 0/3 & 0/3 & 0/3\\
-WAKE alto, J5 a 2~s: primer accionamiento (s) ($\ge 4$) & 12,3 & 2,0 & 2,0 & 9,2 & 10,4 & 9,1\\
-Fuga de $C_F$ que baja V50 a 3~\Asms{} (µA) & 37–38 & 40–41 & 38–40 & 35–37 & 37–38 & 38–40\\
-Pulso mínimo a 10,8~V para 9,5~V (ms) & 83–86 & 28–30 & 86–88 & 86–88 & 83–86 & 83–86\\
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule Escenario (criterio) & V3 & A & A$'$ & B & C & D & N2\\\midrule
+Nominal: $V_{CF}$ al fin del pulso (V) & 10,77 & 10,98 & 10,77 & 10,77 & 10,77 & 10,77 & 10,77\\
+Nominal V30: accionamiento (s) & 30,04 & 30,03 & 30,04 & 30,04 & 30,04 & 30,04 & 30,04\\
+Nominal V50: accionamiento (s) & 50,56 & 50,56 & 50,56 & 50,56 & 50,56 & 50,56 & 50,56\\
+Nominal V50: $I^2t$ (\Asms) & 13,2 & 13,4 & 12,9 & 12,3 & 12,9 & 13,4 & 12,7\\
+Polaridad invertida: igual al nominal & sí & sí & sí & sí & sí & sí & sí\\
+MC: casos en la ventana / total & 80/80 & 80/80 & 80/80 & 80/80 & 80/80 & 80/80 & 80/80\\
+MC: accionamiento − WAKE (ms, máx.) & 0,1 & 0,1 & 0,1 & 0,1 & 0,1 & 0,1 & 0,1\\
+MC: $I^2t$ mínimo V50 (\Asms) & 6,6 & 6,0 & 6,0 & 5,2 & 6,0 & 7,0 & 5,8\\
+MC: $V_{CF}$ mínimo al fin del pulso (V) & 9,49 & 9,62 & 9,41 & 9,36 & 9,43 & 9,50 & 9,33\\
+MC: VDD mínimo durante el WAKE (V) & 3,19 & 3,19 & 3,19 & 3,21 & 3,20 & 3,18 & 3,18\\
+MC: DONE válido / total & 80/80 & 80/80 & 80/80 & 80/80 & 80/80 & 80/80 & 80/80\\
+9,0~V: $V_{CF}$ máx. (V) ($<1$) & 0,001 & 8,019 & 0,001 & 0,001 & 0,001 & 0,001 & 0,001\\
+9,0~V: arranques de U4 (0) & 0 & 6 & 0 & 0 & 0 & 0 & 0\\
+10,8~V: $V_{CF}$ mín. (V) ($\ge 9{,}5$) & 8,17 & 9,39 & 6,95 & 8,83 & 8,49 & 7,10 & 8,05\\
+J5 cerrado: accionamientos (0) & 0/3 & 0/3 & 0/3 & 0/3 & 0/3 & 0/3 & 0/3\\
+WAKE alto, J5 a 2~s: primer accionamiento (s) ($\ge 4$) & 12,3 & 2,0 & 2,0 & 9,2 & 10,4 & 9,1 & 12,7\\
+Fuga de $C_F$ que baja V50 a 3~\Asms{} (µA) & 37–38 & 40–41 & 38–40 & 35–37 & 37–38 & 38–40 & 38–40\\
+Pulso mínimo a 10,8~V para 9,5~V (ms) & 83–86 & 28–30 & 86–88 & 86–88 & 83–86 & 83–86 & 83–86\\
 \bottomrule\end{tabular}
