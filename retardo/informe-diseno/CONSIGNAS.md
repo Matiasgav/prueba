@@ -1,0 +1,54 @@
+# Consignas del usuario vigentes (retardo autoalimentado A3, revisión B)
+
+Este archivo guarda las consignas que fijó el usuario para que no se pierdan entre revisiones.
+Cada revisión del informe tiene que cumplirlas o decir, en el informe, cuál no cumple y por qué.
+Se adjunta al PDF y el informe lo reproduce (sección «Consigna de tensión de entrada»).
+
+## C1. Tensión de entrada (usuario, 25/12/2026)
+
+Palabras del usuario:
+
+- «Es importante asegurar que no se puedan romper los componentes con una sobre tension. Y que se bloquee
+  con una sub tension. El rango que definen estos dos valores debe ser completamente operativo. Puede
+  aparecer entre 0 y 40 V.»
+- Sobretensión: «Que se bloquee si es lo mas barato a la tensión que se diseñe, cuanto mas tension
+  operativo mejor, 26 V seria excelente si es que no varia el precio mas de un 5 %. Pero 16 tambien sirve.»
+- Duración de los 40 V: **sostenida**.
+- Subtensión: «Hay que calcularla, es la tension que asegura la tension minima (energia) al final del
+  tiempo maximo.»
+- «Documenta esto en el informe y para que no se pierda la consigna.»
+
+Requisitos que se derivan:
+
+1. **Sin daño de 0 a 40 V sostenidos**, con cualquier polaridad. Ninguna pieza puede quedar fuera de su
+   máximo absoluto de hoja de datos, en régimen permanente, en ningún punto de ese rango. Si la protección
+   depende de una pieza que absorbe energía (TVS), tiene que estar verificado que la soporta con 40 V
+   sostenidos hasta que otra pieza (PTC) corta, y que con la PTC cortada ninguna pieza supera su máximo.
+2. **Bloqueo por subtensión:** debajo del umbral U_SUB la placa no carga ni acciona. U_SUB se calcula:
+   es la tensión de línea que, en el peor caso, deja en C_F la energía mínima que corta el hilo al final
+   del tiempo máximo de espera. Toda la banda de tolerancia del umbral tiene que quedar por encima de ese
+   valor.
+3. **Bloqueo por sobretensión:** arriba del umbral U_SOB la placa no carga ni acciona, y no se daña
+   (punto 1). U_SOB: lo más alto posible. 26 V si el costo por placa aceptada sube como máximo 5 %
+   respecto del diseño vigente; si no, al menos 16 V. Se elige la opción más barata que cumpla.
+4. **Rango operativo completo:** entre U_SUB y U_SOB (con sus tolerancias), la placa carga, acciona en la
+   ventana y entrega la energía mínima en el peor caso.
+5. Esta consigna reemplaza al requisito anterior «la protección contra sobretensión protege, nunca bloquea
+   el accionamiento» y a los umbrales fijos de 9,0 V (no carga) y 10,8 V (carga).
+
+Dato abierto del que depende: la energía mínima que corta el hilo sumergido no está medida
+(entre 2 y 3,7 A²·ms). Mientras no se mida, U_SUB se informa para 2, 3 y 3,7 A²·ms.
+
+## C2. Respaldo (usuario, 25/12/2026)
+
+Palabras del usuario: «Necesito que todo esté respaldado por teoría y simulaciones.»
+
+Requisito que se deriva: cada afirmación de que el diseño cumple (C1 incluida) tiene que tener
+(a) un cálculo con los valores de hoja de datos citados y (b) una simulación del circuito completo en
+el caso que se afirma. Si falta uno de los dos, el veredicto es «indeterminado», no «cumple». Esto se
+suma a las consignas anteriores: no tomar nada por verdadero sin revisarlo con datos de fuentes; todo
+referenciado; sin referencias a repositorios; vocabulario sin términos pirotécnicos.
+
+## Estado
+
+Estado (A3B.18): **N5 no cumple la consigna** (ver el informe). Rediseño pendiente.

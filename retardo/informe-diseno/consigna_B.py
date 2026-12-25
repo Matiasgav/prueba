@@ -1,0 +1,40 @@
+"""Consigna C1 de tensión de entrada (CONSIGNAS.md, usuario 25/12/2026): umbral de subtensión calculado.
+
+U_SUB es la tensión de línea que, en el peor caso, deja en C_F la energía mínima al final del tiempo máximo de espera.
+Mismas ecuaciones de peor caso que disenos_B (sección «Energía» del informe):
+    I²t = (V_f² − V_corte²) · C_e / (2 R_w),   V_f = V_0 − I_consumo · t / C_e
+de donde V_0 = sqrt(2 R_w I²t / C_e + V_corte²) + I_consumo · t / C_e, y la línea es V_0 más la caída de dos diodos del
+puente al final de la carga (0,69 V cada uno a −20 °C, valor de la simulación eléctrica con el modelo ajustado a la
+figura 5 de la hoja MB10S [mb10sf]).
+Datos: C_e (peor caso), V_corte de resultados_B.json; R_w y consumo máximo de disenos_B.json para el diseño pedido.
+Escribe consigna_B.json y tab_B_usub.tex. No requiere ngspice.
+"""
+import json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIS = sys.argv[1] if len(sys.argv) > 1 else "N5"
+V_DIODO = 0.69          # V por diodo del puente al final de la carga, −20 °C (simulacion_B, sección «Resultados»)
+E_MIN = (2.0, 3.0, 3.7)  # A²·ms: rango supuesto de la energía que corta el hilo sumergido (no medida)
+T_MAX = (35.0, 55.0, 65.0)  # s: fin de la ventana de V30, V50 y del retardo máximo del rango (60 s + 5 s)
+
+RB = json.load(open(os.path.join(HERE, "resultados_B.json")))["energia"]
+D = json.load(open(os.path.join(HERE, "disenos_B.json")))[DIS]
+Ce = RB["Ce_peor_uF"] * 1e-6; Vc = RB["V_corte_spec_V"]; Rw = D["Rw_ohm"]; I = D["consumo_max_uA"] * 1e-6
+
+def v0(E, t):
+    return (2 * Rw * E * 1e-3 / Ce + Vc ** 2) ** 0.5 + I * t / Ce
+
+out = dict(diseno=DIS, Ce_F=Ce, V_corte_V=Vc, Rw_ohm=Rw, consumo_A=I, V_diodo_V=V_DIODO,
+           U_SUB={f"{E}": {f"{t:g}": dict(V_CF=v0(E, t), linea=v0(E, t) + 2 * V_DIODO) for t in T_MAX} for E in E_MIN},
+           umbral_actual_V=[9.23, 10.22])
+json.dump(out, open(os.path.join(HERE, "consigna_B.json"), "w"), indent=1, ensure_ascii=False)
+
+c = lambda x: f"{x:.2f}".replace(".", ",")
+o = [r"\begin{tabular}{@{}lccc@{}}",
+     r"\toprule Energía mínima & \multicolumn{3}{c}{U\_SUB: línea mínima (V) para el peor caso al final de} \\",
+     r"(\Asms) & 35~s (V30) & 55~s (V50) & 65~s (60~s + 5)\\\midrule"]
+for E in E_MIN:
+    o.append(f"{c(E).rstrip('0').rstrip(',')} & " + " & ".join(c(out['U_SUB'][f'{E}'][f'{t:g}']['linea']) for t in T_MAX) + r"\\")
+o.append(r"\bottomrule\end{tabular}")
+open(os.path.join(HERE, "tab_B_usub.tex"), "w").write("\n".join(o) + "\n")
+print("\n".join(o))

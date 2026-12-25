@@ -36,7 +36,9 @@ Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «fi
      python3 variantes_cf_B.py sens   -> variantes_sens_B.json (un factor por vez en la esquina de 10,8 V)
      python3 variantes_cf_B.py dis N2 -> variantes_ptc_N2.json (C_F × PTC sobre N2; N5 es N2 con la PTC MF-MSMF030)
      python3 variantes_cf_B.py tablas -> tab_B_cf.tex, tab_B_ptc.tex, tab_B_ptc_N2.tex
+ 11b. python3 consigna_B.py        -> consigna_B.json, tab_B_usub.tex (U_SUB de la consigna C1; no requiere ngspice)
  12. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
+CONSIGNAS.md guarda las consignas vigentes del usuario; cada revisión las verifica.
 modelo_fmea_A3_neutro.json es el modelo FMEA de A3 con todos sus factores; es una entrada y no se regenera.
 
 Comprobación: las huellas SHA-256 de la tabla «Archivos» del informe deben coincidir con las de
