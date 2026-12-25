@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  25 DEC 2026 01:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  25 DEC 2026 12:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -892,30 +892,32 @@ LaTeX Font Info:    Font shape `T1/Roboto-LF/b/n' aliased to
 LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
 (Font)              scaled to size 9.0pt on input line 865.
  [43] [44]
-(./tab_B_comparacion.tex) [45] (./tab_B_opt.tex) [46] (./tab_B_cf.tex)
-(./tab_B_ptc.tex) [47] [48] [49]
+(./tab_B_comparacion.tex) [45] (./tab_B_opt.tex) [46] (./tab_B_cf.tex) [47]
+(./tab_B_ptc.tex) [48] [49]
 <figuras/fig_sim_modelos.png, id=1117, 903.375pt x 260.172pt>
 File: figuras/fig_sim_modelos.png Graphic file (type png)
 <use figuras/fig_sim_modelos.png>
-Package pdftex.def Info: figuras/fig_sim_modelos.png  used on input line 974.
+Package pdftex.def Info: figuras/fig_sim_modelos.png  used on input line 975.
 (pdftex.def)             Requested size: 472.31595pt x 136.0286pt.
-<figuras/fig_sim_formas.png, id=1121, 903.375pt x 462.528pt>
+ [50]
+<figuras/fig_sim_formas.png, id=1127, 903.375pt x 462.528pt>
 File: figuras/fig_sim_formas.png Graphic file (type png)
 <use figuras/fig_sim_formas.png>
-Package pdftex.def Info: figuras/fig_sim_formas.png  used on input line 985.
+Package pdftex.def Info: figuras/fig_sim_formas.png  used on input line 986.
 (pdftex.def)             Requested size: 472.31595pt x 241.82864pt.
- (./tab_B_sim_res.tex) [50 <./figuras/fig_sim_modelos.png>]
-<figuras/fig_sim_mc.png, id=1129, 903.375pt x 274.626pt>
+ (./tab_B_sim_res.tex)
+<figuras/fig_sim_mc.png, id=1128, 903.375pt x 274.626pt>
 File: figuras/fig_sim_mc.png Graphic file (type png)
 <use figuras/fig_sim_mc.png>
-Package pdftex.def Info: figuras/fig_sim_mc.png  used on input line 993.
+Package pdftex.def Info: figuras/fig_sim_mc.png  used on input line 994.
 (pdftex.def)             Requested size: 472.31595pt x 143.58575pt.
- [51 <./figuras/fig_sim_formas.png>] [52 <./figuras/fig_sim_mc.png>] [53] [54] 
-[55] [56] [57] [58] [59] [60] [61] (./tab_B_bom.tex [62]) [63]
-(./tab_B_sim_modelos.tex [64
+ [51 <./figuras/fig_sim_modelos.png> <./figuras/fig_sim_formas.png>] [52 <./fig
+uras/fig_sim_mc.png>]
+[53] [54] [55] [56] [57] [58] [59] [60] [61] (./tab_B_bom.tex [62] [63])
+[64] (./tab_B_sim_modelos.tex [65
 
 ]) (./tab_B_conteo.tex) (./tab_B_memoria.tex
-[65] [66] [67]) [68] (./tab_B_hash.tex) (./tab_B_embed.tex
+[66] [67] [68]) [69] (./tab_B_hash.tex) (./tab_B_embed.tex
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 1.
@@ -1137,7 +1139,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 35.
 
-<<hashes_B.py>>) [69] (./referencias_B.tex [70] [71] [72] [73] [74]
+<<hashes_B.py>>) [70] (./referencias_B.tex [71] [72] [73] [74] [75]
 Underfull \hbox (badness 2753) in paragraph at lines 62--63
 []\T1/Roboto-LF/regular/n/10.95 Samsung Electro-Mechanics, pá-gi-nas de pro-duc
 -to de MLCC con las cur-vas de po-la-
@@ -1149,7 +1151,7 @@ Underfull \hbox (badness 4001) in paragraph at lines 62--63
 e CL21A106KAYNNN, CL31A106KBHNNN,
  []
 
-[75]) [76] (./informe_retardo_A3B.aux
+[76]) [77] (./informe_retardo_A3B.aux
 LaTeX Info: Redefining \. on input line 7.
 LaTeX Info: Redefining \% on input line 7.
 )
@@ -1161,9 +1163,9 @@ Package rerunfilecheck Info: File `informe_retardo_A3B.out' has not changed.
 (rerunfilecheck)             Checksum: F1CEB34D9708F04086B699104F101239;16384.
  ) 
 Here is how much of TeX's memory you used:
- 16730 strings out of 476120
- 269405 string characters out of 5793656
- 1999975 words of memory out of 5000000
+ 16731 strings out of 476120
+ 269412 string characters out of 5793656
+ 1998975 words of memory out of 5000000
  38021 multiletter control sequences out of 15000+600000
  664922 words of font info for 122 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
@@ -1189,10 +1191,10 @@ type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0
 900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb></usr/share/
 texmf/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on informe_retardo_A3B.pdf (77 pages, 2853647 bytes).
+Output written on informe_retardo_A3B.pdf (78 pages, 2856300 bytes).
 PDF statistics:
- 1723 PDF objects out of 1728 (max. 8388607)
- 1503 compressed objects within 16 object streams
- 340 named destinations out of 1000 (max. 500000)
+ 1732 PDF objects out of 2073 (max. 8388607)
+ 1511 compressed objects within 16 object streams
+ 341 named destinations out of 1000 (max. 500000)
  1034 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -74,18 +74,18 @@
 \contentsline {subsection}{\numberline {16.12}Más capacidad en lugar de un capacitor de baja ESR}{47}{subsection.16.12}%
 \contentsline {subsection}{\numberline {16.13}Lectura}{49}{subsection.16.13}%
 \contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{49}{section.17}%
-\contentsline {subsection}{\numberline {17.1}Método}{49}{subsection.17.1}%
-\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{50}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.1}Método}{50}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{51}{subsection.17.2}%
 \contentsline {subsection}{\numberline {17.3}Resultados}{51}{subsection.17.3}%
 \contentsline {subsection}{\numberline {17.4}Lectura}{52}{subsection.17.4}%
 \contentsline {subsection}{\numberline {17.5}Limitaciones}{53}{subsection.17.5}%
-\contentsline {section}{\numberline {18}Pendientes y ensayos}{53}{section.18}%
-\contentsline {section}{\numberline {A}Respuesta a la auditoría}{55}{appendix.Alph1}%
+\contentsline {section}{\numberline {18}Pendientes y ensayos}{54}{section.18}%
+\contentsline {section}{\numberline {A}Respuesta a la auditoría}{56}{appendix.Alph1}%
 \contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{56}{appendix.Alph2}%
-\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{57}{appendix.Alph3}%
+\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{58}{appendix.Alph3}%
 \contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{60}{appendix.Alph4}%
 \contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{61}{appendix.Alph5}%
 \contentsline {section}{\numberline {F}Lista de materiales y conexiones}{62}{appendix.Alph6}%
-\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{64}{appendix.Alph7}%
-\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{65}{appendix.Alph8}%
-\contentsline {section}{\numberline {I}Archivos}{69}{appendix.Alph9}%
+\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{65}{appendix.Alph7}%
+\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{66}{appendix.Alph8}%
+\contentsline {section}{\numberline {I}Archivos}{70}{appendix.Alph9}%
