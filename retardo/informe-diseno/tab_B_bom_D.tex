@@ -1,0 +1,56 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{5.4cm}>{\raggedright}p{1.3cm}rrrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Lista de materiales y conexiones de D, configuración \texttt{945ad4ec} (50 posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3. No sale ninguna pieza de V3.}\label{tab:bom_D}\\
+\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead
+\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead
+J1 & Cables de línea IN A, IN B pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & IN\_A, IN\_B\\
+F1 & Fusible reponible PTC 30 V, I\_hold $\approx$ 0,1 A & 1206 & 1 & 0,0400 A3 & 2 & 2 & IN\_A $\to$ N1\\
+R\_s & 4,7 Ω anti-pulso & 1206 & 1 & 0,0100 A3 & 2 & 2 & N1 $\to$ AC\_A\\
+D3 & TVS bidireccional SMBJ15CA, 600 W & SMB & 1 & 0,0350 A3 & 2 & 0 & AC\_A -- IN\_B\\
+D1 & Puente rectificador MB10S (MDD, MB10S-50MIL); la fuga del informe es de la hoja onsemi & MBS-4 & 1 & 0,0187 & 4 & 4 & ~: AC\_A, IN\_B; +: V\_R; $-$: GND\\
+D6 & Doble diodo de cátodo común BAV70 (sensado del umbral) & SOT-23 & 1 & 0,0050 sup & 3 & 3 & A1: AC\_A; A2: IN\_B; K: V\_SEN\\
+R\_U1 & 24,9 kΩ 1 \% (divisor del umbral, superior) & 0603 & 1 & 0,0012 A3 & 2 & 2 & V\_SEN $\to$ REF\\
+R\_U2 & 10,0 kΩ 1 \% (divisor del umbral, inferior) & 0603 & 1 & 0,0012 A3 & 2 & 0 & REF $\to$ GND\\
+U\_in & Referencia TL431B (±0,5 \%), umbral de carga & SOT-23 & 1 & 0,0300 A3 & 3 & 3 & K: G\_Q; A: GND; REF: REF\\
+R\_GS & 3,3 kΩ (gate--source de Q\_in) & 0603 & 1 & 0,0012 A3 & 2 & 0 & V\_R -- G\_IN\\
+R\_G & 3,3 kΩ (gate de Q\_in al TL431) & 0603 & 1 & 0,0012 A3 & 2 & 2 & G\_IN -- G\_Q\\
+Q\_in $\star$ & P-MOS AO3401A, llave de carga & SOT-23 & 1 & 0,0469 & 3 & 0 & S: V\_R; D: V\_CF; G: G\_IN\\
+C\_F & Híbrido Panasonic EEHZK1E471P, 470 µF 25 V, AEC-Q200, versión estándar (P) & ø10 × 10,2 SMD & 1 & 0,3854 & 4 & 2 & +: V\_CF; $-$: GND; 2 terminales de soporte a pads sin conexión\\
+R\_bleed & 10 MΩ & 0603 & 1 & 0,0012 A3 & 2 & 0 & V\_CF -- GND\\
+R\_D2 & 100 Ω (limita la corriente de carga de C\_loc) & 0603 & 1 & 0,0012 A3 & 2 & 2 & V\_CF $\to$ N\_D2\\
+D2 & Diodo Nexperia BAS116H,115 (fuga de pA) & SOD-123F & 1 & 0,0401 & 2 & 2 & A: N\_D2; K: V\_LOC\\
+C\_loc & 10 µF 25 V X5R (Samsung CL21A106KAYNNNE) & 0805 & 1 & 0,0143 & 2 & 2 & V\_LOC -- GND\\
+U2 & LDO Holtek HT7533-1, 3,3 V, 100 mA & SOT-89-3 & 1 & 0,0764 & 3 & 3 & VIN: V\_LOC; GND; VOUT: VDD\\
+C4 & 1 µF 50 V X5R (salida del LDO; Samsung CL10A105KB8NNNC) & 0603 & 1 & 0,0067 & 2 & 0 & VDD -- GND\\
+C5 & 100 nF 50 V X7R (Yageo CC0603KRX7R9BB104) & 0603 & 1 & 0,0035 & 2 & 0 & VDD -- GND\\
+D5 & Zener 4,7 V de baja fuga (clamp de VDD) & SOD-323 & 1 & 0,0110 A3 & 2 & 0 & VDD -- GND\\
+U4 & Temporizador TI TPL5010DDCR ($-$40 a +105 °C) & SOT-23-Thin-6 & 1 & 0,1949 & 6 & 5 & 1 VDD; 2 GND; 3 DELAY: R\_T; 4 DONE: N\_DN; 5 WAKE; 6 RSTn sin conexión\\
+C\_U4 & 100 nF 50 V X7R (desacople de U4; Yageo CC0603KRX7R9BB104) & 0603 & 1 & 0,0035 & 2 & 0 & VDD -- GND\\
+R\_T & Resistor de tiempo, 0,1 \%, 25 ppm/°C (valor por variante) & 0603 & 1 & 0,0080 A3 & 2 & 2 & DELAY -- GND\\
+R\_DN & 1 MΩ 1 \% (flanco único de DONE) & 0603 & 1 & 0,0012 sup & 2 & 2 & VDD -- N\_DN\\
+C\_DN & 4,7 µF X7R 16 V 10 \% (flanco único de DONE) & 0805 & 1 & 0,0060 sup & 2 & 2 & N\_DN -- GND\\
+Q5A & N-MOS AO3400A, retardo de habilitación, superior del par en serie (V3, A3B.10) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: N\_H; D: HAB; S: N\_S5\\
+Q5B & N-MOS AO3400A, retardo de habilitación, inferior del par en serie (V3, A3B.10) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: N\_H; D: N\_S5; S: GND\\
+R\_H & 1,3 MΩ 1 \% (descarga de las gates de Q5A y Q5B) & 0603 & 1 & 0,0012 A3 & 2 & 2 & N\_H -- GND\\
+C\_H & 10 µF 25 V X5R 1206 (acople VDD $\to$ gates de Q5A y Q5B; Samsung CL31A106KBHNNNE) & 1206 & 1 & 0,0465 & 2 & 0 & VDD -- N\_H\\
+J5 & Lazo de habilitación: dos cables pasados y doblados en agujero pasante y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 0 & N\_L, GND\\
+R\_L & 100 Ω (serie del lazo) & 0603 & 1 & 0,0012 A3 & 2 & 0 & HAB -- N\_L\\
+R6 & 100 kΩ (pull-down de la gate de Q2) & 0603 & 1 & 0,0012 A3 & 2 & 0 & HAB -- GND\\
+C9 & 4,7 nF X7R (gate--source de Q2) & 0603 & 1 & 0,0020 A3 & 2 & 0 & HAB -- GND\\
+R11 & 1 kΩ (WAKE a la gate de Q4) & 0603 & 1 & 0,0012 A3 & 2 & 2 & WAKE $\to$ G4\\
+R10 & 100 kΩ (pull-down de la gate de Q4) & 0603 & 1 & 0,0012 A3 & 2 & 0 & G4 -- GND\\
+Q4 $\star$ & N-MOS AO3400A (mando de Q1) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: G4; D: N\_8; S: GND\\
+R8 & 10 kΩ (serie entre la gate de Q1 y el drain de Q4) & 0603 & 1 & 0,0012 A3 & 2 & 2 & G1 -- N\_8\\
+R7 & 100 kΩ (gate--source de Q1, en paralelo con DZ y C8) & 0603 & 1 & 0,0012 A3 & 2 & 0 & V\_CF -- G1\\
+DZ & Zener 10 V (limita V\_GS de Q1) & SOD-323 & 1 & 0,0110 A3 & 2 & 0 & K: V\_CF; A: G1\\
+C8 & 4,7 nF X7R (gate--source de Q1) & 0603 & 1 & 0,0020 A3 & 2 & 0 & V\_CF -- G1\\
+Q1 $\star$ & P-MOS AO3401A, llave del lado alto & SOT-23 & 1 & 0,0469 & 3 & 0 & S: V\_CF; D: LOAD+; G: G1\\
+R12 & 10 kΩ (WAKE hacia ACT\_B) & 0603 & 1 & 0,0012 A3 & 2 & 2 & WAKE $\to$ ACT\_B\\
+R9 & 1 kΩ (ACT\_B a la gate de Q2) & 0603 & 1 & 0,0012 A3 & 2 & 2 & ACT\_B $\to$ HAB\\
+Q2 $\star$ & N-MOS AO3400A, llave del lado bajo & SOT-23 & 1 & 0,0467 & 3 & 0 & G: HAB; D: LOAD$-$; S: GND\\
+J4 & Cables del elemento calefactor pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & LOAD+, LOAD$-$\\
+Q2b $\star$ & N-MOS AO3400A, llave del lado bajo (segunda, en paralelo) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: HAB; D: LOAD$-$; S: GND\\
+Q1b $\star$ & P-MOS AO3401A, llave del lado alto (segunda, en paralelo) & SOT-23 & 1 & 0,0469 & 3 & 0 & S: V\_CF; D: LOAD+; G: G1\\
+Q4b $\star$ & N-MOS AO3400A (mando de Q1) (segunda, en paralelo) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: G4; D: N\_8; S: GND\\
+Q\_inb $\star$ & P-MOS AO3401A, llave de carga (segunda, en paralelo) & SOT-23 & 1 & 0,0469 & 3 & 0 & S: V\_R; D: V\_CF; G: G\_IN\\
+\midrule \multicolumn{4}{l}{Total (* = a mano)} & 1,4370 & 115+6* & 50+4* & \\
+\bottomrule\end{longtable}}

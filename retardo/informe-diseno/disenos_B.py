@@ -48,8 +48,8 @@ LAM_CF_B = next(r["lam"] for r in F["rows"] if r["ref"] == "C_F" and r["lam"])
 def base():
     bom = copy.deepcopy(dp.COMPONENTES)
     rows = copy.deepcopy([r for r in F["rows"]])
-    for r in rows:
-        r["nota"] = ""
+    for i, r in enumerate(rows):
+        r["nota"] = ""; r["_id"] = i          # identidad de la fila de V3 (para la memoria de diferencias, A3B.16)
     return dict(bom=bom, rows=rows, Rw=dict(RB_R=2.0, Q1=0.085, Q2=0.048, pistas=0.08, esr=0.02, reserva=0.10),
                 consumo_quita=[], consumo_suma=[], esr_txt="híbrido ZK: 0,02 Ω (valor de la revisión B)",
                 requisitos_que_no_cumple=[], riesgos_sin_cuantificar=[], log=[],
@@ -275,36 +275,117 @@ DIS = [
 ]
 OBJ = {"A": 1.0, "A′": 1.0, "B": 1.7, "C": 2.0, "D": 2.5}
 
+ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2"}   # sufijo de archivo de cada diseño
+
+def _t(s):
+    s = str(s)
+    for x, y in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("→", r"$\to$"), ("–", "--"), ("−", "$-$"),
+                 ("·", r"$\cdot$"), ("⁻", "-"), ("′", "$'$"), ("≈", r"$\approx$"), ("½", "1/2"), ("τ", r"$\tau$"), ("δ", r"$\delta$")):
+        s = s.replace(x, y)
+    return s
+def _c(v, d=4): return f"{v:.{d}f}".replace(".", ",")
+def _sci(x):
+    if not x: return "0"
+    m, e = f"{x:.2e}".split("e"); return f"${m.replace('.', '{,}')}\\cdot10^{{{int(e)}}}$"
+
+def tabla_bom(k, st, ev, v3):
+    """Lista de materiales impresa de cada diseño (la misma con la que se calculan costo, P1–P4 y simulación)."""
+    pl = ev["placa"]; base3 = {c["ref"]: c for c in v3["bom"]}
+    quita = [r for r in base3 if r not in {c["ref"] for c in st["bom"]}]
+    nom = k.replace("′", "$'$")
+    o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{5.4cm}>{\raggedright}p{1.3cm}rrrr>{\raggedright\arraybackslash}p{3.4cm}}",
+         r"\caption{Lista de materiales y conexiones de " + nom + r", configuración \texttt{" + pl["config_id"] + r"} (" + str(pl["posiciones"]) +
+         r" posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3. "
+         + (r"Salen de V3: " + _t(", ".join(quita)) + "." if quita else "No sale ninguna pieza de V3.") + r"}\label{tab:bom_" + ARCHIVO[k] + r"}\\",
+         r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead",
+         r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead"]
+    for c in st["bom"]:
+        cam = "" if c["ref"] in base3 and all(base3[c["ref"]].get(f) == c.get(f) for f in ("desc", "lcsc", "usd", "red", "crit")) else r" $\star$"
+        usd = _c(c["usd"]) + {"sup": " sup", "A3": " A3"}.get(c.get("usd_src"), "")
+        o.append(f"{_t(c['ref'])}{cam} & {_t(c['desc'])} & {_t(c.get('pkg', ''))} & {c['cant']} & {usd} & {c['juntas']}{'*' if c['mano'] else ''} & {c['crit']} & {_t(c.get('red', ''))}\\\\")
+    o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + _c(pl["materiales_usd"]) +
+             f" & {pl['juntas_smd']}+{pl['juntas_mano']}* & {pl['criticas_smd']}+{pl['criticas_mano']}* & \\\\")
+    o.append(r"\bottomrule\end{longtable}}")
+    open(os.path.join(HERE, f"tab_B_bom_{ARCHIVO[k]}.tex"), "w").write("\n".join(o) + "\n")
+
+def tabla_memoria(k, st, ev, st3, ev3):
+    """Memoria de probabilidades del diseño como diferencia fila por fila con la de V3 (anexo de la memoria de cálculo).
+    Cada fila de V3 que sale, cambia (p, efecto, pieza o modo) o entra; luego juntas, la combinación Q1 + Q2 y los totales,
+    con la comprobación de que V3 + diferencias = diseño."""
+    b = {r["_id"]: r for r in st3["rows"]}; d = {r["_id"]: r for r in st["rows"] if "_id" in r}
+    filas = []; delta = {e: 0.0 for e in EFS}
+    def ac(r, sg):
+        if r["p"] and r["ef"] in delta: delta[r["ef"]] += sg * r["p"]
+    for i, r in b.items():
+        if r["ref"] == "Juntas": continue
+        if i not in d:
+            filas.append(("sale", r, None)); ac(r, -1)
+        else:
+            n = d[i]
+            if any(n.get(f) != r.get(f) for f in ("p", "ef", "ref", "modo")):
+                filas.append(("cambia", r, n)); ac(r, -1); ac(n, +1)
+    for n in st["rows"]:
+        if "_id" not in n:
+            filas.append(("entra", None, n)); ac(n, +1)
+    jb = next(r for r in st3["rows"] if r["ref"] == "Juntas"); jn = next(r for r in st["rows"] if r["ref"] == "Juntas")
+    delta["P3"] += jn["p"] - jb["p"]
+    q12b = ev3["PQ"]["Q1"] * ev3["PQ"]["Q2"]; q12n = ev["PQ"]["Q1"] * ev["PQ"]["Q2"]; delta["P1"] += q12n - q12b
+    for e in EFS:   # comprobación: V3 + diferencias = diseño
+        assert abs(ev3["P"][e] + delta[e] - ev["P"][e]) <= 1e-12 * max(ev["P"][e], 1e-15) + 1e-20, (k, e)
+    nom = k.replace("′", "$'$")
+    o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.25cm}>{\raggedright}p{2.0cm}>{\raggedright}p{3.8cm}lrr>{\raggedright\arraybackslash}p{3.4cm}}",
+         r"\caption{Memoria de cálculo de " + nom + r" (\texttt{" + ev["placa"]["config_id"] + r"}): diferencias fila por fila con la de V3 (anexo~\ref{sec:memoria}). $p$ por placa y por uso. «Ef.»: efecto en V3 $\to$ en " + nom +
+         r". Generada por \texttt{disenos\_B.py}, que comprueba que V3 más estas diferencias da el total de " + nom + r".}\label{tab:mem_" + ARCHIVO[k] + r"}\\",
+         r"\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en " + nom + r" & Nota\\\midrule\endfirsthead",
+         r"\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en " + nom + r" & Nota\\\midrule\endhead"]
+    for tipo, r, n in filas:
+        x = n or r
+        ef = (r["ef"] if r else "—") + ("" if n is None or r is None or n["ef"] == r["ef"] else r" $\to$ " + n["ef"])
+        if r is None: ef = n["ef"]
+        o.append(f"{tipo} & {_t(x['ref'])} & {_t(x['modo'])} & {ef} & {_sci(r['p']) if r else '—'} & {_sci(n['p']) if n else '—'} & {_t(n.get('nota', '') if n else 'la pieza no está')}\\\\")
+    o.append(f"recalcula & Juntas & {_t(jn['modo'])} & P3 & {_sci(jb['p'])} & {_sci(jn['p'])} & {ev3['placa']['criticas_smd']}+{ev3['placa']['criticas_mano']} $\\to$ {ev['placa']['criticas_smd']}+{ev['placa']['criticas_mano']} juntas críticas\\\\")
+    o.append(f"recalcula & Q1 + Q2 & cortos latentes independientes (producto) & P1 & {_sci(q12b)} & {_sci(q12n)} & $P_{{Q1}} \\cdot P_{{Q2}}$\\\\")
+    o.append(r"\midrule")
+    for e in EFS:
+        o.append(f"total & & & {e} & {_sci(ev3['P'][e])} & {_sci(ev['P'][e])} & diferencia {_sci(delta[e]) if delta[e] >= 0 else '$-$' + _sci(-delta[e])}\\\\")
+    o.append(r"\bottomrule\end{longtable}}")
+    open(os.path.join(HERE, f"tab_B_mem_{ARCHIVO[k]}.tex"), "w").write("\n".join(o) + "\n")
+    return len(filas)
+
+def arquitectura(st):
+    """Bloques de cada diseño, leídos de su lista de materiales (no de la descripción)."""
+    r = {c["ref"] for c in st["bom"]}; cf = next(c for c in st["bom"] if c["ref"] == "C_F")["desc"]
+    return dict(bloqueo="U_in" in r, proteccion="F1" in r and "D3" in r,
+                habilitacion="par" if {"Q5A", "Q5B"} <= r else ("simple" if "Q5" in r else "no"),
+                llaves=("P alto + N bajo" if "Q4" in r else "N + N bajo") + (", dobles en paralelo" if "Q1b" in r else ""),
+                cf=("híbrido ZK" if "EEHZK" in cf else "AEC-Q200 FK" if "FK" in cf else "electrolítico general RST"),
+                q_in_doble="Q_inb" in r)
+
 if __name__ == "__main__":
-    out = {}
+    out = {}; ST = {}
     for k, desc, ch in DIS:
         st, ev = disenar(ch)
         ev["descripcion"] = desc; ev["objetivo_usd"] = OBJ.get(k)
         ev["bom"] = [dict(ref=c["ref"], desc=c["desc"], lcsc=c["lcsc"], usd=c["usd"], juntas=c["juntas"], crit=c["crit"], mano=c["mano"])
                      for c in st["bom"]]
         out[k] = ev
-        if k == "N2":                       # lista de materiales impresa del diseño adoptado (A3B.15)
-            def _t(s):
-                s = str(s)
-                for x, y in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("→", r"$\to$"), ("–", "--"), ("−", "$-$")):
-                    s = s.replace(x, y)
-                return s
-            def _c(v, d=4): return f"{v:.{d}f}".replace(".", ",")
-            pl = ev["placa"]
-            o = [r"{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{5.4cm}>{\raggedright}p{1.3cm}rrrr>{\raggedright\arraybackslash}p{3.4cm}}",
-                 r"\caption{Lista de materiales y conexiones de N2, configuración \texttt{" + pl["config_id"] + r"} (" + str(pl["posiciones"]) +
-                 r" posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3.}\label{tab:bom_n2}\\",
-                 r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead",
-                 r"\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead"]
-            _v3 = {c["ref"]: c for c in disenar([])[0]["bom"]}
-            for c in st["bom"]:
-                cam = "" if c["ref"] in _v3 and all(_v3[c["ref"]].get(f) == c.get(f) for f in ("desc", "lcsc", "usd", "red")) else r" $\star$"
-                usd = _c(c["usd"]) + {"sup": " sup", "A3": " A3"}.get(c.get("usd_src"), "")
-                o.append(f"{_t(c['ref'])}{cam} & {_t(c['desc'])} & {_t(c.get('pkg', ''))} & {c['cant']} & {usd} & {c['juntas']}{'*' if c['mano'] else ''} & {c['crit']} & {_t(c.get('red', ''))}\\\\")
-            o.append(r"\midrule \multicolumn{4}{l}{Total (* = a mano)} & " + _c(pl["materiales_usd"]) +
-                     f" & {pl['juntas_smd']}+{pl['juntas_mano']}* & {pl['criticas_smd']}+{pl['criticas_mano']}* & \\\\")
-            o.append(r"\bottomrule\end{longtable}}")
-            open(os.path.join(HERE, "tab_B_bom_N2.tex"), "w").write("\n".join(o) + "\n")
+        ST[k] = st
+    st3 = ST["V3"]; nmem = {}
+    for k in ARCHIVO:
+        out[k]["arquitectura"] = arquitectura(ST[k])
+        if k != "V3":
+            tabla_bom(k, ST[k], out[k], st3)
+            nmem[k] = tabla_memoria(k, ST[k], out[k], st3, out["V3"])
+    L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{1.3cm}>{\raggedright}p{1.5cm}>{\raggedright}p{1.7cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.4cm}rl}",
+         r"\toprule Diseño & Bloqueo de carga & Protección de entrada & Retardo de habilitación & Llaves de potencia & $C_F$ & Pos. & Config.\\\midrule"]
+    for k in ["A", "A′", "N2", "B", "C", "V3", "D"]:
+        a_ = out[k]["arquitectura"]
+        L.append(f"{k} & {'sí' if a_['bloqueo'] else 'no'}{' (Q\\_in doble)' if a_['q_in_doble'] else ''} & {'sí' if a_['proteccion'] else 'no'} & "
+                 f"{ {'par': 'par Q5A--Q5B', 'simple': 'Q5 simple', 'no': 'no'}[a_['habilitacion']]} & {a_['llaves']} & {a_['cf']} & "
+                 f"{out[k]['placa']['posiciones']} & \\texttt{{{out[k]['placa']['config_id']}}}\\\\")
+    L.append(r"\bottomrule\end{tabular}}")
+    open(os.path.join(HERE, "tab_B_disenos_arq.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
+    print("memoria (filas de diferencia):", nmem)
     # verificación: sin cambios se reproduce V3
     v3 = out["V3"]
     for e in EFS:

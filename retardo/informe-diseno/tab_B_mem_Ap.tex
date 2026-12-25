@@ -1,0 +1,33 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.25cm}>{\raggedright}p{2.0cm}>{\raggedright}p{3.8cm}lrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Memoria de cálculo de A$'$ (\texttt{107408d6}): diferencias fila por fila con la de V3 (anexo~\ref{sec:memoria}). $p$ por placa y por uso. «Ef.»: efecto en V3 $\to$ en A$'$. Generada por \texttt{disenos\_B.py}, que comprueba que V3 más estas diferencias da el total de A$'$.}\label{tab:mem_Ap}\\
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en A$'$ & Nota\\\midrule\endfirsthead
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en A$'$ & Nota\\\midrule\endhead
+cambia & C\_F & Abierto & P3 & $2{,}85\cdot10^{-7}$ & $2{,}85\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Corto & P3 & $1{,}71\cdot10^{-7}$ & $1{,}71\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Pérdida de capacidad o ESR alta & P3 & $3{,}42\cdot10^{-8}$ & $3{,}42\cdot10^{-7}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+sale & R7 & Corto & P3 & $5{,}33\cdot10^{-10}$ & — & la pieza no está\\
+cambia & R12 & Corto & L $\to$ N & $5{,}33\cdot10^{-10}$ & $5{,}33\cdot10^{-10}$ & sin Q5 no hay retardo que puentear\\
+cambia & U4 TPL5010-Q1 & Pin de salida en corto al nivel activo & P2 $\to$ P1 & $4{,}23\cdot10^{-7}$ & $4{,}27\cdot10^{-7}$ & sin retardo discreto, el WAKE forzado acciona apenas Q2 queda habilitada: todo el modo pasa a P1\\
+sale & U4 + Q5 & Pin de salida en corto y retardo discreto inoperante & P1 & $4{,}27\cdot10^{-9}$ & — & la pieza no está\\
+sale & Q4 & Corto drain-source & L & $9{,}36\cdot10^{-6}$ & — & la pieza no está\\
+sale & Q4 & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & — & la pieza no está\\
+sale & R7 & Abierto & L & $3{,}14\cdot10^{-9}$ & — & la pieza no está\\
+sale & R8 & Abierto & P3 & $6{,}29\cdot10^{-9}$ & — & la pieza no está\\
+cambia & C9 & Corto & P3 & $2{,}90\cdot10^{-7}$ & $1{,}45\cdot10^{-7}$ & queda solo C9\\
+cambia & PCB & Corto entre pistas: LOAD$-$ a GND (puentea las dos llaves) & P1 & $2{,}51\cdot10^{-10}$ & $2{,}51\cdot10^{-10}$ & \\
+sale & Q5A o Q5B & Corto drain-source o conduce siempre (uno) & N & $1{,}87\cdot10^{-5}$ & — & la pieza no está\\
+sale & Q5A o Q5B & Abierto o no conduce & L & $9{,}03\cdot10^{-6}$ & — & la pieza no está\\
+sale & Q5A o Q5B & Deriva de V\_th & P3 & $5{,}68\cdot10^{-7}$ & — & la pieza no está\\
+sale & Q5A y Q5B & Los dos en corto o conduciendo & P3 & $8{,}76\cdot10^{-11}$ & — & la pieza no está\\
+sale & R\_H & Abierto & P3 & $6{,}29\cdot10^{-9}$ & — & la pieza no está\\
+sale & R\_H & Corto & L & $5{,}33\cdot10^{-10}$ & — & la pieza no está\\
+sale & C\_H & Corto & P3 & $1{,}45\cdot10^{-7}$ & — & la pieza no está\\
+sale & C\_H & Abierto & L & $6{,}50\cdot10^{-8}$ & — & la pieza no está\\
+recalcula & Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $5{,}74\cdot10^{-5}$ & $5{,}11\cdot10^{-5}$ & 62+4 $\to$ 55+4 juntas críticas\\
+recalcula & Q1 + Q2 & cortos latentes independientes (producto) & P1 & $1{,}84\cdot10^{-10}$ & $9{,}37\cdot10^{-11}$ & $P_{Q1} \cdot P_{Q2}$\\
+\midrule
+total & & & P1 & $4{,}73\cdot10^{-9}$ & $4{,}27\cdot10^{-7}$ & diferencia $4{,}23\cdot10^{-7}$\\
+total & & & P2 & $2{,}61\cdot10^{-6}$ & $2{,}19\cdot10^{-6}$ & diferencia $-$$4{,}23\cdot10^{-7}$\\
+total & & & P3 & $1{,}18\cdot10^{-4}$ & $1{,}10\cdot10^{-4}$ & diferencia $-$$7{,}31\cdot10^{-6}$\\
+total & & & P4 & $2{,}19\cdot10^{-6}$ & $2{,}19\cdot10^{-6}$ & diferencia 0\\
+\bottomrule\end{longtable}}

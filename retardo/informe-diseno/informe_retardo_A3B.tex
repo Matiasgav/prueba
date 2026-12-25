@@ -78,15 +78,15 @@ Energía & 1 electrolítico KNSCHA RST470UF25V032, 470~µF 25~V (V3, antecedente
 Estado & elegida, \textbf{no aceptada}: no cumple en simulación la carga con 10,8~V (sección~\ref{sec:dis_req_ref})\\
 Habilitación & retardo Q5A–Q5B y lazo externo J5 (lo abre una condición externa)\\
 Reemplaza a & Informe A3 del 21/12/2026\\
-Fecha & 25/12/2026 (revisión A3B.15)\\
+Fecha & 25/12/2026 (revisión A3B.16)\\
 \end{tabular}
 \vfill
 {\small Todos los números salen de los scripts de esta carpeta: \texttt{datos\_placa.py} (lista de piezas, conexiones y juntas), \texttt{calculo\_B.py} (tiempos, consumo, energía, costo), \texttt{probabilidades\_B.py} (P1–P4) y \texttt{esquema\_B.py} (esquemático). Las tablas se generan desde esos registros, sin copiar números a mano.\par}
 \end{titlepage}
 
 \section*{Registro de revisiones}
-{\footnotesize\begin{tabular}{@{}llp{13.0cm}@{}}
-\toprule Rev. & Fecha & Cambios\\\midrule
+{\footnotesize\begin{longtable}{@{}llp{13.0cm}@{}}
+\toprule Rev. & Fecha & Cambios\\\midrule\endhead
 A3 & 21/12/2026 & Primera edición: un capacitor híbrido de 470~µF, U3, lazo J5.\\
 A3B & 23/12/2026 & Responde la auditoría \cite{audit} punto por punto (anexo~\ref{sec:auditoria}). Corrige dos defectos de diseño encontrados al revisarla: el primer WAKE del TPL5010-Q1 puede no salir con DONE a masa, y el bloqueo de carga quedaba alimentado desde $C_F$. Rehace el modelo de juntas de soldadura sin el dato mal atribuido. Agrega esquemático completo y lista de conexiones. Quita el encapsulado por potting y la descarga manual.\\
 A3B.1 & 23/12/2026 & Responde la auditoría ampliada \cite{audit2} (anexo~\ref{sec:auditoria2}): atribución del 200~\% y de 105~°C en el catálogo de $C_F$, normas de inmunidad, cota unilateral de Monte Carlo, oportunidades del lote piloto, filas S impresas en el anexo de la memoria de cálculo, recuento de filas, costo desglosado.\\
@@ -104,8 +104,9 @@ A3B.12 & 24/12/2026 & Diseños A, B, C y D por nivel de costo (sección~\ref{sec
 A3B.13 & 24/12/2026 & Responde la revisión de A3B.12 \cite{rev12} (anexo~\ref{sec:rev12}): registro de versiones conciliado con el modelo completo, Monte Carlo por configuración, estado de requisitos y dependencias por diseño, $P_{ind}$, balance de lote.\\
 A3B.14 & 24/12/2026 & Simulación eléctrica de los seis diseños con modelos de hoja de datos e incertidumbre (sección~\ref{sec:sim}, anexo~\ref{sec:sim_modelos}). Corrige conexiones incompletas de A y A$'$ en la lista de materiales. Agrega la comparación de probabilidades por diseño como «1 en $x$» (sección~\ref{sec:dis_comp}). Búsqueda exhaustiva de 648 combinaciones de diseño (sección~\ref{sec:dis_opt}): B, C, V3 y D no son óptimos dentro del modelo; candidatos N1–N4. Opciones de $C_F$ de mayor capacidad y de PTC F1 simuladas (sección~\ref{sec:dis_cf}): con una PTC de 3~Ω, un electrolítico de 680~µF da más energía que el híbrido por menos costo. Encuentra que con 10,8~V la carga queda bajo 9,5~V (diodos en frío), que el lazo TL431–Q\_in oscila durante la carga en el modelo y el consumo de lectura de $R_{EXT}$ del TPL5010.\\
 A3B.15 & 25/12/2026 & Responde la revisión de A3B.14 \cite{rev14} (anexo~\ref{sec:rev14}): N2 como configuración vigente en portada, esquemático (hojas de N2) y lista de materiales impresa de 41 posiciones; resumen de N2 con método y veredicto; requisitos con veredicto separado del método («no cumple en simulación» la carga con 10,8~V en todos los diseños); código de configuración, intento y motivo en el registro de la simulación, con verificación del registro; sorteos y resultados emparejados contados aparte; tabla de costo con la gestión de 100~USD; huellas de los 36 adjuntos; una sola secuencia de ejecución.\\
+A3B.16 & 25/12/2026 & Documentación completa de los siete diseños: arquitectura y diferencias (sección~\ref{sec:dis_arq}); para cada uno, hojas del esquemático, lista de materiales y conexiones, y memoria de probabilidades fila por fila contra V3, con la comprobación de que suma su total (anexo~\ref{sec:dis_anexo}). Sin cambios de cifras.\\
 \bottomrule
-\end{tabular}}
+\end{longtable}}
 
 \makeatletter\renewcommand\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}\makeatother
 \tableofcontents
@@ -419,7 +420,7 @@ Prueba de fábrica & + cribado ambiental, medición de 4 hilos del camino de pot
 % =====================================================================
 \section{Circuito}\label{sec:circuito}
 
-\textbf{Configuración vigente: N2} (\texttt{f2036289}, adoptada el 25/12/2026, sección~\ref{sec:decisiones}). Su esquemático es la hoja 1 de N2 (figura~\ref{fig:esq1n2}), la hoja 2 común (figura~\ref{fig:esq2}) y la hoja 3 de N2 (figura~\ref{fig:esq3n2}); su lista de materiales es la tabla~\ref{tab:bom_n2}. Las hojas 1 y 3 de V3 (\texttt{cf1381d5}) y la tabla~\ref{tab:bom} se conservan como \textbf{antecedente}: el texto de esta sección y gran parte del cálculo detallado se escribieron sobre V3, y N2 difiere solo en las posiciones marcadas con $\star$ en la tabla~\ref{tab:bom_n2}. El esquemático de V3 está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:esq3}). Las redes con el mismo nombre están unidas. La lista de conexiones pieza por pieza está en la tabla~\ref{tab:bom} (anexo~\ref{sec:bom}); figuras y tabla salen del mismo registro. En violeta: piezas nuevas o con valor cambiado.
+\textbf{Configuración vigente: N2} (\texttt{f2036289}, adoptada el 25/12/2026, sección~\ref{sec:decisiones}). Su esquemático es la hoja 1 de N2 (figura~\ref{fig:esq1n2}), la hoja 2 común (figura~\ref{fig:esq2}) y la hoja 3 de N2 (figura~\ref{fig:esq3n2}); su lista de materiales es la tabla~\ref{tab:bom_N2}. Las hojas 1 y 3 de V3 (\texttt{cf1381d5}) y la tabla~\ref{tab:bom} se conservan como \textbf{antecedente}: el texto de esta sección y gran parte del cálculo detallado se escribieron sobre V3, y N2 difiere solo en las posiciones marcadas con $\star$ en la tabla~\ref{tab:bom_N2}. El esquemático de V3 está en tres hojas (figuras~\ref{fig:esq1}–\ref{fig:esq3}). Las redes con el mismo nombre están unidas. La lista de conexiones pieza por pieza está en la tabla~\ref{tab:bom} (anexo~\ref{sec:bom}); figuras y tabla salen del mismo registro. En violeta: piezas nuevas o con valor cambiado.
 
 \subsection{Funcionamiento paso a paso}
 \begin{enumerate}
@@ -444,7 +445,7 @@ Prueba de fábrica & + cribado ambiental, medición de 4 hilos del camino de pot
 \end{figure}
 \begin{sidewaysfigure}\centering
 \includegraphics[width=\linewidth]{B_esq_entrada_N2.png}
-\caption{Hoja 1 de N2 (\texttt{f2036289}, vigente): igual que la de V3 salvo $C_F$, electrolítico KNSCHA RST470UF25V032 (en violeta).}\label{fig:esq1n2}
+\caption{Hoja 1 de N2 (\texttt{f2036289}, vigente), también de A$'$ y B: igual que la de V3 salvo $C_F$, electrolítico KNSCHA RST470UF25V032 (en violeta).}\label{fig:esq1n2}
 \end{sidewaysfigure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.55\linewidth]{B_esq_llaves_N2.png}
@@ -853,6 +854,26 @@ Con los $k$ del usuario y el costo por placa aceptada (misma base que P1–P4; c
 \item \textbf{Costo} con el modelo de la sección~\ref{sec:costo} (1000~u, courier 100~USD por envío). Precios nuevos leídos en LCSC el 24/12/2026 \cite{lcsc2}.
 \item \textbf{Energía} con las ecuaciones de la sección~\ref{sec:energia} (pulso de 10,8~V, 338~µF efectivos, corte a 2,75~V), con la ESR del capacitor de cada diseño y su consumo máximo de catálogo.
 \item \textbf{Regla para elegir los cambios de cada nivel:} primero los cambios cuyo efecto está cuantificado y que cuestan menos $J$ por dólar ahorrado (la calidad de $C_F$); después las barreras (Q5); los cambios que quitan un requisito o agregan un riesgo que el modelo no mide se usan solo si el objetivo no se alcanza sin ellos (solo en A).
+\end{itemize}
+
+\subsection{Arquitectura de cada diseño}\label{sec:dis_arq}
+Los siete diseños comparten la cadena: el pulso de línea entra por el puente D1 y carga $C_F$; al terminar el pulso $C_F$ alimenta U2 (3,3~V) y el temporizador U4; al cumplirse el retardo U4 emite WAKE, que cierra dos llaves en serie con el elemento calefactor, y $C_F$ se descarga sobre él. El lazo J5 mantiene HAB a masa en todos hasta que la condición externa lo abre. Difieren en cuatro bloques y en $C_F$:
+\begin{itemize}
+\item \textbf{Bloqueo de carga} (TL431 U\_in, Q\_in, divisor R\_U1–R\_U2, D6): no deja cargar con la línea bajo 9,23–10,22~V; rechaza el pulso de 9,0~V. Sin él, $C_F$ carga directamente por $R_s$ y el puente.
+\item \textbf{Protección de entrada} (PTC F1 y TVS D3): limita sobretensiones y cortos de la línea.
+\item \textbf{Retardo de habilitación} ($C_H$, $R_H$ y Q5A–Q5B en serie, o Q5 simple): mantiene HAB a masa los primeros 4,20–27,0~s aunque U4 dé WAKE antes; sin él, una falla de U4 con WAKE alto acciona en cuanto se abre J5 (P1).
+\item \textbf{Llaves de potencia:} P-MOS Q1 del lado alto mandado por Q4 (con R7, R8, DZ y C8) y N-MOS Q2 del lado bajo, que aíslan el elemento hasta la orden; o dos N-MOS en serie del lado bajo (Q1 y Q2, mandados directamente por WAKE), con el elemento a $V_{CF}$ desde la carga. D duplica Q1, Q4, Q2 y Q\_in en paralelo.
+\end{itemize}
+\begin{table}[H]\centering
+\caption{Bloques y $C_F$ de cada diseño, leídos de su lista de materiales por \texttt{disenos\_B.py} (no de la descripción). Las hojas del esquemático, la lista completa y la memoria de cada uno están en el anexo~\ref{sec:dis_anexo}.}\label{tab:dis_arq}
+\input{tab_B_disenos_arq.tex}
+\end{table}
+\textbf{Diferencias, de menor a mayor costo} (cifras en las tablas~\ref{tab:disenos} y~\ref{tab:dis_comp}):
+\begin{itemize}
+\item \textbf{A → A$'$:} agrega el bloqueo de carga y la protección de entrada. A carga con 9,0~V y queda sin defensa ante sobretensiones; descartado por la confirmación del usuario de que pueden darse (24/12/2026). P3 empeora porque hay más piezas en serie en la carga.
+\item \textbf{A$'$ → N2:} agrega el retardo de habilitación (par Q5A–Q5B). P1 baja unas 90 veces; con WAKE alto desde el arranque, A y A$'$ accionan a los 2,0~s en la simulación y N2 no antes de 12,7~s.
+\item \textbf{N2 ↔ V3:} misma habilitación y protecciones; N2 cambia las llaves (N + N del lado bajo, sin Q4, R7, R8, DZ, C8) y el $C_F$ (electrolítico general en lugar de híbrido). Más barato y con P3 algo menor; pierde el aislamiento del elemento hasta la orden y la diversidad P/N entre las llaves, y entrega menos energía en el peor caso por la ESR del electrolítico.
+\item \textbf{B:} V3 con electrolítico general y Q5 simple. \textbf{C:} V3 con electrolítico AEC-Q200 (FK), por su vida en estante. \textbf{V3:} la referencia, con el híbrido de baja ESR. \textbf{D:} V3 con las llaves dobles en paralelo: la menor P3 de los diseños con todas las barreras y el mayor costo.
 \end{itemize}
 
 \subsection{Cambios disponibles}
@@ -1275,7 +1296,7 @@ Revisión funcional de A3B.14 (25/12/2026) \cite{rev14}. Dictamen: mantener pend
 {\small\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{4.2cm}>{\raggedright}p{6.6cm}>{\raggedright\arraybackslash}p{3.8cm}}
 \toprule Observación & Verificación y respuesta & Cambio\\\midrule\endhead
 Tabla de requisitos dice «calculado» y la simulación no cumple con 10,8~V & \textbf{Correcto.} Con 10,8~V ningún diseño llega a 9,5~V en la esquina (N2: 8,05~V); para N2 el peor caso de las ecuaciones con esa carga da 1,92~\Asms & veredicto separado del método en la tabla~\ref{tab:dis_req}; resumen de N2 (tabla~\ref{tab:resumen_n2})\\
-Esquema y lista impresa de V3 (46 posiciones), N2 de 41 & \textbf{Correcto} & hojas 1 y 3 de N2 (figuras~\ref{fig:esq1n2} y~\ref{fig:esq3n2}), lista de N2 (tabla~\ref{tab:bom_n2}); V3 marcado como antecedente; N2 y su código en portada\\
+Esquema y lista impresa de V3 (46 posiciones), N2 de 41 & \textbf{Correcto} & hojas 1 y 3 de N2 (figuras~\ref{fig:esq1n2} y~\ref{fig:esq3n2}), lista de N2 (tabla~\ref{tab:bom_N2}); V3 marcado como antecedente; N2 y su código en portada\\
 Código de N2 ausente del resumen eléctrico y del registro de casos & \textbf{Correcto} & código en \texttt{simulacion\_B.json}, en cada línea del registro y en la tabla~\ref{tab:sim_res}; el caso nominal repetido coincide con el registrado en los siete diseños\\
 Causas comunes: separar incluidos, excluidos y sin probabilidad & De acuerdo & viñeta en Resultados (sección~\ref{sec:resultados})\\
 Objetivo económico de N2 sin importe propio & \textbf{Correcto:} N2 no tiene nivel propio; 1,70 es el nivel de B & viñeta «Presupuesto» con los conceptos incluidos y excluidos; cifras verificadas (1,6537 por aceptada; 44,96~USD de margen en 970)\\
@@ -1289,8 +1310,79 @@ Secuencia abreviada distinta del instructivo & \textbf{Correcto} & el anexo~\ref
 \end{longtable}}
 
 % =====================================================================
+\section{Esquemático, lista de materiales y memoria de cada diseño}\label{sec:dis_anexo}
+Cada diseño queda documentado con su configuración (\texttt{config}, SHA-256 de su lista de materiales), sus tres hojas de esquemático, su lista completa de piezas y conexiones y su memoria de probabilidades como diferencia fila por fila con la de V3 (anexo~\ref{sec:memoria}). Las listas y memorias las genera \texttt{disenos\_B.py} desde el mismo estado con el que calcula costo, P1–P4 y energía, y que \texttt{simulacion\_B.py} usa para armar la red de la simulación; \texttt{disenos\_B.py} comprueba que V3 más las diferencias da el total de cada diseño. Las hojas las dibuja \texttt{esquema\_B.py} a partir de la columna de conexiones; en violeta, lo que cambia respecto de V3; un cruce de líneas sin punto no es una conexión. En los diseños con llaves N + N del lado bajo, las filas de Q1 conservan las tasas de V3: el modelo usa para Q1 la familia MOSFET de MIL-HDBK-217F, la misma para P y N; cambian sus consecuencias (sale Q4 y su corto latente, que encendía Q1). Las cifras de cada diseño están en las tablas~\ref{tab:disenos} (costo y P1–P4), \ref{tab:dis_energia} (energía), \ref{tab:dis_mc} (Monte Carlo), \ref{tab:sim_res} (simulación eléctrica), \ref{tab:dis_req} (requisitos) y \ref{tab:dis_cc} (causas comunes).
+
+\begin{table}[H]\centering\small
+\caption{Hojas del esquemático de cada diseño.}\label{tab:dis_hojas}
+\begin{tabular}{llll}
+\toprule Diseño & Hoja 1 (entrada y carga) & Hoja 2 (control y habilitación) & Hoja 3 (llaves)\\\midrule
+A & figura~\ref{fig:esq1A} & figura~\ref{fig:esq2A} & figura~\ref{fig:esq3A}\\
+A$'$ & figura~\ref{fig:esq1n2} & figura~\ref{fig:esq2A} & figura~\ref{fig:esq3A}\\
+N2 & figura~\ref{fig:esq1n2} & figura~\ref{fig:esq2} & figura~\ref{fig:esq3n2}\\
+B & figura~\ref{fig:esq1n2} & figura~\ref{fig:esq2B} & figura~\ref{fig:esq3}\\
+C & figura~\ref{fig:esq1C} & figura~\ref{fig:esq2} & figura~\ref{fig:esq3}\\
+V3 & figura~\ref{fig:esq1} & figura~\ref{fig:esq2} & figura~\ref{fig:esq3}\\
+D & figura~\ref{fig:esq1D} & figura~\ref{fig:esq2} & figura~\ref{fig:esq3D}\\
+\bottomrule\end{tabular}
+\end{table}
+\subsection{Diseño A}\label{sec:anexo_A}
+\textbf{A} (\texttt{33408752}): mínimo costo. Sin bloqueo de carga ni protección de entrada (carga directa por $R_s$), sin retardo de habilitación, llaves N + N del lado bajo, electrolítico general. Descartado: no rechaza 9,0~V ni tiene protección. Lista completa: tabla~\ref{tab:bom_A}; memoria: tabla~\ref{tab:mem_A}.
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{B_esq_entrada_A.png}
+\caption{Hoja 1 de A: sin F1, D3 ni bloqueo de carga; el puente carga $C_F$ por $R_s$.}\label{fig:esq1A}
+\end{sidewaysfigure}
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{B_esq_control_A.png}
+\caption{Hoja 2 de A y A$'$: sin retardo de habilitación ($C_H$, $R_H$, Q5); HAB solo queda a masa por J5.}\label{fig:esq2A}
+\end{sidewaysfigure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{B_esq_llaves_A.png}
+\caption{Hoja 3 de A y A$'$: dos N-MOS en serie del lado bajo, como N2; HAB va a $R_L$ (no hay Q5).}\label{fig:esq3A}
+\end{figure}
+\input{tab_B_bom_A.tex}
+\input{tab_B_mem_A.tex}
+\subsection{Diseño A$'$}\label{sec:anexo_Ap}
+\textbf{A$'$} (\texttt{107408d6}): A con el bloqueo de carga y la protección de entrada (hoja 1 de N2). Sin retardo de habilitación. Lista completa: tabla~\ref{tab:bom_Ap}; memoria: tabla~\ref{tab:mem_Ap}.
+\input{tab_B_bom_Ap.tex}
+\input{tab_B_mem_Ap.tex}
+\subsection{Diseño N2}\label{sec:anexo_N2}
+\textbf{N2} (\texttt{f2036289}, vigente, no aceptada): A$'$ con el par Q5A–Q5B de V3; equivale a V3 con las llaves N + N del lado bajo y electrolítico general. Hojas en la sección~\ref{sec:circuito}. Lista completa: tabla~\ref{tab:bom_N2}; memoria: tabla~\ref{tab:mem_N2}.
+\input{tab_B_mem_N2.tex}
+\subsection{Diseño B}\label{sec:anexo_B}
+\textbf{B} (\texttt{90dadb5d}): V3 con electrolítico general y Q5 simple ($R_H$ 1,2~MΩ, como A3B.9). Lista completa: tabla~\ref{tab:bom_B}; memoria: tabla~\ref{tab:mem_B}.
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{B_esq_control_B.png}
+\caption{Hoja 2 de B: retardo de habilitación con Q5 simple y $R_H$ de 1,2~MΩ.}\label{fig:esq2B}
+\end{sidewaysfigure}
+\input{tab_B_bom_B.tex}
+\input{tab_B_mem_B.tex}
+\subsection{Diseño C}\label{sec:anexo_C}
+\textbf{C} (\texttt{9f024e5f}): V3 con electrolítico AEC-Q200 Panasonic EEEFK1E471P. Lista completa: tabla~\ref{tab:bom_C}; memoria: tabla~\ref{tab:mem_C}.
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{B_esq_entrada_C.png}
+\caption{Hoja 1 de C: igual que V3 salvo $C_F$ (FK, AEC-Q200).}\label{fig:esq1C}
+\end{sidewaysfigure}
+\input{tab_B_bom_C.tex}
+\input{tab_B_mem_C.tex}
+\subsection{Diseño D}\label{sec:anexo_D}
+\textbf{D} (\texttt{945ad4ec}): V3 con Q2, Q1, Q4 y Q\_in dobles en paralelo (versión V6). Lista completa: tabla~\ref{tab:bom_D}; memoria: tabla~\ref{tab:mem_D}.
+\begin{sidewaysfigure}\centering
+\includegraphics[width=\linewidth]{B_esq_entrada_D.png}
+\caption{Hoja 1 de D: Q\_in y Q\_inb en paralelo (source, drain y gate unidos).}\label{fig:esq1D}
+\end{sidewaysfigure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{B_esq_llaves_D.png}
+\caption{Hoja 3 de D: Q1, Q4 y Q2 con una segunda pieza en paralelo (Q1b, Q4b, Q2b).}\label{fig:esq3D}
+\end{figure}
+\input{tab_B_bom_D.tex}
+\input{tab_B_mem_D.tex}
+\subsection{V3}
+\textbf{V3} (\texttt{cf1381d5}): la referencia. Hojas en la sección~\ref{sec:circuito}, lista en la tabla~\ref{tab:bom}, memoria completa en el anexo~\ref{sec:memoria}.
+
+% =====================================================================
 \section{Lista de materiales y conexiones}\label{sec:bom}
-\textbf{Vigente: N2} (tabla~\ref{tab:bom_n2}). La tabla~\ref{tab:bom}, de V3, es el antecedente sobre el que se escribió el cálculo detallado.
+\textbf{Vigente: N2} (tabla~\ref{tab:bom_N2}). La tabla~\ref{tab:bom}, de V3, es el antecedente sobre el que se escribió el cálculo detallado.
 \input{tab_B_bom_N2.tex}
 \input{tab_B_bom.tex}
 
@@ -1312,7 +1404,7 @@ Escenario geo. $\star$: fila nueva o cambiada en la revisión B. «S»: no cuant
 \section{Archivos}\label{sec:archivos}
 \textbf{Todos los archivos van adjuntos a este PDF} (panel de adjuntos del lector de PDF); no hace falta acceso a ningún repositorio. Las auditorías anteriores no recibieron los archivos \cite{audit2,rev4,audit11}. La tabla de huellas lista los 36 adjuntos, uno por uno, con su SHA-256: identifica la versión exacta de cada archivo. Los JSON guardan las cifras sin redondear.
 
-\textbf{Secuencia vigente para reproducir A3B.15:} es la del adjunto \texttt{LEEME\_auditor.txt}, que se reproduce aquí sin cambios (se lee del mismo archivo al compilar, así que no puede diferir). Desde A3B.15 el informe no da otra secuencia abreviada.
+\textbf{Secuencia vigente para reproducir A3B.16:} es la del adjunto \texttt{LEEME\_auditor.txt}, que se reproduce aquí sin cambios (se lee del mismo archivo al compilar, así que no puede diferir). Desde A3B.15 el informe no da otra secuencia abreviada.
 \VerbatimInput[fontsize=\scriptsize,frame=topline,framerule=0.4pt,framesep=2mm]{LEEME_auditor.txt}
 
 \input{tab_B_hash.tex}

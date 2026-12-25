@@ -1,9 +1,9 @@
 {\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{5.4cm}>{\raggedright}p{1.3cm}rrrr>{\raggedright\arraybackslash}p{3.4cm}}
-\caption{Lista de materiales y conexiones de N2, configuración \texttt{f2036289} (41 posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3.}\label{tab:bom_n2}\\
+\caption{Lista de materiales y conexiones de N2, configuración \texttt{f2036289} (41 posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3. Salen de V3: Q4, R8, R7, DZ, C8.}\label{tab:bom_N2}\\
 \toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead
 \toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead
 J1 & Cables de línea IN A, IN B pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & IN\_A, IN\_B\\
-F1 & Fusible reponible PTC 30 V, I\_hold ≈ 0,1 A & 1206 & 1 & 0,0400 A3 & 2 & 2 & IN\_A $\to$ N1\\
+F1 & Fusible reponible PTC 30 V, I\_hold $\approx$ 0,1 A & 1206 & 1 & 0,0400 A3 & 2 & 2 & IN\_A $\to$ N1\\
 R\_s & 4,7 Ω anti-pulso & 1206 & 1 & 0,0100 A3 & 2 & 2 & N1 $\to$ AC\_A\\
 D3 & TVS bidireccional SMBJ15CA, 600 W & SMB & 1 & 0,0350 A3 & 2 & 0 & AC\_A -- IN\_B\\
 D1 & Puente rectificador MB10S (MDD, MB10S-50MIL); la fuga del informe es de la hoja onsemi & MBS-4 & 1 & 0,0187 & 4 & 4 & ~: AC\_A, IN\_B; +: V\_R; $-$: GND\\

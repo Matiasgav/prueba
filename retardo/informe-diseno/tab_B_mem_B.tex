@@ -1,0 +1,23 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.25cm}>{\raggedright}p{2.0cm}>{\raggedright}p{3.8cm}lrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Memoria de cálculo de B (\texttt{90dadb5d}): diferencias fila por fila con la de V3 (anexo~\ref{sec:memoria}). $p$ por placa y por uso. «Ef.»: efecto en V3 $\to$ en B. Generada por \texttt{disenos\_B.py}, que comprueba que V3 más estas diferencias da el total de B.}\label{tab:mem_B}\\
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en B & Nota\\\midrule\endfirsthead
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en B & Nota\\\midrule\endhead
+cambia & C\_F & Abierto & P3 & $2{,}85\cdot10^{-7}$ & $2{,}85\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Corto & P3 & $1{,}71\cdot10^{-7}$ & $1{,}71\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Pérdida de capacidad o ESR alta & P3 & $3{,}42\cdot10^{-8}$ & $3{,}42\cdot10^{-7}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+sale & Q5A o Q5B & Corto drain-source o conduce siempre (uno) & N & $1{,}87\cdot10^{-5}$ & — & la pieza no está\\
+sale & Q5A o Q5B & Abierto o no conduce & L & $9{,}03\cdot10^{-6}$ & — & la pieza no está\\
+sale & Q5A o Q5B & Deriva de V\_th & P3 & $5{,}68\cdot10^{-7}$ & — & la pieza no está\\
+sale & Q5A y Q5B & Los dos en corto o conduciendo & P3 & $8{,}76\cdot10^{-11}$ & — & la pieza no está\\
+entra & Q5 & Corto drain-source & P3 & — & $8{,}52\cdot10^{-6}$ & filas de Q5 simple de A3B.9 (V2b)\\
+entra & Q5 & Conduce (gate trabada en alto) & P3 & — & $8{,}36\cdot10^{-7}$ & filas de Q5 simple de A3B.9 (V2b)\\
+entra & Q5 & Abierto o no conduce & L & — & $4{,}51\cdot10^{-6}$ & filas de Q5 simple de A3B.9 (V2b)\\
+entra & Q5 & Deriva de V\_th & P3 & — & $2{,}84\cdot10^{-7}$ & filas de Q5 simple de A3B.9 (V2b)\\
+recalcula & Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $5{,}74\cdot10^{-5}$ & $5{,}83\cdot10^{-5}$ & 62+4 $\to$ 63+4 juntas críticas\\
+recalcula & Q1 + Q2 & cortos latentes independientes (producto) & P1 & $1{,}84\cdot10^{-10}$ & $1{,}84\cdot10^{-10}$ & $P_{Q1} \cdot P_{Q2}$\\
+\midrule
+total & & & P1 & $4{,}73\cdot10^{-9}$ & $4{,}73\cdot10^{-9}$ & diferencia 0\\
+total & & & P2 & $2{,}61\cdot10^{-6}$ & $2{,}61\cdot10^{-6}$ & diferencia 0\\
+total & & & P3 & $1{,}18\cdot10^{-4}$ & $1{,}32\cdot10^{-4}$ & diferencia $1{,}44\cdot10^{-5}$\\
+total & & & P4 & $2{,}19\cdot10^{-6}$ & $2{,}19\cdot10^{-6}$ & diferencia 0\\
+\bottomrule\end{longtable}}

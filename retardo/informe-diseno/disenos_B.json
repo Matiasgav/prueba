@@ -543,7 +543,15 @@
     "crit": 2,
     "mano": true
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": true,
+   "proteccion": true,
+   "habilitacion": "par",
+   "llaves": "P alto + N bajo",
+   "cf": "híbrido ZK",
+   "q_in_doble": false
+  }
  },
  "A": {
   "placa": {
@@ -962,7 +970,15 @@
     "crit": 2,
     "mano": true
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": false,
+   "proteccion": false,
+   "habilitacion": "no",
+   "llaves": "N + N bajo",
+   "cf": "electrolítico general RST",
+   "q_in_doble": false
+  }
  },
  "A′": {
   "placa": {
@@ -1448,7 +1464,15 @@
     "crit": 2,
     "mano": true
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": true,
+   "proteccion": true,
+   "habilitacion": "no",
+   "llaves": "N + N bajo",
+   "cf": "electrolítico general RST",
+   "q_in_doble": false
+  }
  },
  "B": {
   "placa": {
@@ -1998,7 +2022,15 @@
     "crit": 2,
     "mano": true
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": true,
+   "proteccion": true,
+   "habilitacion": "simple",
+   "llaves": "P alto + N bajo",
+   "cf": "electrolítico general RST",
+   "q_in_doble": false
+  }
  },
  "C": {
   "placa": {
@@ -2552,7 +2584,15 @@
     "crit": 2,
     "mano": true
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": true,
+   "proteccion": true,
+   "habilitacion": "par",
+   "llaves": "P alto + N bajo",
+   "cf": "AEC-Q200 FK",
+   "q_in_doble": false
+  }
  },
  "D": {
   "placa": {
@@ -3155,7 +3195,15 @@
     "crit": 0,
     "mano": false
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": true,
+   "proteccion": true,
+   "habilitacion": "par",
+   "llaves": "P alto + N bajo, dobles en paralelo",
+   "cf": "híbrido ZK",
+   "q_in_doble": true
+  }
  },
  "N2": {
   "placa": {
@@ -3671,7 +3719,15 @@
     "crit": 2,
     "mano": true
    }
-  ]
+  ],
+  "arquitectura": {
+   "bloqueo": true,
+   "proteccion": true,
+   "habilitacion": "par",
+   "llaves": "N + N bajo",
+   "cf": "electrolítico general RST",
+   "q_in_doble": false
+  }
  },
  "_verificacion": "sin cambios, el script reproduce P1–P4, materiales, juntas críticas y tipos de V3; V3 del registro de versiones (variantes_B.json) coincide con el modelo completo antes de redondear",
  "_cambios_solos": {

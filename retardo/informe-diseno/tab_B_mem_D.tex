@@ -1,0 +1,26 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.25cm}>{\raggedright}p{2.0cm}>{\raggedright}p{3.8cm}lrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Memoria de cálculo de D (\texttt{945ad4ec}): diferencias fila por fila con la de V3 (anexo~\ref{sec:memoria}). $p$ por placa y por uso. «Ef.»: efecto en V3 $\to$ en D. Generada por \texttt{disenos\_B.py}, que comprueba que V3 más estas diferencias da el total de D.}\label{tab:mem_D}\\
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en D & Nota\\\midrule\endfirsthead
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en D & Nota\\\midrule\endhead
+cambia & Q\_in (llave de carga) & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & 0 & la otra pieza en paralelo conduce\\
+cambia & Q\_in (llave de carga) & Corto o conduce siempre & N & $9{,}36\cdot10^{-6}$ & $1{,}87\cdot10^{-5}$ & dos piezas: los cortos se duplican\\
+cambia & Q1 & Corto drain-source & L & $8{,}52\cdot10^{-6}$ & $1{,}70\cdot10^{-5}$ & dos piezas: los cortos se duplican\\
+cambia & Q1 & Conduce (salida alta) & L & $8{,}36\cdot10^{-7}$ & $1{,}67\cdot10^{-6}$ & dos piezas: los cortos se duplican\\
+cambia & Q1 & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & 0 & la otra pieza en paralelo conduce\\
+cambia & Q1 & Deriva: V\_th o R\_DS(on) altos & P3 & $5{,}68\cdot10^{-7}$ & 0 & la otra pieza en paralelo conduce\\
+cambia & Q2 & Corto drain-source & L & $8{,}52\cdot10^{-6}$ & $1{,}70\cdot10^{-5}$ & dos piezas: los cortos se duplican\\
+cambia & Q2 & Conduce (salida alta) & L & $8{,}36\cdot10^{-7}$ & $1{,}67\cdot10^{-6}$ & dos piezas: los cortos se duplican\\
+cambia & Q2 & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & 0 & la otra pieza en paralelo conduce\\
+cambia & Q2 & Deriva: V\_th o R\_DS(on) altos & P3 & $5{,}68\cdot10^{-7}$ & 0 & la otra pieza en paralelo conduce\\
+cambia & Q4 & Corto drain-source & L & $9{,}36\cdot10^{-6}$ & $1{,}87\cdot10^{-5}$ & dos piezas: los cortos se duplican\\
+cambia & Q4 & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & 0 & la otra pieza en paralelo conduce\\
+cambia & Q1 & Dañado por ESD en el ensamblado (corto latente) & L & $3{,}16\cdot10^{-7}$ & $6{,}32\cdot10^{-7}$ & dos piezas: los cortos se duplican\\
+cambia & Q2 & Dañado por ESD en el ensamblado (corto latente) & L & $3{,}16\cdot10^{-7}$ & $6{,}32\cdot10^{-7}$ & dos piezas: los cortos se duplican\\
+recalcula & Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $5{,}74\cdot10^{-5}$ & $4{,}66\cdot10^{-5}$ & 62+4 $\to$ 50+4 juntas críticas\\
+recalcula & Q1 + Q2 & cortos latentes independientes (producto) & P1 & $1{,}84\cdot10^{-10}$ & $7{,}37\cdot10^{-10}$ & $P_{Q1} \cdot P_{Q2}$\\
+\midrule
+total & & & P1 & $4{,}73\cdot10^{-9}$ & $5{,}28\cdot10^{-9}$ & diferencia $5{,}53\cdot10^{-10}$\\
+total & & & P2 & $2{,}61\cdot10^{-6}$ & $2{,}61\cdot10^{-6}$ & diferencia 0\\
+total & & & P3 & $1{,}18\cdot10^{-4}$ & $8{,}75\cdot10^{-5}$ & diferencia $-$$3{,}00\cdot10^{-5}$\\
+total & & & P4 & $2{,}19\cdot10^{-6}$ & $2{,}19\cdot10^{-6}$ & diferencia 0\\
+\bottomrule\end{longtable}}
