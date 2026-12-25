@@ -31,7 +31,7 @@ try:
     base = subprocess.run(["git", "-C", HERE, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
 except Exception:
     base = "?"
-o = [r"{\small\begin{tabular}{@{}>{\raggedright}p{5.6cm}>{\raggedright}p{3.6cm}l@{}}", r"\toprule Archivo & Función & SHA-256 (primeros 16)\\\midrule"]
+o = [r"{\small\begin{tabular}{@{}>{\raggedright}p{5.5cm}>{\raggedright}p{3.6cm}l@{}}", r"\toprule Archivo & Función & SHA-256 (primeros 16)\\\midrule"]
 for f, d in ARCH:
     o.append(r"\texttt{" + f.replace("_", r"\_") + "} & " + d + r" & \texttt{" + sha(f)[:16] + r"}\\")
 o.append(r"\bottomrule\end{tabular}}")
