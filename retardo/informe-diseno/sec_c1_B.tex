@@ -1,0 +1,142 @@
+% A3B.19: rediseño por la consigna C1 (lo incluye informe_retardo_A3B.tex). Cifras: disenos_B.json, consigna_B.json, simulacion_c1_B.json.
+\subsection{Rediseño por la consigna C1 (A3B.19): N6, N7, N8 y N9}\label{sec:redis_c1}
+\textbf{Pedido del usuario} (25/12/2026): «Rediseñá conservando el diseño anterior en la documentación. Busquemos un mejor diseño que resuelva esto, mejor en múltiples soluciones. No debe subir el precio.» El tope es el costo por placa aceptada de N5, 1,6644~USD. N5 y N2 quedan documentados sin cambios (secciones~\ref{sec:decisiones}, \ref{sec:sim} y anexo~\ref{sec:dis_anexo}).
+
+\paragraph{Estado de N5, requisito por requisito.} Lo que N5 no cumple es la consigna C1 nueva, no los requisitos con los que se diseñó:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{C1.2, no cumple:} su umbral de carga (9,23–10,22~V) queda bajo el U\_SUB fijo de 11,87~V con un $C_F$ de 470~µF (tabla~\ref{tab:usub}).
+\item \textbf{C1.3, no lo prevé:} N5 no tiene bloqueo por sobretensión. Arriba de unos 16,7~V conduce el TVS D3 y la PTC pasa a alta resistencia.
+\item \textbf{C1.1, indeterminado:} F1 (MF-MSMF030-2) es de 30~V, D3 no tiene hoja cargada y Q\_in (AO3401A) es de 30~V. No hay cálculo ni simulación de la repartición de tensiones con 40~V sostenidos.
+\item \textbf{C1.4:} no aplica mientras C1.2 y C1.3 no definan el rango.
+\end{itemize}
+
+\paragraph{Arquitectura común de la entrada C1} (hojas~1a y~1b de la sección~\ref{sec:esq_c1}; \texttt{c\_entrada\_c1} en \texttt{disenos\_B.py}):
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Llave de carga de 60~V:} Q\_in pasa de AO3401A (30~V) a PJSEMI PJM2309PSA ($-V_{DS}$ 60~V, $V_{GS}$ ±20~V \cite{pjm}). Fue la llave de 60~V más barata encontrada (0,0426~USD). LP2309 y DMP6350S costaban más.
+\item \textbf{Sin D3:} el supresor deja de hacer falta porque ninguna pieza expuesta a la línea es de menos de 60~V: Q\_in 60~V, BC846B 65~V \cite{bc846}, BAV70 100~V \cite{bav70}, puente 1000~V \cite{mb10s}.
+\item \textbf{$R_s$ (y F1, si la hay) después de Q\_in:} así la corriente de carga no pasa por el camino de sensado, que mide la línea directamente por D6.
+\item \textbf{Subtensión:} el TL431 compara la línea dividida por $R_{U1}/R_{U2}$ con 2,495~V. Teoría: \[U_{bloq} \approx V_{ref}\left(1+\frac{R_{U1}}{R_{U2}}\right) + I_{ref}\,R_{U1} + V_{D6} + V_{D1},\] con $V_{ref}$ 2,483–2,507~V e $I_{ref}$ ≤ 4~µA \cite{tl431s}, y dos diodos de 0,5–0,7~V \cite{bav70f,mb10sf}. Con 24,9/10,0~k$\Omega$ (N6) da 9,7–10,4~V; con 35,7/10,0~k$\Omega$ (N7–N9), 12,3–13,1~V. El divisor de N7–N9 se eligió con todo su rango sobre el U\_SUB fijo de un solo $C_F$ (11,87~V).
+\item \textbf{Cascodo Q\_c (BC846B):} entre el cátodo del TL431 y la red de gate. Limita $V_{KA}$ a $V_{N\_CB}-0{,}6$~V. Sin él, $V_{KA}$ llegaría a la línea (40~V), sobre los 37~V absolutos del TL431 \cite{tl431s}.
+\item \textbf{Sobretensión:} cuando la línea pasa $V_Z$ + $V_{BE}$ + $V_{D6}$ + $V_{D1}$, el zener D\_ov (BZT52C20, 18,8–21,2~V \cite{bzt}) satura Q\_ov, que baja la base del cascodo. Q\_c se corta y Q\_in se abre. Teoría: $U_{SOB} \approx 18{,}8\ldots21{,}2 + 0{,}6 + 1{,}2 \approx 20{,}6\ldots23{,}0$~V.
+\item \textbf{Histéresis:} con Q\_in abierta, G\_Q sube a la línea y $R_{hy}$ (1~M$\Omega$) inyecta corriente en la base de Q\_ov. El bloqueo se traba hasta que la línea baja unas décimas de volt.
+\item \textbf{$C_{REF}$ en REF} (hallazgo de la simulación, ver abajo): estabiliza el lazo y retarda la habilitación.
+\item \textbf{$C_F$ KNSCHA RVT 225RV0038} \cite{rvt}: 0,0372~USD, contra 0,0443 de la RST de N5. Misma tan~$\delta$ (0,16) y misma relación Z(−25~°C)/Z(20~°C) ≤ 2. Su vida en estante se da con la fuga dentro del límite inicial; la RST admite 200~\%.
+\end{itemize}
+
+\paragraph{Los cuatro diseños} (tabla~\ref{tab:c1_dis}). Todos cuestan menos por placa aceptada que N5:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{N6:} dos RVT en paralelo (940~µF), sin F1, umbral de 24,9~k$\Omega$ y $C_{REF}$ de 100~nF. Es la única que sigue operativa con la línea de 12~V ±10~\%: carga completo desde 10,62~V en la esquina de umbral alto (tabla~\ref{tab:c1_zona}), 0,18~V bajo los 10,8~V. Entrega la mayor energía: 8,1~\Asms{} en el peor caso de V50 por ecuaciones.
+\item \textbf{N7:} un RVT, PTC Jinrui JK-mSMD030-60 de 60~V \cite{jk} después de Q\_in, umbral de 35,7~k$\Omega$ y $C_{REF}$ de 1~µF. Necesita una línea de al menos 13,4~V (esquina de umbral alto, tabla~\ref{tab:c1_zona}): con la línea de 12~V ±10~\% no carga.
+\item \textbf{N8:} N7 sin F1, el más barato.
+\item \textbf{N9:} N8 con D\_eb, el único sin el transitorio de $V_{EB}$ que se describe abajo.
+\end{itemize}
+
+\begin{table}[H]\centering
+\caption{Diseños del rediseño C1 y alternativas evaluadas con el mismo modelo de costo y de P1–P4 (\texttt{disenos\_B.json}, \texttt{\_alternativas\_c1}). «vs N5»: costo por placa aceptada respecto de N5. Las filas «solo precio» no están simuladas y sus hojas no están verificadas.}\label{tab:c1_dis}
+\input{tab_B_c1_alternativas.tex}
+\end{table}
+
+\paragraph{Alternativas evaluadas y por qué no se eligieron} (tabla~\ref{tab:c1_dis}):
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Bloqueo por PNP sobre la gate (PUMD3) en lugar del cascodo:} es más barato que N5 y tiene mejor P3 que N8. No se eligió por tres razones: cuesta 1,0~\% más que N8; $R_G$ tiene que ser un 2512 que disipa unos 0,41~W con 40~V sostenidos; y la hoja del PUMD3 de TECH PUBLIC no coincide con la de Nexperia y falta la del fabricante.
+\item \textbf{PTC después de Q\_in:} la Bourns MF-MSMF030-2 (30~V) no cumple C1.1 con 40~V y cuesta +1,1~\%. La Jinrui de 60~V se usa en N7. Con dos $C_F$ (N6 + JK) el costo sube 2,5~\% sobre N5.
+\item \textbf{Dos RST470 en lugar de dos RVT:} +1,0~\%, con la misma P3.
+\item \textbf{$C_{REF}$ de 1~µF en N6:} cubre tiempos de subida más largos (tabla~\ref{tab:c1_subida}), pero cuesta +0,12~\% sobre N5. N6 queda con 100~nF.
+\item \textbf{$C_{CB}$ en la base del cascodo:} igual hace falta $C_{REF}$ para la estabilidad, y cuesta +0,50~\%.
+\item \textbf{Divisor 49,9/20,0~k$\Omega$:} mismo costo y algo más de retardo con el mismo $C_{REF}$. Pero duplica el error por $I_{ref}$ (4~µA × 14,3~k$\Omega$ = 57~mV en REF, unos 0,2~V de línea).
+\item \textbf{Emisor de Q\_ov y $R_{be}$ en N\_K:} sin piezas nuevas, $V_{EB}$ de Q\_c queda en 0,3~V. Pero con el bloqueo activo nada baja el cátodo del TL431 mientras $C_{REF}$ retarda REF: en N7 la simulación da $V_{KA}$ transitoria de 39,1~V con 40~V de línea, sobre los 37~V absolutos \cite{tl431s}.
+\item \textbf{D\_eb en N6 y N7:} con D\_eb pasan el costo de N5 (+0,62 y +0,41~\%). Se adopta solo en N9.
+\item \textbf{U\_SOB cerca de 26~V} (preferencia del usuario si el precio no sube más de 5~\%): requiere D\_ov BZT52C24 (22,8–25,6~V), $C_F$ de 35~V (KNSCHA, 0,0694~USD) y $C_{loc}$ de 50~V, porque U2 se alimenta de $C_{loc}$ y hoy es de 25~V. Sobre N8: +1,37~\% respecto de N5; sobre N9: +2,12~\%. Están dentro del 5~\% que aceptó el usuario para 26~V, pero suben el precio respecto de N5, que el último pedido no admite. Solo están cotizadas: sin simular y sin las hojas del $C_F$ de 35~V ni del $C_{loc}$ de 50~V verificadas. La línea de bloqueo quedaría en 24,6–27,4~V.
+\item \textbf{Otros, rechazados antes en esta revisión:} MOSFET de 60~V más caros (LP2309, DMP6350S); TVS SMBJ40CA (costo); zener TWGMC (fuga de 10~µA); electrolítico de 1000~µF de agujero pasante (juntas a mano, 4000 defectos por millón contra 572 en SMD); DMBJ de 680~µF (sin hoja en LCSC).
+\item \textbf{Histéresis de subtensión R\_UH (de N\_QD a REF):} con 1~M$\Omega$, Q\_in cierra de golpe y desaparece el arranque con carga parcial (tabla~\ref{tab:c1_zona}), por +0,35~\% de costo sobre N8 (−2,67~\% respecto de N5). Se descartó porque N\_QD queda unida a $C_F$ por $R_s$: durante la espera R\_UH descarga $C_F$ con unos 12~µA, más que el consumo de la placa. Con la fuga resistiva, $V(t) = (V_0 + I R)\,e^{-t/RC} - I R$, y U\_SUB sube a 13,89~V, sobre el U\_bloq mínimo de 12,45~V: C1.2 dejaría de cumplirse (tabla~\ref{tab:usub_c1}). Con 4,7 y 10~M$\Omega$ la fuga entra en el margen, pero la zona de arranque parcial queda casi igual que sin R\_UH. Queda pendiente una histéresis que solo actúe con la línea presente.
+\item \textbf{N5 con RVT, sin otro cambio:} −0,55~\%, pero no responde a C1.
+\end{itemize}
+
+\paragraph{U\_SUB por diseño (C1.2).} Mismas ecuaciones que la tabla~\ref{tab:usub}, con el $C_e$, el $R_w$ y el consumo de cada diseño, y U\_bloq mínimo de la simulación: el menor entre los 24 sorteos y la esquina de umbral bajo del escenario~5 (tabla~\ref{tab:usub_c1}). Las filas de R\_UH son la alternativa descartada que se describe abajo.
+\begin{table}[H]\centering\small
+\caption{C1.2: U\_SUB fijo (3,7~\Asms{} al final de 65~s, peor caso; \texttt{consigna\_B.py}) contra el mínimo simulado de la tensión de línea que todavía bloquea (\texttt{simulacion\_c1\_B.json}). * Alternativa R\_UH, descartada: su fuga sobre $C_F$ se suma al consumo (valor al comenzar la espera).}\label{tab:usub_c1}
+\input{tab_B_usub_c1.tex}
+\end{table}
+
+\paragraph{Simulación de la consigna} (\texttt{simulacion\_c1\_B.py}; misma red de placa completa y mismos modelos de hoja que la sección~\ref{sec:sim}, con la fuente de línea cambiada). Se agregaron cuatro modelos:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item PJM2309PSA ajustado a sus curvas \cite{pjm} con \texttt{ajuste\_mosfet.py}: $R_{DS(on)}$ dentro de ±4~\%.
+\item BC846B: modelo de Gummel–Poon con $h_{FE}$ 200–450 \cite{bc846}. IS, VAF y las capacitancias son supuestas.
+\item BZT52C20: $V_Z$ 18,8–21,2~V, coeficiente térmico 14,2~mV/K y fuga 0,5–50~nA \cite{bzt}. La forma del codo (NBV 3–8) es supuesta.
+\item JK-mSMD030-60 como resistencia de 0,25–3,8~$\Omega$ \cite{jk}.
+\end{itemize}
+Escenarios:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \textbf{Barrido sostenido} de 0 a 40~V (paso de 2~V, 1~s, las dos polaridades) en tres esquinas: típica, fría (−20~°C) y caliente (+35~°C).
+\item \textbf{Umbrales por bisección} en 24 sorteos de Monte Carlo (tolerancias y −20 a +35~°C):
+  \begin{itemize}\setlength{\itemsep}{0pt}
+  \item U\_bloq: la mayor línea con $V_{CF}$ < 1~V.
+  \item U\_op: la menor que carga completo.
+  \item U\_SOB\_op: la mayor que carga completo.
+  \item U\_SOB\_bloq: la menor que no carga.
+  \end{itemize}
+\item \textbf{Tiempo de subida:} rampa de 0 a 25 y a 40~V en 1–50~ms.
+\item \textbf{Rampa lenta:} 0→40~V en 20~s, y 0→40→0~V.
+\item \textbf{Zona de umbral en las esquinas extremas:} rejilla de líneas (paso de 20~mV arriba y 50~mV abajo) con el pulso de 300~ms de la aplicación. Esquina de umbral alto: $V_{ref}$ 2,524~V, $I_{ref}$ 6,5~µA, diodos en su máximo, $C_F$ +20~\%, a −20 y a 35~°C. Esquina de umbral bajo: $V_{ref}$ 2,466~V, $I_{ref}$ 0, diodos en su mínimo, $C_F$ −20~\%. Da U\_op en esquina (desde donde todo carga completo), U\_bloq en esquina y las líneas en las que $C_F$ carga a medias y U4 arranca igual.
+\item \textbf{Uso completo en los bordes del rango} (C1.4, \texttt{simulacion\_B.py}, mismos modelos y criterios que la sección~\ref{sec:sim}): pulso de 300~ms en U\_op + 50~mV con la esquina de umbral alto, y en U\_SOB\_op mínimo − 0,1~V, a −20 y 35~°C, V30 y V50, hasta el accionamiento; pulso en U\_bloq − 0,2~V (no debe cargar ni arrancar U4).
+\end{enumerate}
+
+\begin{table}[H]\centering
+\caption{C1.2–C1.4: umbrales simulados (24 sorteos de Monte Carlo por diseño, rango completo de los sorteos). «Banda parcial»: ancho máximo entre U\_bloq y U\_op, donde la carga queda incompleta. «Rango operativo seguro»: del mayor U\_op (sorteos o esquina de umbral alto, tabla~\ref{tab:c1_zona}) a U\_SOB\_op mínimo.}\label{tab:c1_umbral}
+\input{tab_B_c1_umbral.tex}
+\end{table}
+\begin{table}[H]\centering
+\caption{Zona de umbral en las esquinas extremas (escenario~5, pulso de 300~ms). «Líneas con arranque parcial»: $C_F$ termina el pulso más de 2~V bajo la línea y U4 arranca igual, de modo que la placa accionará con poca energía. * Alternativa R\_UH (histéresis de subtensión), descartada.}\label{tab:c1_zona}
+\input{tab_B_c1_zona.tex}
+\end{table}
+
+\input{tab_B_c1_max.tex}
+
+\paragraph{Hallazgos de la simulación:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Oscilación del lazo de carga.} Sin $C_{REF}$, cerca del umbral el lazo oscila a unos 720~kHz (G\_Q entre 1,9 y 3,4~V). El lazo es: corriente de carga → caída del diodo inferior del puente (que mueve GND respecto de la línea) → REF → TL431 → Q\_in. Con $C_{REF}$ de 100~nF queda estable (G\_Q 1,87–1,89~V). El mismo lazo deja una banda de carga parcial entre U\_bloq y U\_op: 0,05–0,16~V en cada sorteo (tabla~\ref{tab:c1_umbral}). Juntando las dos esquinas extremas, la zona de transición ocupa 9,81–10,62~V en N6 y 12,45–13,38~V en N7–N9 (tabla~\ref{tab:c1_zona}).
+\item \textbf{Transitorio de $V_{EB}$ inversa de Q\_c en N6–N8.} Pasa al encender con sobretensión: $C_{REF}$ retarda al TL431 y el cátodo (emisor de Q\_c) queda alto cuando Q\_ov baja la base. Supera los 5~V de $BV_{EBO}$ mínima \cite{bc846} durante unos 0,3~ms, con la carga de la capacitancia del nodo (decenas de pC). En régimen queda en 0,03~V. C1.1 se juzga en régimen y cumple. El transitorio queda como riesgo sin cuantificar. N9 lo elimina con D\_eb (tabla~\ref{tab:c1_max}).
+\item \textbf{Potencia de Q\_in al cerrar con la línea alta.} Al cargar $C_F$ con 20–22~V, Q\_in disipa un pico de 13–20~W. La energía es de 2–29~mJ y está más de 1~W durante 0,4–3~ms (tabla~\ref{tab:c1_max}). La curva de potencia de pulso único de la hoja da unos 6,7~W a 10~ms \cite{pjm}, y la del pico no está en la hoja. \textbf{Falta verificar contra el área de operación segura} y en banco: queda como riesgo sin cuantificar.
+\item \textbf{Energía de $R_s$:} cada carga deposita en $R_s$ ≈ ½$CV^2$: hasta 0,2~J con 940~µF y 21~V. $R_s$ sigue «a elegir». La candidata Panasonic ERJ-P08 (0,66~W) no tiene curva de pulso único en su hoja \cite{erjp}: sin cuantificar.
+\item \textbf{Accionamiento con poca energía en la zona de transición.} Dentro de esa zona hay líneas en las que Q\_in cierra tarde en el pulso: $C_F$ queda a medias (por ejemplo, 4,5~V con 13,19~V de línea en N7) y U4 arranca igual. Pasa en los cuatro diseños (6–8 líneas de la rejilla, tabla~\ref{tab:c1_zona}). En el Monte Carlo de la sección~\ref{sec:sim} (línea sorteada entre 10,8 y 13,2~V), N7 accionó una vez con 1,15~\Asms{} en V50, bajo los 3~\Asms. La zona queda bajo el rango operativo y sobre U\_SUB: no es parte de lo que C1.3 exige que funcione. Pero tampoco bloquea siempre, y una línea en esa zona da un accionamiento con poca energía.
+\item \textbf{Tiempo de subida} (tabla~\ref{tab:c1_subida}). Con una línea que sube rápido hasta la sobretensión, el bloqueo actúa antes de que el TL431 habilite y $C_F$ no carga. Si sube despacio, $C_F$ se carga mientras la línea cruza la ventana operativa: U4 arranca y la placa acciona con esa carga. N6 queda cubierta con subidas de hasta 3~ms y N7–N9 hasta 10~ms (20~ms a 40~V).
+\item \textbf{Rampa lenta} (tabla~\ref{tab:c1_rampa}). Es inherente a un bloqueo por umbral: una línea que tarda segundos en cruzar la ventana es, para la placa, un pulso válido. La carga llega a unos 20,6~V (bajo los 25~V de $C_F$) y después el bloqueo impide que siga.
+\end{itemize}
+
+\begin{table}[H]\centering
+\caption{Tiempo de subida de la línea (rampa lineal desde 0~V, sorteo típico): $V_{CF}$ máxima (V). En negrita: $C_F$ carga mientras la línea cruza la ventana; * = U4 arranca (habrá accionamiento con esa carga).}\label{tab:c1_subida}
+\input{tab_B_c1_subida.tex}
+\end{table}
+\begin{table}[H]\centering
+\caption{Rampa lenta de la línea (sorteo típico).}\label{tab:c1_rampa}
+\input{tab_B_c1_rampa.tex}
+\end{table}
+
+\paragraph{Veredicto frente a la consigna (C2: teoría con hoja citada y simulación del circuito completo):}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{C1.1, cumple en simulación} en los cuatro diseños, en régimen permanente con 0–40~V y las dos polaridades (tabla~\ref{tab:c1_max}). En N6–N8 queda el transitorio de $V_{EB}$ de Q\_c en el encendido; N9 no lo tiene. Quedan sin verificar la potencia de pulso de Q\_in y la energía de $R_s$.
+\item \textbf{C1.2, cumple en simulación:} U\_bloq mínimo queda sobre el U\_SUB fijo con margen (tabla~\ref{tab:usub_c1}). El umbral es fijo por diseño: no se ajusta en fábrica.
+\item \textbf{C1.3, cumple en simulación para escalones sostenidos:} U\_SOB 20,3–23,4~V, sobre los 16~V mínimos. No llega a 26~V: el +1,4~\% que costaría queda registrado como alternativa. Con una línea que sube más lento que la cobertura de la tabla~\ref{tab:c1_subida}, la placa carga mientras cruza la ventana (limitación documentada).
+\item \textbf{C1.4, cumple en simulación dentro del rango operativo:} en los dos bordes, a −20 y 35~°C, acciona dentro de la ventana de ±5~s con \Itt{} de V50 ≥ 13,9~\Asms{} (tabla~\ref{tab:c1_uso}). En U\_bloq − 0,2~V no carga (≤ 0,7~mV) ni arranca U4; con el lazo J5 cerrado no acciona. \textbf{Debajo del rango operativo} queda la zona de transición, de unos 0,8–0,9~V, donde puede haber un accionamiento con poca energía (hallazgos). Queda como riesgo documentado, sin solución dentro del precio con las alternativas evaluadas.
+\end{itemize}
+\begin{table}[H]\centering
+\caption{C1.4: uso completo en los bordes del rango operativo (\texttt{simulacion\_B.json}, «carga\_10\_8V\_uso» y «carga\_sob\_uso»; esquinas de −20 y 35~°C). «Accion.»: instante de accionamiento de V30 y de V50 (ventana ±5~s). Borde inferior con la esquina de umbral alto.}\label{tab:c1_uso}
+\input{tab_B_c1_uso.tex}
+\end{table}
+\textbf{Qué cambia respecto de N5:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item P3 sube algo, de \unoen{8871} a \unoen{8084}–\unoen{8547}, por las juntas y piezas nuevas en serie con el mando de Q\_in (Q\_c, $R_{cb}$, $C_{REF}$).
+\item $J$ queda entre 2,84 y 2,95~USD (N5: 2,84).
+\item Se van los riesgos de F1 de 30~V y de D3 sin hoja. Entra el de los diseños sin F1: con $C_F$ en corto, la línea entrega hasta unos 4,7~A por $R_s$ hasta que $R_s$ abre.
+\end{itemize}
+
+\subsubsection{Esquemáticos de la entrada C1}\label{sec:esq_c1}
+Hojas~2 y~3 iguales a las de N5 (figuras~\ref{fig:esq2} y~\ref{fig:esq3n2}). La hoja~1 se divide en 1a (potencia) y 1b (umbral y bloqueo), unidas por las redes V\_SEN y G\_Q.
+\begin{sidewaysfigure}\centering\includegraphics[width=\linewidth]{B_esq_entrada_N6.png}
+\caption{Hoja 1a de N6: puente, Q\_in PJM2309PSA, $R_s$ y dos $C_F$ RVT; D6 lleva la línea a V\_SEN.}\label{fig:esq1aN6}\end{sidewaysfigure}
+\begin{sidewaysfigure}\centering\includegraphics[width=\linewidth]{B_esq_umbral_N6.png}
+\caption{Hoja 1b de N6: divisor de 24,9/10,0~k$\Omega$ y $C_{REF}$ de 100~nF; TL431 con cascodo Q\_c; bloqueo de sobretensión D\_ov, Q\_ov, $R_{hy}$.}\label{fig:esq1bN6}\end{sidewaysfigure}
+\begin{sidewaysfigure}\centering\includegraphics[width=\linewidth]{B_esq_entrada_N7.png}
+\caption{Hoja 1a de N7: F1 Jinrui JK-mSMD030-60 entre Q\_in y $R_s$, un $C_F$ RVT. N8 y N9: igual, sin F1 (\texttt{B\_esq\_entrada\_N8.png}).}\label{fig:esq1aN7}\end{sidewaysfigure}
+\begin{sidewaysfigure}\centering\includegraphics[width=\linewidth]{B_esq_umbral_N9.png}
+\caption{Hoja 1b de N9: divisor de 35,7/10,0~k$\Omega$, $C_{REF}$ de 1~µF y D\_eb (BAV70) de N\_K a N\_CB. N7 y N8: igual, sin D\_eb (\texttt{B\_esq\_umbral\_N7.png}).}\label{fig:esq1bN9}\end{sidewaysfigure}

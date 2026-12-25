@@ -138,7 +138,8 @@ def tcc(parte, T):
     x, y = np.array(SEM[parte]["TCC"]).T
     return 1 + float(np.interp(T, x, y)) / 100
 
-MLCC_PARTE = {"C_loc": "CL21A106KAYNNN", "C_H": "CL31A106KBHNNN", "C4": "CL10A105KB8NNN", "C_DN": "CL21B475KOFNNN"}
+MLCC_PARTE = {"C_loc": "CL21A106KAYNNN", "C_H": "CL31A106KBHNNN", "C4": "CL10A105KB8NNN", "C_DN": "CL21B475KOFNNN",
+              "C_REF": "CL10A105KB8NNN"}     # C_REF: A3B.19
 
 # ------------------------------------------------------------------ diodos (ajuste a puntos de las hojas)
 def fit_diodo(pts, rs_fijo=None):
@@ -156,6 +157,8 @@ DIODOS = {
     "BAS116H": dict(typ=[(0.75, 1e-3), (0.85, 1e-2), (1.00, 0.1), (1.12, 0.25)], vmax=(1.00, 1e-2)),
     "BODY_N": dict(typ=[(0.38, 1e-5), (0.50, 1e-3), (0.66, 0.1), (0.73, 1.0)], vmax=(1.0, 1.0)),
     "BODY_P": dict(typ=[(0.31, 1e-5), (0.45, 1e-3), (0.62, 0.1), (0.78, 1.0)], vmax=(1.0, 1.0)),
+    # PJM2309PSA (A3B.19): figura «Source-Drain Diode Forward Voltage», curva de 25 °C, leída a ojo; máximo de la tabla 1,2 V a 2 A
+    "BODY_PJM": dict(typ=[(0.60, 1e-3), (0.66, 1e-2), (0.73, 0.1), (0.85, 1.0), (1.10, 10.0)], vmax=(1.2, 2.0)),
 }
 DFIT = {k: fit_diodo(v["typ"]) for k, v in DIODOS.items()}
 for k, v in DIODOS.items():   # IS del extremo «máximo»: mismo N y RS, V_F máximo de la tabla
@@ -173,11 +176,14 @@ def dmodel(nombre, kind, u, extra=""):
 TEMP_MOS = {"N": "tcvth=0.0025 mu=-2.5 texp0=1.5 texp1=0", "P": "tcvth=0.0025 mu=-2.0 texp0=2.0 texp1=0"}
 def mos_sub(nombre, tipo, p):
     """p: dVth (V, respecto del típico, en módulo), kR (factor de R_DS(on)), n (pendiente subumbral), Ileak (A), Rg, ub (diodo)."""
-    f = MOSF["AO3400A" if tipo == "N" else "AO3401A"]
+    parte = p.get("parte") or ("AO3400A" if tipo == "N" else "AO3401A")
+    f = MOSF[parte]
     vto = f["Vto"] + p["dVth"]; s = 1 if tipo == "N" else -1
-    body = DFIT["BODY_N" if tipo == "N" else "BODY_P"]
+    body = DFIT["BODY_PJM" if parte == "PJM2309PSA" else ("BODY_N" if tipo == "N" else "BODY_P")]
     Isb = body["IS"] ** (1 - p["ub"]) * body["IS_max"] ** p["ub"]
     cgs, cgd, cds = (580e-12, 50e-12, 25e-12) if tipo == "N" else (590e-12, 55e-12, 25e-12)
+    if parte == "PJM2309PSA":          # hoja rev. 1.1: C_iss 850, C_oss 65, C_rss 28 pF a 30 V
+        cgs, cgd, cds = 822e-12, 28e-12, 37e-12
     mod = (f".model VD_{nombre} VDMOS({'nchan' if tipo == 'N' else 'pchan'} Vto={s * vto:.5f} Kp={f['Kp'] / p['kR']:.5g} "
            f"Lambda={f['Lambda']:.5g} Rd={f['Rd'] * p['kR']:.5g} Rs={f['Rd'] * p['kR']:.5g} Theta={f['Theta']:.5g} "
            f"mtriode={f['mtriode']:.5g} ksubthres={f['ksubthres'] * p['n'] / 1.5:.5f} Rg={p['Rg']:.3f} "
@@ -185,6 +191,21 @@ def mos_sub(nombre, tipo, p):
            f"Is={Isb:.4e} N={body['N']:.4f} Rb={body['RS']:.4f} {TEMP_MOS[tipo]})")
     lk = (f"Blk D S I = {p['Ileak']:.4e}*tanh(V(D,S)/0.5)" if tipo == "N" else f"Blk S D I = {p['Ileak']:.4e}*tanh(V(S,D)/0.5)")
     return "\n".join([f".subckt {nombre} D G S", f"M1 D G S VD_{nombre}", lk, mod, f".ends {nombre}"])
+
+# ------------------------------------------------------------------ BC846B y BZT52C20 (A3B.19)
+# BC846B (FOSAN, hoja C2926206): h_FE 200–450 a 2 mA/5 V; V_CEO 65 V, V_CBO 80 V, V_EBO 6 V; C_ob 4,5 pF. I_S se fija con la
+# curva I_C–V_BE típica de 25 °C (≈ 0,65 V a 1 mA; figura «I_C — V_BE»); el resto (V_AF, R_B, C_je, τ_F) es supuesto, con
+# valores de BJT de señal de ese tamaño. En el Monte Carlo se sortean h_FE (200–450) e I_S (×0,5 a ×2, ±18 mV de V_BE).
+def bjt_model(nombre, bf, kis):
+    return (f".model {nombre} NPN(IS={1.8e-14 * kis:.4e} BF={bf:.1f} NF=1 VAF=90 IKF=0.15 ISE=5e-15 NE=1.5 BR=6 VAR=20 "
+            f"RB=10 RE=0.6 RC=1 CJE=11p CJC=4.5p MJC=0.33 VJC=0.7 TF=0.5n TR=50n XTB=1.5 EG=1.11 XTI=3 BV=80 IBV=1e-9)")
+
+# BZT52C20 (FOSAN, hoja C5353044): V_Z 18,8–21,2 V a 5 mA; r_dif ≤ 45 Ω a 5 mA y ≤ 225 Ω a 1 mA; coeficiente 12,4–16 mV/K;
+# I_R ≤ 0,05 µA a 14 V. Ruptura exponencial: I = IBV·exp((V − BV)/(NBV·V_t)), con NBV = 5 (25,9 Ω a 5 mA y 129 Ω a 1 mA,
+# más R_S = 15 Ω: 41 y 144 Ω, dentro de los máximos). El umbral trabaja a ≈ 60 µA, donde la hoja no da datos: se sortea NBV
+# entre 3 y 8 (codo de 0,33 a 0,88 V debajo de V_Z a 5 mA) — supuesto, cubre zeners blandos y duros.
+def zener_model(nombre, bv, nbv, T):
+    return f".model {nombre} D(IS=1e-14 N=1 RS=15 BV={bv:.3f} IBV=5m NBV={nbv:.3f} TBV1={0.0142 / 20:.5f} CJO=60p)"
 
 # ------------------------------------------------------------------ TL431 (modelo de comportamiento)
 # El macromodelo PSpice de TI (SLVM071B, descargado de ti.com; no se adjunta) usa un comparador con IF() y un diodo con N = 0,001; en ngspice no
@@ -196,14 +217,18 @@ _A0, _R = 10 ** (55 / 20), 232 * 15e3 / (232 + 15e3)
 TL_GM = _A0 / (_R * (1 - 0.0014 * _A0))          # la figura incluye la realimentación interna ΔV_ref/ΔV_KA (1,4 mV/V típ.)
 TL_FP = 1.2e6 / (TL_GM * _R)                      # ganancia unitaria en 1,2 MHz
 TL_IK = 1.0e-3
-def tl431_sub(nombre, vref, kvka, ioff, iref):
+TL_WK_C1 = float(os.environ.get("TL_WK_C1", "0.05"))   # A3B.19: se dejó igual que en V3–N5 (la lentitud era la oscilación del lazo sin C_REF)
+def tl431_sub(nombre, vref, kvka, ioff, iref, wk=0.05):
+    """wk: ancho del codo de saturación del cátodo (V). 0,05 V en V3–N5. En N6–N8 (A3B.19) el cascodo fija V_KA en ese codo
+    durante la habilitación lenta y con 0,05 V el integrador no avanza; ahí se usa TL_WK_C1 (supuesto, comparado con 0,05 V en
+    simulacion_c1_B.py)."""
     vx = TL_IK / TL_GM; tau = 1 / (2 * math.pi * TL_FP)
     sp = f"((V(x)/{vx:.4e})>40 ? (V(x)/{vx:.4e}) : ln(1+exp(V(x)/{vx:.4e})))"
     return "\n".join([
         f".subckt {nombre} K A REF",
         f"Be A x I = V(REF,A)-({vref:.5f}-{kvka:.5f}*(V(K,A)-2.5))",
         f"Rx x A 1", f"Cx x A {tau:.4e}",
-        f"Bk K A I = 0.15*tanh({TL_IK:.3e}*{sp}/0.15)*(1/(1+exp(-(V(K,A)-2.0)/0.05))) + {ioff:.3e}*tanh(V(K,A)/0.5)",
+        f"Bk K A I = 0.15*tanh({TL_IK:.3e}*{sp}/0.15)*(1/(1+exp(-(V(K,A)-2.0)/{wk:.3f}))) + {ioff:.3e}*tanh(V(K,A)/0.5)",
         f"Bref REF A I = {iref:.4e}*tanh(V(REF,A)/0.2)",
         f"Ck K A 5p",
         f".ends {nombre}"])
@@ -236,7 +261,11 @@ def validar_tl431():
     return out
 
 # ------------------------------------------------------------------ parámetros de un caso
-PTC_RANGO = {"N5": (0.30, 3.0)}   # MF-MSMF030-2: R_min, R_1max (Ω) [bournsb]; los demás usan [0,7; 15] Ω
+PTC_RANGO = {"N5": (0.30, 3.0),   # MF-MSMF030-2: R_min, R_1max (Ω) [bournsb]; los demás usan [0,7; 15] Ω
+             "N7": (0.25, 3.8)}   # A3B.19: Jinrui JK-mSMD030-60, R_min 0,25 Ω, R_1max 3,8 Ω [jk]
+# A3B.19: rango de tensión de línea de uso (sorteo uniforme) de los diseños nuevos: el rango operativo garantizado de cada uno,
+# de la simulación de umbrales (simulacion_c1_B.json); los diseños anteriores siguen con 10,8–13,2 V.
+VP_RANGO = {}
 
 def muestra(rng, dis, var, T=None, nominal=False, extra=None):
     """Sortea (o fija en típico) todos los parámetros del caso. Distribución uniforme entre los límites de la hoja
@@ -268,6 +297,7 @@ def muestra(rng, dis, var, T=None, nominal=False, extra=None):
                    e_life=0.0 if nominal else U(-0.0024, 0.0024))
     p["RT"] = RT[var] * (1 + (0.0 if nominal else U(-0.001, 0.001))) * (1 + 25e-6 * (T - 25))
     p["d"] = {k: (0.0 if nominal else U(0, 1)) for k in ("D1", "D6", "D2")}
+    # A3B.19: BC846B, BZT52C20 y segundo C_F (se sortean siempre, al final, para no cambiar los sorteos de los diseños anteriores)
     p["ir_mb"] = [3e-8 if nominal else LU(3e-8, 5e-6) for _ in range(4)]
     p["ir_bav"] = 2.5e-9 if nominal else LU(2.5e-9, 1e-6)
     p["ir_d5"] = 1e-7 if nominal else U(1e-7, 1e-6)
@@ -282,6 +312,13 @@ def muestra(rng, dis, var, T=None, nominal=False, extra=None):
     p["Ilk_CF"] = 0.0
     p["riso_u"] = 0.5 if nominal else U(0, 1)
     p["seed"] = int(rng.integers(0, 2 ** 31)) if not nominal else 1
+    p["bjt"] = {r: dict(bf=290.0 if nominal else LU(200, 450), kis=1.0 if nominal else LU(0.5, 2.0)) for r in ("Q_c", "Q_ov")}
+    p["zov"] = dict(bv=20.0 if nominal else U(18.8, 21.2), nbv=5.0 if nominal else U(3.0, 8.0), ir=5e-9 if nominal else LU(5e-10, 5e-8))
+    p["CF_b"] = 470e-6 * (1.0 if nominal else U(0.8, 1.2) * U(0.9, 1.0)); p["uesr_b"] = 0.5 if nominal else U(0, 1)
+    if dis in VP_RANGO and not nominal:
+        p["Vp"] = U(*VP_RANGO[dis])
+    elif dis in VP_RANGO:
+        p["Vp"] = sum(VP_RANGO[dis]) / 2
     if extra:
         p.update(extra)
     if dis in PTC_RANGO:      # otra PTC: el mismo cuantil log del rango [0,7; 15] Ω llevado al rango de su hoja [bournsb]
@@ -332,6 +369,16 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
             esr = esr_cf(tcf, T, p["uesr"])
             L += [f"CCF {nn(m['+'])}i 0 {p['CF']:.5e}", f"RCFesr {nn(m['+'])} {nn(m['+'])}i {esr:.4f}",
                   f"BCFlk {nn(m['+'])} 0 I = {p['Ilk_CF']:.4e}*tanh(V({nn(m['+'])})/0.5)"]
+        elif r == "C_Fb":                   # segundo electrolítico en paralelo (A3B.19): su propio sorteo de C y de ESR
+            esr = esr_cf(tcf, T, p.get("uesr_b", p["uesr"]))
+            L += [f"CCFb {nn(m['+'])}b 0 {p.get('CF_b', p['CF']):.5e}", f"RCFbesr {nn(m['+'])} {nn(m['+'])}b {esr:.4f}"]
+        elif r in ("Q_c", "Q_ov"):          # NPN BC846B (A3B.19)
+            b = p["bjt"][r]; subs.append(bjt_model("QM_" + r, b["bf"], b["kis"]))
+            L.append(f"Q{r} {nn(m['C'])} {nn(m['B'])} {nn(m['E'])} QM_{r}")
+        elif r == "D_ov":                   # zener BZT52C20 (A3B.19)
+            subs.append(zener_model("DZOV", p["zov"]["bv"], p["zov"]["nbv"], T))
+            L.append(f"DD_ov {nn(m['A'])} {nn(m['K'])} DZOV")
+            L.append(f"BD_ovlk {nn(m['K'])} {nn(m['A'])} I = {p['zov']['ir']:.3e}*tanh(V({nn(m['K'])},{nn(m['A'])})/1)")
         elif r.startswith("C"):
             C0 = valor(d) * (1.0 if p["kcap"] == {} else float(rng.uniform(0.9, 1.1)))
             a, b = nn(m["1"]), nn(m["2"])
@@ -343,8 +390,10 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
                 L.append(f"C{r} {a} {b} {C0:.4e}")
             L.append(f"R{r}iso {a} {b} {riso:.4e}")
         elif r.startswith("Q"):
-            tipo = "P" if "AO3401A" in d else "N"
+            tipo = "P" if ("AO3401A" in d or "PJM2309" in d) else "N"
             q = dict(p["mos"].get(r, p["mos"]["Q2"])); q["Rg"] = 7.8 if tipo == "P" else 3.0      # R_g típica de la hoja
+            if "PJM2309" in d:              # A3B.19: V_th 1,5–3 V (±0,75 alrededor de 2,25); R_DS(on) típico → máximo de tabla ×1,0–1,05
+                q.update(parte="PJM2309PSA", dVth=q["dVth"] * 0.75 / 0.40, Rg=10.0)
             subs.append(mos_sub("M_" + r, tipo, q))
             L.append(f"X{r} {nn(m['D'])} {nn(m['G'])} {nn(m['S'])} M_{r}")
         elif r == "D1":
@@ -353,6 +402,10 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
             L += [f"DD1a {ac1} {vp} DMB", f"DD1b {ac2} {vp} DMB", f"DD1c {vm} {ac1} DMB", f"DD1d {vm} {ac2} DMB"]
             for k, (x, y) in enumerate(((vp, ac1), (vp, ac2), (ac1, vm), (ac2, vm))):
                 L.append(f"BD1lk{k} {x} {y} I = {p['ir_mb'][k]:.3e}*tanh(V({x},{y})/1)")
+        elif r == "D_eb":                   # BAV70, ánodos unidos en N_K, cátodo en N_CB (A3B.19)
+            subs.append(dmodel("DBAVEB", "BAV70", p["d"]["D6"], "CJO=1.5p"))
+            L += [f"DD_eba {nn(m['A1'])} {nn(m['K'])} DBAVEB", f"DD_ebb {nn(m['A2'])} {nn(m['K'])} DBAVEB"]
+            L.append(f"BD_eblk {nn(m['K'])} {nn(m['A1'])} I = {2 * p['ir_bav']:.3e}*tanh(V({nn(m['K'])},{nn(m['A1'])})/1)")
         elif r == "D6":
             subs.append(dmodel("DBAV", "BAV70", p["d"]["D6"], "CJO=1.5p"))
             L += [f"DD6a {nn(m['A1'])} {nn(m['K'])} DBAV", f"DD6b {nn(m['A2'])} {nn(m['K'])} DBAV"]
@@ -371,7 +424,8 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
             L.append(f"BD3 {a} {b} I = 1e-3*(exp((V({a},{b})-16.7)/0.3)-exp((-V({a},{b})-16.7)/0.3))")
             L.append(f"BD3lk {a} {b} I = {p['ir_d3']:.3e}*tanh(V({a},{b})/1)")
         elif r == "U_in":
-            tl = p["tl"]; subs.append(tl431_sub("TLU", tl["vref"], tl["kvka"], tl["ioff"], tl["iref"]))
+            tl = p["tl"]; wk = p.get("tl_wk", TL_WK_C1 if any(c["ref"] == "Q_c" for c in bom) else 0.05)
+            subs.append(tl431_sub("TLU", tl["vref"], tl["kvka"], tl["ioff"], tl["iref"], wk))
             L.append(f"XU_in {nn(m['K'])} {nn(m['A'])} {nn(m['REF'])} TLU")
         elif r == "U2":
             l = p["ldo"]; vi, vo = nn(m["VIN"]), nn(m["VOUT"])
@@ -611,7 +665,18 @@ def clasificar(r):
 
 
 # ------------------------------------------------------------------ escenarios
-DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2", "N5"]
+DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2", "N5", "N6", "N7", "N8", "N9"]
+# A3B.19: diseños del rediseño C1. Sus escenarios de umbral usan las tensiones de simulacion_c1_B.json en lugar de 9,0 y 10,8 V
+# (la consigna C1 reemplaza esos umbrales fijos): sin carga 0,2 V debajo del menor U_bloq, carga y uso completo en el mayor
+# U_op + 0,05 V (borde inferior del rango operativo) y, además, uso completo en el menor U_SOB_op − 0,1 V (borde superior).
+DIS_C1 = ("N6", "N7", "N8", "N9")
+def bordes_c1(dis):
+    """Bordes del rango de C1 desde simulacion_c1_B.json: el peor entre el Monte Carlo de umbrales y la rejilla en las esquinas
+    extremas (escenario 5), con 50 mV de margen arriba del umbral y 200 mV abajo."""
+    D = json.load(open(os.path.join(HERE, "simulacion_c1_B.json")))["disenos"][dis]
+    R = D["resumen"]; z = D.get("zona", {})
+    op = max(R["U_op_max"], z.get("U_op_esquina") or 0); nc = min(R["U_bloq_min"], z.get("U_bloq_esquina") or 99)
+    return dict(no_carga=nc - 0.2, op_min=op + 0.05, op_max=R["U_SOB_op_min"] - 0.1)
 VARS = ["V30", "V50"]
 N_MC = int(os.environ.get("N_MC", "40"))
 CHK = os.path.join(HERE, "simulacion_B_casos.jsonl")      # registro de casos (permite retomar)
@@ -756,15 +821,16 @@ def tareas_todas(B):
             p = muestra(np.random.default_rng([h, 1000 + i]), dis, "V30")
             t.append((_key("lazo", dis, i), (B[dis], p, "lazo", ["V30"])))
         # 3. pulso de 9,0 V: no debe cargar (V_CF < 1 V, sin arranque de U4); esquinas de umbral bajo
+        bc = bordes_c1(dis) if dis in DIS_C1 else None
         for i, T in enumerate((-20.0, 35.0, -20.0, 35.0, 25.0, 25.0)):
-            ex = dict(Vp=9.0, Tp=0.300)
+            ex = dict(Vp=bc["no_carga"] if bc else 9.0, Tp=0.300)
             if i < 2:
                 ex["tl"] = dict(vref=2.466, kvka=0.0014, ioff=5e-7, iref=0.0)
             p = esquina(dis, "V30", [h, 2000 + i], ex, T=T)
             t.append((_key("no_carga_9V", dis, i), (B[dis], p, "solo_carga", VARS)))
         # 4. pulso de 10,8 V: debe cargar a ≥ 9,5 V; esquinas de umbral alto, C_F grande, PTC alta, frío
         for i, T in enumerate((-20.0, 35.0, -20.0, 35.0, 25.0, -20.0)):
-            ex = dict(Vp=10.8, Tp=0.300)
+            ex = dict(Vp=bc["op_min"] if bc else 10.8, Tp=0.300)
             if i < 2:
                 ex.update(tl=dict(vref=2.524, kvka=0.0027, ioff=5e-7, iref=6.5e-6), CF=470e-6 * 1.2, R_F1=15.0,
                           d=dict(D1=1.0, D6=1.0, D2=1.0))
@@ -772,6 +838,9 @@ def tareas_todas(B):
             t.append((_key("carga_10_8V", dis, i), (B[dis], p, "solo_carga", VARS)))
             if i < 2:                                   # las dos esquinas, hasta el accionamiento: ¿alcanza la energía?
                 t.append((_key("carga_10_8V_uso", dis, i), (B[dis], p, "normal", VARS)))
+                if bc:                                  # A3B.19: borde superior del rango operativo, uso completo
+                    p2 = esquina(dis, "V30", [h, 3500 + i], dict(Vp=bc["op_max"], Tp=0.300), T=T)
+                    t.append((_key("carga_sob_uso", dis, i), (B[dis], p2, "normal", VARS)))
         # 5. lazo J5 cerrado: no debe accionar
         for i, T in enumerate((25.0, -20.0, 35.0)):
             p = esquina(dis, "V30", [h, 4000 + i], {}, T=T, nominal=(i == 0))
@@ -805,7 +874,7 @@ def i2t_de(r, var):
 def fuga_critica(B, dis):
     """Fuga adicional de C_F (µA, constante) que lleva el I²t de V50 a 3,0 A²·ms con parámetros típicos y pulso de 10,8 V."""
     def f(x):
-        p = esquina(dis, "V50", 1, dict(Ilk_CF=x * 1e-6, Vp=10.8), nominal=True)
+        p = esquina(dis, "V50", 1, dict(Ilk_CF=x * 1e-6, Vp=bordes_c1(dis)["op_min"] if dis in DIS_C1 else 10.8), nominal=True)
         clave = _key("fuga_critica", dis, f"{x:.4f}")
         return clave, (B[dis], p, "normal", ["V50"]), (lambda r: (i2t_de(r, "V50") or 0) >= 3.0 and r[0].get("tact") is not None)
     return biseccion(B, dis, f, 1.0, 200.0, 7, log=True)
@@ -813,9 +882,10 @@ def fuga_critica(B, dis):
 def pulso_minimo(B, dis):
     """Duración mínima del pulso de 10,8 V con la que V_CF llega a 9,5 V (parámetros típicos)."""
     def f(x):
-        p = esquina(dis, "V30", 1, dict(Vp=10.8, Tp=x), nominal=True)
+        vp = bordes_c1(dis)["op_min"] if dis in DIS_C1 else 10.8      # A3B.19: borde inferior del rango operativo
+        p = esquina(dis, "V30", 1, dict(Vp=vp, Tp=x), nominal=True)
         clave = _key("pulso_min", dis, f"{x:.5f}")
-        return clave, (B[dis], p, "solo_carga", ["V30"]), (lambda r: (r[0].get("vcf_fin") or 0) >= 9.5)
+        return clave, (B[dis], p, "solo_carga", ["V30"]), (lambda r: (r[0].get("vcf_fin") or 0) >= vp - 1.3)
     return biseccion(B, dis, f, 0.300, 0.005, 7)          # primer extremo: el que cumple
 
 def resumen(res, B):
@@ -853,11 +923,13 @@ def resumen(res, B):
         ca = [x for x in casos("carga_10_8V") if x.get("var") == "V30"]
         d["carga_10_8V"] = dict(n=len(ca), vcf_fin_min=min((x.get("vcf_fin") or 0) for x in ca) if ca else None,
                                 err=sum(bool(x.get("err")) for x in ca),
-                                cumple=all((x.get("vcf_fin") or 0) >= 9.5 and not x.get("err") for x in ca))
+                                cumple=all((x.get("vcf_fin") or 0) >= (x["Vp"] - 2.0 if dis in DIS_C1 else 9.5) and not x.get("err") for x in ca),
+                                Vp=ca[0]["Vp"] if ca else None)
         lz = casos("lazo")
         d["lazo"] = [{k: x.get(k) for k in ("T", "Vp", "gq_pp0", "gq_pp1", "gq_pp2", "gq_pp3", "gq_pp4", "vcf_fin", "err")} for x in lz]
         cu = casos("carga_10_8V_uso")
-        d["carga_10_8V_uso"] = [{k: x.get(k) for k in ("var", "T", "vcf_fin", "tact", "i2t", "vcf_w", "err")} for x in cu]
+        d["carga_10_8V_uso"] = [{k: x.get(k) for k in ("var", "T", "Vp", "vcf_fin", "tact", "i2t", "vcf_w", "err")} for x in cu]
+        d["carga_sob_uso"] = [{k: x.get(k) for k in ("var", "T", "Vp", "vcf_fin", "tact", "i2t", "ipk", "vcf_w", "err")} for x in casos("carga_sob_uso")]
         j5 = casos("j5_cerrado")
         d["j5_cerrado"] = dict(n=len(j5), accionamientos=sum(x.get("tact") is not None for x in j5),
                                i2t_max=max(((x.get("i2t") or 0) for x in j5), default=None), err=sum(bool(x.get("err")) for x in j5))

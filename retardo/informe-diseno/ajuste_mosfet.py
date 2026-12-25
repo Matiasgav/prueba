@@ -28,6 +28,13 @@ DATOS = {
         rds=[(10, 4.0, 41e-3), (4.5, 3.5, 47e-3), (2.5, 2.5, 60e-3),
              (3.0, 4.0, 52e-3), (4.0, 4.0, 46e-3), (6.0, 4.0, 42e-3)],
         isat=[(2.0, 1.0, 5.5), (2.0, 5.0, 6.7), (2.5, 4.0, 15.5)]),
+    # PJSEMI PJM2309PSA rev. 1.1 (ene. 2019), A3B.19: V_GS(th) 1,5–3 V sin típico → 2,25 V (punto medio; la curva de
+    # transferencia de la página 3 empieza a conducir hacia 2,3–2,5 V); R_DS(on) de la figura «On-Resistance vs. Drain
+    # Current and Gate Voltage»; I_D de «Output Characteristics» (V_GS = 3 V y 4 V), leídos a ojo.
+    "PJM2309PSA": dict(
+        tipo="P", vth=2.25,
+        rds=[(10, 1.0, 0.195), (10, 2.0, 0.198), (10, 4.0, 0.21), (4.5, 1.0, 0.39), (4.5, 2.0, 0.40), (4.5, 4.0, 0.45)],
+        isat=[(3.0, 4.0, 0.8), (4.0, 2.0, 3.9), (4.0, 4.0, 4.4), (4.0, 5.0, 4.6)]),
 }
 N_SUB = 1.5
 
@@ -80,6 +87,8 @@ def ajustar(nombre):
             if best is None or c < best[0]:
                 best = (c, x)
     lo = [0.2, 1.0, 0.0, 1e-4, 0.0, 0.2, 0.01]; hi = [2.5, 2000.0, 0.3, 0.03, 5.0, 8.0, 0.2]
+    if d["vth"] > 2:             # PJM2309PSA (A3B.19): V_th y R_DS(on) mayores; límites ampliados solo para esa parte
+        hi[0], hi[3] = 3.5, 0.15
     sol = least_squares(lambda x: residuos(d, x), best[1], bounds=(lo, hi), x_scale=[0.05, 20, 0.02, 0.002, 0.3, 0.3, 0.01],
                         diff_step=1e-2, max_nfev=3000)
     P, I = evaluar(d, sol.x)
@@ -92,7 +101,9 @@ def ajustar(nombre):
                 mtriode=float(sol.x[5]), ksubthres=float(sol.x[6]), tipo=d["tipo"], verificacion=chk)
 
 if __name__ == "__main__":
-    R = {k: ajustar(k) for k in DATOS}
+    # solo las partes que no están en el archivo (A3B.19): los ajustes ya usados en simulaciones registradas no se tocan
+    R = json.load(open(os.path.join(HERE, "ajuste_mosfet.json"))) if os.path.exists(os.path.join(HERE, "ajuste_mosfet.json")) else {}
+    R.update({k: ajustar(k) for k in DATOS if k not in R})
     json.dump(R, open(os.path.join(HERE, "ajuste_mosfet.json"), "w"), indent=1, ensure_ascii=False)
     for k, v in R.items():
         print(k, {a: round(b, 5) for a, b in v.items() if isinstance(b, float)})

@@ -27,7 +27,8 @@ Requisitos que se derivan:
 2. **Bloqueo por subtensión:** debajo del umbral U_SUB la placa no carga ni acciona. U_SUB se calcula:
    es la tensión de línea que, en el peor caso, deja en C_F la energía mínima que corta el hilo al final
    del tiempo máximo de espera. Toda la banda de tolerancia del umbral tiene que quedar por encima de ese
-   valor.
+   valor. Palabras del usuario: «El valor de subtensión debe ser fijo»: U_SUB y el umbral se fijan por
+   diseño, sin ajuste en fábrica.
 3. **Bloqueo por sobretensión:** arriba del umbral U_SOB la placa no carga ni acciona, y no se daña
    (punto 1). U_SOB: lo más alto posible. 26 V si el costo por placa aceptada sube como máximo 5 %
    respecto del diseño vigente; si no, al menos 16 V. Se elige la opción más barata que cumpla.
@@ -51,4 +52,18 @@ referenciado; sin referencias a repositorios; vocabulario sin términos pirotéc
 
 ## Estado
 
-Estado (A3B.18): **N5 no cumple la consigna** (ver el informe). Rediseño pendiente.
+Estado (A3B.18): N5 no cumple C1.2 ni C1.3 (C1.1 indeterminado). Se conserva documentado.
+
+## C3. Rediseño sin subir el precio (usuario, 25/12/2026)
+
+Palabras del usuario: «Rediseñá conservando el diseño anterior en la documentación. Busquemos un mejor
+diseño que resuelva esto, mejor en múltiples soluciones. No debe subir el precio.» Tope: costo por placa
+aceptada de N5, 1,6644 USD. Los veredictos se dan requisito por requisito («no cumple» en bloque no).
+
+Estado (A3B.19): cuatro diseños bajo el tope (N6 −0,13 %, N7 −0,34 %, N8 −3,00 %, N9 −2,25 %).
+C1.1, C1.2 y C1.3 cumplen en simulación (C1.1 en régimen permanente; transitorio de V_EB de Q_c en
+N6–N8; potencia de pulso de Q_in y energía de R_s sin verificar). C1.4 cumple en simulación dentro del
+rango operativo. Riesgo abierto: en la zona de transición del umbral de subtensión (≈ 0,8–0,9 V en las
+esquinas) puede haber un accionamiento con poca energía; la histéresis R_UH lo quita pero rompe C1.2
+por fuga sobre C_F. Solo N6 opera con la línea de 12 V ±10 %. U_SOB 20,3–23,4 V; 26 V cuesta
++1,4 % (N8) y queda como alternativa, sin simular.

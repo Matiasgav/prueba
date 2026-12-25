@@ -17,9 +17,10 @@ Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «fi
   3. python3 tablas_B.py           -> tablas tab_B_*.tex
   4. python3 esquema_B.py          -> figuras del esquemático de los ocho diseños (13 hojas)
   5. python3 variantes_B.py        -> variantes_B.json, VARIANTES.md (versiones V0-V6)
-  6. python3 disenos_B.py         -> disenos_B.json, tablas tab_B_disenos*.tex (diseños A, A', B, C, D, N2 y N5, el vigente)
+  6. python3 disenos_B.py         -> disenos_B.json, tablas tab_B_disenos*.tex (diseños A, A', B, C, D, N2, N5 y el rediseño C1: N6–N9)
                                       y, por diseño, tab_B_bom_<d>.tex, tab_B_mem_<d>.tex y tab_B_disenos_arq.tex
-                                      (<d> = A, Ap, B, C, D, N2, N5; comprueba que V3 + diferencias = total)
+                                      (<d> = A, Ap, B, C, D, N2, N5, N6–N9; comprueba que V3 + diferencias = total)
+     A3B.19: disenos_B.py lee simulacion_c1_B.json (línea mínima de carga de N6–N9). Orden: 6, 8a, 6 otra vez, 8.
   7. python3 ajuste_mosfet.py      -> ajuste_mosfet.json (MOSFET ajustados a sus hojas; requiere ngspice)
   8. python3 simulacion_B.py       -> simulacion_B.json, simulacion_B_casos.jsonl (simulación eléctrica de los ocho
                                       diseños; requiere ngspice; unos 60 min en 4 núcleos; retoma desde
@@ -27,6 +28,10 @@ Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «fi
                                       del registro lleva el código de configuración y el número de intento; al final
                                       repite sin registro el caso nominal de cada diseño y lo compara con el registrado)
      python3 -c "import simulacion_B as S; S.formas()"  -> simulacion_B_formas.json
+  8a. python3 simulacion_c1_B.py   -> simulacion_c1_B.json, simulacion_c1_B_casos.jsonl (consigna C1 de N6–N9: barrido
+                                      0–40 V, umbrales por Monte Carlo, subida, rampa lenta, zona de umbral en esquinas
+                                      y la alternativa R_UH; requiere ngspice; unos 10 min; retoma desde el registro)
+  8b. python3 simulacion_c1_tablas_B.py -> tab_B_c1_max/umbral/zona/subida/rampa/uso.tex (después de 8 y 8a)
   9. python3 simulacion_tablas_B.py -> figuras fig_sim_*.png, tab_B_sim_res.tex y tab_B_resumen_N5.tex,
                                       tab_B_resumen_N2.tex (no requiere ngspice)
  10. python3 optimizacion_B.py    -> optimizacion_B.json, tab_B_opt.tex (todas las combinaciones de cambios; usa disenos_B.py)
@@ -36,7 +41,9 @@ Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «fi
      python3 variantes_cf_B.py sens   -> variantes_sens_B.json (un factor por vez en la esquina de 10,8 V)
      python3 variantes_cf_B.py dis N2 -> variantes_ptc_N2.json (C_F × PTC sobre N2; N5 es N2 con la PTC MF-MSMF030)
      python3 variantes_cf_B.py tablas -> tab_B_cf.tex, tab_B_ptc.tex, tab_B_ptc_N2.tex
- 11b. python3 consigna_B.py        -> consigna_B.json, tab_B_usub.tex (U_SUB de la consigna C1; no requiere ngspice)
+ 11b. python3 consigna_B.py        -> consigna_B.json, tab_B_usub.tex, tab_B_usub_c1.tex (U_SUB de la consigna C1;
+                                      no requiere ngspice; después de 6 y 8a)
+     python3 esquema_B.py         -> figuras B_esq_*.png (incluye hojas 1a y 1b de N6–N9)
  12. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
 CONSIGNAS.md guarda las consignas vigentes del usuario; cada revisión las verifica.
 modelo_fmea_A3_neutro.json es el modelo FMEA de A3 con todos sus factores; es una entrada y no se regenera.

@@ -1,0 +1,49 @@
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{@{}llrrrr>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\caption{Consigna C1.1: máximos simulados con la línea sostenida de 0 a 40~V (paso 2~V, las dos polaridades, esquinas típica, fría y caliente; \texttt{simulacion\_c1\_B.json}). «Permanente»: valor 2~ms antes del final de 1~s sostenido (criterio de C1.1); «transitorio»: máximo en todo el registro, incluido el encendido. El veredicto lo decide \texttt{simulacion\_c1\_tablas\_B.py}.}\label{tab:c1_max}\\
+\toprule Diseño & Magnitud & Perm. (V) & Trans. (V) & Límite (V) & Línea (V) & Límite de hoja & C1.1\\\midrule\endhead
+N6 & $V_{KA}$ TL431 & 6,59 & 20,91 & 36 & 8 & recomendado (SLVS543S tabla 6.4); máx. absoluto 37 V (tabla 6.1) & cumple\\
+N6 & $V_{CE}$ Q\_c & 38,73 & 38,74 & 65 & 40 & V\_CEO BC846B & cumple\\
+N6 & $V_{CE}$ Q\_ov & 6,97 & 21,31 & 65 & 8 & V\_CEO BC846B & cumple\\
+N6 & $V_{EB}$ inversa Q\_c & -0,00 & 8,70 & 5 & 0 & V\_EBO 6 V (BV\_EBO ≥ 5 V) BC846B & cumple; transitorio sobre límite\\
+N6 & $V_{DS}$ Q\_in & 38,96 & 38,96 & 60 & 40 & V\_DS PJM2309PSA & cumple\\
+N6 & $V_{GS}$ Q\_in & 9,45 & 9,45 & 20 & 22 & V\_GS ±20 V PJM2309PSA & cumple\\
+N6 & $V_{CF}$ & 20,75 & 20,75 & 25 & 22 & tensión nominal KNSCHA RVT 25 V & cumple\\
+N6 & $V$ de $C_{loc}$ (U2) & 20,22 & 20,22 & 25 & 22 & C\_loc 25 V; U2 HT7533: 30 V & cumple\\
+N6 & $V_R$ D6 & 39,32 & 39,32 & 70 & 40 & V\_R BAV70 & cumple\\
+N6 & \multicolumn{7}{l}{\emph{$V_{EB}$ inversa de Q\_c sobre 5~V: 0,35~ms como máximo (encendido). Q\_in: pico 20,5~W, 28,7~mJ, 3,0~ms sobre 1~W.}}\\
+\midrule
+N7 & $V_{KA}$ TL431 & 10,57 & 20,92 & 36 & 12 & recomendado (SLVS543S tabla 6.4); máx. absoluto 37 V (tabla 6.1) & cumple\\
+N7 & $V_{CE}$ Q\_c & 38,73 & 38,77 & 65 & 40 & V\_CEO BC846B & cumple\\
+N7 & $V_{CE}$ Q\_ov & 10,95 & 21,32 & 65 & 12 & V\_CEO BC846B & cumple\\
+N7 & $V_{EB}$ inversa Q\_c & -0,00 & 8,61 & 5 & 0 & V\_EBO 6 V (BV\_EBO ≥ 5 V) BC846B & cumple; transitorio sobre límite\\
+N7 & $V_{DS}$ Q\_in & 38,96 & 38,96 & 60 & 40 & V\_DS PJM2309PSA & cumple\\
+N7 & $V_{GS}$ Q\_in & 9,45 & 9,45 & 20 & 22 & V\_GS ±20 V PJM2309PSA & cumple\\
+N7 & $V_{CF}$ & 20,75 & 20,75 & 25 & 22 & tensión nominal KNSCHA RVT 25 V & cumple\\
+N7 & $V$ de $C_{loc}$ (U2) & 20,23 & 20,23 & 25 & 22 & C\_loc 25 V; U2 HT7533: 30 V & cumple\\
+N7 & $V_R$ D6 & 39,33 & 39,33 & 70 & 40 & V\_R BAV70 & cumple\\
+N7 & $V$ de F1 & 0,00 & 3,09 & 60 & 22 & V\_max JK-mSMD030-60 (N7) & cumple\\
+N7 & \multicolumn{7}{l}{\emph{$V_{EB}$ inversa de Q\_c sobre 5~V: 0,42~ms como máximo (encendido). Q\_in: pico 16,7~W, 3,4~mJ, 1,2~ms sobre 1~W.}}\\
+\midrule
+N8 & $V_{KA}$ TL431 & 10,57 & 20,92 & 36 & 12 & recomendado (SLVS543S tabla 6.4); máx. absoluto 37 V (tabla 6.1) & cumple\\
+N8 & $V_{CE}$ Q\_c & 38,73 & 38,77 & 65 & 40 & V\_CEO BC846B & cumple\\
+N8 & $V_{CE}$ Q\_ov & 10,95 & 21,32 & 65 & 12 & V\_CEO BC846B & cumple\\
+N8 & $V_{EB}$ inversa Q\_c & -0,00 & 8,61 & 5 & 0 & V\_EBO 6 V (BV\_EBO ≥ 5 V) BC846B & cumple; transitorio sobre límite\\
+N8 & $V_{DS}$ Q\_in & 38,96 & 38,96 & 60 & 40 & V\_DS PJM2309PSA & cumple\\
+N8 & $V_{GS}$ Q\_in & 9,45 & 9,45 & 20 & 22 & V\_GS ±20 V PJM2309PSA & cumple\\
+N8 & $V_{CF}$ & 20,75 & 20,75 & 25 & 22 & tensión nominal KNSCHA RVT 25 V & cumple\\
+N8 & $V$ de $C_{loc}$ (U2) & 20,23 & 20,23 & 25 & 22 & C\_loc 25 V; U2 HT7533: 30 V & cumple\\
+N8 & $V_R$ D6 & 39,33 & 39,33 & 70 & 40 & V\_R BAV70 & cumple\\
+N8 & \multicolumn{7}{l}{\emph{$V_{EB}$ inversa de Q\_c sobre 5~V: 0,42~ms como máximo (encendido). Q\_in: pico 19,8~W, 4,1~mJ, 1,5~ms sobre 1~W.}}\\
+\midrule
+N9 & $V_{KA}$ TL431 & 10,58 & 20,91 & 36 & 12 & recomendado (SLVS543S tabla 6.4); máx. absoluto 37 V (tabla 6.1) & cumple\\
+N9 & $V_{CE}$ Q\_c & 38,72 & 38,72 & 65 & 40 & V\_CEO BC846B & cumple\\
+N9 & $V_{CE}$ Q\_ov & 10,95 & 21,30 & 65 & 12 & V\_CEO BC846B & cumple\\
+N9 & $V_{EB}$ inversa Q\_c & -0,00 & 0,52 & 5 & 0 & V\_EBO 6 V (BV\_EBO ≥ 5 V) BC846B & cumple\\
+N9 & $V_{DS}$ Q\_in & 38,96 & 38,96 & 60 & 40 & V\_DS PJM2309PSA & cumple\\
+N9 & $V_{GS}$ Q\_in & 9,45 & 9,45 & 20 & 22 & V\_GS ±20 V PJM2309PSA & cumple\\
+N9 & $V_{CF}$ & 20,75 & 20,75 & 25 & 22 & tensión nominal KNSCHA RVT 25 V & cumple\\
+N9 & $V$ de $C_{loc}$ (U2) & 20,23 & 20,23 & 25 & 22 & C\_loc 25 V; U2 HT7533: 30 V & cumple\\
+N9 & $V_R$ D6 & 39,33 & 39,33 & 70 & 40 & V\_R BAV70 & cumple\\
+N9 & \multicolumn{7}{l}{\emph{$V_{EB}$ inversa de Q\_c sobre 5~V: 0,00~ms como máximo (encendido). Q\_in: pico 19,8~W, 4,1~mJ, 1,5~ms sobre 1~W.}}\\
+\bottomrule
+\end{longtable}}

@@ -1,0 +1,23 @@
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{6.8cm}rrrrl}
+\toprule Diseño o alternativa & Aceptada (USD) & vs N5 & P3 & $J$ (USD) & Config.\\\midrule
+\textbf{N5} (anterior) & 1,6644 & 0,00~\% & 1 en 8.871 & 2,844 & \texttt{a4d2c9b8}\\
+\textbf{N6} (rediseño) & 1,6622 & -0,13~\% & 1 en 8.084 & 2,952 & \texttt{2347a562}\\
+\textbf{N7} (rediseño) & 1,6587 & -0,34~\% & 1 en 8.339 & 2,910 & \texttt{dd8a8072}\\
+\textbf{N8} (rediseño) & 1,6144 & -3,00~\% & 1 en 8.547 & 2,837 & \texttt{0f8f1a7c}\\
+\textbf{N9} (rediseño) & 1,6269 & -2,25~\% & 1 en 8.335 & 2,879 & \texttt{7ffe71eb}\\
+\midrule
+N5 con C\_F RVT (sin otro cambio; no responde a C1) & 1,6552 & -0,55~\% & 1 en 8.871 & 2,835 & \texttt{40d2e8af}\\
+N6 con C\_REF de 1 \textmu{}F en lugar de 100 nF & 1,6664 & 0,12~\% & 1 en 8.084 & 2,956 & \texttt{4edfc308}\\
+N6 con C\_CB 100 nF en la base del cascodo y R\_cb 470 k$\Omega$ (además de C\_REF) & 1,6727 & 0,50~\% & 1 en 7.958 & 2,982 & \texttt{05f1631e}\\
+N6 con divisor 49,9/20,0 k$\Omega$ (más retardo con el mismo C\_REF) & 1,6622 & -0,13~\% & 1 en 8.084 & 2,952 & \texttt{1136a15b}\\
+N6 con F1 Jinrui JK-mSMD030-60 (2 $\times$ RVT y PTC de 60 V) & 1,7066 & 2,54~\% & 1 en 7.898 & 3,025 & \texttt{dde956d6}\\
+N6 con dos RST470 en lugar de dos RVT & 1,6805 & 0,97~\% & 1 en 8.084 & 2,970 & \texttt{2d1afb89}\\
+N7 con la PTC Bourns MF-MSMF030-2 (30 V) después de Q\_in & 1,6826 & 1,09~\% & 1 en 8.339 & 2,934 & \texttt{ed6ffd74}\\
+N8 con R\_UH 1 M$\Omega$ de N\_QD a REF (histéresis de subtensión): quita el arranque parcial, pero descarga C\_F $\approx$ 12 \textmu{}A en la espera & 1,6200 & -2,67~\% & 1 en 8.547 & 2,843 & \texttt{eb7a6972}\\
+N6 con D\_eb BAV70 (limita la V\_EB inversa transitoria de Q\_c) & 1,6747 & 0,62~\% & 1 en 7.894 & 2,994 & \texttt{1c127c63}\\
+N7 con D\_eb BAV70 & 1,6712 & 0,41~\% & 1 en 8.138 & 2,953 & \texttt{10801e57}\\
+N7 con el emisor de Q\_ov y R\_be en N\_K (sin piezas nuevas) & 1,6587 & -0,34~\% & 1 en 8.339 & 2,910 & \texttt{dd8a8072}\\
+N8 con U\_SOB $\approx$ 26 V (BZT52C24, C\_F de 35 V, C\_loc de 50 V): solo precio, sin simular & 1,6872 & 1,37~\% & 1 en 8.547 & 2,910 & \texttt{dd232334}\\
+N9 con U\_SOB $\approx$ 26 V (ídem): solo precio, sin simular & 1,6997 & 2,12~\% & 1 en 8.335 & 2,952 & \texttt{80e515da}\\
+N8 con bloqueo por PNP sobre la gate (PUMD3) y R\_G 2512 en lugar del cascodo & 1,6312 & -1,99~\% & 1 en 8.875 & 2,811 & \texttt{3e92c3a9}\\
+\bottomrule\end{tabular}}

@@ -238,5 +238,125 @@
     "R_modelo_mohm": null
    }
   ]
+ },
+ "PJM2309PSA": {
+  "Vto": 2.3960927619997925,
+  "Kp": 13.088290922838977,
+  "Lambda": 1.7421277890151494e-05,
+  "Rd": 0.0001022515890291779,
+  "Theta": 0.6880589770936661,
+  "mtriode": 0.3993161654980343,
+  "ksubthres": 0.07476553755987334,
+  "tipo": "P",
+  "verificacion": [
+   {
+    "punto": "vth",
+    "VGS": 2.25,
+    "VDS": 2.25,
+    "I_hoja": 0.00025,
+    "I_modelo": 0.0002522289,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "sub",
+    "VGS": 2.05,
+    "VDS": 2.05,
+    "I_hoja": 1.4389265020539739e-06,
+    "I_modelo": 1.433891e-06,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "rds",
+    "VGS": 10,
+    "VDS": 0.195,
+    "I_hoja": 1.0,
+    "I_modelo": 0.9773131,
+    "R_hoja_mohm": 195.0,
+    "R_modelo_mohm": 199.53
+   },
+   {
+    "punto": "rds",
+    "VGS": 10,
+    "VDS": 0.396,
+    "I_hoja": 2.0,
+    "I_modelo": 1.974188,
+    "R_hoja_mohm": 198.0,
+    "R_modelo_mohm": 200.59
+   },
+   {
+    "punto": "rds",
+    "VGS": 10,
+    "VDS": 0.84,
+    "I_hoja": 4.0,
+    "I_modelo": 4.138423,
+    "R_hoja_mohm": 210.0,
+    "R_modelo_mohm": 202.98
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.5,
+    "VDS": 0.39,
+    "I_hoja": 1.0,
+    "I_modelo": 1.007596,
+    "R_hoja_mohm": 390.0,
+    "R_modelo_mohm": 387.06
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.5,
+    "VDS": 0.8,
+    "I_hoja": 2.0,
+    "I_modelo": 1.983381,
+    "R_hoja_mohm": 400.0,
+    "R_modelo_mohm": 403.35
+   },
+   {
+    "punto": "rds",
+    "VGS": 4.5,
+    "VDS": 1.8,
+    "I_hoja": 4.0,
+    "I_modelo": 4.004418,
+    "R_hoja_mohm": 450.0,
+    "R_modelo_mohm": 449.5
+   },
+   {
+    "punto": "isat",
+    "VGS": 3.0,
+    "VDS": 4.0,
+    "I_hoja": 0.8,
+    "I_modelo": 0.778808,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 4.0,
+    "VDS": 2.0,
+    "I_hoja": 3.9,
+    "I_modelo": 3.354225,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 4.0,
+    "VDS": 4.0,
+    "I_hoja": 4.4,
+    "I_modelo": 4.484602,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   },
+   {
+    "punto": "isat",
+    "VGS": 4.0,
+    "VDS": 5.0,
+    "I_hoja": 4.6,
+    "I_modelo": 4.484754,
+    "R_hoja_mohm": null,
+    "R_modelo_mohm": null
+   }
+  ]
  }
 }

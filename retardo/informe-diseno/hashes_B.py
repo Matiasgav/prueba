@@ -25,6 +25,11 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("variantes_sens_B.json", "sensibilidad de la esquina de 10,8 V"), ("variantes_ptc_N2.json", "salida de C\\_F × PTC sobre N2"), ("variantes_cf_B_casos.jsonl", "cada caso simulado de las variantes"),
         ("LEEME_auditor.txt", "instrucciones para reproducir (secuencia vigente)"),
         ("VARIANTES.md", "registro de versiones (salida de variantes\\_B.py)"), ("referencias_B.tex", "referencias del informe"),
+        ("simulacion_c1_B.py", "simulación de la consigna C1 (A3B.19)"), ("simulacion_c1_B.json", "salida de la simulación C1"),
+        ("simulacion_c1_B_casos.jsonl", "cada caso simulado de C1"), ("simulacion_c1_tablas_B.py", "tablas de la consigna C1"),
+        ("hojas/PJM2309PSA_PJSEMI.pdf", "hoja de datos [pjm]"), ("hojas/BC846B_FOSAN.pdf", "hoja de datos [bc846]"),
+        ("hojas/BZT52C20_FOSAN.pdf", "hoja de datos [bzt]"), ("hojas/JK-mSMD030-60_Jinrui.pdf", "hoja de datos [jk]"),
+        ("hojas/225RV0038_KNSCHA_RVT.pdf", "hoja y catálogo [rvt]"), ("hojas/ERJ-P_Panasonic.pdf", "hoja de datos [erjp]"),
         ("hashes_B.py", "este script (no se modifica al correr)")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
 EMB = [f for f, _ in ARCH]

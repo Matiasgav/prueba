@@ -53,7 +53,8 @@ def base():
     return dict(bom=bom, rows=rows, Rw=dict(RB_R=2.0, Q1=0.085, Q2=0.048, pistas=0.08, esr=0.02, reserva=0.10),
                 consumo_quita=[], consumo_suma=[], esr_txt="híbrido ZK: 0,02 Ω (valor de la revisión B)",
                 requisitos_que_no_cumple=[], riesgos_sin_cuantificar=[], log=[],
-                mc=dict(q1=(0.04, 0.085), q2=(0.02, 0.048), esr_extra=None, typ_quita=0.0, typ_suma=0.0))
+                mc=dict(q1=(0.04, 0.085), q2=(0.02, 0.048), esr_extra=None, typ_quita=0.0, typ_suma=0.0, Vp=(10.8, 13.2)),
+                Ce_factor=1.0, V0_peor=None, V0_txt="10,8~V de línea menos dos diodos del puente (resultados\\_B.json)")
 
 def bom_get(st, ref):
     h = [c for c in st["bom"] if c["ref"] == ref]; assert len(h) == 1, ref; return h[0]
@@ -80,6 +81,20 @@ def c_cf(st, cual):
                                              "dentro del límite inicial (igual que el híbrido); el ensayo de lote sigue siendo condición")
         fuente = "[lcsc2] [fk] [217N2]"
         st["mc"]["esr_extra"] = (0.08, esr)      # Z a 100 kHz y 20 °C … tan δ a 120 Hz × 2 (frío)
+    elif cual == "rvt":
+        # [rvt] KNSCHA, serie RVT, catálogo 2024C1 y hoja 225RV0038 (15/03/2025): 470 µF 25 V ø8 × 10,2; −40 a +105 °C; tan δ 0,16
+        # (120 Hz, 20 °C); fuga ≤ 0,01·C·V (117,5 µA) a 2 min; Z(−25 °C)/Z(20 °C) ≤ 2; vida 2000 h a 105 °C; en estante 1000 h a
+        # 105 °C con los mismos límites que la vida (fuga ≤ valor inicial). LCSC C46682860, 0,0372 USD (1000 u), leído el 25/12/2026.
+        c.update(desc="Electrolítico de aluminio KNSCHA 225RV0038, 470 µF 25 V, serie RVT (uso general)", lcsc="C46682860",
+                 usd=0.0372, usd_src="LCSC", pkg="ø8 × 10,2 SMD", juntas=2, crit=2,
+                 red="+: V_CF; −: GND", por_que="Los dos terminales.")
+        esr = 0.16 / (2 * np.pi * 120 * 470e-6) * 2
+        st["esr_txt"] = "RVT: tan δ 0,16 a 120 Hz → 0,45 Ω a 20 °C; × 2 por Z(−25 °C)/Z(20 °C) → 0,90 Ω [rvt]"
+        st["riesgos_sin_cuantificar"] = [x for x in st["riesgos_sin_cuantificar"] if not x.startswith("fuga de C_F al primer uso")]
+        st["riesgos_sin_cuantificar"].append("fuga de C_F al primer uso tras almacenamiento: la serie RVT da la vida en estante dentro del "
+                                             "límite inicial (la RST admite 200 %); el ensayo de lote sigue siendo condición")
+        fuente = "[rvt] [217N2]"
+        st["mc"]["esr_extra"] = (esr / 2, esr)
     else:
         c.update(desc="Electrolítico de aluminio KNSCHA RST470UF25V032, 470 µF 25 V, serie RST (uso general)", lcsc="C4747956",
                  usd=0.0443, usd_src="LCSC", pkg="ø8 × 10,5 SMD", juntas=2, crit=2,
@@ -92,7 +107,7 @@ def c_cf(st, cual):
         st["mc"]["esr_extra"] = (esr / 2, esr)   # tan δ a 120 Hz y 20 °C … × 2 (frío); la hoja no da Z a 100 kHz
     st["Rw"]["esr"] = esr
     for r in st["rows"]:
-        if r["ref"] == "C_F" and r["p"]:
+        if r["ref"] == "C_F" and r["p"] and r["lam"] != LAM_ALU:     # una sola vez (A3B.19: c_cf puede aplicarse dos veces)
             r["p"] *= LAM_ALU / LAM_CF_B; r["lam"] = LAM_ALU
             r["nota"] = "λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)"
     st["log"].append(("cf_" + cual, f"C_F: híbrido ZK → {c['desc'].split(',')[0]}", fuente))
@@ -157,6 +172,223 @@ def c_ptc030(st):
                                          "que la de 0,1 A, y su tensión máxima es 30 V en lugar de 60 V; D3 no está verificado para esa energía")
     st["log"].append(("ptc030", "F1: PTC de 0,1 A → Bourns MF-MSMF030-2 (0,3 A, 3,0 Ω máx.)", "[bournsb] [lcsc25]"))
 
+# ------------------------------------------------------------------ consigna C1 (A3B.19, usuario 25/12/2026): entrada de 0 a 40 V sostenidos
+# Fuentes nuevas (leídas el 25/12/2026; hojas descargadas de LCSC y guardadas en el PDF del informe):
+#   [pjm]    PJSEMI PJM2309PSA rev. 1.1 (ene. 2019): P-MOS 60 V, V_GS ±20 V, I_D 2 A, V_GS(th) −1,5…−3 V a 250 µA, R_DS(on) ≤ 200 mΩ
+#            a −10 V y ≤ 400 mΩ a −4,5 V, I_DSS ≤ 1 µA a −60 V, C_iss 850 pF; figuras de salida, transferencia, potencia de pulso
+#            único (≈ 6,7 W a 10 ms, ≈ 1 W a 1 s) y área de operación segura. LCSC C411721, 0,0426 USD (1000 u).
+#   [bc846]  FOSAN BC846B (SOT-23): V_CEO 65 V, V_CBO 80 V, V_EBO 6 V (BV_EBO ≥ 5 V), I_C 100 mA, P 200 mW, h_FE 200–450 a 2 mA,
+#            I_CBO ≤ 100 nA a 70 V. LCSC C2926206, 0,0067 USD.
+#   [bzt]    FOSAN BZT52C2V0–C75 (SOD-123): BZT52C20 V_Z 18,8–21,2 V a 5 mA, r_dif ≤ 45 Ω a 5 mA y ≤ 225 Ω a 1 mA, S_Z 12,4–16,0 mV/K,
+#            I_R ≤ 0,05 µA a 14 V, 500 mW. LCSC C5353044, 0,0093 USD.
+#   [jk]     Jinrui JK-mSMD030-60 (edición A0): PTC 60 V, I_max 40 A, I_hold 0,30 A, I_trip 0,60 A, R 0,250–3,800 Ω,
+#            ≤ 0,10 s a 8 A. LCSC C2830263, 0,0298 USD.
+#   [tl431s] TI SLVS543S tabla 6.1: V_KA ≤ 37 V (absoluto), I_ref −0,05…10 mA; tabla 6.4: V_KA ≤ 36 V; §8.4.1 y 9.2.1 (comparador).
+#   [217bjt] MIL-HDBK-217F N2 §6.3: transistor bipolar de baja frecuencia, λ_b 0,00074/10⁶ h × π_Q 8 (plástico) = 5,9 FIT (alto);
+#            bajo: supuesto 10 veces menor (como la familia de supresores). Media geométrica 1,87 FIT.
+LAM_BJT = (0.59 * 5.9) ** 0.5
+LAM = {"res": 0.02433105012119288, "tvs": 7.273238618387272}
+def _fila(st, ref, modo, ef, lam, frac, cond, nota, blk="ent", fam=None):
+    st["rows"].append(dict(blk=blk, ref=ref, modo=modo, ef=ef, lat=None, fam=fam, lam=lam, frac=frac, cond_ef=cond,
+                           p=lam * 1e-9 * H * frac * cond, nota=nota))
+def _pieza(st, **k):
+    c = dict(cant=1, usd_src="LCSC", mano=False, por_que=""); c.update(k); st["bom"].append(c)
+
+def c_entrada_c1(st, ov="cascodo"):
+    """Etapa de entrada para la consigna C1: llave de carga de 60 V, R_s y F1 después de Q_in (la medición de U_SUB y de U_SOB
+    queda libre de la caída de la corriente de carga), sin D3 y con bloqueo de sobretensión con histéresis.
+    ov = "cascodo": el bloqueo apaga un NPN en cascodo entre el TL431 y R_G; el cascodo limita además V_KA del TL431.
+    ov = "pnp":     un PNP corta gate–source de Q_in (el TL431 queda encendido); R_G pasa a 2512 por la potencia a 40 V."""
+    q = bom_get(st, "Q_in")
+    q.update(desc="P-MOS PJSEMI PJM2309PSA, 60 V, llave de carga", lcsc="C411721", usd=0.0426, usd_src="LCSC", pkg="SOT-23",
+             red="S: V_R; D: N_QD; G: G_IN")
+    bom_get(st, "D1")["red"] = "~: IN_A, IN_B; +: V_R; −: GND"
+    bom_get(st, "D6")["red"] = "A1: IN_A; A2: IN_B; K: V_SEN"
+    f1 = [c for c in st["bom"] if c["ref"] == "F1"]
+    if f1:
+        f1[0]["red"] = "N_QD → N_F"; bom_get(st, "R_s")["red"] = "N_F → V_CF"
+    else:
+        bom_get(st, "R_s")["red"] = "N_QD → V_CF"
+    bom_del(st, "D3"); rows_del(st, "D3")
+    for r in st["rows"]:
+        if r["ref"] == "Q_in (llave de carga)" and r["p"]:
+            r["nota"] = "PJM2309PSA: misma familia MOSFET (sin dato del fabricante)"
+    if ov == "cascodo":
+        bom_get(st, "U_in")["red"] = "K: N_K; A: GND; REF: REF"
+        _pieza(st, ref="Q_c", desc="NPN FOSAN BC846B, 65 V, cascodo del TL431 (V_KA ≤ V_B − 0,6 V)", lcsc="C2926206", usd=0.0067,
+               pkg="SOT-23", juntas=3, crit=3, red="C: G_Q; B: N_CB; E: N_K", por_que="Serie con el mando de Q_in.")
+        _pieza(st, ref="R_cb", desc="100 kΩ (base del cascodo desde V_SEN)", lcsc="básica", usd=0.0012, usd_src="A3", pkg="0603",
+               juntas=2, crit=2, red="V_SEN – N_CB", por_que="Abierto: el cascodo no conduce y Q_in no cierra.")
+        _pieza(st, ref="Q_ov", desc="NPN FOSAN BC846B, 65 V, bloqueo de sobretensión (apaga el cascodo)", lcsc="C2926206", usd=0.0067,
+               pkg="SOT-23", juntas=3, crit=0, red="C: N_CB; B: N_OB; E: GND", por_que="Abierto solo pierde el bloqueo.")
+        lam_q = LAM_BJT; fuente_ov = "[bc846] [bzt] [217bjt] [tl431s]"
+        _fila(st, "Q_c (cascodo)", "Abierto o no conduce", "P3", lam_q, 0.27, 1.0, "Q_in no cierra; λ de [217bjt], reparto de modos del MOSFET (supuesto)")
+        _fila(st, "Q_c (cascodo)", "Corto colector–emisor", "L", lam_q, 0.56, 1.0, "pierde el bloqueo de sobretensión y la protección de V_KA (latente)")
+        _fila(st, "Q_c (cascodo)", "Deriva (h_FE baja, fuga)", "P3", lam_q, 0.17, 0.1, "como la deriva de los MOSFET")
+        _fila(st, "R_cb", "Abierto", "P3", LAM["res"], 0.59, 1.0, "el cascodo no conduce")
+        _fila(st, "Q_ov (bloqueo)", "Corto colector–emisor o conduce siempre", "P3", lam_q, 0.56, 1.0, "el cascodo queda apagado: Q_in no cierra")
+        _fila(st, "Q_ov (bloqueo)", "Abierto o no conduce", "L", lam_q, 0.27, 1.0, "pierde el bloqueo de sobretensión (latente)")
+        _fila(st, "Q_ov (bloqueo)", "Deriva (h_FE, fuga)", "P3", lam_q, 0.17, 0.1, "como la deriva de los MOSFET")
+        _fila(st, "R_hy", "Corto", "P3", LAM["res"], 0.05, 1.0, "G_Q a la base de Q_ov: el bloqueo se traba con la línea en la ventana")
+    else:
+        rg = bom_get(st, "R_G")
+        rg.update(desc="3,3 kΩ 1 W (gate de Q_in al TL431; disipa ≈ 0,41 W con 40 V y el bloqueo activo)", lcsc="C48392188",
+                  usd=0.0158, usd_src="LCSC", pkg="2512")
+        _pieza(st, ref="Q_ov", desc="Par NPN + PNP con resistores de polarización PUMD3 (TECH PUBLIC), bloqueo de sobretensión",
+               lcsc="C53100474", usd=0.0276, pkg="SOT-363", juntas=6, crit=0, red="NPN: B ← N_Z, E: GND, C → base PNP; PNP: E: V_R, C: G_IN",
+               por_que="Abierto solo pierde el bloqueo.")
+        fuente_ov = "[bzt] [217bjt] (PUMD3: hoja TECH PUBLIC no verificada)"
+        _fila(st, "Q_ov PUMD3", "Corto del PNP o del NPN (cualquiera de los dos)", "P3", 2 * LAM_BJT, 0.56, 1.0, "gate–source de Q_in en corto: no cierra")
+        _fila(st, "Q_ov PUMD3", "Abierto", "L", 2 * LAM_BJT, 0.27, 1.0, "pierde el bloqueo (latente)")
+        st["riesgos_sin_cuantificar"].append("PUMD3 de TECH PUBLIC: los valores de la página de LCSC (13 kΩ, relación 1,2) no coinciden con "
+                                             "el PUMD3 de Nexperia (10 kΩ / 10 kΩ); falta la hoja del fabricante")
+    _pieza(st, ref="D_ov", desc="Zener FOSAN BZT52C20 (18,8–21,2 V a 5 mA), umbral de sobretensión", lcsc="C5353044", usd=0.0093,
+           pkg="SOD-123", juntas=2, crit=0, red="K: V_SEN; A: N_Z", por_que="Abierto solo pierde el bloqueo.")
+    _fila(st, "D_ov", "Corto", "P3", LAM["tvs"], 0.2, 1.0, "el bloqueo se activa con cualquier línea: no carga")
+    _fila(st, "D_ov", "Abierto", "L", LAM["tvs"], 0.45, 1.0, "pierde el bloqueo (latente)")
+    _fila(st, "D_ov", "Deriva: V_Z baja o fuga alta", "P3", LAM["tvs"], 0.35, 0.1, "U_SOB baja dentro de la ventana")
+    if ov == "cascodo":
+        _pieza(st, ref="R_z", desc="10 kΩ (serie del zener del bloqueo)", lcsc="básica", usd=0.0012, usd_src="A3", pkg="0603", juntas=2, crit=0,
+               red="N_Z – N_OB", por_que="Abierto solo pierde el bloqueo.")
+        _pieza(st, ref="R_be", desc="10 kΩ (base–emisor de Q_ov)", lcsc="básica", usd=0.0012, usd_src="A3", pkg="0603", juntas=2, crit=0,
+               red="N_OB – GND", por_que="Abierto: la fuga del zener queda sin descarga (sin efecto con 50 nA).")
+        _pieza(st, ref="R_hy", desc="1 MΩ 1 % (histéresis: de G_Q a la base de Q_ov)", lcsc="básica", usd=0.0012, usd_src="sup", pkg="0603",
+               juntas=2, crit=0, red="G_Q – N_OB", por_que="Abierto solo pierde la histéresis.")
+    st["consumo_quita"].append(("D3 (fuga del TVS en V_CF: no estaba en el presupuesto)", 0.0))
+    st["riesgos_sin_cuantificar"].append("sin supresor D3: un transitorio de la línea por encima de 40 V no tiene limitador (la consigna C1 llega a 40 V); "
+                                         "las piezas expuestas soportan 60 V (Q_in), 65 V (Q_c, Q_ov), 100 V (BAV70) y 1000 V (puente)")
+    st["riesgos_sin_cuantificar"].append("una rampa lenta de la línea que atraviesa la ventana carga C_F mientras está dentro (no se distingue de un pulso válido); "
+                                         "el bloqueo impide que siga cargando por encima de U_SOB")
+    st["log"].append(("entrada_c1_" + ov, "Entrada C1: Q_in de 60 V, R_s y F1 después de Q_in, sin D3, bloqueo de sobretensión ("
+                      + ("NPN en cascodo + zener + NPN, con histéresis" if ov == "cascodo" else "zener + par NPN/PNP sobre la gate, R_G de 1 W") + ")",
+                      "[pjm] " + fuente_ov))
+
+def c_deb(st):
+    """Alternativa registrada (A3B.19, no adoptada): D_eb BAV70 con los ánodos en N_K y el cátodo en N_CB. Limita la V_EB inversa de
+    Q_c en el encendido con sobretensión (simulación: 7,3–8,7 V durante ≈ 0,3 ms, sobre V_EBO = 6 V [bc846]; en régimen 0,03 V).
+    Mismo tipo que D6: no agrega tipo. Adoptado en N9 (N8 + D_eb); en N6 y N7 pasa el costo de N5."""
+    _pieza(st, ref="D_eb", desc="Doble diodo de cátodo común BAV70 (ánodos unidos: limita la V_EB inversa de Q_c con el bloqueo activo)",
+           lcsc="a elegir", usd=0.005, usd_src="sup", pkg="SOT-23", juntas=3, crit=3, red="A1: N_K; A2: N_K; K: N_CB",
+           por_que="Corto: base y emisor de Q_c unidos, Q_in no cierra.")
+    lam_d = next(r["lam"] for r in st["rows"] if r["ref"] == "D6 BAV70")
+    _fila(st, "D_eb BAV70", "Corto (cualquiera de los dos diodos)", "P3", lam_d, 0.16, 1.0, "base y emisor de Q_c unidos: Q_in no cierra")
+    _fila(st, "D_eb BAV70", "Abiertos los dos", "L", lam_d, 0.24 ** 2, 1.0, "vuelve el transitorio de V_EB inversa (latente)")
+    st["log"].append(("deb", "D_eb BAV70 entre N_K y N_CB (limita la V_EB inversa de Q_c)", "[bc846] simulacion_c1_B.py"))
+
+def c_qov_nk(st):
+    """Alternativa registrada (A3B.19, no adoptada): emisor de Q_ov y R_be a N_K en lugar de GND. Sin piezas nuevas; V_EB de Q_c
+    queda en 0,3 V, pero con el bloqueo activo nada baja el cátodo del TL431 mientras C_REF retarda REF: V_KA transitoria hasta
+    39 V con 40 V de línea (N7, simulación), sobre los 37 V de máximo absoluto [tl431s]."""
+    bom_get(st, "Q_ov")["red"] = "C: N_CB; B: N_OB; E: N_K"; bom_get(st, "R_be")["red"] = "N_OB – N_K"
+    st["log"].append(("qov_nk", "Emisor de Q_ov y R_be a N_K (sin piezas nuevas)", "simulacion_c1_B.py"))
+
+def c_sob26(st):
+    """Alternativa con precio solamente (A3B.19, sin simular ni hojas verificadas): U_SOB cerca de 26 V. D_ov BZT52C24 (22,8–25,6 V,
+    LCSC C5353046, 0,0091 USD; misma hoja FOSAN que la C20 [bzt]) da una línea de bloqueo ≈ 24,6–27,4 V. Con 25 V de C_F y de C_loc
+    no alcanza: C_F KNSCHA XT470UF35V90RV0080 (470 µF 35 V, ø10 × 10,5, LCSC C2992611, 0,0694 USD) y C_loc 10 µF 50 V X5R 1206
+    (HRE, LCSC C6119958, 0,0388 USD; tipo nuevo). Precios leídos en LCSC y JLCPCB el 25/12/2026."""
+    bom_get(st, "D_ov").update(desc="Zener FOSAN BZT52C24 (22,8–25,6 V a 5 mA), umbral de sobretensión", lcsc="C5353046", usd=0.0091)
+    bom_get(st, "C_F").update(desc="Electrolítico de aluminio KNSCHA XT470UF35V90RV0080, 470 µF 35 V", lcsc="C2992611", usd=0.0694, pkg="ø10 × 10,5 SMD")
+    bom_get(st, "C_loc").update(desc="10 µF 50 V X5R 1206 (HRE)", lcsc="C6119958", usd=0.0388, pkg="1206")
+    st["log"].append(("sob26", "U_SOB ≈ 26 V: BZT52C24, C_F de 35 V y C_loc de 50 V (solo precio)", "LCSC/JLCPCB 25/12/2026"))
+
+def c_hist_uv(st, R_M=1.0):
+    """Histéresis del umbral de subtensión (A3B.19): R_UH de N_QD (drain de Q_in) a REF. Cuando Q_in empieza a conducir, N_QD
+    sube y empuja REF hacia arriba: Q_in cierra de golpe en lugar de quedar en zona lineal (la simulación sin R_UH da carga
+    parcial y accionamiento con poca energía en la esquina de umbral alto, a líneas sobre U_SUB). Resistor básico 0603."""
+    _pieza(st, ref="R_UH", desc=f"{R_M:g} MΩ 1 % (histéresis del umbral de subtensión: de N_QD a REF)".replace(".", ","), lcsc="básica",
+           usd=0.0012, usd_src="A3", pkg="0603", juntas=2, crit=0, red="N_QD – REF", por_que="Abierto solo pierde la histéresis.")
+    _fila(st, "R_UH", "Corto", "P3", LAM["res"], 0.05, 1.0, "N_QD unido a REF: el umbral cae a la tensión de C_F; con C_F descargado no carga")
+    st["log"].append(("hist_uv", f"R_UH {R_M:g} MΩ de N_QD a REF (histéresis de subtensión)".replace(".", ","), "simulacion_B.py"))
+
+def c_cref(st, uF=1.0):
+    """uF = 1,0: Samsung CL10A105KB8NNNC (tipo de C4); uF = 0,1: Yageo CC0603KRX7R9BB104 (tipo de C5). Ninguno agrega tipo."""
+    if uF < 0.5:
+        _pieza(st, ref="C_REF", desc="100 nF 50 V X7R (filtro de REF: estabilidad del lazo y retardo de habilitación; Yageo CC0603KRX7R9BB104)",
+               lcsc="C14663", usd=0.0035, pkg="0603", juntas=2, crit=2, red="REF – GND",
+               por_que="Corto: REF a GND, nunca carga (P3). Abierto: sin filtro (lazo oscilante, latente).")
+        lam = next(r["lam"] for r in st["rows"] if r.get("fam") == "mlcc")
+        _fila(st, "C_REF", "Corto", "P3", lam, 0.49, 1.0, "REF a GND: el TL431 no conduce y C_F no carga", fam="mlcc")
+        _fila(st, "C_REF", "Abierto", "L", lam, 0.22, 1.0, "sin filtro: el lazo de carga oscila cerca del umbral y no hay retardo", fam="mlcc")
+        st["log"].append(("cref", "C_REF 100 nF en REF del TL431 (estabilidad y retardo de la habilitación)", "[lcsc24] simulacion_c1_B.py"))
+        return
+    _c_cref_1u(st, uF)
+
+def c_divisor(st, R1, R2):
+    """Divisor del umbral con otros valores (misma relación): más resistencia da más retardo con el mismo C_REF y más error por I_ref."""
+    bom_get(st, "R_U1")["desc"] = f"{R1} kΩ 1 % (divisor del umbral, superior)".replace(".", ",")
+    bom_get(st, "R_U2")["desc"] = f"{R2} kΩ 1 % (divisor del umbral, inferior)".replace(".", ",")
+    st["log"].append(("divisor", f"Divisor del umbral 24,9/10,0 kΩ → {R1}/{R2} kΩ".replace(".", ","), "modelo"))
+
+def _c_cref_1u(st, uF):
+    """C_REF en paralelo con R_U2 (A3B.19): retarda la habilitación del TL431 (τ = (R_U1 ∥ R_U2)·C_REF) para que una línea que
+    sube hasta la sobretensión pase por la ventana operativa sin cargar C_F antes de que actúe el bloqueo (el bloqueo de
+    sobretensión, por el zener, no tiene ese retardo). Mismo tipo que C4 (Samsung CL10A105KB8NNNC, 1 µF 50 V): no agrega tipo."""
+    _pieza(st, ref="C_REF", desc=f"{uF:g} µF 50 V X5R (retardo de habilitación del umbral; Samsung CL10A105KB8NNNC)".replace(".", ","),
+           lcsc="C15849", usd=0.0067, pkg="0603", juntas=2, crit=2, red="REF – GND",
+           por_que="Corto: REF a GND, nunca carga (P3). Abierto: sin retardo (latente).")
+    lam = next(r["lam"] for r in st["rows"] if r.get("fam") == "mlcc")
+    _fila(st, "C_REF", "Corto", "P3", lam, 0.49, 1.0, "REF a GND: el TL431 no conduce y C_F no carga", fam="mlcc")
+    _fila(st, "C_REF", "Abierto", "L", lam, 0.22, 1.0, "sin retardo: vuelve el riesgo de carga parcial con una línea que sube lento", fam="mlcc")
+    st["log"].append(("cref", f"C_REF {uF:g} µF en REF del TL431 (retardo de la habilitación)".replace(".", ","), "[lcsc24] [semco] simulacion_c1_B.py"))
+
+def c_retardo_cb(st, R_kohm=220, nF=100):
+    """C_CB en la base del cascodo Q_c y R_cb mayor (A3B.19): retarda la habilitación (τ = R_cb·C_CB) sin tocar el umbral de
+    continua. Una línea que sube hasta la sobretensión cruza la ventana sin que Q_c conduzca; el bloqueo de sobretensión
+    (Q_ov sobre la misma base) actúa sin retardo. C_CB es del mismo tipo que C5 (Yageo CC0603KRX7R9BB104): no agrega tipo."""
+    r = bom_get(st, "R_cb"); r["desc"] = f"{R_kohm} kΩ (base del cascodo desde V_SEN; con C_CB, retardo de habilitación)"
+    _pieza(st, ref="C_CB", desc=f"{nF} nF 50 V X7R (retardo de habilitación en la base del cascodo; Yageo CC0603KRX7R9BB104)",
+           lcsc="C14663", usd=0.0035, pkg="0603", juntas=2, crit=2, red="N_CB – GND",
+           por_que="Corto: base del cascodo a GND, nunca carga (P3). Abierto: sin retardo (latente).")
+    lam = next(x["lam"] for x in st["rows"] if x.get("fam") == "mlcc")
+    _fila(st, "C_CB", "Corto", "P3", lam, 0.49, 1.0, "base del cascodo a GND: Q_c no conduce y C_F no carga", fam="mlcc")
+    _fila(st, "C_CB", "Abierto", "L", lam, 0.22, 1.0, "sin retardo: una línea que sube a la sobretensión en pocos ms carga C_F en la ventana", fam="mlcc")
+    st["log"].append(("retardo_cb", f"C_CB {nF} nF en la base del cascodo y R_cb 100 → {R_kohm} kΩ (retardo de habilitación)",
+                      "[lcsc24] simulacion_c1_B.py"))
+
+def c_ptc_jk(st):
+    """F1: Jinrui JK-mSMD030-60 (60 V, 0,30 A) en lugar de Bourns MF-MSMF030-2 (30 V): más barata y con 60 V [jk]."""
+    f = bom_get(st, "F1")
+    f.update(desc="PTC reajustable Jinrui JK-mSMD030-60: 60 V, I_hold 0,30 A, I_trip 0,60 A, R 0,25–3,8 Ω, I_max 40 A", lcsc="C2830263",
+             usd=0.0298, usd_src="LCSC", pkg="1812")
+    for r in st["rows"]:
+        if r["ref"] == "F1 PTC" and r["p"]:
+            r["nota"] = "misma tasa que la PTC de V3 (familia PTC); JK-mSMD030-60"
+    st["riesgos_sin_cuantificar"] = [x for x in st["riesgos_sin_cuantificar"] if not x.startswith("F1 de 0,3 A y 30 V")]
+    st["log"].append(("ptc_jk", "F1: Bourns MF-MSMF030-2 (30 V) → Jinrui JK-mSMD030-60 (60 V, 3,8 Ω máx.)", "[jk]"))
+
+def c_sin_f1(st):
+    """Sin F1: R_s (4,7 Ω, después de Q_in) es el único limitador de la corriente de carga y de falla."""
+    bom_del(st, "F1"); rows_del(st, "F1 PTC")
+    bom_get(st, "R_s")["red"] = "N_QD → V_CF"
+    st["riesgos_sin_cuantificar"] = [x for x in st["riesgos_sin_cuantificar"] if not x.startswith("F1 de 0,3 A y 30 V")]
+    st["riesgos_sin_cuantificar"].append("sin F1: con C_F en corto la línea entrega hasta U_SOB/R_s ≈ 4,7 A por R_s (≈ 100 W) hasta que R_s abre; "
+                                         "no hay fusible que lo limite")
+    st["log"].append(("sin_f1", "Sin F1 (R_s limita sola la carga y la falla)", "modelo"))
+
+def c_cf_doble(st):
+    """Dos C_F iguales en paralelo: C_e al doble, ESR a la mitad; cada uno abierto o en corto deja la placa sin la energía del peor caso."""
+    c = bom_get(st, "C_F"); d = copy.deepcopy(c); d["ref"] = "C_Fb"; d["desc"] = c["desc"] + " (segundo, en paralelo)"; st["bom"].append(d)
+    for r in list(st["rows"]):
+        if r["ref"] == "C_F" and r["p"] and r["ef"] == "P3":
+            n = dict(r); n.pop("_id", None); n["ref"] = "C_Fb"; n["nota"] = "segundo capacitor: con uno abierto la energía del peor caso no alcanza (conservador)"
+            st["rows"].append(n)
+    st["Ce_factor"] = 2.0; st["Rw"]["esr"] /= 2
+    if st["mc"]["esr_extra"]:
+        lo, hi = st["mc"]["esr_extra"]; st["mc"]["esr_extra"] = (lo / 2, hi / 2)
+    st["log"].append(("cf_doble", "C_F: dos " + c["desc"].split(",")[0].replace("Electrolítico de aluminio ", "") + " en paralelo (940 µF)",
+                      "[rvt]" if "RV" in c["desc"] else "[rst] [lcsc2]"))
+
+def c_umbral(st, R1, linea_min, txt):
+    """Umbral de carga U_SUB: R_U1 = R1 (E96). linea_min: tensión de línea mínima que carga en el peor caso (simulación)."""
+    r = bom_get(st, "R_U1"); r["desc"] = f"{R1} kΩ 1 % (divisor del umbral, superior)".replace(".", ",")
+    if linea_min is None:            # sin simulación todavía: solo el divisor
+        return
+    st["V0_peor"] = linea_min - 2 * 0.69; st["V0_txt"] = txt
+    st["mc"]["Vp"] = (linea_min, linea_min + 2.4)      # mismo ancho que 10,8–13,2 V, desde la línea mínima que carga
+    st["log"].append(("umbral_" + str(R1), f"Umbral de carga: R_U1 {R1} kΩ (U_SUB fijo); línea mínima que carga {linea_min:.2f} V".replace(".", ","),
+                      "consigna_B.py simulacion_c1_B.json"))
+
 def c_sin_umbral(st):
     bom_del(st, "U_in", "Q_in", "R_U1", "R_U2", "R_G", "R_GS", "D6")
     rows_del(st, "Q_in (llave de carga)", "U_in TL431 (umbral de carga)", "Divisor y gate de Q_in", "D6 BAV70", "R_GS, R_U2")
@@ -212,7 +444,9 @@ def evaluar(st):
     costo = pr["puesta"]; acept = costo / (1 - RECHAZO)
     J_us = acept + sum(K_USUARIO[e] * tot[e] for e in EFS)
     # energía (ecuaciones de calculo_B.py, sección 3)
-    E = RB["energia"]; V0, Ce, Vcut = E["V0_peor_V"], E["Ce_peor_uF"] * 1e-6, E["V_corte_spec_V"]
+    E = RB["energia"]; V0, Ce, Vcut = E["V0_peor_V"], E["Ce_peor_uF"] * 1e-6 * st["Ce_factor"], E["V_corte_spec_V"]
+    if st["V0_peor"] is not None:      # C1 (A3B.19): la línea mínima que carga es el umbral U_SUB del diseño, no 10,8 V
+        V0 = st["V0_peor"]
     Rw = sum(st["Rw"].values())
     Imax = RB["consumo_uA"]["maximo_con_puente_0_5uA"] - sum(x for _, x in st["consumo_quita"]) + sum(x for _, x in st["consumo_suma"])
     def i2t(Vf): return max(Vf ** 2 - Vcut ** 2, 0) * Ce / (2 * Rw) * 1e3
@@ -227,7 +461,7 @@ def evaluar(st):
     pl["posiciones"] = len(st["bom"]); pl["config_id"] = hashlib.sha256(clave.encode()).hexdigest()[:8]
     return dict(placa=pl, P=tot, PQ=PQ, costo=costo, costo_aceptada=acept, precio=pr, esperado_usuario=J_us,
                 esperado_partes={e: K_USUARIO[e] * tot[e] for e in EFS},
-                Rw_ohm=Rw, Rw=st["Rw"], esr=st["esr_txt"], consumo_max_uA=round(Imax, 2), energia=en,
+                Rw_ohm=Rw, Rw=st["Rw"], esr=st["esr_txt"], Ce_peor_uF=Ce * 1e6, V0_peor_V=V0, V0_txt=st["V0_txt"], consumo_max_uA=round(Imax, 2), energia=en,
                 juntas_p=jr["p"], cambios=st["log"], requisitos_que_no_cumple=st["requisitos_que_no_cumple"],
                 riesgos_sin_cuantificar=st["riesgos_sin_cuantificar"])
 
@@ -238,10 +472,10 @@ def montecarlo(st, Imax):
     menos de 2, 3, 3,7 o 5 A²·ms por las tolerancias de catálogo? No incluye fuga extra de C_F tras almacenamiento
     ni la probabilidad de salir de la ventana (eso es P2/P4), ni fallas de piezas (eso es P3)."""
     from scipy.stats import beta
-    E0 = RB["energia"]; Vcut_spec = E0["V_corte_spec_V"]; CF = 470e-6
+    E0 = RB["energia"]; Vcut_spec = E0["V_corte_spec_V"]; CF = 470e-6 * st["Ce_factor"]
     typ = RB["consumo_uA"]["tipico_total"] - st["mc"]["typ_quita"] + st["mc"]["typ_suma"]
     rng = np.random.default_rng(11); N = 1_000_000
-    Vp = rng.uniform(10.8, 13.2, N); V0 = Vp - 2 * rng.uniform(0.45, 0.65, N)
+    Vp = rng.uniform(*st["mc"]["Vp"], N); V0 = Vp - 2 * rng.uniform(0.45, 0.65, N)
     C = CF * rng.uniform(0.8, 1.2, N) * rng.uniform(0.9, 1.0, N)
     Ist = rng.uniform(typ, Imax, N) * 1e-6
     q1, q2 = st["mc"]["q1"], st["mc"]["q2"]
@@ -288,9 +522,39 @@ DIS = [
     ("N5", "vigente (usuario, 25/12/2026): N2 con la PTC Bourns MF-MSMF030-2 (3,0 Ω máx.) para cargar con 10,8 V",
      [lambda s: c_cf(s, "gen"), c_llaves_bajo, c_ptc030]),
 ]
+# A3B.19, rediseño por la consigna C1 (sin subir el costo por placa aceptada de N5). Los tres se apoyan en c_entrada_c1
+# (Q_in de 60 V, R_s y F1 después de Q_in, sensado en la línea, bloqueo de sobretensión con cascodo e histéresis) y en el
+# electrolítico KNSCHA RVT. El umbral de subtensión (R_U1) y la línea mínima de carga salen de simulacion_c1_B.py.
+UMBRAL = {"N6": (24.9, None), "N7": (35.7, None), "N8": (35.7, None), "N9": (35.7, None)}     # R_U1 (kΩ), línea mínima que carga (V, simulación)
+def _c1_resumen(k):
+    f = os.path.join(HERE, "simulacion_c1_B.json")
+    if not os.path.exists(f):
+        return None
+    return json.load(open(f))["disenos"].get(k, {}).get("resumen")
+def _umb(k):
+    R1, lm = UMBRAL[k]
+    r = _c1_resumen(k)
+    if lm is None and r:             # línea mínima que carga completo: peor entre los 24 sorteos y las esquinas extremas
+        z = json.load(open(os.path.join(HERE, "simulacion_c1_B.json")))["disenos"][k].get("zona", {})
+        lm = max(r["U_op_max"], z.get("U_op_esquina") or 0)
+    return lambda s: c_umbral(s, R1, lm, "línea mínima que carga en el peor caso, simulación (simulacion_c1_B.json)")
+DIS += [
+    ("N6", "rediseño C1 (A3B.19): N5 con entrada C1 (cascodo), sin F1 y dos electrolíticos RVT en paralelo; umbral de 24,9 kΩ",
+     [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_sin_f1, c_cf_doble,
+      lambda s: c_cref(s, 0.1), _umb("N6")]),
+    ("N7", "rediseño C1 (A3B.19): N5 con entrada C1 (cascodo), PTC Jinrui de 60 V, un electrolítico RVT y umbral alto",
+     [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_ptc_jk,
+      lambda s: c_cref(s, 1.0), _umb("N7")]),
+    ("N8", "rediseño C1 (A3B.19): N5 con entrada C1 (cascodo), sin F1, un electrolítico RVT y umbral alto",
+     [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_sin_f1,
+      lambda s: c_cref(s, 1.0), _umb("N8")]),
+    ("N9", "rediseño C1 (A3B.19): N8 con D_eb BAV70 (sin el transitorio de V_EB inversa de Q_c en el encendido con sobretensión)",
+     [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_sin_f1,
+      lambda s: c_cref(s, 1.0), _umb("N9"), c_deb]),
+]
 OBJ = {"A": 1.0, "A′": 1.0, "B": 1.7, "C": 2.0, "D": 2.5}
 
-ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2", "N5": "N5"}   # sufijo de archivo de cada diseño
+ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2", "N5": "N5", "N6": "N6", "N7": "N7", "N8": "N8", "N9": "N9"}   # sufijo de archivo de cada diseño
 
 def _t(s):
     s = str(s)
@@ -370,10 +634,13 @@ def tabla_memoria(k, st, ev, st3, ev3):
 def arquitectura(st):
     """Bloques de cada diseño, leídos de su lista de materiales (no de la descripción)."""
     r = {c["ref"] for c in st["bom"]}; cf = next(c for c in st["bom"] if c["ref"] == "C_F")["desc"]
-    return dict(bloqueo="U_in" in r, proteccion="F1" in r and "D3" in r,
+    sob = "Q_ov" in r
+    return dict(bloqueo=("sub y sobretensión" if sob else True) if "U_in" in r else False,
+                proteccion=("F1 de 60 V" if "F1" in r else "sin F1 ni D3") if sob else ("F1" in r and "D3" in r),
                 habilitacion="par" if {"Q5A", "Q5B"} <= r else ("simple" if "Q5" in r else "no"),
                 llaves=("P alto + N bajo" if "Q4" in r else "N + N bajo") + (", dobles en paralelo" if "Q1b" in r else ""),
-                cf=("híbrido ZK" if "EEHZK" in cf else "AEC-Q200 FK" if "FK" in cf else "electrolítico general RST"),
+                cf=("híbrido ZK" if "EEHZK" in cf else "AEC-Q200 FK" if "FK" in cf else
+                    ("2 × " if "C_Fb" in r else "") + ("electrolítico RVT" if "RV" in cf else "electrolítico general RST")),
                 q_in_doble="Q_inb" in r)
 
 if __name__ == "__main__":
@@ -393,9 +660,9 @@ if __name__ == "__main__":
             nmem[k] = tabla_memoria(k, ST[k], out[k], st3, out["V3"])
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{1.3cm}>{\raggedright}p{1.5cm}>{\raggedright}p{1.7cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.4cm}rl}",
          r"\toprule Diseño & Bloqueo de carga & Protección de entrada & Retardo de habilitación & Llaves de potencia & $C_F$ & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "N2", "N5", "B", "C", "V3", "D"]:
+    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "V3", "D"]:
         a_ = out[k]["arquitectura"]
-        L.append(f"{k} & {'sí' if a_['bloqueo'] else 'no'}{' (Q\\_in doble)' if a_['q_in_doble'] else ''} & {'sí' if a_['proteccion'] else 'no'} & "
+        L.append(f"{k} & {a_['bloqueo'] if isinstance(a_['bloqueo'], str) else ('sí' if a_['bloqueo'] else 'no')}{' (Q\\_in doble)' if a_['q_in_doble'] else ''} & {a_['proteccion'] if isinstance(a_['proteccion'], str) else ('sí' if a_['proteccion'] else 'no')} & "
                  f"{ {'par': 'par Q5A--Q5B', 'simple': 'Q5 simple', 'no': 'no'}[a_['habilitacion']]} & {a_['llaves']} & {a_['cf']} & "
                  f"{out[k]['placa']['posiciones']} & \\texttt{{{out[k]['placa']['config_id']}}}\\\\")
     L.append(r"\bottomrule\end{tabular}}")
@@ -437,6 +704,56 @@ if __name__ == "__main__":
         solos[k] = dict(desc=d, dC=ev["costo_aceptada"] - v3["costo_aceptada"], dP={e: ev["P"][e] - v3["P"][e] for e in EFS},
                         dJ=ev["esperado_usuario"] - v3["esperado_usuario"], fuente=ev["cambios"][-1][2] if ev["cambios"] else "")
     out["_cambios_solos"] = solos
+    # A3B.19: alternativas evaluadas para la consigna C1, con el mismo modelo (costo por aceptada y P1–P4) contra N5
+    base6 = [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo")]
+    ALT_C1 = [
+        ("N5_rvt", "N5 con C_F RVT (sin otro cambio; no responde a C1)", [lambda s: c_cf(s, "gen"), c_llaves_bajo, c_ptc030, lambda s: c_cf(s, "rvt")]),
+        ("N6_cref1u", "N6 con C_REF de 1 µF en lugar de 100 nF", base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 1.0), _umb("N6")]),
+        ("N6_ccb", "N6 con C_CB 100 nF en la base del cascodo y R_cb 470 kΩ (además de C_REF)",
+         base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 0.1), lambda s: c_retardo_cb(s, 470, 100), _umb("N6")]),
+        ("N6_div2", "N6 con divisor 49,9/20,0 kΩ (más retardo con el mismo C_REF)",
+         base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 0.1), _umb("N6"), lambda s: c_divisor(s, 49.9, 20.0)]),
+        ("N6_jk", "N6 con F1 Jinrui JK-mSMD030-60 (2 × RVT y PTC de 60 V)", base6 + [c_ptc_jk, c_cf_doble, lambda s: c_cref(s, 0.1), _umb("N6")]),
+        ("N6_rst", "N6 con dos RST470 en lugar de dos RVT",
+         [lambda s: c_cf(s, "gen"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_sin_f1, c_cf_doble,
+          lambda s: c_cref(s, 0.1), _umb("N6")]),
+        ("N7_bourns", "N7 con la PTC Bourns MF-MSMF030-2 (30 V) después de Q_in", base6 + [lambda s: c_cref(s, 1.0), _umb("N7")]),
+        ("N8_ruh", "N8 con R_UH 1 MΩ de N_QD a REF (histéresis de subtensión): quita el arranque parcial, pero descarga C_F ≈ 12 µA en la espera",
+         base6 + [c_sin_f1, lambda s: c_cref(s, 1.0), _umb("N8"), lambda s: c_hist_uv(s, 1.0)]),
+        ("N6_deb", "N6 con D_eb BAV70 (limita la V_EB inversa transitoria de Q_c)",
+         base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 0.1), _umb("N6"), c_deb]),
+        ("N7_deb", "N7 con D_eb BAV70", base6 + [c_ptc_jk, lambda s: c_cref(s, 1.0), _umb("N7"), c_deb]),
+        ("N7_qovnk", "N7 con el emisor de Q_ov y R_be en N_K (sin piezas nuevas)", base6 + [c_ptc_jk, lambda s: c_cref(s, 1.0), _umb("N7"), c_qov_nk]),
+        ("N8_26V", "N8 con U_SOB ≈ 26 V (BZT52C24, C_F de 35 V, C_loc de 50 V): solo precio, sin simular", base6 + [c_sin_f1, lambda s: c_cref(s, 1.0), _umb("N8"), c_sob26]),
+        ("N9_26V", "N9 con U_SOB ≈ 26 V (ídem): solo precio, sin simular", base6 + [c_sin_f1, lambda s: c_cref(s, 1.0), _umb("N9"), c_deb, c_sob26]),
+        ("N8_pnp", "N8 con bloqueo por PNP sobre la gate (PUMD3) y R_G 2512 en lugar del cascodo",
+         [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "pnp"), c_sin_f1, lambda s: c_cref(s, 1.0), _umb("N8")]),
+    ]
+    n5 = out["N5"]; alt = {}
+    for k, d, ch in ALT_C1:
+        _, ev = disenar(ch)
+        alt[k] = dict(desc=d, costo_aceptada=ev["costo_aceptada"], dC_pct=100 * (ev["costo_aceptada"] / n5["costo_aceptada"] - 1),
+                      P=ev["P"], J=ev["esperado_usuario"], config_id=ev["placa"]["config_id"])
+    out["_alternativas_c1"] = alt
+    def _ca(x, n): return f"{x:.{n}f}".replace(".", ",")
+    def _1en(p): return "1 en " + f"{1 / p:,.0f}".replace(",", ".")
+    def _tc(t):
+        for a_, b_ in (("_", r"\_"), ("%", r"\%"), ("µ", r"\textmu{}"), ("×", r"$\times$"), ("Ω", r"$\Omega$"), ("≈", r"$\approx$")):
+            t = t.replace(a_, b_)
+        return t
+    L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{6.8cm}rrrrl}",
+         r"\toprule Diseño o alternativa & Aceptada (USD) & vs N5 & P3 & $J$ (USD) & Config.\\\midrule"]
+    for k in ("N5", "N6", "N7", "N8", "N9"):
+        v = out[k]
+        L.append(rf"\textbf{{{k}}}{' (anterior)' if k == 'N5' else ' (rediseño)'} & {_ca(v['costo_aceptada'], 4)} & "
+                 rf"{_ca(100 * (v['costo_aceptada'] / n5['costo_aceptada'] - 1), 2)}~\% & {_1en(v['P']['P3'])} & {_ca(v['esperado_usuario'], 3)} & "
+                 rf"\texttt{{{v['placa']['config_id']}}}\\")
+    L.append(r"\midrule")
+    for k, v in alt.items():
+        L.append(rf"{_tc(v['desc'])} & {_ca(v['costo_aceptada'], 4)} & {_ca(v['dC_pct'], 2)}~\% & {_1en(v['P']['P3'])} & {_ca(v['J'], 3)} & "
+                 rf"\texttt{{{v['config_id']}}}\\")
+    L.append(r"\bottomrule\end{tabular}}")
+    open(os.path.join(HERE, "tab_B_c1_alternativas.tex"), "w").write("\n".join(L) + "\n")
     # A a 5000 u con los mismos precios de piezas (cota: a 5000 u las piezas también bajan)
     a = out["A"]["placa"]
     out["_A_5000u"] = precio(5000, a["materiales_usd"], a["juntas_smd"], a["tipos"], broker=BROKER)["puesta"] / (1 - RECHAZO)
@@ -454,7 +771,7 @@ if __name__ == "__main__":
         for a_, b_ in (("_", r"\_"), ("%", r"\%"), ("≈", r"$\approx$"), ("→", r"$\to$"), ("½", "1/2"), ("·", r"$\cdot$"), ("⁻⁶", r"$^{-6}$")):
             t = t.replace(a_, b_)
         return t
-    orden = ["A", "A′", "N2", "N5", "B", "C", "V3", "D"]
+    orden = ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "V3", "D"]
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrrrrrr}",
          r"\toprule Diseño & Objetivo & Puesta & Aceptada & P1 & P2 & P3 & P4 & $J$ (USD) & \Itt{} V50\\",
          r" & (USD) & (USD) & (USD) & & & & & & (\Asms)\\\midrule"]
@@ -475,7 +792,7 @@ if __name__ == "__main__":
     refs3 = {c["ref"]: c for c in out["V3"]["bom"]}
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{3.6cm}>{\raggedright}p{2.3cm}rrrrrl}",
          r"\toprule Diseño & Sale de V3 & Entra o cambia & Mat. (USD) & Juntas SMD & Críticas & Tipos & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "N2", "N5", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "D"]:
         v = out[k]; rk = {c["ref"]: c for c in v["bom"]}
         sale = [r for r in refs3 if r not in rk]
         entra = [r for r in rk if r not in refs3 or rk[r]["desc"] != refs3[r]["desc"]]
@@ -507,7 +824,7 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "tab_B_disenos_mc.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
 
     L = []
-    for k in ["A", "A′", "N2", "N5", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "D"]:
         v = out[k]
         def txm(x):
             for a_, b_ in (("V_CF", "@VCF@"), ("C_F", "@CF@"), ("R_s", "@RS@")):

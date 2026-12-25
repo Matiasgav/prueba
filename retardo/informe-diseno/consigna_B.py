@@ -47,3 +47,39 @@ o.append(r"\midrule\multicolumn{4}{@{}l}{\textbf{U\_SUB fijo} (3,7~\Asms, 65~s):
 o.append(r"\bottomrule\end{tabular}")
 open(os.path.join(HERE, "tab_B_usub.tex"), "w").write("\n".join(o) + "\n")
 print("\n".join(o))
+
+# A3B.19: U_SUB fijo de cada diseño del rediseño, con su C_e, R_w y consumo (disenos_B.json), contra el umbral simulado
+# (simulacion_c1_B.json: U_bloq mínimo entre 24 sorteos de Monte Carlo y la esquina de umbral bajo del escenario 5). C1.2 cumple si U_bloq_min ≥ U_SUB.
+DD = json.load(open(os.path.join(HERE, "disenos_B.json")))
+fc1 = os.path.join(HERE, "simulacion_c1_B.json")
+SC = json.load(open(fc1))["disenos"] if os.path.exists(fc1) else {}
+out["c1"] = {}
+o = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrrl@{}}",
+     r"\toprule Diseño & $C_e$ peor (µF) & $R_w$ ($\Omega$) & Consumo (µA) & U\_SUB fijo (V) & U\_bloq mín. (V) & Margen (V) & C1.2\\\midrule"]
+for k in ("N6", "N7", "N8", "N9"):
+    if k not in DD: continue
+    d = DD[k]; ce = d["Ce_peor_uF"] * 1e-6; rw = d["Rw_ohm"]; ic = d["consumo_max_uA"] * 1e-6
+    us = (2 * rw * max(E_MIN) * 1e-3 / ce + Vc ** 2) ** 0.5 + ic * max(T_MAX) / ce + 2 * V_DIODO
+    ub = SC.get(k, {}).get("resumen", {}).get("U_bloq_min")
+    ze = SC.get(k, {}).get("zona", {}).get("U_bloq_esquina")      # escenario 5: esquina de umbral bajo
+    if ub is not None and ze is not None:
+        ub = min(ub, ze)
+    out["c1"][k] = dict(C_e_F=ce, Rw_ohm=rw, consumo_A=ic, U_SUB_V=us, U_bloq_min_V=ub, cumple=(ub is not None and ub >= us))
+    o.append(f"{k} & {ce * 1e6:.0f} & {c(rw)} & {c(ic * 1e6)} & {c(us)} & " + (f"{c(ub)} & {c(ub - us)} & " + ("cumple" if ub >= us else "no cumple") if ub else "— & — & sin simulación") + r"\\")
+# alternativa R_UH (descartada): fuga resistiva V_CF/(R_UH + R_U1∥R_U2) durante la espera. Con consumo constante I y fuga
+# resistiva R, V(t) = (V0 + I·R)·exp(−t/(R·C)) − I·R: V0 = (V_fin + I·R)·exp(t/(R·C)) − I·R.
+import math
+out["c1_RUH"] = {}
+if "N8" in DD:
+    d = DD["N8"]; ce = d["Ce_peor_uF"] * 1e-6; rw = d["Rw_ohm"]; ic = d["consumo_max_uA"] * 1e-6
+    vf = (2 * rw * max(E_MIN) * 1e-3 / ce + Vc ** 2) ** 0.5
+    for RM in (1.0, 4.7, 10.0):
+        Rl = RM * 1e6 + 35.7e3 * 10e3 / 45.7e3
+        v0 = (vf + ic * Rl) * math.exp(max(T_MAX) / (Rl * ce)) - ic * Rl
+        us = v0 + 2 * V_DIODO
+        out["c1_RUH"][f"{RM:g}"] = dict(U_SUB_V=us, fuga_inicial_uA=v0 / Rl * 1e6)
+        o.append(f"N8 + R\\_UH {f'{RM:g}'.replace('.', ',')}~M$\\Omega$* & {ce * 1e6:.0f} & {c(rw)} & {c(ic * 1e6)} + {c(v0 / Rl * 1e6)} & {c(us)} & "
+                 f"{c(out['c1']['N8']['U_bloq_min_V'])} & {c(out['c1']['N8']['U_bloq_min_V'] - us)} & " + ("cumple" if out['c1']['N8']['U_bloq_min_V'] >= us else "no cumple") + r"\\")
+o.append(r"\bottomrule\end{tabular}}")
+open(os.path.join(HERE, "tab_B_usub_c1.tex"), "w").write("\n".join(o) + "\n")
+json.dump(out, open(os.path.join(HERE, "consigna_B.json"), "w"), indent=1, ensure_ascii=False)

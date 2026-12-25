@@ -1,0 +1,43 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.25cm}>{\raggedright}p{2.0cm}>{\raggedright}p{3.8cm}lrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Memoria de cálculo de N6 (\texttt{2347a562}): diferencias fila por fila con la de V3 (anexo~\ref{sec:memoria}). $p$ por placa y por uso. «Ef.»: efecto en V3 $\to$ en N6. Generada por \texttt{disenos\_B.py}, que comprueba que V3 más estas diferencias da el total de N6.}\label{tab:mem_N6}\\
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en N6 & Nota\\\midrule\endfirsthead
+\toprule Cambio & Pieza & Modo & Ef. & $p$ en V3 & $p$ en N6 & Nota\\\midrule\endhead
+sale & D3 & Corto & P3 & $6{,}37\cdot10^{-7}$ & — & la pieza no está\\
+sale & D3 & Abierto & L & $1{,}43\cdot10^{-6}$ & — & la pieza no está\\
+sale & D3 & Deriva: fuga alta o V\_BR baja & P3 & $1{,}12\cdot10^{-7}$ & — & la pieza no está\\
+sale & F1 PTC & Abierto & P3 & $1{,}11\cdot10^{-6}$ & — & la pieza no está\\
+sale & F1 PTC & Corto o resistencia baja & N & $2{,}77\cdot10^{-7}$ & — & la pieza no está\\
+cambia & C\_F & Abierto & P3 & $2{,}85\cdot10^{-7}$ & $2{,}85\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Corto & P3 & $1{,}71\cdot10^{-7}$ & $1{,}71\cdot10^{-6}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+cambia & C\_F & Pérdida de capacidad o ESR alta & P3 & $3{,}42\cdot10^{-8}$ & $3{,}42\cdot10^{-7}$ & λ 13 FIT: aluminio, MIL-HDBK-217F N2 (sin dato del fabricante; no se toma límite bajo)\\
+sale & R7 & Corto & P3 & $5{,}33\cdot10^{-10}$ & — & la pieza no está\\
+sale & Q4 & Corto drain-source & L & $9{,}36\cdot10^{-6}$ & — & la pieza no está\\
+sale & Q4 & Abierto o no conduce & P3 & $4{,}51\cdot10^{-6}$ & — & la pieza no está\\
+sale & R7 & Abierto & L & $3{,}14\cdot10^{-9}$ & — & la pieza no está\\
+sale & R8 & Abierto & P3 & $6{,}29\cdot10^{-9}$ & — & la pieza no está\\
+cambia & C9 & Corto & P3 & $2{,}90\cdot10^{-7}$ & $1{,}45\cdot10^{-7}$ & queda solo C9\\
+cambia & PCB & Corto entre pistas: LOAD$-$ a GND (puentea las dos llaves) & P1 & $2{,}51\cdot10^{-10}$ & $2{,}51\cdot10^{-10}$ & \\
+entra & Q\_c (cascodo) & Abierto o no conduce & P3 & — & $2{,}21\cdot10^{-7}$ & Q\_in no cierra; λ de [217bjt], reparto de modos del MOSFET (supuesto)\\
+entra & Q\_c (cascodo) & Corto colector--emisor & L & — & $4{,}58\cdot10^{-7}$ & pierde el bloqueo de sobretensión y la protección de V\_KA (latente)\\
+entra & Q\_c (cascodo) & Deriva (h\_FE baja, fuga) & P3 & — & $1{,}39\cdot10^{-8}$ & como la deriva de los MOSFET\\
+entra & R\_cb & Abierto & P3 & — & $6{,}29\cdot10^{-9}$ & el cascodo no conduce\\
+entra & Q\_ov (bloqueo) & Corto colector--emisor o conduce siempre & P3 & — & $4{,}58\cdot10^{-7}$ & el cascodo queda apagado: Q\_in no cierra\\
+entra & Q\_ov (bloqueo) & Abierto o no conduce & L & — & $2{,}21\cdot10^{-7}$ & pierde el bloqueo de sobretensión (latente)\\
+entra & Q\_ov (bloqueo) & Deriva (h\_FE, fuga) & P3 & — & $1{,}39\cdot10^{-8}$ & como la deriva de los MOSFET\\
+entra & R\_hy & Corto & P3 & — & $5{,}33\cdot10^{-10}$ & G\_Q a la base de Q\_ov: el bloqueo se traba con la línea en la ventana\\
+entra & D\_ov & Corto & P3 & — & $6{,}37\cdot10^{-7}$ & el bloqueo se activa con cualquier línea: no carga\\
+entra & D\_ov & Abierto & L & — & $1{,}43\cdot10^{-6}$ & pierde el bloqueo (latente)\\
+entra & D\_ov & Deriva: V\_Z baja o fuga alta & P3 & — & $1{,}12\cdot10^{-7}$ & U\_SOB baja dentro de la ventana\\
+entra & C\_Fb & Abierto & P3 & — & $2{,}85\cdot10^{-6}$ & segundo capacitor: con uno abierto la energía del peor caso no alcanza (conservador)\\
+entra & C\_Fb & Corto & P3 & — & $1{,}71\cdot10^{-6}$ & segundo capacitor: con uno abierto la energía del peor caso no alcanza (conservador)\\
+entra & C\_Fb & Pérdida de capacidad o ESR alta & P3 & — & $3{,}42\cdot10^{-7}$ & segundo capacitor: con uno abierto la energía del peor caso no alcanza (conservador)\\
+entra & C\_REF & Corto & P3 & — & $1{,}45\cdot10^{-7}$ & REF a GND: el TL431 no conduce y C\_F no carga\\
+entra & C\_REF & Abierto & L & — & $6{,}50\cdot10^{-8}$ & sin filtro: el lazo de carga oscila cerca del umbral y no hay retardo\\
+recalcula & Juntas & Defecto de soldadura que pasa AOI y prueba & P3 & $5{,}74\cdot10^{-5}$ & $5{,}92\cdot10^{-5}$ & 62+4 $\to$ 64+4 juntas críticas\\
+recalcula & Q1 + Q2 & cortos latentes independientes (producto) & P1 & $1{,}84\cdot10^{-10}$ & $9{,}37\cdot10^{-11}$ & $P_{Q1} \cdot P_{Q2}$\\
+\midrule
+total & & & P1 & $4{,}73\cdot10^{-9}$ & $4{,}64\cdot10^{-9}$ & diferencia $-$$9{,}06\cdot10^{-11}$\\
+total & & & P2 & $2{,}61\cdot10^{-6}$ & $2{,}61\cdot10^{-6}$ & diferencia 0\\
+total & & & P3 & $1{,}18\cdot10^{-4}$ & $1{,}24\cdot10^{-4}$ & diferencia $6{,}20\cdot10^{-6}$\\
+total & & & P4 & $2{,}19\cdot10^{-6}$ & $2{,}19\cdot10^{-6}$ & diferencia 0\\
+\bottomrule\end{longtable}}
