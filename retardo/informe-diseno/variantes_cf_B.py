@@ -4,7 +4,7 @@ Idea a verificar: la ESR de un electrolítico baja con la capacidad (tan δ casi
 baratos podrían dar más energía que el híbrido de V3 por menos costo. Contra la idea: con 10,8 V el bloqueo de carga
 limita la corriente de carga, así que un C_F más grande tarda más en cargar y el pulso de 300 ms puede no alcanzar.
 
-Datos de cada pieza (hojas de KNSCHA bajadas de LCSC el 24/12/2026, precios de LCSC el mismo día al tramo de 1000 u):
+Datos de cada pieza (hojas de KNSCHA bajadas de LCSC el 24/12/2026, precios de LCSC al tramo de 500–1000 u):
   RST470UF25V032 (C4747956): 470 µF 25 V, tan δ 0,16, fuga 0,01CV, Z(−25)/Z(20) ≤ 2, estante: fuga ≤ 200 % del límite
   189RV0032 (C7471894): 680 µF 25 V ø10 × 10,5, tan δ 0,18, fuga 170 µA, sin Z a 100 kHz, 2000 h; estante: fuga ≤ límite
   189RV0033 (C7471895): 680 µF 25 V ø10 × 10,5, baja impedancia: tan δ 0,14, Z 0,09 Ω a 100 kHz, 3000 h
@@ -18,8 +18,16 @@ entre el valor a alta frecuencia y tan δ/(ωC) a 120 Hz, que sube hasta × 2 a 
 la mitad del valor a 120 Hz). Con n piezas en paralelo: C × n, ESR / n.
 
 Escenarios por variante: nominal a 12 V; 10,8 V típico; esquina de 10,8 V (umbral alto, C_F +20 %, PTC 15 Ω, diodos
-altos, −20 y 35 °C) hasta el accionamiento; 16 sorteos del Monte Carlo de simulacion_B; pulso mínimo a 10,8 V; fuga
-crítica de C_F. Escribe variantes_cf_B.json; registro de casos en variantes_cf_B_casos.jsonl (permite retomar).
+altos, −20 y 35 °C) hasta el accionamiento; N_MC_CF sorteos del Monte Carlo de simulacion_B (el informe usa 10); pulso
+mínimo a 10,8 V; fuga crítica de C_F. Escribe variantes_cf_B.json; registro de casos en variantes_cf_B_casos.jsonl
+(permite retomar).
+
+Modos:  (sin argumentos)  opciones de C_F con la PTC actual
+        ptc               C_F × PTC F1 (Bourns MF-MSMF010/020/030) -> variantes_ptc_B.json
+        sens              un factor por vez en la esquina de 10,8 V a 35 °C -> variantes_sens_B.json
+        tablas            tab_B_cf.tex y tab_B_ptc.tex para el informe
+Resultado: con la PTC actual (R_1max 15 Ω) la carga a 10,8 V en la esquina queda limitada y un C_F grande entrega menos;
+con R_1max 3 Ω la capacidad compensa (ver informe, sección «Más capacidad en lugar de un capacitor de baja ESR»).
 """
 import hashlib, json, math, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -189,7 +197,7 @@ def main_ptc():
             err = sum(1 for k, v in res.items() if f"|{ptc}|" in k and k.endswith(tuple(f"|{cf}|{i}" for i in range(20)))
                       for x in v if x.get("err"))
             R[f"{ptc}|{cf}"] = dict(ptc=ptc, cf=cf, esquina_10_8=esq, mc_i2t_min_V50=mcmin, no_carga_9V=no9, errores=err,
-                                    usd=base[cf]["usd_CF"] + PTC[ptc][7] - PTC["MSMF010"][7])
+                                    usd_CF_F1=base[cf]["usd_CF"] + PTC[ptc][7], **costo(cf, ptc))
             r = R[f"{ptc}|{cf}"]
             print(f"{ptc} {cf:10s} esq {[(e['vcf_fin'], e['i2t_V50']) for e in esq]} mcmin {mcmin} "
                   f"9V {[(n['vcf_fin'], n['tpor']) for n in no9]} err {err}", flush=True)
@@ -219,9 +227,12 @@ def fuga_critica(cf):
                 (lambda r: (S.i2t_de(r, "V50") or 0) >= 3.0 and r[0].get("tact") is not None))
     return biseccion(f, 1.0, 400.0, 8, log=True)
 
-def costo(cf):
-    """Costo por placa aceptada y P1–P4 con la topología de V3 y este C_F (modelo de disenos_B.py)."""
+def costo(cf, ptc=None):
+    """Costo por placa aceptada y P1–P4 con la topología de V3 y este C_F (modelo de disenos_B.py); ptc: cambia F1."""
     st = D.base()
+    if ptc:
+        m, lc, *_, usd = PTC[ptc]
+        D.bom_get(st, "F1").update(desc=f"PTC Bourns {m}", lcsc=lc, usd=usd, usd_src="LCSC 25/12/2026", pkg="1812")
     if cf != "ZK470":
         D.c_cf(st, "fk" if cf == "FK470" else "gen")
         d, lc, usd, n, C = CF[cf][:5]
@@ -277,8 +288,68 @@ def main(cfs):
               f"mc {r['mc']['en_ventana']}/{r['mc']['n']} min {r['mc']['i2t_min']} pulso {r['biseccion']['pulso_minimo']['limite_cumple']:.3f} "
               f"fuga {r['biseccion']['fuga_critica']['limite_cumple']:.1f} err {r['errores']}")
 
+# ----------------------------------------------------------------- sensibilidad de la esquina de 10,8 V (35 °C)
+def main_sens():
+    """Un factor por vez sobre la esquina esq10_8 i = 1 (35 °C), solo la carga: ¿qué limita V_CF con C grande?"""
+    h = int(hashlib.sha256("V3".encode()).hexdigest()[:6], 16)
+    base = dict(Vp=10.8, Tp=0.300, tl=dict(vref=2.524, kvka=0.0027, ioff=5e-7, iref=6.5e-6), CF=470e-6 * 1.2, R_F1=15.0,
+                d=dict(D1=1.0, D6=1.0, D2=1.0))
+    mods = [("esquina", {}), ("vref 2,510 V", dict(tl=dict(base["tl"], vref=2.510))), ("vref 2,495 V (típ.)", dict(tl=dict(base["tl"], vref=2.495))),
+            ("F1 0,7 Ω", dict(R_F1=0.7)), ("diodos típicos", dict(d=dict(D1=0.0, D6=0.0, D2=0.0)))]
+    T = []
+    for cf in ("ZK470", "RV34_1000"):
+        for nom, m in mods:
+            ex = dict(base); ex.update(m)
+            p = escala(S.esquina("V3", "V30", [h, 3001], ex, T=35.0), cf)
+            T.append((f"sens|{cf}|{nom}", (bom_de(cf), p, "solo_carga", ["V50"])))
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(lambda kv: uno(*kv), T))
+    R = {k: dict(vcf_fin=r[0].get("vcf_fin"), i_carga_pk=r[0].get("i_carga_pk"), tpor=r[0].get("tpor"), err=r[0].get("err"))
+         for (k, _), r in zip(T, res)}
+    for k, v in R.items():
+        print(k, v, flush=True)
+    json.dump(R, open(os.path.join(HERE, "variantes_sens_B.json"), "w"), indent=1, ensure_ascii=False, default=float)
+
+# ----------------------------------------------------------------- tablas del informe
+def _f(x, d=2):
+    return "—" if x is None else f"{x:.{d}f}".replace(".", ",")
+
+def tablas():
+    A = json.load(open(os.path.join(HERE, "variantes_cf_B.json")))["resultados"]
+    B = json.load(open(os.path.join(HERE, "variantes_ptc_B.json")))["resultados"]
+    o = [r"\begin{tabular}{@{}llrrrrrrrrr@{}}",
+         r"\toprule $C_F$ & LCSC & USD & $C$ & ESR 20/−20~°C & \multicolumn{4}{c}{\Itt{} V50 (\Asms)} & Pulso & Fuga\\",
+         r"\cmidrule(lr){6-9} & & & (µF) & (Ω) & 12~V & 10,8~V & esquina ($V_{CF}$) & MC mín. & mín. (ms) & crít./cat. (µA)\\\midrule"]
+    for cf, r in A.items():
+        e = min(r["esquina_10_8"], key=lambda x: x["i2t_V50"])
+        b = r["biseccion"]
+        o.append(f"{r['desc'].replace(' (V3)', '').replace(' (C)', '').replace(' (B)', '')} & {r['lcsc'] if r['lcsc'] != 'C_V3' else 'C242138'} & "
+                 f"{_f(r['usd_CF'], 3)} & {r['C_uF']:.0f} & {('híbrido' if cf == 'ZK470' else _f(r['esr_20C_ohm']) + '/' + _f(r['esr_m20C_ohm']))} & "
+                 f"{_f(r['nominal']['i2t_V50'], 1)} & {_f(r['tipico_10_8']['i2t_V50'], 1)} & {_f(e['i2t_V50'], 1)} ({_f(e['vcf_fin'], 1)}~V) & "
+                 f"{_f(r['mc']['i2t_min']['V50'], 1)} & {b['pulso_minimo']['limite_cumple'] * 1e3:.0f} & "
+                 f"{b['fuga_critica']['limite_cumple']:.0f}/{r['fuga_max_uA']:.0f}\\\\")
+    o += [r"\bottomrule", r"\end{tabular}"]
+    open(os.path.join(HERE, "tab_B_cf.tex"), "w").write("\n".join(o) + "\n")
+    o = [r"\begin{tabular}{@{}llrrrrrrr@{}}",
+         r"\toprule $C_F$ & F1 ($R_{1max}$) & $C_F$ + F1 & Aceptada & $J$ & \multicolumn{2}{c}{Esquina 10,8~V (peor)} & MC mín. & 9,0~V\\",
+         r"\cmidrule(lr){6-7} & & (USD) & (USD) & (USD) & $V_{CF}$ (V) & \Itt{} V50 (\Asms) & (\Asms) & $V_{CF}$ máx. (mV)\\\midrule"]
+    for cf in CF_PTC:
+        for ptc in PTC:
+            r = B[f"{ptc}|{cf}"]
+            e = min(r["esquina_10_8"], key=lambda x: x["i2t_V50"])
+            o.append(f"{CF[cf][0].replace(' (V3)', '').replace(' (B)', '') if ptc == 'MSMF010' else ''} & {PTC[ptc][0]} ({_f(PTC[ptc][3], 0)}~Ω) & "
+                     f"{_f(r['usd_CF_F1'], 3)} & {_f(r['costo_aceptada'])} & {_f(r['J'])} & {_f(e['vcf_fin'])} & {_f(e['i2t_V50'], 1)} & "
+                     f"{_f(r['mc_i2t_min_V50'], 1)} & {_f(max(n['vcf_fin'] for n in r['no_carga_9V']) * 1e3, 1)}\\\\")
+        o.append(r"\addlinespace" if cf != CF_PTC[-1] else "")
+    o += [r"\bottomrule", r"\end{tabular}"]
+    open(os.path.join(HERE, "tab_B_ptc.tex"), "w").write("\n".join(o).replace("\n\n", "\n") + "\n")
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["ptc"]:
         main_ptc()
+    elif sys.argv[1:] == ["sens"]:
+        main_sens()
+    elif sys.argv[1:] == ["tablas"]:
+        tablas()
     else:
         main(sys.argv[1:] or ORDEN)

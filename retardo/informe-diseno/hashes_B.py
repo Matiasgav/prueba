@@ -19,6 +19,9 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("simulacion_B.json", "salida de la simulación"), ("simulacion_B_casos.jsonl", "cada caso simulado"),
         ("simulacion_B_formas.json", "formas de onda del caso nominal"),
         ("optimizacion_B.py", "búsqueda exhaustiva de combinaciones de diseño"), ("optimizacion_B.json", "salida de la búsqueda"),
+        ("variantes_cf_B.py", "variantes de C\\_F y de la PTC F1 (ngspice)"),
+        ("variantes_cf_B.json", "salida de las opciones de C\\_F"), ("variantes_ptc_B.json", "salida de C\\_F × PTC"),
+        ("variantes_sens_B.json", "sensibilidad de la esquina de 10,8 V"), ("variantes_cf_B_casos.jsonl", "cada caso simulado de las variantes"),
         ("LEEME_auditor.txt", "instrucciones para reproducir")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
 EMB = [f for f, _ in ARCH] + ["referencias_B.tex", "VARIANTES.md"]
@@ -28,7 +31,7 @@ try:
     base = subprocess.run(["git", "-C", HERE, "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
 except Exception:
     base = "?"
-o = [r"{\small\begin{tabular}{@{}>{\raggedright}p{5.8cm}>{\raggedright}p{3.6cm}l@{}}", r"\toprule Archivo & Función & SHA-256 (primeros 16)\\\midrule"]
+o = [r"{\small\begin{tabular}{@{}>{\raggedright}p{5.6cm}>{\raggedright}p{3.6cm}l@{}}", r"\toprule Archivo & Función & SHA-256 (primeros 16)\\\midrule"]
 for f, d in ARCH:
     o.append(r"\texttt{" + f.replace("_", r"\_") + "} & " + d + r" & \texttt{" + sha(f)[:16] + r"}\\")
 o.append(r"\bottomrule\end{tabular}}")

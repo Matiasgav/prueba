@@ -24,7 +24,12 @@ Orden de ejecución (en una carpeta con todos los adjuntos y una subcarpeta «fi
      python3 -c "import simulacion_B as S; S.formas()"  -> simulacion_B_formas.json
   9. python3 simulacion_tablas_B.py -> figuras fig_sim_*.png y tab_B_sim_res.tex (no requiere ngspice)
  10. python3 optimizacion_B.py    -> optimizacion_B.json, tab_B_opt.tex (todas las combinaciones de cambios; usa disenos_B.py)
- 11. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
+ 11. N_MC_CF=10 python3 variantes_cf_B.py -> variantes_cf_B.json (8 opciones de C_F con la topología de V3;
+                                      requiere ngspice; unos 75 min; retoma desde variantes_cf_B_casos.jsonl)
+     python3 variantes_cf_B.py ptc    -> variantes_ptc_B.json (C_F × PTC F1; unos 40 min)
+     python3 variantes_cf_B.py sens   -> variantes_sens_B.json (un factor por vez en la esquina de 10,8 V)
+     python3 variantes_cf_B.py tablas -> tab_B_cf.tex, tab_B_ptc.tex
+ 12. python3 hashes_B.py           -> tab_B_hash.tex (huellas SHA-256)
 modelo_fmea_A3_neutro.json es el modelo FMEA de A3 con todos sus factores; es una entrada y no se regenera.
 
 Comprobación: las huellas SHA-256 de la tabla «Archivos» del informe deben coincidir con las de

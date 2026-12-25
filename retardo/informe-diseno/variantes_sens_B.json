@@ -1,0 +1,62 @@
+{
+ "sens|ZK470|esquina": {
+  "vcf_fin": 8.169527,
+  "i_carga_pk": 0.1115057,
+  "tpor": 0.09222638,
+  "err": []
+ },
+ "sens|ZK470|vref 2,510 V": {
+  "vcf_fin": 9.10124,
+  "i_carga_pk": 0.1182143,
+  "tpor": 0.08143082,
+  "err": []
+ },
+ "sens|ZK470|vref 2,495 V (típ.)": {
+  "vcf_fin": 9.284659,
+  "i_carga_pk": 0.1246966,
+  "tpor": 0.07230546,
+  "err": []
+ },
+ "sens|ZK470|F1 0,7 Ω": {
+  "vcf_fin": 9.408512,
+  "i_carga_pk": 0.3640567,
+  "tpor": 0.03202493,
+  "err": []
+ },
+ "sens|ZK470|diodos típicos": {
+  "vcf_fin": 9.565316,
+  "i_carga_pk": 0.1394297,
+  "tpor": 0.05531183,
+  "err": []
+ },
+ "sens|RV34_1000|esquina": {
+  "vcf_fin": 3.861188,
+  "i_carga_pk": 0.1114457,
+  "tpor": 0.1946185,
+  "err": []
+ },
+ "sens|RV34_1000|vref 2,510 V": {
+  "vcf_fin": 4.396103,
+  "i_carga_pk": 0.1181556,
+  "tpor": 0.1710495,
+  "err": []
+ },
+ "sens|RV34_1000|vref 2,495 V (típ.)": {
+  "vcf_fin": 4.981236,
+  "i_carga_pk": 0.1247089,
+  "tpor": 0.1511103,
+  "err": []
+ },
+ "sens|RV34_1000|F1 0,7 Ω": {
+  "vcf_fin": 9.333069,
+  "i_carga_pk": 0.3656517,
+  "tpor": 0.06421822,
+  "err": []
+ },
+ "sens|RV34_1000|diodos típicos": {
+  "vcf_fin": 6.203428,
+  "i_carga_pk": 0.1394157,
+  "tpor": 0.1141153,
+  "err": []
+ }
+}

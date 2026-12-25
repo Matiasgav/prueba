@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  24 DEC 2026 23:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.23)  25 DEC 2026 01:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -742,15 +742,15 @@ LaTeX Font Info:    Font shape `T1/Roboto-LF/b/n' aliased to
 LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
 (Font)              scaled to size 10.95pt on input line 2.
 LaTeX Font Info:    Font shape `TS1/Roboto-LF/m/n' aliased to
-(Font)              `TS1/Roboto-LF/regular/n' on input line 6.
+(Font)              `TS1/Roboto-LF/regular/n' on input line 5.
 LaTeX Font Info:    Font shape `TS1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 10.0pt on input line 6.
+(Font)              scaled to size 10.0pt on input line 5.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.6 ...a cada falla en el lago}{8}{subsection.2.3}
+l.5 ...o seg√∫n la profundidad}{8}{subsection.2.2}
                                                   % [1] [2] [3])
 \tf@toc=\write4
 \openout4 = `informe_retardo_A3B.toc'.
@@ -775,110 +775,110 @@ LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/it' will be
 (Font)              scaled to size 10.95pt on input line 147.
 
 [6]
-<figuras/B_aplicacion.png, id=540, 1149.093pt x 342.5598pt>
+<figuras/B_aplicacion.png, id=547, 1149.093pt x 342.5598pt>
 File: figuras/B_aplicacion.png Graphic file (type png)
 <use figuras/B_aplicacion.png>
-Package pdftex.def Info: figuras/B_aplicacion.png  used on input line 160.
+Package pdftex.def Info: figuras/B_aplicacion.png  used on input line 161.
 (pdftex.def)             Requested size: 472.31595pt x 140.80585pt.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/b/n' aliased to
-(Font)              `T1/Roboto-LF/bold/n' on input line 164.
+(Font)              `T1/Roboto-LF/bold/n' on input line 165.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
-(Font)              scaled to size 12.0pt on input line 164.
+(Font)              scaled to size 12.0pt on input line 165.
  [7 <./figuras/B_aplicacion.png>] (./tab_B_rango.tex)
 LaTeX Font Info:    Font shape `TS1/Roboto-LF/b/n' aliased to
-(Font)              `TS1/Roboto-LF/bold/n' on input line 181.
+(Font)              `TS1/Roboto-LF/bold/n' on input line 182.
 LaTeX Font Info:    Font shape `TS1/Roboto-LF/bold/n' will be
-(Font)              scaled to size 10.95pt on input line 181.
+(Font)              scaled to size 10.95pt on input line 182.
  [8] [9]
 (./tab_B_objetivo.tex) (./tab_B_conviene.tex) [10] [11] [12] [13]
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/n' aliased to
-(Font)              `T1/Roboto-LF/regular/n' on input line 342.
+(Font)              `T1/Roboto-LF/regular/n' on input line 343.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 8.0pt on input line 342.
+(Font)              scaled to size 8.0pt on input line 343.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/m/n' aliased to
-(Font)              `T1/Roboto-LF/regular/n' on input line 342.
+(Font)              `T1/Roboto-LF/regular/n' on input line 343.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/regular/n' will be
-(Font)              scaled to size 6.0pt on input line 342.
+(Font)              scaled to size 6.0pt on input line 343.
  [14] [15]
 [16]
-<figuras/B_esq_entrada.png, id=663, 1643.814pt x 474.0255pt>
+<figuras/B_esq_entrada.png, id=670, 1643.814pt x 474.0255pt>
 File: figuras/B_esq_entrada.png Graphic file (type png)
 <use figuras/B_esq_entrada.png>
-Package pdftex.def Info: figuras/B_esq_entrada.png  used on input line 393.
+Package pdftex.def Info: figuras/B_esq_entrada.png  used on input line 394.
 (pdftex.def)             Requested size: 708.47397pt x 204.30437pt.
-<figuras/B_esq_control.png, id=664, 1886.5755pt x 467.4555pt>
+<figuras/B_esq_control.png, id=671, 1886.5755pt x 467.4555pt>
 File: figuras/B_esq_control.png Graphic file (type png)
 <use figuras/B_esq_control.png>
-Package pdftex.def Info: figuras/B_esq_control.png  used on input line 396.
+Package pdftex.def Info: figuras/B_esq_control.png  used on input line 397.
 (pdftex.def)             Requested size: 708.47397pt x 175.54503pt.
-<figuras/B_esq_llaves.png, id=665, 722.043pt x 635.319pt>
+<figuras/B_esq_llaves.png, id=672, 722.043pt x 635.319pt>
 File: figuras/B_esq_llaves.png Graphic file (type png)
 <use figuras/B_esq_llaves.png>
-Package pdftex.def Info: figuras/B_esq_llaves.png  used on input line 400.
+Package pdftex.def Info: figuras/B_esq_llaves.png  used on input line 401.
 (pdftex.def)             Requested size: 259.7752pt x 228.56924pt.
  [17 <./figuras/B_esq_llaves.png>] [18 <./figuras/B_esq_entrada.png> <./figuras
 /B_esq_control.png>] (./tab_B_tiempo.tex) [19]
-<figuras/B_secuencia.png, id=699, 520.344pt x 231.264pt>
+<figuras/B_secuencia.png, id=706, 520.344pt x 231.264pt>
 File: figuras/B_secuencia.png Graphic file (type png)
 <use figuras/B_secuencia.png>
-Package pdftex.def Info: figuras/B_secuencia.png  used on input line 456.
+Package pdftex.def Info: figuras/B_secuencia.png  used on input line 457.
 (pdftex.def)             Requested size: 401.47144pt x 178.44081pt.
  [20 <./figuras/B_secuencia.png>] [21] [22] (./tab_B_consumo.tex)
-<figuras/B_admisible.png, id=743, 476.982pt x 245.718pt>
+<figuras/B_admisible.png, id=750, 476.982pt x 245.718pt>
 File: figuras/B_admisible.png Graphic file (type png)
 <use figuras/B_admisible.png>
-Package pdftex.def Info: figuras/B_admisible.png  used on input line 530.
+Package pdftex.def Info: figuras/B_admisible.png  used on input line 531.
 (pdftex.def)             Requested size: 368.40585pt x 189.78833pt.
  [23] [24 <./figuras/B_admisible.png>]
-<figuras/B_montecarlo.png, id=768, 520.344pt x 224.037pt>
+<figuras/B_montecarlo.png, id=775, 520.344pt x 224.037pt>
 File: figuras/B_montecarlo.png Graphic file (type png)
 <use figuras/B_montecarlo.png>
-Package pdftex.def Info: figuras/B_montecarlo.png  used on input line 560.
+Package pdftex.def Info: figuras/B_montecarlo.png  used on input line 561.
 (pdftex.def)             Requested size: 448.6987pt x 193.19792pt.
 
 [25 <./figuras/B_montecarlo.png>]
-Underfull \hbox (badness 2229) in paragraph at lines 586--587
+Underfull \hbox (badness 2229) in paragraph at lines 587--588
 []\T1/Roboto-LF/regular/n/10.95 Se par-te del mo-de-lo FMEA de A3, ex-por-ta-do
  fi-la por fi-la con to-dos sus fac-to-res (script
  []
 
 (./tab_fams.tex [26]) (./tab_B_cambios.tex)
-<figuras/B_comparacion.png, id=817, 476.982pt x 231.264pt>
+<figuras/B_comparacion.png, id=824, 476.982pt x 231.264pt>
 File: figuras/B_comparacion.png Graphic file (type png)
 <use figuras/B_comparacion.png>
-Package pdftex.def Info: figuras/B_comparacion.png  used on input line 604.
+Package pdftex.def Info: figuras/B_comparacion.png  used on input line 605.
 (pdftex.def)             Requested size: 354.23695pt x 171.75374pt.
  [27] (./tab_B_subsis.tex)
-<figuras/B_pareto_p3.png, id=831, 520.344pt x 317.988pt>
+<figuras/B_pareto_p3.png, id=838, 520.344pt x 317.988pt>
 File: figuras/B_pareto_p3.png Graphic file (type png)
 <use figuras/B_pareto_p3.png>
-Package pdftex.def Info: figuras/B_pareto_p3.png  used on input line 614.
+Package pdftex.def Info: figuras/B_pareto_p3.png  used on input line 615.
 (pdftex.def)             Requested size: 434.5298pt x 265.56027pt.
  [28 <./figuras/B_comparacion.png> <./figuras/B_pareto_p3.png>] (./tab_B_S.tex)
  [29]
 (./tab_B_juntas.tex) [30]
-<figuras/B_juntas.png, id=876, 534.798pt x 231.264pt>
+<figuras/B_juntas.png, id=883, 534.798pt x 231.264pt>
 File: figuras/B_juntas.png Graphic file (type png)
 <use figuras/B_juntas.png>
-Package pdftex.def Info: figuras/B_juntas.png  used on input line 665.
+Package pdftex.def Info: figuras/B_juntas.png  used on input line 666.
 (pdftex.def)             Requested size: 448.6987pt x 194.03458pt.
  (./tab_B_mejoras.tex) [31 <./figuras/B_juntas.png>]
 (./tab_B_piloto.tex) [32] [33] (./tab_B_costo.tex) [34] (./tab_B_variantes.tex)
 (./tab_B_cambios_var.tex) [35]
-Underfull \hbox (badness 1571) in paragraph at lines 755--756
+Underfull \hbox (badness 1571) in paragraph at lines 756--757
 []\T1/Roboto-LF/regular/n/10.95 La RG 5608/2024 de AR-CA, en su tex-to ac-tua-l
 i-za-do (mo-di-fi-ca-da por RG 5631/2025 y RG
  []
 
 [36] [37] [38]
-Underfull \hbox (badness 3919) in paragraph at lines 802--803
+Underfull \hbox (badness 3919) in paragraph at lines 803--804
 []\T1/Roboto-LF/bold/n/10.95 Mismo mo-de-lo, sin ata-jos. \T1/cmtt/m/n/10.95 di
 senos_B.py \T1/Roboto-LF/regular/n/10.95 par-te de la lis-ta de ma-te-ria-les c
 om-ple-ta
  []
 
 
-Underfull \hbox (badness 1810) in paragraph at lines 802--803
+Underfull \hbox (badness 1810) in paragraph at lines 803--804
 \T1/Roboto-LF/regular/n/10.95 (\T1/cmtt/m/n/10.95 datos_placa.py\T1/Roboto-LF/r
 egular/n/10.95 ) y del mo-de-lo fi-la por fi-la de V3 (\T1/cmtt/m/n/10.95 filas
 _B_geo.json\T1/Roboto-LF/regular/n/10.95 ). Ca-da cam-bio
@@ -888,35 +888,34 @@ _B_geo.json\T1/Roboto-LF/regular/n/10.95 ). Ca-da cam-bio
 (./tab_B_disenos.tex) [40] (./tab_B_disenos_energia.tex) [41]
 (./tab_B_disenos_riesgos.tex [42]) (./tab_B_disenos_mc.tex)
 LaTeX Font Info:    Font shape `T1/Roboto-LF/b/n' aliased to
-(Font)              `T1/Roboto-LF/bold/n' on input line 864.
+(Font)              `T1/Roboto-LF/bold/n' on input line 865.
 LaTeX Font Info:    Font shape `T1/Roboto-LF/bold/n' will be
-(Font)              scaled to size 9.0pt on input line 864.
+(Font)              scaled to size 9.0pt on input line 865.
  [43] [44]
-(./tab_B_comparacion.tex) [45] (./tab_B_opt.tex) [46] [47]
-<figuras/fig_sim_modelos.png, id=1067, 903.375pt x 260.172pt>
+(./tab_B_comparacion.tex) [45] (./tab_B_opt.tex) [46] (./tab_B_cf.tex)
+(./tab_B_ptc.tex) [47] [48] [49]
+<figuras/fig_sim_modelos.png, id=1117, 903.375pt x 260.172pt>
 File: figuras/fig_sim_modelos.png Graphic file (type png)
 <use figuras/fig_sim_modelos.png>
-Package pdftex.def Info: figuras/fig_sim_modelos.png  used on input line 947.
+Package pdftex.def Info: figuras/fig_sim_modelos.png  used on input line 974.
 (pdftex.def)             Requested size: 472.31595pt x 136.0286pt.
- [48 <./figuras/fig_sim_modelos.png>]
-<figuras/fig_sim_formas.png, id=1079, 903.375pt x 462.528pt>
+<figuras/fig_sim_formas.png, id=1121, 903.375pt x 462.528pt>
 File: figuras/fig_sim_formas.png Graphic file (type png)
 <use figuras/fig_sim_formas.png>
-Package pdftex.def Info: figuras/fig_sim_formas.png  used on input line 958.
+Package pdftex.def Info: figuras/fig_sim_formas.png  used on input line 985.
 (pdftex.def)             Requested size: 472.31595pt x 241.82864pt.
- (./tab_B_sim_res.tex)
-<figuras/fig_sim_mc.png, id=1080, 903.375pt x 274.626pt>
+ (./tab_B_sim_res.tex) [50 <./figuras/fig_sim_modelos.png>]
+<figuras/fig_sim_mc.png, id=1129, 903.375pt x 274.626pt>
 File: figuras/fig_sim_mc.png Graphic file (type png)
 <use figuras/fig_sim_mc.png>
-Package pdftex.def Info: figuras/fig_sim_mc.png  used on input line 966.
+Package pdftex.def Info: figuras/fig_sim_mc.png  used on input line 993.
 (pdftex.def)             Requested size: 472.31595pt x 143.58575pt.
- [49 <./figuras/fig_sim_formas.png>]
-[50 <./figuras/fig_sim_mc.png>] [51] [52] [53] [54] [55] [56] [57] [58]
-[59] (./tab_B_bom.tex [60]) [61] (./tab_B_sim_modelos.tex [62
+ [51 <./figuras/fig_sim_formas.png>] [52 <./figuras/fig_sim_mc.png>] [53] [54] 
+[55] [56] [57] [58] [59] [60] [61] (./tab_B_bom.tex [62]) [63]
+(./tab_B_sim_modelos.tex [64
 
-])
-(./tab_B_conteo.tex) (./tab_B_memoria.tex [63] [64] [65]) [66]
-(./tab_B_hash.tex) (./tab_B_embed.tex
+]) (./tab_B_conteo.tex) (./tab_B_memoria.tex
+[65] [66] [67]) [68] (./tab_B_hash.tex) (./tab_B_embed.tex
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 1.
@@ -1079,17 +1078,66 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 27.
 
-<<LEEME_auditor.txt>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 27.
+
+<<variantes_cf_B.py>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 28.
 
-<<referencias_B.tex>><<VARIANTES.md>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 28.
+
+<<variantes_cf_B.json>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 29.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 29.
+
+<<variantes_ptc_B.json>>
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `subscript' on input line 30.
 
-<<hashes_B.py>>) [67] (./referencias_B.tex [68] [69] [70] [71] [72]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 30.
+
+<<variantes_sens_B.json>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 31.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 31.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 31.
+
+<<variantes_cf_B_casos.jsonl>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 32.
+
+<<LEEME_auditor.txt>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 33.
+
+<<referencias_B.tex>><<VARIANTES.md>>
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 35.
+
+<<hashes_B.py>>) [69] (./referencias_B.tex [70] [71] [72] [73] [74]
 Underfull \hbox (badness 2753) in paragraph at lines 62--63
 []\T1/Roboto-LF/regular/n/10.95 Samsung Electro-Mechanics, p·-gi-nas de pro-duc
 -to de MLCC con las cur-vas de po-la-
@@ -1101,7 +1149,7 @@ Underfull \hbox (badness 4001) in paragraph at lines 62--63
 e CL21A106KAYNNN, CL31A106KBHNNN,
  []
 
-) [73] (./informe_retardo_A3B.aux
+[75]) [76] (./informe_retardo_A3B.aux
 LaTeX Info: Redefining \. on input line 7.
 LaTeX Info: Redefining \% on input line 7.
 )
@@ -1110,13 +1158,13 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `informe_retardo_A3B.out' has not changed.
-(rerunfilecheck)             Checksum: B386D40B29667716D825C00738F08D01;16043.
+(rerunfilecheck)             Checksum: F1CEB34D9708F04086B699104F101239;16384.
  ) 
 Here is how much of TeX's memory you used:
- 16698 strings out of 476120
- 269000 string characters out of 5793656
- 1998975 words of memory out of 5000000
- 38006 multiletter control sequences out of 15000+600000
+ 16730 strings out of 476120
+ 269405 string characters out of 5793656
+ 1999975 words of memory out of 5000000
+ 38021 multiletter control sequences out of 15000+600000
  664922 words of font info for 122 fonts, out of 8000000 for 9000
  40 hyphenation exceptions out of 8191
  75i,16n,117p,1647b,789s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1141,10 +1189,10 @@ type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0
 900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb></usr/share/
 texmf/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on informe_retardo_A3B.pdf (74 pages, 2775753 bytes).
+Output written on informe_retardo_A3B.pdf (77 pages, 2853647 bytes).
 PDF statistics:
- 1645 PDF objects out of 1728 (max. 8388607)
- 1442 compressed objects within 15 object streams
- 329 named destinations out of 1000 (max. 500000)
- 986 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1723 PDF objects out of 1728 (max. 8388607)
+ 1503 compressed objects within 16 object streams
+ 340 named destinations out of 1000 (max. 500000)
+ 1034 words of extra memory for PDF output out of 10000 (max. 10000000)
 

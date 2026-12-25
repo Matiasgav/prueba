@@ -330,25 +330,52 @@
 \newlabel{sec:dis_opt}{{16.11}{46}{¿Son óptimos? Búsqueda exhaustiva y variantes nuevas}{subsection.16.11}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {31}{\ignorespaces Diseños actuales y candidatos nuevos (N1–N4) con bloqueo y protección. «Pareto costo–$J$»: ninguna de las 216 combinaciones es a la vez más barata y de menor $J$. N1–N4 no están simulados eléctricamente (sección~\ref {sec:sim}); combinan bloques que sí lo están.}}{46}{table.caption.45}\protected@file@percent }
 \newlabel{tab:dis_opt}{{31}{46}{Diseños actuales y candidatos nuevos (N1–N4) con bloqueo y protección. «Pareto costo–$J$»: ninguna de las 216 combinaciones es a la vez más barata y de menor $J$. N1–N4 no están simulados eléctricamente (sección~\ref {sec:sim}); combinan bloques que sí lo están}{table.caption.45}{}}
+\citation{lcsc2}
+\citation{lcsc25}
+\citation{zkesr}
+\citation{fk}
+\citation{rst}
+\citation{rv32}
+\citation{rv33}
+\citation{rv34}
+\citation{lcsc2}
+\citation{lcsc25}
+\citation{zkesr}
+\citation{fk}
+\citation{rst}
+\citation{rv32}
+\citation{rv33}
+\citation{rv34}
+\citation{bournsb}
+\citation{lcsc25}
+\@writefile{toc}{\contentsline {subsection}{\numberline {16.12}Más capacidad en lugar de un capacitor de baja ESR}{47}{subsection.16.12}\protected@file@percent }
+\newlabel{sec:dis_cf}{{16.12}{47}{Más capacidad en lugar de un capacitor de baja ESR}{subsection.16.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {32}{\ignorespaces Opciones de $C_F$ con la topología de V3 y la PTC actual (MF-MSMF010, 15~Ω máx.). «Esquina»: la peor de las dos esquinas de 10,8~V, con la tensión de $C_F$ al final del pulso de 300~ms. «MC mín.»: mínimo de 20 casos (10 sorteos × V30 y V50, se muestra V50). «Fuga crít./cat.»: fuga que baja V50 a 3~A$^2$·ms{} con piezas típicas, frente a la máxima de catálogo a 2~min. Precios por 500–1000~u \cite  {lcsc2,lcsc25}; hojas \cite  {zkesr,fk,rst,rv32,rv33,rv34}.}}{47}{table.caption.46}\protected@file@percent }
+\newlabel{tab:dis_cf}{{32}{47}{Opciones de $C_F$ con la topología de V3 y la PTC actual (MF-MSMF010, 15~Ω máx.). «Esquina»: la peor de las dos esquinas de 10,8~V, con la tensión de $C_F$ al final del pulso de 300~ms. «MC mín.»: mínimo de 20 casos (10 sorteos × V30 y V50, se muestra V50). «Fuga crít./cat.»: fuga que baja V50 a 3~\Asms {} con piezas típicas, frente a la máxima de catálogo a 2~min. Precios por 500–1000~u \cite {lcsc2,lcsc25}; hojas \cite {zkesr,fk,rst,rv32,rv33,rv34}}{table.caption.46}{}}
+\citation{rv32}
+\citation{rv34}
+\citation{rst}
+\@writefile{lot}{\contentsline {table}{\numberline {33}{\ignorespaces $C_F$ × PTC F1 con la topología de V3. «Aceptada» y $J$: modelo de \texttt  {disenos\_B.evaluar} con el precio de cada pieza (las probabilidades de falla de F1 no cambian). «9,0~V»: tensión máxima de $C_F$ al final de un pulso de 9,0~V (requisito < 1~V).}}{48}{table.caption.47}\protected@file@percent }
+\newlabel{tab:dis_ptc}{{33}{48}{$C_F$ × PTC F1 con la topología de V3. «Aceptada» y $J$: modelo de \texttt {disenos\_B.evaluar} con el precio de cada pieza (las probabilidades de falla de F1 no cambian). «9,0~V»: tensión máxima de $C_F$ al final de un pulso de 9,0~V (requisito < 1~V)}{table.caption.47}{}}
 \citation{ngspice}
-\@writefile{toc}{\contentsline {subsection}{\numberline {16.12}Lectura}{47}{subsection.16.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{47}{section.17}\protected@file@percent }
-\newlabel{sec:sim}{{17}{47}{Simulación eléctrica de los seis diseños}{section.17}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {17.1}Método}{47}{subsection.17.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {16.13}Lectura}{49}{subsection.16.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {17}Simulación eléctrica de los seis diseños}{49}{section.17}\protected@file@percent }
+\newlabel{sec:sim}{{17}{49}{Simulación eléctrica de los seis diseños}{section.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {17.1}Método}{49}{subsection.17.1}\protected@file@percent }
 \citation{semco}
 \citation{semco}
-\@writefile{toc}{\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{48}{subsection.17.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces (a) $R_{DS(on)}$ de la hoja (tabla y figura 5) y del modelo ajustado. (b) Ganancia del TL431 en el circuito de la figura 6-11 de la hoja: el modelo da 54,8~dB y cruza 0~dB en 1,20~MHz. (c) Capacidad de los MLCC contra tensión: puntos de Samsung \cite  {semco}, línea del ajuste usado.}}{48}{figure.caption.46}\protected@file@percent }
-\newlabel{fig:sim_modelos}{{11}{48}{(a) $R_{DS(on)}$ de la hoja (tabla y figura 5) y del modelo ajustado. (b) Ganancia del TL431 en el circuito de la figura 6-11 de la hoja: el modelo da 54,8~dB y cruza 0~dB en 1,20~MHz. (c) Capacidad de los MLCC contra tensión: puntos de Samsung \cite {semco}, línea del ajuste usado}{figure.caption.46}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {17.3}Resultados}{49}{subsection.17.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces V3 nominal (12~V, 25~°C, piezas típicas). (a) Carga de $C_F$ y arranque de VDD. (b) Corriente de línea. (c) Detalle de 30~µs a los 5~ms: el lazo TL431–Q\_in oscila a ≈ 600~kHz. (d) Accionamiento: el elemento conduce cuando sube el WAKE y $C_F$ se descarga hasta que Q1 deja de conducir.}}{49}{figure.caption.47}\protected@file@percent }
-\newlabel{fig:sim_formas}{{12}{49}{V3 nominal (12~V, 25~°C, piezas típicas). (a) Carga de $C_F$ y arranque de VDD. (b) Corriente de línea. (c) Detalle de 30~µs a los 5~ms: el lazo TL431–Q\_in oscila a ≈ 600~kHz. (d) Accionamiento: el elemento conduce cuando sube el WAKE y $C_F$ se descarga hasta que Q1 deja de conducir}{figure.caption.47}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {32}{\ignorespaces Resultados de la simulación por diseño (\texttt  {simulacion\_B.json}). «MC»: 40 sorteos por diseño, cada uno con V30 y V50. Entre paréntesis, el criterio. En las filas de bisección, el intervalo final (cumple–no cumple).}}{49}{table.caption.48}\protected@file@percent }
-\newlabel{tab:sim_res}{{32}{49}{Resultados de la simulación por diseño (\texttt {simulacion\_B.json}). «MC»: 40 sorteos por diseño, cada uno con V30 y V50. Entre paréntesis, el criterio. En las filas de bisección, el intervalo final (cumple–no cumple)}{table.caption.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {17.2}Validación de los modelos}{50}{subsection.17.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces (a) $R_{DS(on)}$ de la hoja (tabla y figura 5) y del modelo ajustado. (b) Ganancia del TL431 en el circuito de la figura 6-11 de la hoja: el modelo da 54,8~dB y cruza 0~dB en 1,20~MHz. (c) Capacidad de los MLCC contra tensión: puntos de Samsung \cite  {semco}, línea del ajuste usado.}}{50}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:sim_modelos}{{11}{50}{(a) $R_{DS(on)}$ de la hoja (tabla y figura 5) y del modelo ajustado. (b) Ganancia del TL431 en el circuito de la figura 6-11 de la hoja: el modelo da 54,8~dB y cruza 0~dB en 1,20~MHz. (c) Capacidad de los MLCC contra tensión: puntos de Samsung \cite {semco}, línea del ajuste usado}{figure.caption.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {17.3}Resultados}{51}{subsection.17.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces V3 nominal (12~V, 25~°C, piezas típicas). (a) Carga de $C_F$ y arranque de VDD. (b) Corriente de línea. (c) Detalle de 30~µs a los 5~ms: el lazo TL431–Q\_in oscila a ≈ 600~kHz. (d) Accionamiento: el elemento conduce cuando sube el WAKE y $C_F$ se descarga hasta que Q1 deja de conducir.}}{51}{figure.caption.49}\protected@file@percent }
+\newlabel{fig:sim_formas}{{12}{51}{V3 nominal (12~V, 25~°C, piezas típicas). (a) Carga de $C_F$ y arranque de VDD. (b) Corriente de línea. (c) Detalle de 30~µs a los 5~ms: el lazo TL431–Q\_in oscila a ≈ 600~kHz. (d) Accionamiento: el elemento conduce cuando sube el WAKE y $C_F$ se descarga hasta que Q1 deja de conducir}{figure.caption.49}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {34}{\ignorespaces Resultados de la simulación por diseño (\texttt  {simulacion\_B.json}). «MC»: 40 sorteos por diseño, cada uno con V30 y V50. Entre paréntesis, el criterio. En las filas de bisección, el intervalo final (cumple–no cumple).}}{51}{table.caption.50}\protected@file@percent }
+\newlabel{tab:sim_res}{{34}{51}{Resultados de la simulación por diseño (\texttt {simulacion\_B.json}). «MC»: 40 sorteos por diseño, cada uno con V30 y V50. Entre paréntesis, el criterio. En las filas de bisección, el intervalo final (cumple–no cumple)}{table.caption.50}{}}
 \citation{tl431s}
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) I$^2$t{} entregado al elemento. Los 480 casos accionan en la ventana y entregan más de 5~A$^2$·ms.}}{50}{figure.caption.49}\protected@file@percent }
-\newlabel{fig:sim_mc}{{13}{50}{Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) \Itt {} entregado al elemento. Los 480 casos accionan en la ventana y entregan más de 5~\Asms }{figure.caption.49}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {17.4}Lectura}{50}{subsection.17.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) I$^2$t{} entregado al elemento. Los 480 casos accionan en la ventana y entregan más de 5~A$^2$·ms.}}{52}{figure.caption.51}\protected@file@percent }
+\newlabel{fig:sim_mc}{{13}{52}{Monte Carlo de cada diseño: (a) accionamiento menos el retardo nominal; (b) \Itt {} entregado al elemento. Los 480 casos accionan en la ventana y entregan más de 5~\Asms }{figure.caption.51}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {17.4}Lectura}{52}{subsection.17.4}\protected@file@percent }
 \citation{tpl5010s}
 \citation{semco}
 \citation{zkesr}
@@ -359,23 +386,23 @@
 \citation{iec4-5}
 \citation{iec4-3}
 \citation{iec}
-\@writefile{toc}{\contentsline {subsection}{\numberline {17.5}Limitaciones}{51}{subsection.17.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {18}Pendientes y ensayos}{51}{section.18}\protected@file@percent }
-\newlabel{sec:pendientes}{{18}{51}{Pendientes y ensayos}{section.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {17.5}Limitaciones}{53}{subsection.17.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {18}Pendientes y ensayos}{53}{section.18}\protected@file@percent }
+\newlabel{sec:pendientes}{{18}{53}{Pendientes y ensayos}{section.18}{}}
 \gdef \LT@iii {\LT@entry 
     {1}{131.19194pt}\LT@entry 
     {1}{119.81102pt}\LT@entry 
     {1}{119.81102pt}\LT@entry 
     {1}{71.44142pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {33}{\ignorespaces Pendientes: la afirmación que condiciona cada uno, el criterio y el estado actual de esa afirmación.}}{52}{table.33}\protected@file@percent }
-\newlabel{tab:pendientes}{{33}{52}{Pendientes: la afirmación que condiciona cada uno, el criterio y el estado actual de esa afirmación}{table.33}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {35}{\ignorespaces Pendientes: la afirmación que condiciona cada uno, el criterio y el estado actual de esa afirmación.}}{54}{table.35}\protected@file@percent }
+\newlabel{tab:pendientes}{{35}{54}{Pendientes: la afirmación que condiciona cada uno, el criterio y el estado actual de esa afirmación}{table.35}{}}
 \gdef \LT@iv {\LT@entry 
     {1}{40.45274pt}\LT@entry 
     {1}{154.26378pt}\LT@entry 
     {1}{185.56198pt}\LT@entry 
     {1}{57.52458pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Respuesta a la auditoría}{53}{appendix.Alph1}\protected@file@percent }
-\newlabel{sec:auditoria}{{A}{53}{Respuesta a la auditoría}{appendix.Alph1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Respuesta a la auditoría}{55}{appendix.Alph1}\protected@file@percent }
+\newlabel{sec:auditoria}{{A}{55}{Respuesta a la auditoría}{appendix.Alph1}{}}
 \citation{mil344}
 \citation{harris80}
 \citation{oresjo}
@@ -385,8 +412,8 @@
     {1}{142.88284pt}\LT@entry 
     {1}{199.78836pt}\LT@entry 
     {1}{57.52458pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{54}{appendix.Alph2}\protected@file@percent }
-\newlabel{sec:auditoria2}{{B}{54}{Respuesta a la auditoría ampliada}{appendix.Alph2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Respuesta a la auditoría ampliada}{56}{appendix.Alph2}\protected@file@percent }
+\newlabel{sec:auditoria2}{{B}{56}{Respuesta a la auditoría ampliada}{appendix.Alph2}{}}
 \citation{lcsc24}
 \citation{ht7533}
 \citation{aods}
@@ -398,23 +425,23 @@
     {1}{137.19194pt}\LT@entry 
     {1}{228.2411pt}\LT@entry 
     {1}{43.2982pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{55}{appendix.Alph3}\protected@file@percent }
-\newlabel{sec:rev4}{{C}{55}{Respuesta a la revisión independiente de A3B.4}{appendix.Alph3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Respuesta a la revisión independiente de A3B.4}{57}{appendix.Alph3}\protected@file@percent }
+\newlabel{sec:rev4}{{C}{57}{Respuesta a la revisión independiente de A3B.4}{appendix.Alph3}{}}
 \citation{audit11}
 \gdef \LT@vii {\LT@entry 
     {1}{51.83368pt}\LT@entry 
     {1}{125.81102pt}\LT@entry 
     {1}{222.55022pt}\LT@entry 
     {1}{48.98866pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{58}{appendix.Alph4}\protected@file@percent }
-\newlabel{sec:audit11}{{D}{58}{Respuesta a la auditoría de arquitectura A3B.10}{appendix.Alph4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Respuesta a la auditoría de arquitectura A3B.10}{60}{appendix.Alph4}\protected@file@percent }
+\newlabel{sec:audit11}{{D}{60}{Respuesta a la auditoría de arquitectura A3B.10}{appendix.Alph4}{}}
 \citation{rev12}
 \gdef \LT@viii {\LT@entry 
     {1}{125.50148pt}\LT@entry 
     {1}{193.78836pt}\LT@entry 
     {1}{114.12054pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{59}{appendix.Alph5}\protected@file@percent }
-\newlabel{sec:rev12}{{E}{59}{Respuesta a la revisión de A3B.12}{appendix.Alph5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Respuesta a la revisión de A3B.12}{61}{appendix.Alph5}\protected@file@percent }
+\newlabel{sec:rev12}{{E}{61}{Respuesta a la revisión de A3B.12}{appendix.Alph5}{}}
 \gdef \LT@ix {\LT@entry 
     {1}{37.2982pt}\LT@entry 
     {1}{148.26378pt}\LT@entry 
@@ -424,10 +451,10 @@
     {3}{31.06398pt}\LT@entry 
     {3}{27.43198pt}\LT@entry 
     {1}{108.43008pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{60}{appendix.Alph6}\protected@file@percent }
-\newlabel{sec:bom}{{F}{60}{Lista de materiales y conexiones}{appendix.Alph6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {39}{\ignorespaces Lista de materiales y conexiones de la revisión B (de \texttt  {datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización.}}{60}{table.39}\protected@file@percent }
-\newlabel{tab:bom}{{39}{60}{Lista de materiales y conexiones de la revisión B (de \texttt {datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización}{table.39}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Lista de materiales y conexiones}{62}{appendix.Alph6}\protected@file@percent }
+\newlabel{sec:bom}{{F}{62}{Lista de materiales y conexiones}{appendix.Alph6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {41}{\ignorespaces Lista de materiales y conexiones de la revisión B (de \texttt  {datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización.}}{62}{table.41}\protected@file@percent }
+\newlabel{tab:bom}{{41}{62}{Lista de materiales y conexiones de la revisión B (de \texttt {datos\_placa.py}). Juntas: totales y críticas para P3. USD a 1000 u. Sin marca: verificado en LCSC el 24/12/2026 (código, fabricante, encapsulado y precio); «A3»: heredado de A3 sin re-verificar; «sup»: sin cotización}{table.41}{}}
 \citation{ngspice}
 \citation{aofig}
 \citation{aofig}
@@ -447,10 +474,10 @@
     {1}{71.44142pt}\LT@entry 
     {1}{194.09746pt}\LT@entry 
     {1}{193.78836pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{62}{appendix.Alph7}\protected@file@percent }
-\newlabel{sec:sim_modelos}{{G}{62}{Modelos de la simulación eléctrica}{appendix.Alph7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {40}{\ignorespaces Modelo de cada pieza en la simulación, con los datos de la hoja que lo fijan y el rango del Monte Carlo. «Supuesto»: sin dato publicado.}}{62}{table.40}\protected@file@percent }
-\newlabel{tab:sim_modelos}{{40}{62}{Modelo de cada pieza en la simulación, con los datos de la hoja que lo fijan y el rango del Monte Carlo. «Supuesto»: sin dato publicado}{table.40}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}Modelos de la simulación eléctrica}{64}{appendix.Alph7}\protected@file@percent }
+\newlabel{sec:sim_modelos}{{G}{64}{Modelos de la simulación eléctrica}{appendix.Alph7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {42}{\ignorespaces Modelo de cada pieza en la simulación, con los datos de la hoja que lo fijan y el rango del Monte Carlo. «Supuesto»: sin dato publicado.}}{64}{table.42}\protected@file@percent }
+\newlabel{tab:sim_modelos}{{42}{64}{Modelo de cada pieza en la simulación, con los datos de la hoja que lo fijan y el rango del Monte Carlo. «Supuesto»: sin dato publicado}{table.42}{}}
 \gdef \LT@xi {\LT@entry 
     {1}{64.75095pt}\LT@entry 
     {1}{104.58464pt}\LT@entry 
@@ -463,10 +490,10 @@
     {1}{11.3149pt}\LT@entry 
     {1}{8.94312pt}\LT@entry 
     {2}{44.11131pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{63}{appendix.Alph8}\protected@file@percent }
-\newlabel{sec:memoria}{{H}{63}{Memoria de cálculo de probabilidades}{appendix.Alph8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {41}{\ignorespaces Filas del anexo por etiqueta.}}{63}{table.caption.50}\protected@file@percent }
-\newlabel{tab:conteo}{{41}{63}{Filas del anexo por etiqueta}{table.caption.50}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Memoria de cálculo de probabilidades}{65}{appendix.Alph8}\protected@file@percent }
+\newlabel{sec:memoria}{{H}{65}{Memoria de cálculo de probabilidades}{appendix.Alph8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {43}{\ignorespaces Filas del anexo por etiqueta.}}{65}{table.caption.52}\protected@file@percent }
+\newlabel{tab:conteo}{{43}{65}{Filas del anexo por etiqueta}{table.caption.52}{}}
 \gdef \LT@xii {\LT@entry 
     {1}{64.75095pt}\LT@entry 
     {1}{104.58464pt}\LT@entry 
@@ -575,8 +602,8 @@
 \citation{docdis}
 \citation{prueba}
 \citation{informe}
-\@writefile{toc}{\contentsline {section}{\numberline {I}Archivos}{67}{appendix.Alph9}\protected@file@percent }
-\newlabel{sec:archivos}{{I}{67}{Archivos}{appendix.Alph9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Archivos}{69}{appendix.Alph9}\protected@file@percent }
+\newlabel{sec:archivos}{{I}{69}{Archivos}{appendix.Alph9}{}}
 \bibcite{mil217}{1}
 \bibcite{ptc}{2}
 \bibcite{aos}{3}
@@ -644,4 +671,9 @@
 \bibcite{bourns}{60}
 \bibcite{semco}{61}
 \bibcite{zkesr}{62}
-\gdef \@abspage@last{74}
+\bibcite{bournsb}{63}
+\bibcite{lcsc25}{64}
+\bibcite{rv32}{65}
+\bibcite{rv33}{66}
+\bibcite{rv34}{67}
+\gdef \@abspage@last{77}
