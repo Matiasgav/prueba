@@ -29,7 +29,7 @@ ARCH = [("datos_placa.py", "entrada: piezas, conexiones, juntas, precios"),
         ("simulacion_c1_B_casos.jsonl", "cada caso simulado de C1"), ("simulacion_c1_tablas_B.py", "tablas de la consigna C1"),
         ("hojas/PJM2309PSA_PJSEMI.pdf", "hoja de datos [pjm]"), ("hojas/BC846B_FOSAN.pdf", "hoja de datos [bc846]"),
         ("hojas/BZT52C20_FOSAN.pdf", "hoja de datos [bzt]"), ("hojas/JK-mSMD030-60_Jinrui.pdf", "hoja de datos [jk]"),
-        ("hojas/225RV0038_KNSCHA_RVT.pdf", "hoja y catálogo [rvt]"), ("hojas/ERJ-P_Panasonic.pdf", "hoja de datos [erjp]"),
+        ("hojas/225RV0038_KNSCHA_RVT.pdf", "hoja y catálogo [rvt]"), ("hojas/ERJ-P_Panasonic.pdf", "hoja de datos [erjp]"), ("hojas/INR18650-25R_Samsung.pdf", "especificación de la celda [s25r]"),
         ("hashes_B.py", "este script (no se modifica al correr)")]
 # Todos los archivos de ARCH, más las tablas que lee el informe, se adjuntan dentro del PDF (paquete embedfile).
 EMB = [f for f, _ in ARCH]

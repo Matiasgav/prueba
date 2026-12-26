@@ -5,6 +5,7 @@
 \textbf{N7} (rediseño) & 1,6587 & -0,34~\% & 1 en 8.339 & 2,910 & \texttt{dd8a8072}\\
 \textbf{N8} (rediseño) & 1,6144 & -3,00~\% & 1 en 8.547 & 2,837 & \texttt{0f8f1a7c}\\
 \textbf{N9} (rediseño) & 1,6269 & -2,25~\% & 1 en 8.335 & 2,879 & \texttt{7ffe71eb}\\
+\textbf{N10} (rediseño) & 1,6620 & -0,14~\% & 1 en 8.084 & 2,952 & \texttt{4b37e7c6}\\
 \midrule
 N5 con C\_F RVT (sin otro cambio; no responde a C1) & 1,6552 & -0,55~\% & 1 en 8.871 & 2,835 & \texttt{40d2e8af}\\
 N6 con C\_REF de 1 \textmu{}F en lugar de 100 nF & 1,6664 & 0,12~\% & 1 en 8.084 & 2,956 & \texttt{4edfc308}\\
@@ -20,4 +21,7 @@ N7 con el emisor de Q\_ov y R\_be en N\_K (sin piezas nuevas) & 1,6587 & -0,34~\
 N8 con U\_SOB $\approx$ 26 V (BZT52C24, C\_F de 35 V, C\_loc de 50 V): solo precio, sin simular & 1,6872 & 1,37~\% & 1 en 8.547 & 2,910 & \texttt{dd232334}\\
 N9 con U\_SOB $\approx$ 26 V (ídem): solo precio, sin simular & 1,6997 & 2,12~\% & 1 en 8.335 & 2,952 & \texttt{80e515da}\\
 N8 con bloqueo por PNP sobre la gate (PUMD3) y R\_G 2512 en lugar del cascodo & 1,6312 & -1,99~\% & 1 en 8.875 & 2,811 & \texttt{3e92c3a9}\\
+N10 con R\_U1 22,1 k$\Omega$ y R\_GS 3,3 k$\Omega$ (primera iteración: el peor sorteo carga completo recién con 10,05 V) & 1,6620 & -0,14~\% & 1 en 8.084 & 2,952 & \texttt{bee508ff}\\
+N10 con R\_G 1,5 k$\Omega$ en lugar de R\_GS 10 k$\Omega$ (mismo efecto en la simulación; agrega un tipo de pieza) & 1,6639 & -0,03~\% & 1 en 8.084 & 2,953 & \texttt{c71929a1}\\
+N10 con D\_eb BAV70 (sin el transitorio de V\_EB inversa de Q\_c) & 1,6744 & 0,61~\% & 1 en 7.894 & 2,994 & \texttt{77fc7500}\\
 \bottomrule\end{tabular}}

@@ -1,0 +1,54 @@
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright}p{1.0cm}>{\raggedright}p{5.4cm}>{\raggedright}p{1.3cm}rrrr>{\raggedright\arraybackslash}p{3.4cm}}
+\caption{Lista de materiales y conexiones de N10, configuración \texttt{4b37e7c6} (48 posiciones; de \texttt{disenos\_B.py}, la misma lista con la que se calculan su costo, P1--P4 y su simulación). USD a 1000~u; marcas de precio como en la tabla~\ref{tab:bom}. $\star$: cambia respecto de V3. Salen de V3: F1, D3, Q4, R8, R7, DZ, C8.}\label{tab:bom_N10}\\
+\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endfirsthead
+\toprule Ref. & Descripción & Encaps. & Cant. & USD & Juntas & Crít. & Conexiones\\\midrule\endhead
+J1 & Cables de línea IN A, IN B pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & IN\_A, IN\_B\\
+R\_s $\star$ & 4,7 Ω anti-pulso & 1206 & 1 & 0,0100 A3 & 2 & 2 & N\_QD $\to$ V\_CF\\
+D1 $\star$ & Puente rectificador MB10S (MDD, MB10S-50MIL); la fuga del informe es de la hoja onsemi & MBS-4 & 1 & 0,0187 & 4 & 4 & ~: IN\_A, IN\_B; +: V\_R; $-$: GND\\
+D6 $\star$ & Doble diodo de cátodo común BAV70 (sensado del umbral) & SOT-23 & 1 & 0,0050 sup & 3 & 3 & A1: IN\_A; A2: IN\_B; K: V\_SEN\\
+R\_U1 $\star$ & 21,5 kΩ 1 \% (divisor del umbral, superior) & 0603 & 1 & 0,0012 A3 & 2 & 2 & V\_SEN $\to$ REF\\
+R\_U2 & 10,0 kΩ 1 \% (divisor del umbral, inferior) & 0603 & 1 & 0,0012 A3 & 2 & 0 & REF $\to$ GND\\
+U\_in $\star$ & Referencia TL431B (±0,5 \%), umbral de carga & SOT-23 & 1 & 0,0300 A3 & 3 & 3 & K: N\_K; A: GND; REF: REF\\
+R\_GS $\star$ & 10 kΩ (gate--source de Q\_in) & 0603 & 1 & 0,0012 A3 & 2 & 0 & V\_R -- G\_IN\\
+R\_G & 3,3 kΩ (gate de Q\_in al TL431) & 0603 & 1 & 0,0012 A3 & 2 & 2 & G\_IN -- G\_Q\\
+Q\_in $\star$ & P-MOS PJSEMI PJM2309PSA, 60 V, llave de carga & SOT-23 & 1 & 0,0426 & 3 & 3 & S: V\_R; D: N\_QD; G: G\_IN\\
+C\_F $\star$ & Electrolítico de aluminio KNSCHA 225RV0038, 470 µF 25 V, serie RVT (uso general) & ø8 × 10,2 SMD & 1 & 0,0372 & 2 & 2 & +: V\_CF; $-$: GND\\
+R\_bleed & 10 MΩ & 0603 & 1 & 0,0012 A3 & 2 & 0 & V\_CF -- GND\\
+R\_D2 & 100 Ω (limita la corriente de carga de C\_loc) & 0603 & 1 & 0,0012 A3 & 2 & 2 & V\_CF $\to$ N\_D2\\
+D2 & Diodo Nexperia BAS116H,115 (fuga de pA) & SOD-123F & 1 & 0,0401 & 2 & 2 & A: N\_D2; K: V\_LOC\\
+C\_loc & 10 µF 25 V X5R (Samsung CL21A106KAYNNNE) & 0805 & 1 & 0,0143 & 2 & 2 & V\_LOC -- GND\\
+U2 & LDO Holtek HT7533-1, 3,3 V, 100 mA & SOT-89-3 & 1 & 0,0764 & 3 & 3 & VIN: V\_LOC; GND; VOUT: VDD\\
+C4 & 1 µF 50 V X5R (salida del LDO; Samsung CL10A105KB8NNNC) & 0603 & 1 & 0,0067 & 2 & 0 & VDD -- GND\\
+C5 & 100 nF 50 V X7R (Yageo CC0603KRX7R9BB104) & 0603 & 1 & 0,0035 & 2 & 0 & VDD -- GND\\
+D5 & Zener 4,7 V de baja fuga (clamp de VDD) & SOD-323 & 1 & 0,0110 A3 & 2 & 0 & VDD -- GND\\
+U4 & Temporizador TI TPL5010DDCR ($-$40 a +105 °C) & SOT-23-Thin-6 & 1 & 0,1949 & 6 & 5 & 1 VDD; 2 GND; 3 DELAY: R\_T; 4 DONE: N\_DN; 5 WAKE; 6 RSTn sin conexión\\
+C\_U4 & 100 nF 50 V X7R (desacople de U4; Yageo CC0603KRX7R9BB104) & 0603 & 1 & 0,0035 & 2 & 0 & VDD -- GND\\
+R\_T & Resistor de tiempo, 0,1 \%, 25 ppm/°C (valor por variante) & 0603 & 1 & 0,0080 A3 & 2 & 2 & DELAY -- GND\\
+R\_DN & 1 MΩ 1 \% (flanco único de DONE) & 0603 & 1 & 0,0012 sup & 2 & 2 & VDD -- N\_DN\\
+C\_DN & 4,7 µF X7R 16 V 10 \% (flanco único de DONE) & 0805 & 1 & 0,0060 sup & 2 & 2 & N\_DN -- GND\\
+Q5A & N-MOS AO3400A, retardo de habilitación, superior del par en serie (V3, A3B.10) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: N\_H; D: HAB; S: N\_S5\\
+Q5B & N-MOS AO3400A, retardo de habilitación, inferior del par en serie (V3, A3B.10) & SOT-23 & 1 & 0,0467 & 3 & 0 & G: N\_H; D: N\_S5; S: GND\\
+R\_H & 1,3 MΩ 1 \% (descarga de las gates de Q5A y Q5B) & 0603 & 1 & 0,0012 A3 & 2 & 2 & N\_H -- GND\\
+C\_H & 10 µF 25 V X5R 1206 (acople VDD $\to$ gates de Q5A y Q5B; Samsung CL31A106KBHNNNE) & 1206 & 1 & 0,0465 & 2 & 0 & VDD -- N\_H\\
+J5 & Lazo de habilitación: dos cables pasados y doblados en agujero pasante y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 0 & N\_L, GND\\
+R\_L & 100 Ω (serie del lazo) & 0603 & 1 & 0,0012 A3 & 2 & 0 & HAB -- N\_L\\
+R6 & 100 kΩ (pull-down de la gate de Q2) & 0603 & 1 & 0,0012 A3 & 2 & 0 & HAB -- GND\\
+C9 & 4,7 nF X7R (gate--source de Q2) & 0603 & 1 & 0,0020 A3 & 2 & 0 & HAB -- GND\\
+R11 $\star$ & 1 kΩ (WAKE a la gate de Q1) & 0603 & 1 & 0,0012 A3 & 2 & 2 & WAKE $\to$ G1\\
+R10 $\star$ & 100 kΩ (pull-down de la gate de Q1) & 0603 & 1 & 0,0012 A3 & 2 & 0 & G1 -- GND\\
+Q1 $\star$ & N-MOS AO3400A, llave superior del par del lado bajo & SOT-23 & 1 & 0,0467 & 3 & 3 & G: G1; D: LOAD$-$; S: N\_Q\\
+R12 & 10 kΩ (WAKE hacia ACT\_B) & 0603 & 1 & 0,0012 A3 & 2 & 2 & WAKE $\to$ ACT\_B\\
+R9 & 1 kΩ (ACT\_B a la gate de Q2) & 0603 & 1 & 0,0012 A3 & 2 & 2 & ACT\_B $\to$ HAB\\
+Q2 $\star$ & N-MOS AO3400A, llave del lado bajo & SOT-23 & 1 & 0,0467 & 3 & 3 & G: HAB; D: N\_Q; S: GND\\
+J4 $\star$ & Cables del elemento calefactor pasados y doblados en agujero pasante (terminación mecánica) y soldados & 2 agujeros & 1 & 0,0000 A3 & 2* & 2 & V\_CF, LOAD$-$\\
+Q\_c $\star$ & NPN FOSAN BC846B, 65 V, cascodo del TL431 (V\_KA ≤ V\_B $-$ 0,6 V) & SOT-23 & 1 & 0,0067 & 3 & 3 & C: G\_Q; B: N\_CB; E: N\_K\\
+R\_cb $\star$ & 100 kΩ (base del cascodo desde V\_SEN) & 0603 & 1 & 0,0012 A3 & 2 & 2 & V\_SEN -- N\_CB\\
+Q\_ov $\star$ & NPN FOSAN BC846B, 65 V, bloqueo de sobretensión (apaga el cascodo) & SOT-23 & 1 & 0,0067 & 3 & 0 & C: N\_CB; B: N\_OB; E: GND\\
+D\_ov $\star$ & Zener FOSAN BZT52C22 (20,8--23,3 V a 5 mA), umbral de sobretensión & SOD-123 & 1 & 0,0091 & 2 & 0 & K: V\_SEN; A: N\_Z\\
+R\_z $\star$ & 10 kΩ (serie del zener del bloqueo) & 0603 & 1 & 0,0012 A3 & 2 & 0 & N\_Z -- N\_OB\\
+R\_be $\star$ & 10 kΩ (base--emisor de Q\_ov) & 0603 & 1 & 0,0012 A3 & 2 & 0 & N\_OB -- GND\\
+R\_hy $\star$ & 1 MΩ 1 \% (histéresis: de G\_Q a la base de Q\_ov) & 0603 & 1 & 0,0012 sup & 2 & 0 & G\_Q -- N\_OB\\
+C\_Fb $\star$ & Electrolítico de aluminio KNSCHA 225RV0038, 470 µF 25 V, serie RVT (uso general) (segundo, en paralelo) & ø8 × 10,2 SMD & 1 & 0,0372 & 2 & 2 & +: V\_CF; $-$: GND\\
+C\_REF $\star$ & 100 nF 50 V X7R (filtro de REF: estabilidad del lazo y retardo de habilitación; Yageo CC0603KRX7R9BB104) & 0603 & 1 & 0,0035 & 2 & 2 & REF -- GND\\
+\midrule \multicolumn{4}{l}{Total (* = a mano)} & 0,8280 & 106+6* & 64+4* & \\
+\bottomrule\end{longtable}}

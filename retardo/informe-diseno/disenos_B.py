@@ -379,6 +379,27 @@ def c_cf_doble(st):
     st["log"].append(("cf_doble", "C_F: dos " + c["desc"].split(",")[0].replace("Electrolítico de aluminio ", "") + " en paralelo (940 µF)",
                       "[rvt]" if "RV" in c["desc"] else "[rst] [lcsc2]"))
 
+def c_zov22(st):
+    """Rango operativo para baterías de taladro de 12 y 18 V (A3B.20): D_ov BZT52C22 (20,8–23,3 V a 5 mA; misma hoja FOSAN
+    [bzt]; LCSC C5353045, 0,0091 USD a 500 u, 25/12/2026) en lugar de la C20: U_SOB sube unos 2 V, sobre los 21,0 V de una
+    batería de 18 V (5 celdas) recién cargada."""
+    bom_get(st, "D_ov").update(desc="Zener FOSAN BZT52C22 (20,8–23,3 V a 5 mA), umbral de sobretensión", lcsc="C5353045", usd=0.0091)
+    st["log"].append(("zov22", "D_ov BZT52C22 (U_SOB ≈ 22,4–25,6 V)", "[bzt] [lcsc_c22]"))
+
+def c_rgs10(st):
+    """Mando de gate de Q_in más fuerte (A3B.20): R_GS 10 kΩ en lugar de 3,3 kΩ (R_G sigue en 3,3 kΩ). Con 3,3/3,3 kΩ la gate
+    recibe la mitad de (línea − ≈ 2 V): con 10 V de línea, ≈ 4 V, y en frío Q_in queda en zona lineal y no carga C_F en los
+    300 ms (simulación, simulacion_c1_B.py). Con 10/3,3 kΩ recibe 10/13,3 = 0,75 de esa tensión: ≈ 6 V con 10 V y ≈ 17 V con
+    25 V (V_GS ±20 V [pjm]). R_GS disipa ≈ 28 mW con 25 V sostenidos. 10 kΩ ya está en la placa: no agrega un tipo de pieza.
+    Alternativa evaluada: R_G 1,5 kΩ (0,69 de la tensión; agrega un tipo y R_GS disipa 69 mW)."""
+    bom_get(st, "R_GS").update(desc="10 kΩ (gate–source de Q_in)")
+    st["log"].append(("rgs10", "R_GS 10 kΩ (mando de gate de Q_in con línea baja)", "[pjm] simulacion_c1_B.py"))
+
+def c_rg15(st):
+    """Alternativa evaluada (A3B.20): R_G 1,5 kΩ en lugar de 3,3 kΩ (0,69 de la tensión de mando; agrega un tipo de pieza)."""
+    bom_get(st, "R_G").update(desc="1,5 kΩ (gate de Q_in al TL431)")
+    st["log"].append(("rg15", "R_G 1,5 kΩ (mando de gate de Q_in con línea baja)", "[pjm] simulacion_c1_B.py"))
+
 def c_umbral(st, R1, linea_min, txt):
     """Umbral de carga U_SUB: R_U1 = R1 (E96). linea_min: tensión de línea mínima que carga en el peor caso (simulación)."""
     r = bom_get(st, "R_U1"); r["desc"] = f"{R1} kΩ 1 % (divisor del umbral, superior)".replace(".", ",")
@@ -525,7 +546,7 @@ DIS = [
 # A3B.19, rediseño por la consigna C1 (sin subir el costo por placa aceptada de N5). Los tres se apoyan en c_entrada_c1
 # (Q_in de 60 V, R_s y F1 después de Q_in, sensado en la línea, bloqueo de sobretensión con cascodo e histéresis) y en el
 # electrolítico KNSCHA RVT. El umbral de subtensión (R_U1) y la línea mínima de carga salen de simulacion_c1_B.py.
-UMBRAL = {"N6": (24.9, None), "N7": (35.7, None), "N8": (35.7, None), "N9": (35.7, None)}     # R_U1 (kΩ), línea mínima que carga (V, simulación)
+UMBRAL = {"N10": (21.5, None), "N6": (24.9, None), "N7": (35.7, None), "N8": (35.7, None), "N9": (35.7, None)}     # R_U1 (kΩ), línea mínima que carga (V, simulación)
 def _c1_resumen(k):
     f = os.path.join(HERE, "simulacion_c1_B.json")
     if not os.path.exists(f):
@@ -551,10 +572,13 @@ DIS += [
     ("N9", "rediseño C1 (A3B.19): N8 con D_eb BAV70 (sin el transitorio de V_EB inversa de Q_c en el encendido con sobretensión)",
      [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_sin_f1,
       lambda s: c_cref(s, 1.0), _umb("N9"), c_deb]),
+    ("N10", "baterías de taladro de 12 y 18 V (A3B.20): N6 con umbral de 21,5 kΩ, R_GS 10 kΩ (opera desde ≈ 9,7 V) y D_ov BZT52C22 (bloquea sobre ≈ 22,7 V)",
+     [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "cascodo"), c_sin_f1, c_cf_doble,
+      lambda s: c_cref(s, 0.1), _umb("N10"), c_zov22, c_rgs10]),
 ]
 OBJ = {"A": 1.0, "A′": 1.0, "B": 1.7, "C": 2.0, "D": 2.5}
 
-ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2", "N5": "N5", "N6": "N6", "N7": "N7", "N8": "N8", "N9": "N9"}   # sufijo de archivo de cada diseño
+ARCHIVO = {"V3": "V3", "A": "A", "A′": "Ap", "B": "B", "C": "C", "D": "D", "N2": "N2", "N5": "N5", "N6": "N6", "N7": "N7", "N8": "N8", "N9": "N9", "N10": "N10"}   # sufijo de archivo de cada diseño
 
 def _t(s):
     s = str(s)
@@ -660,7 +684,7 @@ if __name__ == "__main__":
             nmem[k] = tabla_memoria(k, ST[k], out[k], st3, out["V3"])
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{1.3cm}>{\raggedright}p{1.5cm}>{\raggedright}p{1.7cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.4cm}rl}",
          r"\toprule Diseño & Bloqueo de carga & Protección de entrada & Retardo de habilitación & Llaves de potencia & $C_F$ & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "V3", "D"]:
+    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "N10", "B", "C", "V3", "D"]:
         a_ = out[k]["arquitectura"]
         L.append(f"{k} & {a_['bloqueo'] if isinstance(a_['bloqueo'], str) else ('sí' if a_['bloqueo'] else 'no')}{' (Q\\_in doble)' if a_['q_in_doble'] else ''} & {a_['proteccion'] if isinstance(a_['proteccion'], str) else ('sí' if a_['proteccion'] else 'no')} & "
                  f"{ {'par': 'par Q5A--Q5B', 'simple': 'Q5 simple', 'no': 'no'}[a_['habilitacion']]} & {a_['llaves']} & {a_['cf']} & "
@@ -728,6 +752,12 @@ if __name__ == "__main__":
         ("N9_26V", "N9 con U_SOB ≈ 26 V (ídem): solo precio, sin simular", base6 + [c_sin_f1, lambda s: c_cref(s, 1.0), _umb("N9"), c_deb, c_sob26]),
         ("N8_pnp", "N8 con bloqueo por PNP sobre la gate (PUMD3) y R_G 2512 en lugar del cascodo",
          [lambda s: c_cf(s, "rvt"), c_llaves_bajo, c_ptc030, lambda s: c_entrada_c1(s, "pnp"), c_sin_f1, lambda s: c_cref(s, 1.0), _umb("N8")]),
+        ("N10_221", "N10 con R_U1 22,1 kΩ y R_GS 3,3 kΩ (primera iteración: el peor sorteo carga completo recién con 10,05 V)",
+         base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 0.1), lambda s: c_umbral(s, 22.1, None, ""), c_zov22]),
+        ("N10_rg15", "N10 con R_G 1,5 kΩ en lugar de R_GS 10 kΩ (mismo efecto en la simulación; agrega un tipo de pieza)",
+         base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 0.1), _umb("N10"), c_zov22, c_rg15]),
+        ("N10_deb", "N10 con D_eb BAV70 (sin el transitorio de V_EB inversa de Q_c)",
+         base6 + [c_sin_f1, c_cf_doble, lambda s: c_cref(s, 0.1), _umb("N10"), c_zov22, c_rgs10, c_deb]),
     ]
     n5 = out["N5"]; alt = {}
     for k, d, ch in ALT_C1:
@@ -743,7 +773,7 @@ if __name__ == "__main__":
         return t
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{>{\raggedright}p{6.8cm}rrrrl}",
          r"\toprule Diseño o alternativa & Aceptada (USD) & vs N5 & P3 & $J$ (USD) & Config.\\\midrule"]
-    for k in ("N5", "N6", "N7", "N8", "N9"):
+    for k in ("N5", "N6", "N7", "N8", "N9", "N10"):
         v = out[k]
         L.append(rf"\textbf{{{k}}}{' (anterior)' if k == 'N5' else ' (rediseño)'} & {_ca(v['costo_aceptada'], 4)} & "
                  rf"{_ca(100 * (v['costo_aceptada'] / n5['costo_aceptada'] - 1), 2)}~\% & {_1en(v['P']['P3'])} & {_ca(v['esperado_usuario'], 3)} & "
@@ -771,7 +801,7 @@ if __name__ == "__main__":
         for a_, b_ in (("_", r"\_"), ("%", r"\%"), ("≈", r"$\approx$"), ("→", r"$\to$"), ("½", "1/2"), ("·", r"$\cdot$"), ("⁻⁶", r"$^{-6}$")):
             t = t.replace(a_, b_)
         return t
-    orden = ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "V3", "D"]
+    orden = ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "N10", "B", "C", "V3", "D"]
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lrrrrrrrrr}",
          r"\toprule Diseño & Objetivo & Puesta & Aceptada & P1 & P2 & P3 & P4 & $J$ (USD) & \Itt{} V50\\",
          r" & (USD) & (USD) & (USD) & & & & & & (\Asms)\\\midrule"]
@@ -792,7 +822,7 @@ if __name__ == "__main__":
     refs3 = {c["ref"]: c for c in out["V3"]["bom"]}
     L = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{l>{\raggedright}p{3.6cm}>{\raggedright}p{2.3cm}rrrrrl}",
          r"\toprule Diseño & Sale de V3 & Entra o cambia & Mat. (USD) & Juntas SMD & Críticas & Tipos & Pos. & Config.\\\midrule"]
-    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "N10", "B", "C", "D"]:
         v = out[k]; rk = {c["ref"]: c for c in v["bom"]}
         sale = [r for r in refs3 if r not in rk]
         entra = [r for r in rk if r not in refs3 or rk[r]["desc"] != refs3[r]["desc"]]
@@ -824,7 +854,7 @@ if __name__ == "__main__":
     open(os.path.join(HERE, "tab_B_disenos_mc.tex"), "w").write("\n".join(L).replace("A′", "A$'$") + "\n")
 
     L = []
-    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "B", "C", "D"]:
+    for k in ["A", "A′", "N2", "N5", "N6", "N7", "N8", "N9", "N10", "B", "C", "D"]:
         v = out[k]
         def txm(x):
             for a_, b_ in (("V_CF", "@VCF@"), ("C_F", "@CF@"), ("R_s", "@RS@")):

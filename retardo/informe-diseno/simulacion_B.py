@@ -204,8 +204,16 @@ def bjt_model(nombre, bf, kis):
 # I_R ≤ 0,05 µA a 14 V. Ruptura exponencial: I = IBV·exp((V − BV)/(NBV·V_t)), con NBV = 5 (25,9 Ω a 5 mA y 129 Ω a 1 mA,
 # más R_S = 15 Ω: 41 y 144 Ω, dentro de los máximos). El umbral trabaja a ≈ 60 µA, donde la hoja no da datos: se sortea NBV
 # entre 3 y 8 (codo de 0,33 a 0,88 V debajo de V_Z a 5 mA) — supuesto, cubre zeners blandos y duros.
-def zener_model(nombre, bv, nbv, T):
-    return f".model {nombre} D(IS=1e-14 N=1 RS=15 BV={bv:.3f} IBV=5m NBV={nbv:.3f} TBV1={0.0142 / 20:.5f} CJO=60p)"
+def zener_model(nombre, bv, nbv, T, sz=0.0142, vnom=20.0):
+    return f".model {nombre} D(IS=1e-14 N=1 RS=15 BV={bv:.3f} IBV=5m NBV={nbv:.3f} TBV1={sz / vnom:.5f} CJO=60p)"
+
+# BZT52C22 (A3B.19, misma hoja FOSAN [bzt]; LCSC C5353045): V_Z 20,8–23,3 V a 5 mA, r_dif ≤ 55 Ω a 5 mA y ≤ 225 Ω a 1 mA,
+# S_Z 14,4–18,0 mV/K (16,4 típ.), I_R ≤ 0,05 µA a 15,4 V. El sorteo de V_Z de la C20 (18,8–21,2) se lleva linealmente a
+# 20,8–23,3 (así se conservan los sorteos); NBV y fuga, iguales (supuesto: misma forma de codo).
+def zov_de(desc, z):
+    if "BZT52C22" in desc:
+        return dict(z, bv=20.8 + (z["bv"] - 18.8) * 2.5 / 2.4, sz=0.0164, vnom=22.0)
+    return dict(z, sz=0.0142, vnom=20.0)
 
 # ------------------------------------------------------------------ TL431 (modelo de comportamiento)
 # El macromodelo PSpice de TI (SLVM071B, descargado de ti.com; no se adjunta) usa un comparador con IF() y un diodo con N = 0,001; en ngspice no
@@ -376,7 +384,8 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
             b = p["bjt"][r]; subs.append(bjt_model("QM_" + r, b["bf"], b["kis"]))
             L.append(f"Q{r} {nn(m['C'])} {nn(m['B'])} {nn(m['E'])} QM_{r}")
         elif r == "D_ov":                   # zener BZT52C20 (A3B.19)
-            subs.append(zener_model("DZOV", p["zov"]["bv"], p["zov"]["nbv"], T))
+            z = zov_de(d, p["zov"])
+            subs.append(zener_model("DZOV", z["bv"], z["nbv"], T, z["sz"], z["vnom"]))
             L.append(f"DD_ov {nn(m['A'])} {nn(m['K'])} DZOV")
             L.append(f"BD_ovlk {nn(m['K'])} {nn(m['A'])} I = {p['zov']['ir']:.3e}*tanh(V({nn(m['K'])},{nn(m['A'])})/1)")
         elif r.startswith("C"):
@@ -665,11 +674,11 @@ def clasificar(r):
 
 
 # ------------------------------------------------------------------ escenarios
-DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2", "N5", "N6", "N7", "N8", "N9"]
+DISENOS = ["V3", "A", "A′", "B", "C", "D", "N2", "N5", "N6", "N7", "N8", "N9", "N10"]
 # A3B.19: diseños del rediseño C1. Sus escenarios de umbral usan las tensiones de simulacion_c1_B.json en lugar de 9,0 y 10,8 V
 # (la consigna C1 reemplaza esos umbrales fijos): sin carga 0,2 V debajo del menor U_bloq, carga y uso completo en el mayor
 # U_op + 0,05 V (borde inferior del rango operativo) y, además, uso completo en el menor U_SOB_op − 0,1 V (borde superior).
-DIS_C1 = ("N6", "N7", "N8", "N9")
+DIS_C1 = ("N6", "N7", "N8", "N9", "N10")
 def bordes_c1(dis):
     """Bordes del rango de C1 desde simulacion_c1_B.json: el peor entre el Monte Carlo de umbrales y la rejilla en las esquinas
     extremas (escenario 5), con 50 mV de margen arriba del umbral y 200 mV abajo."""

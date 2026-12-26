@@ -56,7 +56,7 @@ SC = json.load(open(fc1))["disenos"] if os.path.exists(fc1) else {}
 out["c1"] = {}
 o = [r"{\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrrl@{}}",
      r"\toprule Diseño & $C_e$ peor (µF) & $R_w$ ($\Omega$) & Consumo (µA) & U\_SUB fijo (V) & U\_bloq mín. (V) & Margen (V) & C1.2\\\midrule"]
-for k in ("N6", "N7", "N8", "N9"):
+for k in ("N6", "N7", "N8", "N9", "N10"):
     if k not in DD: continue
     d = DD[k]; ce = d["Ce_peor_uF"] * 1e-6; rw = d["Rw_ohm"]; ic = d["consumo_max_uA"] * 1e-6
     us = (2 * rw * max(E_MIN) * 1e-3 / ce + Vc ** 2) ** 0.5 + ic * max(T_MAX) / ce + 2 * V_DIODO

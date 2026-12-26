@@ -304,7 +304,7 @@ hoja3_bajo("B_esq_llaves_N2.png")                          # N2
 hoja3_bajo("B_esq_llaves_A.png", "HAB (a R_L; sin Q5)")    # A y A′
 
 # ================================================================ hoja 1 de N6, N7 y N8 (A3B.19, consigna C1), en dos partes
-def hoja1_c1(archivo, cf_txt, f1=False, dos_cf=False):
+def hoja1_c1(archivo, cf_txt, f1=False, dos_cf=False, rgs="3,3 kΩ"):
   """Hoja 1a, potencia: puente directo, Q_in de 60 V, (F1 y) R_s después de Q_in, C_F. La gate va a G_Q (hoja 1b)."""
   N = NEW
   with schemdraw.Drawing(file=os.path.join(FIG, archivo), dpi=220, show=False) as d:
@@ -333,7 +333,7 @@ def hoja1_c1(archivo, cf_txt, f1=False, dos_cf=False):
     dot(d, (xb, 9)); part(d, elm.Resistor(), (xb, 9), (xb, 6), "R_bleed\n10 MΩ", "right"); gnd(d, (xb, 6), 0.4)
     tag(d, (xe, 9), "V_CF (hojas 2 y 3)")
     dot(d, (9, 9))
-    part(d, elm.Resistor(), (9, 9), (9, 12.5), "R_GS\n3,3 kΩ", "left")
+    part(d, elm.Resistor(), (9, 9), (9, 12.5), "R_GS\n" + rgs, "left")
     W(d, (9, 12.5), (q.gate[0], 12.5), q.gate); dot(d, (q.gate[0], 12.5))
     d += elm.Label().at((q.gate[0] + 0.7, 12.95)).label("G_IN", fontsize=8)
     part(d, elm.Resistor(), (q.gate[0], 12.5), (q.gate[0] + 4, 12.5), "R_G 3,3 kΩ", "top")
@@ -343,7 +343,7 @@ def hoja1_c1(archivo, cf_txt, f1=False, dos_cf=False):
     part(d, elm.Diode(), (0, 14.2), (3, 14.2), "D6b   (D6 = BAV70, sensado en la línea)", "bottom")
     W(d, (3, 14.2), (3, 15.5)); dot(d, (3, 15.5)); W(d, (3, 15.5), (5, 15.5)); tag(d, (5, 15.5), "V_SEN (hoja 1b)")
 
-def hoja1b_c1(archivo, r_u1="24,9 kΩ 1 %", c_ref="100 nF", deb=False, ruh=False):
+def hoja1b_c1(archivo, r_u1="24,9 kΩ 1 %", c_ref="100 nF", deb=False, ruh=False, zov="D_ov BZT52C20\n18,8–21,2 V"):
   """Hoja 1b: umbral de subtensión (divisor, C_REF, TL431), cascodo Q_c y bloqueo de sobretensión (D_ov, Q_ov, R_hy)."""
   N = NEW
   with schemdraw.Drawing(file=os.path.join(FIG, archivo), dpi=220, show=False) as d:
@@ -381,7 +381,7 @@ def hoja1b_c1(archivo, r_u1="24,9 kΩ 1 %", c_ref="100 nF", deb=False, ruh=False
     d += elm.Label().at((23.2, yob + 0.35)).label("N_OB", fontsize=8)
     part(d, elm.Resistor(), (22, yob), (22, yob - 3.3), "R_be\n10 kΩ", "right", N); gnd(d, (22, yob - 3.3), 0.4)
     dot(d, (19, Y))
-    part(d, elm.Zener(), (19, 9.6), (19, Y), "D_ov BZT52C20\n18,8–21,2 V", "right", N)
+    part(d, elm.Zener(), (19, 9.6), (19, Y), zov, "right", N)
     part(d, elm.Resistor(), (19, 9.6), (19, yob), "R_z 10 kΩ", "right", N)
     part(d, elm.Resistor(), (16, yob), (13, yob), "R_hy 1 MΩ\n(histéresis)", "bottom", N)
     tag(d, (13, yob), "G_Q", "left")
@@ -395,3 +395,5 @@ hoja1_c1("B_esq_entrada_N6.png", RVT, dos_cf=True); hoja1b_c1("B_esq_umbral_N6.p
 hoja1_c1("B_esq_entrada_N7.png", RVT, f1=True);     hoja1b_c1("B_esq_umbral_N7.png", "35,7 kΩ 1 %", "1 µF")
 hoja1_c1("B_esq_entrada_N8.png", RVT);              hoja1b_c1("B_esq_umbral_N8.png", "35,7 kΩ 1 %", "1 µF")
 hoja1b_c1("B_esq_umbral_N9.png", "35,7 kΩ 1 %", "1 µF", deb=True)     # N9: hoja 1a igual a N8
+hoja1_c1("B_esq_entrada_N10.png", RVT, dos_cf=True, rgs="10 kΩ")
+hoja1b_c1("B_esq_umbral_N10.png", "21,5 kΩ 1 %", "100 nF", zov="D_ov BZT52C22\n20,8–23,3 V")   # N10: hoja 1a igual a N6

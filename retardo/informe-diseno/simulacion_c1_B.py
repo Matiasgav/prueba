@@ -1,4 +1,4 @@
-"""Simulación de la consigna C1 (tensión de entrada de 0 a 40 V) para los diseños del rediseño A3B.19 (N6, N7, N8).
+"""Simulación de la consigna C1 (tensión de entrada de 0 a 40 V) para los diseños del rediseño A3B.19 (N6–N9) y N10 (A3B.20, baterías de taladro).
 
 Usa la misma red que simulacion_B.py (placa completa, construida desde la lista de materiales de disenos_B.py, con los
 modelos ajustados a las hojas de datos) y cambia solo la fuente de línea. Escenarios:
@@ -27,7 +27,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import simulacion_B as S
 
-DIS_C1 = ["N6", "N7", "N8", "N9"]
+DIS_C1 = ["N6", "N7", "N8", "N9", "N10"]
 N_MC = int(os.environ.get("N_MC_C1", "24"))
 TR_MS = (1, 3, 5, 10, 20, 50)   # escenario 4: escalones de 0 a 25 y 40 V con esos tiempos de subida (rampa lineal)
 CHK = os.path.join(HERE, "simulacion_c1_B_casos.jsonl")
@@ -193,8 +193,9 @@ def umbrales_uno(args):
     vu = 2.495 * (1 + r1 / 10e3) + 0.6
     a = biseccion(dis, i, p, vu - 2.0, vu + 2.0, lambda m, V: nada(m))                # U_bloq: lo = no carga
     b = biseccion(dis, i, p, vu + 2.0, vu - 2.0, lambda m, V: carga_completa(m, V))   # U_op: lo = carga completo
-    c = biseccion(dis, i, p, 16.0, 26.0, lambda m, V: carga_completa(m, V))           # U_SOB_op
-    d = biseccion(dis, i, p, 28.0, 16.0, lambda m, V: nada(m))                        # U_SOB_bloq
+    c22 = "BZT52C22" in [c for c in red(dis) if c["ref"] == "D_ov"][0]["desc"]     # N10: zener de 22 V, ventana 2 V más arriba
+    c = biseccion(dis, i, p, 16.0 + 2 * c22, 26.0 + 2 * c22, lambda m, V: carga_completa(m, V))   # U_SOB_op
+    d = biseccion(dis, i, p, 28.0 + 2 * c22, 16.0 + 2 * c22, lambda m, V: nada(m))                # U_SOB_bloq
     # carga en U_op (lo que deja en C_F la menor línea que carga completo)
     return dict(dis=dis, i=i, T=p["T"], pol=p["pol"], U_bloq=a[0], U_op=b[0], U_SOB_op=c[0], U_SOB_bloq=d[0],
                 vcf_en_U_op=b[2][-1][1]["vcf_fin"] if b[2] else None,

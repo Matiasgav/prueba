@@ -67,3 +67,13 @@ rango operativo. Riesgo abierto: en la zona de transición del umbral de subtens
 esquinas) puede haber un accionamiento con poca energía; la histéresis R_UH lo quita pero rompe C1.2
 por fuga sobre C_F. Solo N6 opera con la línea de 12 V ±10 %. U_SOB 20,3–23,4 V; 26 V cuesta
 +1,4 % (N8) y queda como alternativa, sin simular.
+
+## C4. Baterías de taladro (usuario, 26/12/2026)
+
+Palabras del usuario: «Debe operar entre 12 incluido y seguro y 20,3 está bien. De 10 a 20 V. Se va a
+utilizar una batería de taladro inalámbrico de 12 V o 18 V.» «Evaluemos admitir ese rango operativo.»
+
+Requisito que se deriva (C1.5): rango operativo garantizado de 10 V a 21,25 V (5 celdas × 4,25 V, batería
+de 18 V recién cargada). Estado (A3B.20): N10 (N6 con R_U1 21,5 kΩ, R_GS 10 kΩ y BZT52C22) cumple en
+simulación: opera de 9,73 a 22,73 V en el peor caso, 1,6620 USD (−0,14 % respecto de N5). Abierto: zona de
+transición 8,95–9,73 V, potencia de pulso de Q_in, ensayo en banco y confirmar la batería concreta.
