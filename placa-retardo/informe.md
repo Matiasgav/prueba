@@ -82,9 +82,11 @@ Los 100 nF del TPL5010 quedan en VDD, después de R_V.
 | 1050 pulsos al azar (escalón, corte, rampa, caída, doble, rebotes) de 0,5 a 40 V, con tolerancias y −20/+35 °C | 368 disparos, 0 por debajo de 3,7 A²·ms; mínimo 3,88 |
 | 380 pulsos de 300 ms entre 10 y 21,25 V | todos accionan; mínimo 9,55 A²·ms |
 | Disparo justo en el umbral de corte (esquina más desfavorable, paso de 20 µs) | 3,83 A²·ms; 10 ms después ya no dispara |
-| 10 V cortado a 2, 4, 6 y 8 ms | no arranca |
-| 10 V cortado a 10 ms o más | acciona, ≥ 5,5 A²·ms |
-| Escalón de 23 a 40 V (zener nominal, antes de ajustar R_BO) | C_F < 1 mV |
+| 10 V cortado a 2, 4, 6, 8 y 10 ms | no arranca (a 10 ms C_F queda en 7,4 V) |
+| 10 V cortado a 12, 15, 20 y 40 ms | acciona, con C_F ≥ 7,5 V al disparar |
+| Escalón de 30 y 40 V (zener nominal) | C_F < 1 mV |
+
+En los barridos al azar el paso de cálculo es de 5 ms y la energía de cada corrida puede errar hasta ≈ 25 %. El respaldo firme es la tensión al disparar, que nunca bajó de 6,90 V (necesarios: 6,12 V), y la prueba del umbral con paso fino.
 
 ### 3.4 Umbrales
 
@@ -146,7 +148,7 @@ Divisor 0,9 µA + R_BL 0,33 µA + compuerta 0,35 µA = **1,6 µA** a 7 V [C]. Ef
 
 | Pieza | Abierto | Corto |
 |---|---|---|
-| R_T | **P3** | daña el control: VDD sube con V_CF (dos resistores en serie lo evitan; improbable) |
+| R_T | **P3** | **peligrosa:** VDD sube con V_CF, daña el TPL5010 y a 7,5 V disparó débil. Se evita partiendo R_T en dos resistores en serie (+2 juntas críticas) |
 | R_B | latente: sin protección | P3 |
 | R_H | latente: pierde histéresis | P3 |
 | C_S | latente: filo menos limpio | P3 |
@@ -160,7 +162,7 @@ Divisor 0,9 µA + R_BL 0,33 µA + compuerta 0,35 µA = **1,6 µA** a 7 V [C]. Ef
 | Q_ov, R_BO | latente: pierde sobretensión | Q_ov P3; R_BO latente |
 | D_Z, R_Z | latente: pierde sobretensión | D_Z P3; R_Z latente |
 
-Ninguna falla adelantó el disparo en la simulación (P1, P2). La **deriva** de R_T o R_B mueve el umbral ≈ 0,04 V por cada 1 %. Las latentes se detectan en fábrica con dos pulsos: 7,5 V no debe accionar y 30 V no debe cargar.
+En las corridas que dispararon, ninguna falla adelantó el disparo, pero mi modelo del TPL5010 no representa daño por exceso de VDD (R_T en corto). La **deriva** de R_T o R_B mueve el umbral ≈ 0,04 V por cada 1 %. Las latentes se detectan en fábrica con dos pulsos: 7,5 V no debe accionar y 30 V no debe cargar.
 
 ## 4. Opción B: entrada simplificada + detector integrado
 
@@ -206,7 +208,7 @@ Ninguna falla adelantó el disparo en la simulación (P1, P2). La **deriva** de 
 
 ## 8. Lo que ninguna opción puede hacer
 
-- **Accionar con un pulso muy corto.** Con 4,7 Ω y 676 µF, a 10 V hacen falta ≈ 10 ms [S]. Por debajo, lo correcto es no arrancar.
+- **Accionar con un pulso muy corto.** Con 4,7 Ω y 676 µF, a 10 V hacen falta entre 10 y 12 ms [S]. Por debajo, lo correcto es no arrancar.
 - **Eliminar matemáticamente el filo.** Todo comparador tiene un instante de decisión. En A dura ≈ 6 ms, unos 0,1 mV de C_F a la descarga normal de ≈ 15 mV/s; no encontré disparos débiles ahí.
 - **Detectar un capacitor gastado.** El vigía mide tensión, no capacidad: con menos de 676 µF o más de 2,73 Ω, la energía deja de estar asegurada.
 
@@ -241,4 +243,4 @@ Ninguna falla adelantó el disparo en la simulación (P1, P2). La **deriva** de 
 
 ## Anexo: repetir la simulación
 
-Desde `sim/`, con ngspice y Python 3: `python3 dc.py` (umbrales), `python3 lim.py` (límites de línea), `python3 mc.py 150 31 riesgo` y `python3 mc.py 130 34 oper` (azar), `python3 razor2.py 10` (filo), `python3 fallas.py` (aperturas y cortos). `opcion_A_10V.cir` es la red completa.
+Desde `sim/`, con ngspice y Python 3: `python3 dc.py` (umbrales), `python3 t1.py` (escalones, cortes y rampas), `python3 lim.py` (límites de línea), `python3 mc.py 150 31 riesgo` y `python3 mc.py 130 34 oper` (azar), `python3 razor2.py 10` (filo), `python3 fallas.py` (aperturas y cortos). `opcion_A_10V.cir` es la red completa.
