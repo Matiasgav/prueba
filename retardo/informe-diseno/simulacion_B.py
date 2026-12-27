@@ -196,8 +196,8 @@ def mos_sub(nombre, tipo, p):
 # BC846B (FOSAN, hoja C2926206): h_FE 200–450 a 2 mA/5 V; V_CEO 65 V, V_CBO 80 V, V_EBO 6 V; C_ob 4,5 pF. I_S se fija con la
 # curva I_C–V_BE típica de 25 °C (≈ 0,65 V a 1 mA; figura «I_C — V_BE»); el resto (V_AF, R_B, C_je, τ_F) es supuesto, con
 # valores de BJT de señal de ese tamaño. En el Monte Carlo se sortean h_FE (200–450) e I_S (×0,5 a ×2, ±18 mV de V_BE).
-def bjt_model(nombre, bf, kis):
-    return (f".model {nombre} NPN(IS={1.8e-14 * kis:.4e} BF={bf:.1f} NF=1 VAF=90 IKF=0.15 ISE=5e-15 NE=1.5 BR=6 VAR=20 "
+def bjt_model(nombre, bf, kis, tipo="NPN"):
+    return (f".model {nombre} {tipo}(IS={1.8e-14 * kis:.4e} BF={bf:.1f} NF=1 VAF=90 IKF=0.15 ISE=5e-15 NE=1.5 BR=6 VAR=20 "
             f"RB=10 RE=0.6 RC=1 CJE=11p CJC=4.5p MJC=0.33 VJC=0.7 TF=0.5n TR=50n XTB=1.5 EG=1.11 XTI=3 BV=80 IBV=1e-9)")
 
 # BZT52C20 (FOSAN, hoja C5353044): V_Z 18,8–21,2 V a 5 mA; r_dif ≤ 45 Ω a 5 mA y ≤ 225 Ω a 1 mA; coeficiente 12,4–16 mV/K;
@@ -380,8 +380,8 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
         elif r == "C_Fb":                   # segundo electrolítico en paralelo (A3B.19): su propio sorteo de C y de ESR
             esr = esr_cf(tcf, T, p.get("uesr_b", p["uesr"]))
             L += [f"CCFb {nn(m['+'])}b 0 {p.get('CF_b', p['CF']):.5e}", f"RCFbesr {nn(m['+'])} {nn(m['+'])}b {esr:.4f}"]
-        elif r in ("Q_c", "Q_ov"):          # NPN BC846B (A3B.19)
-            b = p["bjt"][r]; subs.append(bjt_model("QM_" + r, b["bf"], b["kis"]))
+        elif r in ("Q_c", "Q_ov") or "BC846B" in d or "BC856B" in d:     # NPN BC846B (A3B.19); PNP BC856B y NPN de la traba (A3B.21)
+            b = p["bjt"].get(r, dict(bf=290.0, kis=1.0)); subs.append(bjt_model("QM_" + r, b["bf"], b["kis"], "PNP" if "BC856B" in d else "NPN"))
             L.append(f"Q{r} {nn(m['C'])} {nn(m['B'])} {nn(m['E'])} QM_{r}")
         elif r == "D_ov":                   # zener BZT52C20 (A3B.19)
             z = zov_de(d, p["zov"])
@@ -411,10 +411,10 @@ def netlist(bom, p, modo, fase=1, t1=None, ic=None, t_por=None, var=None):
             L += [f"DD1a {ac1} {vp} DMB", f"DD1b {ac2} {vp} DMB", f"DD1c {vm} {ac1} DMB", f"DD1d {vm} {ac2} DMB"]
             for k, (x, y) in enumerate(((vp, ac1), (vp, ac2), (ac1, vm), (ac2, vm))):
                 L.append(f"BD1lk{k} {x} {y} I = {p['ir_mb'][k]:.3e}*tanh(V({x},{y})/1)")
-        elif r == "D_eb":                   # BAV70, ánodos unidos en N_K, cátodo en N_CB (A3B.19)
+        elif r in ("D_eb", "D_g"):          # BAV70, ánodos unidos (A3B.19: N_K → N_CB; A3B.21: D_g, N_PB → N_GT)
             subs.append(dmodel("DBAVEB", "BAV70", p["d"]["D6"], "CJO=1.5p"))
-            L += [f"DD_eba {nn(m['A1'])} {nn(m['K'])} DBAVEB", f"DD_ebb {nn(m['A2'])} {nn(m['K'])} DBAVEB"]
-            L.append(f"BD_eblk {nn(m['K'])} {nn(m['A1'])} I = {2 * p['ir_bav']:.3e}*tanh(V({nn(m['K'])},{nn(m['A1'])})/1)")
+            L += [f"D{r}a {nn(m['A1'])} {nn(m['K'])} DBAVEB", f"D{r}b {nn(m['A2'])} {nn(m['K'])} DBAVEB"]
+            L.append(f"B{r}lk {nn(m['K'])} {nn(m['A1'])} I = {2 * p['ir_bav']:.3e}*tanh(V({nn(m['K'])},{nn(m['A1'])})/1)")
         elif r == "D6":
             subs.append(dmodel("DBAV", "BAV70", p["d"]["D6"], "CJO=1.5p"))
             L += [f"DD6a {nn(m['A1'])} {nn(m['K'])} DBAV", f"DD6b {nn(m['A2'])} {nn(m['K'])} DBAV"]
