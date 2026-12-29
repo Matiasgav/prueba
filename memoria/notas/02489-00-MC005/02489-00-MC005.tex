@@ -138,8 +138,10 @@
 \section{Resultados}
 \textbf{Criterio (rev.~2):} sección $\leq$11~mm como límite absoluto (ideal $\leq$10~mm), largo libre, carrera
 $S=4$~mm de la que se recorre el \textbf{60\,\%} (2,4~mm) antes del impacto: el impactador toca la cuña a
-\textbf{1,6~mm del tope}. Se buscó en 14 fabricantes; solo seis modelos de calidad industrial entran en 11~mm.
+\textbf{1,6~mm del tope}. Se buscó en 16 fabricantes; siete solenoides comparables y un \emph{voice coil} entran en 11~mm.
 Curvas extraídas de las hojas oficiales con \texttt{02489-00-MC005/calculo.py}; valores estáticos ($\eta=1$).
+\textbf{Rev.~3 (29/12/2026):} se rehízo la búsqueda y se agregaron el NSF SDT1020S y el Sensata LAH04-10-000A.
+\textbf{La selección no cambia.}
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{l l l l r r l l}
@@ -148,36 +150,47 @@ Candidato & Sección [mm] & Tipo & Resorte & $W$ [mJ] & $F_\mathrm{imp}/F_\mathr
 \midrule
 \textbf{Takaha CA0422}  & 9,8$\times$10,8 & pull           & no & \textbf{5,1}$^{a}$ & \textbf{1,24} & no publica & fácil\\
 Transmotec K0420S       & 7,5$\times$11   & push, enclav.  & sí & $\geq$3,4 & 2,2  & 500\,000 & media\\
+NSF SDT1020S (23~W)     & $\varnothing$10$\times$20 & push      & no & 2,4 & 3,8  & 25~M (gama)$^{d}$ & media\\
 Ledex B12P (13~W)       & 8,1$\times$10,2 & push           & no & 2,3 & 3,8  & sin cifra$^{b}$ & fácil\\
 Geeplus RD-A420         & 9,8$\times$10,8 & pull           & no & 2,3 & 3,4  & $>$250\,000 & media\\
 MSS S-10-38-H           & $\varnothing$9,7 & push          & no & $\approx$2$^{c}$ & $\approx$2,4 & no publica & media\\
 NSF SDO-0421L           & 9,8$\times$10,8 & pull           & no & 1,7 & 4,0  & 500\,000 mín. & media\\
+Sensata LAH04-10-000A   & $\varnothing$10,1$\times$25,4 & \emph{voice coil} & no & $\leq$4,5$^{e}$ & $\approx$1$^{e}$ & no encontrada & cara\\
 \bottomrule
 \end{tabular}
 \caption{Resumen para $S=4$~mm, 60\,\% de recorrido. $W$: trabajo entre $x=4{,}0$ y $1{,}6$~mm. Objetivo:
 3--5~mJ. $^{a}$La curva publicada llega a 3~mm; de 3 a 4~mm se extrapoló (con $S=3$~mm, medido: 4,1~mJ).
-$^{b}$Catálogo: «hasta 3~M según tamaño». $^{c}$Lectura aproximada del gráfico ($\pm30$\,\%).}
+$^{b}$Catálogo: «hasta 3~M según tamaño». $^{c}$Lectura aproximada del gráfico ($\pm30$\,\%).
+$^{d}$Dato de la gama tubular NSF; la hoja del modelo no lo menciona. $^{e}$Supone la fuerza de pico (1,89~N)
+constante en todo el recorrido; sin curva a la vista.}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Solo el Takaha CA0422 llega al objetivo sin sobreexcitar:} 5,1~mJ en 2,4~mm con 24~W (6\,\% ED), y
+  \item \textbf{El Takaha CA0422 es el único solenoide sin enclavamiento que llega al objetivo sin sobreexcitar:} 5,1~mJ en 2,4~mm con 24~W (6\,\% ED), y
         su fuerza es la más pareja de todas: varía \textbf{$\times$1,24} (2,34~N al impacto, 1,89~N al inicio). Es de
         \textbf{tracción, sin resorte}, 9,8$\times$10,8~mm, USD~9,11. \textbf{Pendientes:} curva publicada solo
         hasta 3~mm (pedir a Takaha la de 3--4~mm), vida y masa del émbolo no publicadas, y el sentido del golpe
         (hace falta versión de empuje o una inversión mecánica).
-  \item \textbf{Los demás quedan en 1,7--3,4~mJ}: con 4~mm de carrera el recorrido útil cae en la zona de poca
+  \item \textbf{Su margen depende del tramo no publicado:} si de 3 a 4~mm la fuerza cae como en el Geeplus RD-A420 (mismo
+        bastidor), da \textbf{4,7~mJ} y arranca con 1,33~N. Sigue en el objetivo.
+  \item \textbf{Nuevo, NSF SDT1020S:} de \textbf{empuje}, $\varnothing$10~mm, con nariz roscada M8. Da 2,4~mJ, casi lo
+        mismo que el Ledex B12P, con una vida declarada para la gama mucho mayor. No llega a 3~mJ sin sobreexcitar.
+  \item \textbf{Nuevo, Sensata LAH04-10-000A:} \emph{voice coil} con 4~mm de carrera; empuja y vuelve sin resorte y su
+        fuerza se regula con la corriente. Hasta 4,5~mJ con $\approx$5~W. En contra: USD~380--600, 16 semanas y un
+        imán permanente cerca del núcleo del estator.
+  \item \textbf{Los demás solenoides quedan en 1,7--3,4~mJ}: con 4~mm de carrera el recorrido útil cae en la zona de poca
         fuerza de las curvas cónicas. Ledex B12P, RD-A420 y NSF SDO-0421L multiplican su fuerza por 3,4--4,0 en
         la ventana (fuerza dispareja).
   \item \textbf{Transmotec K0420S} es el único de \textbf{empuje con resorte} y curva medianamente pareja ($\times$2,2),
         pero es de enclavamiento (imán permanente), da 500\,000 ciclos y no tiene CE ni UL.
-  \item \textbf{Calidad:} ninguno de los que entran en 11~mm declara millones de ciclos. Los Geeplus y Shindengen
+  \item \textbf{Calidad:} de los que entran en 11~mm, solo el NSF SDT1020S tiene millones de ciclos declarados, y para la gama. Los Geeplus y Shindengen
         push-pull con buje tratado ($>$5~M) empiezan en $\varnothing$11,3~mm (110C) y quedan fuera por sección.
   \item \textbf{Argentina:} ninguna de estas marcas se encontró en venta local; se importan. Takaha (tienda propia,
         DHL) y Ledex (DigiKey, stock) son los más simples. El régimen de pequeños envíos admite \textbf{hasta 3
         unidades iguales por envío y sin fin comercial}; para lotes de ensayo la empresa debe importar con CUIT
         (sección~\ref{sec:argentina}).
   \item \textbf{Siguiente paso:} comprar 3 CA0422 (bobina 24~$\Omega$) y 3 Ledex B12P-255-B-3 como referencia de
-        empuje; pedir a Takaha la curva hasta 4~mm, la masa del émbolo, la vida y una variante de empuje; en banco
+        empuje; cotizar el NSF SDT1020S para sumarlo al ensayo y pedirle la vida del modelo; pedir a Takaha la curva hasta 4~mm, la masa del émbolo, la vida y una variante de empuje; en banco
         medir velocidad al impacto con sobreexcitación controlada (sección~\ref{sec:ensayos}).
 \end{itemize}
 
@@ -226,13 +239,14 @@ Takaha CA0422 de 3 a 4~mm & recta del último milímetro publicado & \textbf{sup
 Transmotec de 1,6 a 2~mm & 180~gf (tope del gráfico) & \textbf{cota inferior}\\
 MSS S-10-38-H & lectura del gráfico GIF & \textbf{aproximado} ($\pm30$\,\%)\\
 Masa de punta & 1~g & \textbf{supuesto}\\
+LAH04-10-000A & 1,89~N constante en 2,4~mm & \textbf{supuesto}; fuerza de la web de Sensata\\
 Émbolo Takaha / Transmotec & $\approx$2~g / $\approx$1~g & \textbf{supuesto} (geometría)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Las curvas no se leyeron a ojo: en Takaha son trazos vectoriales del PDF (Bézier) calibrados con las etiquetas
-de los ejes; en Ledex, Geeplus RD-A420, NSF y Transmotec son imágenes y se detectan por color de píxel con la
+de los ejes; en Ledex, Geeplus RD-A420, los dos NSF y Transmotec son imágenes y se detectan por color de píxel con la
 grilla como calibración. Validación: Takaha CA0422 a 3~mm, 2,07~N extraído contra 2,00~N publicado ($+3{,}5$\,\%);
 Ledex B12, curva del catálogo contra tabla de la hoja RS en 8 puntos, $\leq\pm9$\,\% (\texttt{resultados.json}).
 
@@ -248,8 +262,8 @@ Fabricante & Origen & Resultado con sección $\leq$11~mm\\
 \midrule
 Takaha Kiko & Japón & \textbf{CA0422} (9,8$\times$10,8). Resto de 66 modelos: $\geq$10$\times$12 (CA0425) o carrera 2~mm (CA0315).\\
 Johnson Electric (Ledex) & EE.\,UU./China & \textbf{B12 / B12P} (8,1$\times$10,2). C5 11,7~mm y B16 12,2~mm: fuera.\\
-Geeplus & EE.\,UU./Japón & \textbf{RD-A420} (9,8$\times$10,8). RD-B425 10$\times$12; push-pull 110C $\varnothing$11,3: fuera.\\
-NSF Controls & Reino Unido & \textbf{SDO-0421L} (9,8$\times$10,8). SDO-0415L 8$\times$10 con 4~mm pero 0,04~N: inútil.\\
+Geeplus & EE.\,UU./Japón & \textbf{RD-A420} (9,8$\times$10,8). SK-F0420 11$\times$7,5: solo 2,2~N asentado (10\,\% ED). RD-B425 10$\times$12; push-pull 110C $\varnothing$11,3: fuera.\\
+NSF Controls & Reino Unido & \textbf{SDO-0421L} (9,8$\times$10,8). \textbf{SDT1020S} ($\varnothing$10$\times$20, push). SDO-0415L 8$\times$10 con 4~mm pero 0,04~N: inútil.\\
 Magnetic Sensor Systems & EE.\,UU. & \textbf{S-10-38-H} ($\varnothing$9,7$\times$25,4, push, arandela anti-asentamiento).\\
 Transmotec & Suecia/EE.\,UU. & \textbf{K0420S} (7,5$\times$11, enclavamiento). Abiertos no enclavantes: $\geq$13~mm.\\
 Shindengen / TDS & Japón / Alemania & la serie push-pull empieza en $\varnothing$11,3 (110C): fuera.\\
@@ -260,6 +274,8 @@ Mecalectro & Francia & 8.M10: 12,7$\times$10: fuera.\\
 Guardian Electric & EE.\,UU. & tubular mínimo $\varnothing$12,7 (0,5~in): fuera.\\
 Deltrol Controls & EE.\,UU. & tubular mínimo MED~12 ($\varnothing$19): fuera.\\
 Tremba & Alemania & KHM-1113: carrera 1--2~mm: fuera.\\
+Sensata (BEI Kimco) & EE.\,UU. & \textbf{LAH04-10-000A} ($\varnothing$10,1$\times$25,4, \emph{voice coil}, 4~mm).\\
+H2W Technologies & EE.\,UU. & \emph{voice coil} NCM01-04 ($\varnothing$10): carrera 2,5~mm: fuera.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -298,6 +314,7 @@ Takaha CA0422 (24~W, $S=3$)       & pull & no & 4,05 & 2,07 & 2,47 & 2,25 & 18 &
 Transmotec K0420S (10~W)          & push & sí & $\geq$3,43 & 0,80 & $\geq$1,77 & 1,43 & 68 & 5,1 & $\approx$1 & 2,00\\
 Ledex B12P (13~W, 10\,\%)         & push & no & 2,32 & 0,45 & 1,74 & 0,97 & 133 & 7,5 & 1,4 & 1,83\\
 Geeplus RD-A420 (11~W)            & pull & no & 2,31 & 0,50 & 1,70 & 0,96 & 124 & 7,4 & 2,0 & 1,63\\
+NSF SDT1020S (23~W, 10\,\%)       & push & no & 2,44 & 0,51 & 1,94 & 1,02 & 140 & 7,9 & 3,0 & 1,41\\
 NSF SDO-0421L (11~W)              & pull & no & 1,74 & 0,34 & 1,39 & 0,73 & 144 & 8,0 & 1,9 & 1,66\\
 Ledex B12P-255 (5,2~W, 25\,\%)    & push & no & 0,86 & 0,14 & 0,75 & 0,36 & 170 & 8,8 & 1,4 & 1,83\\
 \bottomrule
@@ -323,6 +340,8 @@ Takaha CA0422 & no publica & A (105~°C) & $\varnothing$4, $\approx$2~g & fabric
 Ledex B12P & «hasta 3~M según tamaño»; estándar histórico 50--100~k & A (105~°C) & 1,4~g & marca de referencia; catálogo: «no críticos en vida y posición»\\
 Geeplus RD-A420 & $>$250\,000 & A (105~°C) & 2~g & bastidor idéntico al CA0422\\
 NSF SDO-0421L & 500\,000 mínimo & A (105~°C) & 1,9~g & bastidor idéntico al CA0422\\
+NSF SDT1020S & 25~M para la gama; el modelo, a confirmar & no indica & 3~g & rosca M8$\times$0,5; varilla $\varnothing$1,5~mm\\
+Sensata LAH04-10-000A & no encontrada & -- & no vista & bujes y eje propios; imán permanente\\
 Transmotec K0420S & $\geq$500\,000 & B (130~°C) & acero 12L14 & imán permanente; sin CE/UL\\
 MSS S-10-38-H & no publica & -- & 2,4~g & tubular, arandela anti-asentamiento, fabricado en EE.\,UU.\\
 \bottomrule
@@ -343,6 +362,8 @@ Takaha CA0422 & tienda oficial takaha-japan.com; DHL desde Japón con seguimient
 Ledex B12P-255-B-3 & DigiKey (330~u en stock, 24/09/2026); courier & USD 50,71 & \textbf{Fácil.} Plazo de fábrica 16 semanas si se agota.\\
 Geeplus RD-A420 & Geeplus o distribuidor (Actronic, Alemania) & cotizar & \textbf{Media.} Serie RD: 3--4 semanas ex-fábrica.\\
 NSF SDO-0421L & NSF Controls (R.\,U.), directo & cotizar & \textbf{Media.} Sin tienda en línea verificada.\\
+NSF SDT1020S & NSF Controls (R.\,U.), directo & cotizar & \textbf{Media.} Igual que el SDO-0421L.\\
+Sensata LAH04-10-000A & DigiKey y otros (Octopart) & USD 380--600 & \textbf{Cara.} 16 semanas; sin stock en DigiKey (29/12/2026).\\
 Transmotec K0420S & tienda Transmotec (UE/EE.\,UU.) & EUR 45,50$^{*}$ & \textbf{Media.} $^{*}$Precio no verificado.\\
 MSS S-10-38-H & fábrica (California) & cotizar & \textbf{Media.}\\
 Genéricos & MercadoLibre & bajo & \textbf{Inmediato}, sin hoja trazable: solo banco.\\
@@ -383,6 +404,8 @@ nota. Lo que sigue vigente:
 uniformidad con la hoja en la mano. Tres preguntas a Takaha antes de diseñar: (1)~curva de 3 a 6~mm, (2)~masa
 del émbolo y vida esperada, (3)~variante de \textbf{empuje} o varilla pasante. Si la vida no llega a millones de
 ciclos en el ensayo propio, la alternativa de empuje es el \textbf{Ledex B12P con sobreexcitación} validada en banco.
+El \textbf{NSF SDT1020S} es otra opción de empuje a ensayar en las mismas condiciones, y el \textbf{Sensata
+LAH04-10-000A} queda como plan de respaldo si la tracción complica el mecanismo.
 
 \subsection{Ensayos}
 \label{sec:ensayos}
@@ -409,17 +432,19 @@ ciclos en el ensayo propio, la alternativa de empuje es el \textbf{Ledex B12P co
 \begin{itemize}
   \item \textbf{Curvas estáticas} de catálogo ($\pm10$\,\%): $W$ es cota superior.
   \item \textbf{Takaha de 3 a 4~mm extrapolado}; Transmotec cota inferior; MSS lectura aproximada.
-  \item \textbf{Vida no publicada} para Takaha, Ledex B12 y MSS.
+  \item \textbf{Vida no publicada} para Takaha, Ledex B12 y MSS; la del SDT1020S es de la gama.
+  \item \textbf{LAH04-10-000A sin hoja leída:} Sensata bloqueó la descarga; medidas, fuerza, precio y plazo salen de
+        resultados de búsqueda. Faltan masa móvil, curva y vida. Igual para la vida del SDT1020S y los datos de H2W.
   \item \textbf{Mercado local:} no se pudo consultar MercadoLibre en forma automática; se buscó por buscador web.
-  \item \textbf{Precios, stock y normativa} al 24/09/2026.
+  \item \textbf{Precios, stock y normativa} al 24/09/2026 (Sensata: 29/12/2026).
 \end{itemize}
 
 %-----------------------------------------------------------------------
 \clearpage
 \section{Anexo: hojas de datos}
 \label{sec:anexo}
-Páginas completas de las hojas oficiales; recuadros rojos sobre los datos citados. PDF en
-\texttt{02489-00-MC005/fuentes/}. Descargas (septiembre 2026):
+Páginas completas de las hojas oficiales; recuadros rojos sobre los datos citados (salvo Sensata, sin hoja). PDF en
+\texttt{02489-00-MC005/fuentes/}. Descargas (septiembre 2026; SDT1020S, diciembre 2026):
 
 {\small
 \begin{itemize}
@@ -427,6 +452,9 @@ Páginas completas de las hojas oficiales; recuadros rojos sobre los datos citad
   \item Ledex Open Frame DC (2020): \url{https://www.johnsonelectric.com/pub/media/image/tmp/metric-imperial/20200212_Open_Frame_DC_in_2_.pdf}; hoja B12 (RS): \url{https://docs.rs-online.com/9f8a/0900766b81634a3f.pdf}
   \item Geeplus RD-A420: \url{https://www.geeplus.com/wp-content/uploads/2019/08/Open-Frame-Solenoid_RD-A420.pdf}; catálogo 2024: \url{https://www.geeplus.com/wp-content/uploads/2024/10/GEEPLUS-ELECTROMECHANICAL-ACTUATORS-CATALOGUE-2024-1.pdf}
   \item NSF SDO-0421L: \url{https://nsfcontrols.co.uk/wp-content/uploads/SDO-0421L.pdf}
+  \item NSF SDT1020S: \url{https://nsfcontrols.co.uk/wp-content/uploads/SDT-1020S-REV-02.25.pdf}; gama: \url{https://nsfcontrols.co.uk/products/solenoids/tubular-solenoid/}
+  \item Sensata LAH04-10-000A: \url{https://www.sensata.com/products/motors-actuators/cylindrical-housed-linear-voice-coil-actuator-lah04-10-000a}; precios: \url{https://octopart.com/part/sensata/LAH04-10-000A}
+  \item Geeplus, gama abierta (SK-F0420): \url{https://www.geeplus.com/open-frame-solenoids/}; H2W: \url{https://www.linearmotiontips.com/miniature-voice-coil-actuators/}
   \item Transmotec K0420S: \url{https://transmotec.com/Download/Datasheets/Transmotec-Datasheet-K0420S.pdf}
   \item MSS S-10-38-H: \url{http://www.magneticsensorsystems.com/solenoid/tubular/s-10-38-h.asp}
   \item ARCA, pequeños envíos: \url{https://www.afip.gob.ar/envios-internacionales/courier/importacion/pequenios-envios.asp}; Decreto 604/2026: \url{https://www.boletinoficial.gob.ar/detalleAviso/primera/344470/20260717}
@@ -444,6 +472,10 @@ Páginas completas de las hojas oficiales; recuadros rojos sobre los datos citad
 \begin{figure}[H]\centering
   \hoja{0.48}{ds_nsf_SDO-0421L.png}\hfill\hoja{0.48}{ds_geeplus_RD-A420.png}
   \caption{NSF SDO-0421L (500\,000 ciclos mínimo) y Geeplus RD-A420 ($>$250~k).}
+\end{figure}
+\begin{figure}[H]\centering
+  \hoja{0.6}{ds_nsf_SDT-1020S.png}
+  \caption{NSF SDT1020S: empuje, $\varnothing$10$\times$20~mm, 4~mm de carrera, émbolo de 3~g.}
 \end{figure}
 \begin{figure}[H]\centering
   \hoja{0.48}{ds_transmotec_K0420S.png}\hfill\hoja{0.48}{ds_ledex_vida.png}

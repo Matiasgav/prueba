@@ -181,6 +181,29 @@
    "v_4mJ": 2.0
   },
   {
+   "modelo": "NSF SDT1020S",
+   "curva": "23 W (10% ED)",
+   "etiqueta": "NSF SDT1020S",
+   "tipo": "push",
+   "resorte": "no",
+   "carrera_mm": 4.0,
+   "x_imp_mm": 1.6,
+   "recorrido_mm": 2.4,
+   "dato_hasta_mm": 4.0,
+   "extrapolado": false,
+   "W_mJ": 2.44,
+   "F_ini_N": 0.51,
+   "F_imp_N": 1.94,
+   "F_media_N": 1.02,
+   "relacion_F": 3.77,
+   "dispersion_F": 140.0,
+   "S_01": 7.9,
+   "masa_g": 3.0,
+   "masa_estimada": false,
+   "v_max": 1.11,
+   "v_4mJ": 1.41
+  },
+  {
    "modelo": "Ledex B12",
    "curva": "5.2 W (25% ED)",
    "etiqueta": "Ledex B12P-255 (25 %)",
@@ -226,5 +249,21 @@
    "v_max": 1.64,
    "v_4mJ": 1.63
   }
- ]
+ ],
+ "takaha_S4_forma_rda420": {
+  "W_mJ": 4.73,
+  "F_ini_N": 1.33
+ },
+ "voice_coil_LAH04": {
+  "pico": {
+   "F_N": 1.89,
+   "W_mJ": 4.54,
+   "P_W": 5.1
+  },
+  "continua": {
+   "F_N": 1.11,
+   "W_mJ": 2.66,
+   "P_W": 1.7
+  }
+ }
 }
