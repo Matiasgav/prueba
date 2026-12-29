@@ -134,15 +134,17 @@
     vibrar un 71\,\% más que 1~g. Arriba de 6~g ya casi no mejora.
   \item \textbf{Conviene poder regular el golpe.} En la cuña chica (50~mm), entre 5 y
     8~mJ la ajustada también empieza a despegar, y el contraste con la floja cae de 34 a 6 veces.
-  \item \textbf{El pivote abajo es correcto.} El martillo llega con 19° de resbale a
-    3~mm y 32° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
+  \item \textbf{El pivote abajo es correcto.} El golpe llega con 19° de resbale a
+    3~mm y 33° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
+  \item \textbf{Balancín de una sola pieza de acero}, cortada en chapa de 8~mm, sin
+    rodillo ni martillo aparte. Pesa 5,9~g y trabaja a unos 80~MPa: alcanza cualquier acero común.
   \item \textbf{Solenoide propuesto: MSS S-69-38-H, de empuje}, \o9,7~$\times$~17,5~mm,
-    USD~44,48. Da 4,3~mJ a 3~mm y 4,0~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
-    Con un 25\,\% menos de fuerza, 3,1 y 2,8~mJ. El S-10-38-H da 3,4 y 3,0~mJ.
-  \item \textbf{Frente a la geometría del CAD, la cuña vibra cerca del doble} con el mismo
-    solenoide. La mejora viene sobre todo del martillo, de 0,9 a 4,3~g.
+    USD~44,48. Da 4,1~mJ a 3~mm y 3,8~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
+    Con un 25\,\% menos de fuerza, 3,0 y 2,7~mJ.
+  \item \textbf{Frente a la geometría del CAD, la cuña vibra un 80\,\% más} con el mismo
+    solenoide. La mejora viene sobre todo del peso.
   \item \textbf{Una bola de \o6 marcaría la cuña:} unos 1290~MPa de contacto, contra
-    640~MPa de límite del G11. Con punta de radio 12~mm bajan a 579~MPa.
+    640~MPa de límite del G11. Con cara de radio 12~mm bajan a 573~MPa.
   \item \textbf{Pendiente:} medir en banco la fuerza dinámica y la energía real. La selección
     de la MC005 no se modificó.
 \end{itemize}
@@ -174,8 +176,8 @@ del golpe, entre 0,5 y 20~kHz.
 
 \section{Mecanismo propuesto}
 \begin{figure}[H]\centering
-\includegraphics[width=0.6\linewidth]{fig_mecanismo.pdf}
-\caption{Balancín a escala. La animación está en \texttt{figuras/animacion.gif}.}
+\includegraphics[width=0.64\linewidth]{fig_mecanismo.png}
+\caption{Balancín a escala: reposo, golpe a 3~mm y golpe a 8~mm. La animación acotada está en \texttt{animacion/index.html}.}
 \end{figure}
 
 \begin{table}[H]\centering\small
@@ -184,39 +186,45 @@ del golpe, entre 0,5 y 20~kHz.
 \toprule
 Parámetro & Valor & Origen \\
 \midrule
+Material y espesor & acero, chapa de 8~mm & calculado \\
 Altura del pivote sobre la cara del chasis & 1,5~mm & supuesto \\
-Brazo del martillo & 14,5~mm & optimizado \\
-Brazo de la leva & 8~mm & optimizado \\
-Carrera usada del solenoide & 3,3~mm & calculado \\
-Giro hasta 3~mm / hasta 8~mm & 26° / 45° & calculado \\
-Martillo de tungsteno & \o8~$\times$~5~mm, 4,3~g & optimizado \\
-Punta & radio 12~mm & \texttt{impacto\_wtd} \\
+Pivote al centro de la cabeza & 14~mm & optimizado, redondeado \\
+Pivote a la punta de empuje & 8~mm & optimizado, redondeado \\
+Cabeza & 9~$\times$~5,5~mm & optimizado, redondeado \\
+Cara de golpe & radio 12~mm, abombada & \texttt{impacto\_wtd} \\
+Peso & 5,9~g & calculado \\
+Carrera usada del solenoide & 3,1~mm & calculado \\
+Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Leva de contacto, no articulada.} El vástago termina en un disco plano que
-    empuja un rodillo del balancín. El brazo útil es la altura del rodillo sobre el
-    pivote: de 6,7 a 7,9~mm en toda la carrera.
+  \item \textbf{Contacto directo.} El vástago termina en un disco plano que empuja la
+    punta redondeada del balancín. La palanca útil va de 6,9 a 7,9~mm.
+  \item \textbf{Espesor.} Con 6~mm la vibración baja un 8\,\% y con 5~mm, un 14\,\%.
+  \item \textbf{Resistencia.} Con un pico de 384~N en la cuña, el brazo llega a 78~MPa y el
+    eje de \o1,5, a 16~MPa de corte. Es un cálculo de cuerpo rígido, sin concentración de tensiones.
   \item \textbf{Vuelo libre.} El vástago llega a su tope justo antes de los 3~mm y el
-    martillo sigue solo. El émbolo no frena el rebote ni da un segundo golpe, y la
+    balancín sigue solo. El émbolo no frena el rebote ni da un segundo golpe, y la
     energía es casi la misma en todo el rango: no crece con la distancia, pero el golpe es repetible.
-  \item \textbf{Retorno.} Un resorte de torsión de 1~N·mm vence el peso en cualquier
+  \item \textbf{Retorno.} Un resorte de torsión de 0,85~N·mm vence el peso en cualquier
     orientación del robot y también devuelve el émbolo.
-  \item \textbf{Tope con amortiguación.} El émbolo llega a 0,7~m/s. Sin una arandela
+  \item \textbf{Tope con amortiguación.} El émbolo llega a unos 0,8~m/s. Sin una arandela
     blanda, ese choque puede ensuciar la medición.
 \end{itemize}
 
 \section{Comparación de solenoides}
 \begin{table}[H]\centering\small
-\caption{Energía del martillo con la misma geometría, a 20~W. $\eta$: fuerza real sobre fuerza de tabla. Vibración relativa a un martillo de 1~g con 5~mJ.}
+\caption{Energía del golpe a 20~W. Los solenoides se compararon con una primera versión, con martillo de tungsteno de 4,3~g. $\eta$: fuerza real sobre fuerza de tabla. Vibración relativa a un martillo de 1~g con 5~mJ.}
 \begin{tabular}{l c c c c c}
 \toprule
  & \multicolumn{2}{c}{$\eta=1$} & \multicolumn{2}{c}{$\eta=0{,}75$} & Vibración \\
 Solenoide & 3~mm & 8~mm & 3~mm & 8~mm & a 3~mm, $\eta=1$ \\
 \midrule
-\textbf{S-69-38-H, empuja} & \textbf{4,3} & \textbf{4,0} & \textbf{3,1} & \textbf{2,8} & \textbf{1,58} \\
+\textbf{Pieza única de acero, S-69-38-H} & \textbf{4,1} & \textbf{3,8} & \textbf{3,0} & \textbf{2,7} & \textbf{1,48} \\
+\midrule
+S-69-38-H, empuja & 4,3 & 4,0 & 3,1 & 2,8 & 1,58 \\
 S-10-38-H, empuja & 3,4 & 3,0 & 2,4 & 2,1 & 1,41 \\
 S-69-38, tira & 5,4 & 5,0 & 3,9 & 3,6 & 1,77 \\
 S-10-38, tira & 3,7 & 3,3 & 2,7 & 2,3 & 1,46 \\
@@ -238,7 +246,7 @@ CAD actual, bola \o6, S-10-38-H & 2,9 & -- & -- & -- & 0,72 \\
 \section{Limitaciones}
 \begin{itemize}
   \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura unos
-    15~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
+    12~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
   \item \textbf{Entrehierro final de 0,5~mm.} El último tramo es el de más fuerza; el resultado depende de ese ajuste.
   \item \textbf{Cuñas.} Medidas y propiedades representativas, no de una máquina concreta. El modelo no está validado en banco.
   \item \textbf{CAD.} Medido sobre la imagen ($\pm$0,3~mm); la bola de \o6 es la de la simulación anterior.
