@@ -2,7 +2,7 @@
 pivote en el origen, espesor según Y, brazo hacia +X, golpe hacia -Z. Requiere cadquery."""
 import os,re,math,json,cadquery as cq
 D=os.path.dirname(os.path.abspath(__file__)); RHO=7.85e-3
-RAN=(2.8,12.); E=8.; R=14.; RB=4.3; AL=math.radians(84); U=(math.cos(AL),math.sin(AL)); P=(5.6*U[0],5.6*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
+RAN=(-9.,5.8); E=8.; R=14.; RB=4.3; AL=math.radians(84); U=(math.cos(AL),math.sin(AL)); P=(5.6*U[0],5.6*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
 def balancin(ranura=True):
     # misma forma que el original: brazo recto de 3 mm, cabeza de bola y curva suave detrás de la punta
     pris=lambda L,e:cq.Workplane('XZ',origin=(0,e/2,0)).polyline(L).close().extrude(e)
@@ -14,9 +14,9 @@ def balancin(ranura=True):
         e=min(s.edges('|Y').vals(),key=lambda e:math.hypot(e.Center().x-x,e.Center().z-z)); c=e.Center(); assert math.hypot(c.x-x,c.z-z)<.3,(x,z,c.x,c.z)
         return s.newObject([e]).fillet(r)
     s=fil(s,1.666,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
-    if ranura:                            # ranura recta pasante de 3,4 mm para el resorte de tracción y perno de 1 mm a 4,75 mm del eje
-        s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],3.4,30).edges('|Z').fillet(1.).translate(((RAN[0]+RAN[1])/2,0,0)))
-        s=s.cut(cq.Workplane('XZ',origin=(4.75,E,0)).circle(.5).extrude(2*E))
+    if ranura:                            # ranura de 3,4 mm fresada desde abajo, hasta 1,7 mm sobre el eje, y perno de 1 mm a 3,2 mm del eje
+        s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],3.4,21.7).edges('|Z').fillet(1.65).translate(((RAN[0]+RAN[1])/2,0,1.7-21.7/2)))
+        s=s.cut(cq.Workplane('XZ',origin=(3.2,E,0)).circle(.5).extrude(2*E))
     return s.cut(cq.Workplane('XZ',origin=(0,E,0)).circle(.75).extrude(2*E)).clean()
 def prop(s,rho=RHO):
     v=s.val(); I=cq.Shape.matrixOfInertia(v); c=v.Center(); m=v.Volume()*rho
