@@ -137,20 +137,21 @@
   \item \textbf{El pivote abajo es correcto.} El golpe llega con unos 18° de resbale a
     3~mm y 36° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
   \item \textbf{Balancín de una sola pieza de acero}, con la forma del M12202 original: brazo recto, brazo de empuje a 84° y
-    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 5,9~g, con el resorte adentro.
+    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 5,2~g, con una ranura central para el resorte.
   \item \textbf{Sin vuelo libre:} el vástago empuja directo al balancín hasta la cuña, sin disco ni perno.
   \item \textbf{Solenoide propuesto: Ledex 195203-231, de empuje}, \o13,2~$\times$~26,7~mm. Necesita \textbf{14~mm} de
     alto libre, en lugar de 11. Vida declarada: 25~millones de golpes. Se vende por DigiKey y Mouser.
-  \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 7,6~mJ a 3~mm, 10,6 a 5~mm y 16,3 a 8~mm.
-    El golpe se ajusta con la potencia: 5~mJ salen con unos 26~W a 3~mm, 18~W a 5~mm y 9~W a 8~mm (este último, extrapolado).
-  \item \textbf{La bola usa todo el alto disponible.} En reposo queda a 0,5~mm del techo. Con el reposo 2,8~mm más bajo, a 3~mm daba 5,5~mJ.
-  \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 3,9~mJ a
-    3~mm y 8,9 a 8~mm. Deja de moverse recién con roce 0,8.
-  \item \textbf{Arranca con margen:} 8~veces el par del resorte a 40~W y 3,6~veces a 16~W. Con todo mal a la vez
-    (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 2,4~mJ a 3~mm. En ese caso, a 16~W el margen es de solo 1,1: con suciedad, usar 24~W o más.
-  \item \textbf{Presión de contacto.} La bola da de 1200 a 1400~MPa a 40~W, sobre los 640~MPa de límite del G11:
+  \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 6,4~mJ a 3~mm, 8,9 a 5~mm y 13,5 a 8~mm.
+    El golpe se ajusta con la potencia: 5~mJ salen con unos 32~W a 3~mm, 24~W a 5~mm y 16~W a 8~mm.
+  \item \textbf{La bola usa todo el alto disponible.} En reposo queda a 0,5~mm del techo, contra una goma fina.
+  \item \textbf{Resorte de retorno comercial, que no se puede zafar:} de tracción, inoxidable, 0,3~$\times$~3~$\times$~10~mm, con cada ojal pasado por un
+    perno. Reemplaza al de torsión a medida. Cuesta 1,2~mJ de golpe a 3~mm, porque es más duro.
+  \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,8~mJ a 3~mm y 6,1 a 8~mm. Deja de moverse recién con roce 0,8.
+  \item \textbf{Arranca con margen:} 4~veces el par del resorte a 40~W y 2~veces a 16~W. Con todo mal a la vez
+    (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,3~mJ a 3~mm a 40~W, con margen 1,5 o más. En ese caso, a 24~W arranca muy justo y a 16~W no arranca: con suciedad, usar 40~W.
+  \item \textbf{Presión de contacto.} La bola da de 1160 a 1350~MPa a 40~W, sobre los 640~MPa de límite del G11:
     puede dejar una marca chica. Por decisión de diseño no se usó como límite.
-  \item \textbf{Pendiente:} confirmar precio y stock, medir en banco la fuerza antes de fabricar, y después la energía real. La selección
+  \item \textbf{Pendiente:} confirmar precio y stock, medir en banco la fuerza del solenoide y del resorte antes de fabricar, y después la energía real. La selección
     de la MC005 no se modificó.
 \end{itemize}
 
@@ -198,10 +199,13 @@ Pivote al centro de la bola & 14~mm & optimizado, redondeado \\
 Pivote a la punta de empuje, a 84° & 5,6~mm & optimizado; original, 6 \\
 Bola & \o8,6~mm & original, agrandada \\
 Alto del brazo & 3~mm & original \\
-Peso, con la ranura & 5,9~g & calculado \\
+Peso, con la ranura & 5,2~g & calculado \\
 Avance del vástago, a 3~mm / a 8~mm & 3,2 / 5,2~mm & calculado \\
 Eje del solenoide a la cara del chasis & 6,8~mm & definido \\
 Entrehierro al golpear, a 3~mm / a 8~mm & 2,5 / 0,5~mm & calculado \\
+Ranura pasante para el resorte & 3,4~$\times$~9,2~mm & definido \\
+Perno del resorte en el brazo, desde el pivote & \o1~mm, a 4,75~mm & optimizado \\
+Perno fijo, desde el pivote / desde la cara & \o1~mm, a 7,5 / 12,5~mm & optimizado \\
 Giro hasta 3~mm / hasta 8~mm & 34° / 55° & calculado \\
 \bottomrule
 \end{tabular}
@@ -216,21 +220,33 @@ Giro hasta 3~mm / hasta 8~mm & 34° / 55° & calculado \\
   \item \textbf{Montaje.} La nariz roscada 3/8-32 pasa por el soporte y se fija con su tuerca, de 12,7~mm entre caras, que entra en los
     14~mm. El vástago se corta a 12,6~mm desde el cuerpo. En reposo la bola apoya en una goma de 0,5~mm pegada al techo.
   \item \textbf{Alimentación.} La bobina de 9,56~$\Omega$ toma 40~W con 19,6~V y 2~A. Directo a 24~V serían 60~W, fuera de la hoja.
-  \item \textbf{Espesor.} Con 6~mm la vibración baja un 8\,\% y con 5~mm, un 14\,\%.
-  \item \textbf{Resistencia.} En el peor golpe (40~W a 8~mm) el pico en la cuña es de 717~N y el émbolo, al frenar, carga la punta con
-    174~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 110~MPa, y el cuello de
+  \item \textbf{Espesor.} Los 8~mm dejan costados de 2,3~mm a cada lado de la ranura.
+  \item \textbf{Resistencia.} En el peor golpe (40~W a 8~mm) el pico en la cuña es de unos 640~N y el émbolo, al frenar, carga la punta con 167~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 180~MPa en la zona de la ranura, y el cuello de
     2~mm en unos 130~MPa. Cálculo de cuerpo rígido, sin concentración de tensiones.
   \item \textbf{Final de carrera.} A 8~mm quedan 0,5~mm de entrehierro al golpear. Si la cuña está todavía más lejos,
     el balancín recorre solo la diferencia.
   \item \textbf{Corte de corriente.} El vástago sigue apoyado durante el golpe. Hay que cortar el pulso
     a tiempo para que no apague la vibración ni golpee dos veces.
-  \item \textbf{Retorno.} Un resorte de torsión en una ranura central de 3~mm, sin agregar ancho (alambre de piano \o0,25~mm, 9,8~espiras, 1117~MPa como máximo, 41\,\% de la rotura). Con 1,0~N·mm en reposo vence el peso en cualquier
-    orientación del robot y también devuelve el émbolo.
+\end{itemize}
+
+\subsection{Resorte de retorno}
+El resorte de torsión anterior era a medida y sus patas solo apoyaban. Se cambió por uno de tracción que se compra hecho.
+\begin{itemize}
+  \item \textbf{Sujeción.} Un ojal va en un perno \o1~mm que cruza la ranura del balancín. El otro, en un perno \o1~mm fijo en los costados
+    del chasis que sostienen el eje (supuesto). Para que se suelte tiene que romperse el gancho o salirse un perno: montarlos a presión.
+  \item \textbf{Resorte genérico.} Inoxidable 302/304, alambre 0,3~mm, \o3~mm, 10~mm de punta a punta. Rigidez 0,24~N/mm y tensión inicial estimada
+    0,35~N (Shigley, ec.~10-9 y 10-41). Trabaja entre 10,1 y 14,1~mm, medidos por dentro de los ojales.
+  \item \textbf{Alternativa de catálogo.} Lee Spring EI~010B~01 (\o2,39, alambre 0,25, largo 9,53~mm), en los mismos pernos: 0,9~N·mm en reposo. Datos leídos
+    de un resumen de su tabla; confirmar en la hoja.
+  \item \textbf{Par.} 1,4~N·mm en reposo (1,2 con la tensión inicial mínima), contra 0,65 del peso: devuelve el balancín y el émbolo en cualquier
+    orientación. A 8~mm sube a 7,0~N·mm.
+  \item \textbf{Resistencia.} El gancho llega al 38\,\% de la rotura, contra un 45\,\% admisible para 10$^7$ ciclos (Shigley, tabla~10-8), y el cuerpo al 20\,\%, contra 30\,\%.
+  \item \textbf{Espacio.} En el modelo 3D no toca el balancín ni el vástago en todo el giro; la luz mínima es de 0,2~mm por lado (\texttt{cad/choque\_resorte.py}).
 \end{itemize}
 
 \section{Comparación de solenoides}
 \begin{table}[H]\centering\small
-\caption{El mismo balancín, con la bola 2,8~mm más baja en reposo, con distintos solenoides fijos para 8~mm. Vibración relativa a un martillo de 1~g con 5~mJ.}
+\caption{Comparación hecha con la versión anterior (bola 2,8~mm más baja en reposo y resorte de torsión más blando), con distintos solenoides fijos para 8~mm. Vibración relativa a un martillo de 1~g con 5~mJ.}
 \begin{tabular}{l c c c c c}
 \toprule
  & \multicolumn{3}{c}{Golpe, mJ} & Vibración & Margen de \\

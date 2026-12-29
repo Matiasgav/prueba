@@ -2,51 +2,51 @@
  "Ledex 195203, 40 W": {
   "cuña a 3": {
    "E": 5.45,
-   "vib": 1.7,
+   "vib": 1.68,
    "arranque": 11.64
   },
   "cuña a 5": {
    "E": 8.49,
-   "vib": 2.07,
+   "vib": 2.05,
    "arranque": 11.64
   },
   "cuña a 8": {
    "E": 14.44,
-   "vib": 2.62,
+   "vib": 2.59,
    "arranque": 11.64
   }
  },
  "Ledex B12P, 13 W": {
   "cuña a 3": {
    "E": 0.73,
-   "vib": 0.62,
+   "vib": 0.6,
    "arranque": 1.71
   },
   "cuña a 5": {
    "E": 1.54,
-   "vib": 0.87,
+   "vib": 0.86,
    "arranque": 1.71
   },
   "cuña a 8": {
    "E": 3.64,
-   "vib": 1.31,
+   "vib": 1.29,
    "arranque": 1.71
   }
  },
  "MSS S-69-38-H, 20 W": {
   "cuña a 3": {
    "E": 0.95,
-   "vib": 0.7,
+   "vib": 0.69,
    "arranque": 2.0
   },
   "cuña a 5": {
    "E": 1.93,
-   "vib": 0.98,
+   "vib": 0.96,
    "arranque": 2.0
   },
   "cuña a 8": {
    "E": 4.66,
-   "vib": 1.48,
+   "vib": 1.46,
    "arranque": 2.0
   }
  },

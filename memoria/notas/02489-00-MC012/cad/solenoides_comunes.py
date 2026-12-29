@@ -1,5 +1,6 @@
 """El mismo balancín con otros solenoides, fijos para 8 mm. Curvas de ../02489-00-MC005/curvas.json, MSS de mecanismo.py y Ledex 51 de empujado.py."""
 import json,numpy as np,empujado as B
+B.RT.par=lambda q:1.+.583*(B.q0-q)   # comparación hecha con el resorte de torsión anterior, más blando
 B.q0,B.AL,B.ROD=np.arcsin(.35),np.radians(90.),11.5   # comparación con el reposo bajo (bola a 10,7 mm)
 C=json.load(open(B.D+'/../../02489-00-MC005/curvas.json')); out={}
 def cur(m,p): a=np.array(C[m][p]); return lambda g:np.interp(g,a[:,0],a[:,1],right=0)

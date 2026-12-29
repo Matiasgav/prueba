@@ -3,13 +3,13 @@ Fuerza de tabla (curvas_tubulares.json; entre 16 y 40 W se interpola por potenci
 en la punta, en el eje Ø1,5 y del vástago acuñado en su guía de 6,35 mm. Escribe empujado.json."""
 import os,sys,json,numpy as np
 from scipy.optimize import brentq
-D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/..'); import mecanismo as M
-J=json.load(open(D+'/propiedades.json'))['modificado']['J_pivote']; RS=json.load(open(D+'/../resorte.json')); TS,KS=RS['M_reposo'],RS['k_Nmm_rad']
+D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/..'); import mecanismo as M, resorte as RT
+J=json.load(open(D+'/propiedades.json'))['modificado']['J_pivote']
 A=5.6; AL=np.radians(84.); RN=1.5; ROD=12.6; NARIZ=6.35; ALTO=5.3; q0=np.arcsin(7.7/14)      # ALTO: eje del vástago sobre el pivote
 C=json.load(open(D+'/curvas_tubulares.json')); G=np.linspace(0,12,2401); f16,f40=[np.interp(G,*np.array(C[f'51 cónico 60° {p} W']).T) for p in(16,40)]; EX=np.log(f40/f16)/np.log(2.5)
 y=lambda q:1.5+14*np.sin(q)-4.3; qd=lambda d:brentq(lambda q:y(q)+d,-.75,q0); X=lambda q:A*np.cos(AL+q)
 def E(d,P=40,T=8,eta=1,tr=.9,ge=.5,mu=None,F=None,ME=3.1):
-    F=F or (lambda g:np.interp(g,G,f16*(P/16)**EX)); q=qd(d); Q=np.linspace(q0,q,800); H=A*np.sin(AL+Q); x=X(Q); g=ge+X(qd(T))-x; N=eta*F(g); R=TS+KS*(q0-Q)
+    F=F or (lambda g:np.interp(g,G,f16*(P/16)**EX)); q=qd(d); Q=np.linspace(q0,q,800); H=A*np.sin(AL+Q); x=X(Q); g=ge+X(qd(T))-x; N=eta*F(g); R=RT.par(Q)
     if mu is None: m=N*H*tr
     else: vol=x-RN-(X(qd(T))-RN+ge-ROD+NARIZ); m=N/(1+mu*mu*(1+2*vol/NARIZ))*(H-mu*np.abs(x-RN)-mu*.75)
     net=m-R; W=np.concatenate([[0],np.cumsum((net[1:]+net[:-1])/2*-np.diff(Q))]); Jt=J+ME*H**2; w=np.sqrt(2e6*np.maximum(W,1e-9)/Jt); xc=14*np.cos(q); me=Jt[-1]/xc**2; e=max(W[-1],0) if net.min()>0 else 0.
