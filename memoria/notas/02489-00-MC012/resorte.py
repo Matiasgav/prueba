@@ -1,6 +1,6 @@
 """Resorte de torsión del balancín, dentro de una ranura central de 3 mm. Shigley 8.ª ed., ec. 10-14 (Sut), 10-43/44 (tensión), 10-51 (rigidez)."""
 import json,numpy as np
-d,D,N,M0=.25,2.1,9.8,.85; E=196.5e3; Sut=2211/d**.145     # alambre de piano; mm, N·mm, MPa
+d,D,N,M0=.25,2.1,9.8,1.; E=196.5e3; Sut=2211/d**.145     # alambre de piano; mm, N·mm, MPa
 q0,q3,q8=np.radians([20.49,-.82,-21.79]); C=D/d; Ki=(4*C*C-C-1)/(4*C*(C-1))
 k=E*d**4/(64*D*N); M=lambda q:M0+k*(q0-q); s=lambda m:Ki*32*m/(np.pi*d**3); th=M(q8)/k/(2*np.pi)
 W=lambda q:(M(q)-M0)/2*(q0-q)
