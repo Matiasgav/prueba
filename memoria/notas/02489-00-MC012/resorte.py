@@ -1,9 +1,9 @@
 """Resorte de torsión sobre el eje del balancín, de fabricación propia en alambre estándar de 0,30 mm (rollo como el Accu HSPRT-270R-9.52-1.57-5.31-SS y el MW
-TO-5000RSCS, que validan la rigidez). Cada pata termina en una punta doblada a 90°, paralela al eje: una entra en el costado del balancín y la otra en la pared del chasis.
+TO-5000RSCS, que validan la rigidez). Una pata termina en una punta doblada a 90° que entra en el costado del balancín; la otra es recta y apoya bajo un escalón del chasis.
 Shigley 8.ª ed.: ec. 10-14, 10-43/44, 10-48 y 10-51."""
 import json,os,numpy as np
 d,DE,NC=.30,2.62,9.83; D=DE-d; R=D/2; KC=5.31/np.radians(270); E=193e3; Sut=1867/d**.146     # mm, N·mm, MPa; inoxidable 302
-Q0,Q3,Q8,Q10=np.arcsin(7.7/14),np.radians(-.82),np.radians(-21.8),np.arcsin(-7.2/14); RP=3.2; LA=np.radians(118); TM,TF=1.2,1.5; AF=np.radians(165.6)   # RP: eje a perno; LA: ángulo libre entre patas; TM, TF: cuánto entra cada punta
+Q0,Q3,Q8,Q10=np.arcsin(7.7/14),np.radians(-.82),np.radians(-21.8),np.arcsin(-7.2/14); RP=3.2; LA=np.radians(118); TM,LF=1.2,3.6; AF=np.radians(165.6)   # RP: eje a perno; LA: ángulo libre entre patas; TM: cuánto entra la punta doblada en el balancín; LF: largo de la pata recta, que apoya en el chasis
 FX,FY=RP*np.cos(AF),1.5+RP*np.sin(AF); OF=np.arcsin(R/RP); LP=np.sqrt(RP**2-R**2)  # LP: tramo recto de pata
 dA=lambda q:q-OF; dB=AF+OF                                       # dirección de la pata móvil y de la fija; libres difieren LA
 giro=lambda q:dB-dA(q)-LA; NA=E*d**4/(64*D*KC)-2*(9.52-LP)/(3*np.pi*D); k=E*d**4/(64*D*NA)   # más rígido al cortar las patas

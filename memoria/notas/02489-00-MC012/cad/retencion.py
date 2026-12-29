@@ -1,9 +1,9 @@
-"""Prueba de encierro: corre cada pieza 1,5 mm en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. Las mitades las sostienen los tornillos. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
+"""Prueba de encierro: corre cada pieza 1,5 mm en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. El chasis apoya en la pared del robot. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
 import conjunto as K
 from concurrent.futures import ProcessPoolExecutor as P; import multiprocessing as M
 DIR={'+X':(1,0,0),'-X':(-1,0,0),'+Y':(0,1,0),'-Y':(0,-1,0),'+Z':(0,0,1),'-Z':(0,0,-1)}
 def f(a):
-    q,parte=a; k={n:v[0] for n,v in K.conjunto(q,60).items() if n not in('cuna','solenoide_cables')}; mio=[n for i,n in enumerate(m for m in k if m[:4] not in('chas','torn')) if i%3==parte]; r=[]
+    q,parte=a; k={n:v[0] for n,v in K.conjunto(q,60).items() if n not in('cuna','solenoide_cables')}; k['pared_robot']=K.pared(); mio=[n for i,n in enumerate(m for m in k if m not in('chasis','pared_robot')) if i%3==parte]; r=[]
     for n in mio:
         o={}
         for d,u in DIR.items():

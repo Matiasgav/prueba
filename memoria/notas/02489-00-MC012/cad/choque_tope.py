@@ -2,7 +2,7 @@
 import sys,conjunto as K
 from concurrent.futures import ProcessPoolExecutor as P; import multiprocessing as M
 def f(q):
-    p={n:v[0] for n,v in K.conjunto(q,60).items() if n!='solenoide_cables'}; X={}; H=('chasis_A','chasis_B','tornillo_1','tornillo_2')
+    p={n:v[0] for n,v in K.conjunto(q,60).items() if n!='solenoide_cables'}; X={}; H=('chasis','tapa','perno_tapa','sensor','placa_sensor')
     for a,o,c in(('balancin',H+('solenoide_cuerpo',),(0,)),('resorte',H+('solenoide_cuerpo','balancin','eje'),(0,.15,-.15)),('solenoide_embolo',H,(0,))):
         for b in o:
             v=max(sum(z.Volume() for u in p[a].translate((0,y,0)).solids().vals() for w in p[b].solids().vals() for z in u.intersect(w).Solids()) for y in c)

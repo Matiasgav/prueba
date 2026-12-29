@@ -144,9 +144,10 @@
   \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 5,8~mJ a 3~mm, 8,2 a 5~mm y 16,9 a 10~mm.
     El golpe se ajusta con la potencia: 5~mJ salen con unos 35~W a 3~mm, 25~W a 5~mm y 10~W a 10~mm (este último, extrapolado). Llegar a 10~mm en vez de 8 cuesta un 20\,\% del golpe a 3~mm.
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
-  \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Cada pata termina en una punta doblada que entra en un agujero, una en el balancín y otra en el chasis. Con el chasis cerrado no puede salir.
+  \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, en dos mitades unidas por dos shoulder screws. Al cerrarse encierran todas las piezas. Son ocho en total: dos mitades, dos tornillos, solenoide, balancín, eje y resorte.
+  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, entero y sin tornillos. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más el sensor.
+    \item \textbf{Velocidad angular medida adentro del módulo,} con un sensor óptico de 2,5~$\times$~2~$\times$~0,8~mm en la pared del chasis. Sirve para golpes de 3 a 10~mm; falta probarlo en banco.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -206,7 +207,7 @@ Eje del solenoide a la cara del chasis & 6,8~mm & definido \\
 Entrehierro al golpear, a 3~mm / a 10~mm & 3,4 / 0,5~mm & calculado \\
 Ranura del resorte: ancho / largo desde el eje & 4 / 5,8~mm & definido \\
 Agujero del resorte en el brazo, desde el eje & \o0,5~mm, a 3,2~mm & definido \\
-Agujero en el chasis: tras el eje / desde la cara & \o0,5~mm, a 3,1 / 2,3~mm & calculado \\
+Enganche en el chasis: tras el eje / de la cara & \o1,6~mm, a 3,2 / 1,9~mm & definido \\
 Giro hasta 3~mm / hasta 10~mm & 34° / 64° & calculado \\
 Giro máximo, forzado & 100° bajo la horizontal & calculado \\
 Chasis: alto / ancho / largo & 14 / 14 / 70~mm & definido \\
@@ -220,7 +221,7 @@ Chasis: alto / ancho / largo & 14 / 14 / 70~mm & definido \\
   \item \textbf{Roce.} La fuerza lateral acuña el vástago en su guía. Se supuso que solo lo guía la nariz, de 6,35~mm, y
     que asoma hasta 6,8~mm (\texttt{cad/empujado.py}). El vástago lleva chaflán de 0,3~mm y el contacto queda a 0,3~mm o más del
     borde. No hay choque con el vástago corrido $\pm$0,2~mm en altura (\texttt{cad/choque.py}).
-  \item \textbf{Montaje del solenoide.} Las dos mitades abrazan el cuerpo. Adelante lo frena un tabique, atravesado por la nariz, y atrás otra pared. No lleva tuerca. El vástago se corta a 13,6~mm desde el cuerpo, y con ese largo se ajusta el entrehierro.
+  \item \textbf{Montaje del solenoide.} Entra por atrás. Adelante lo frena un tabique, atravesado por la nariz, y atrás la tapa. No lleva tuerca. El vástago se corta a 13,6~mm desde el cuerpo, y con ese largo se ajusta el entrehierro.
   \item \textbf{Alimentación.} La bobina de 9,56~$\Omega$ toma 40~W con 19,6~V y 2~A. Directo a 24~V serían 60~W, fuera de la hoja.
   \item \textbf{Espesor.} Los 8~mm dejan costados de 2~mm a cada lado de la ranura.
   \item \textbf{Resistencia.} En el peor golpe (40~W a 10~mm) el pico en la cuña es de unos 730~N y el émbolo, al frenar, carga la punta con 161~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 240~MPa en la zona de la ranura, y la base del brazo de empuje, con la ranura, en unos 160~MPa. Cálculo de cuerpo rígido, sin concentración de tensiones.
@@ -241,11 +242,11 @@ De torsión, enrollado sobre el eje de \o1,5~mm y adentro de la ranura de 4~mm, 
 \begin{itemize}
   \item \textbf{Alambre.} \o0,30~mm, medida de catálogo. Cuerda de piano; hay que aceitarla para que no se oxide. En inoxidable 302 funciona igual, pero si se lo fuerza hasta el fondo queda deformado.
   \item \textbf{Bobinado.} El rollo se abre al soltarlo. Para llegar a 2,62~mm se estima un mandril de unos 1,55~mm y 12,3~vueltas en cuerda de piano, o 1,6~mm y 12~vueltas en inoxidable. Ajustar con una prueba.
-  \item \textbf{Sujeción.} La punta corta entra 1,2~mm en un costado del balancín. La larga entra 1,5~mm en la pared del chasis. El rollo solo se puede correr unos 0,3~mm sobre el eje: ninguna de las dos llega a salir.
-  \item \textbf{Montaje.} Con el eje y el balancín en la mitad~B, se gira el resorte unos 57° y se cierra la mitad~A guiando la punta larga a su agujero. El rollo tiene que cerrarse al cargarlo; si se abre, va dado vuelta.
+  \item \textbf{Sujeción.} La punta doblada entra 1,2~mm en un costado del balancín. La pata recta entra en un agujero de \o1,6~mm abierto hacia adelante, y su propia carga la aprieta contra el borde de arriba. El rollo queda enhebrado en el eje y solo se puede correr unos 0,3~mm: la punta no llega a salir.
+  \item \textbf{Montaje.} Se pone el resorte en la ranura y se lo carga girando la pata recta; la propia ranura la retiene cuando faltan unos 20°. El balancín entra por arriba, corrido 2~mm hacia adelante. Se empuja la pata bajo el escalón con una aguja, por el agujero del costado, y al llevar el balancín hacia atrás queda enganchada. Entonces se mete el eje. En el modelo 3D no choca (\texttt{cad/montaje.py}); falta probarlo a mano. El rollo tiene que cerrarse al cargarlo.
   \item \textbf{Par.} 1,2~N·mm en reposo, contra 0,7 del peso del balancín y el émbolo: los devuelve en cualquier orientación. A 10~mm sube a 2,6. Un error de 5° entre patas mueve 0,1~N·mm.
   \item \textbf{Espacio.} En el modelo 3D nada choca en todo el giro (\texttt{cad/choque\_tope.py}).
-  \item \textbf{Reemplazo comercial.} El rollo es como el del Accu HSPRT-270R-9.52-1.57-5.31-SS y el Century TO-5000RSCS, pero con otro ángulo entre patas y sin las puntas dobladas.
+  \item \textbf{Reemplazo comercial.} El rollo es como el del Accu HSPRT-270R-9.52-1.57-5.31-SS y el Century TO-5000RSCS, pero con otro ángulo entre patas y sin la punta doblada.
 \end{itemize}
 
 \subsection{Topes, sin piezas agregadas}
@@ -265,7 +266,7 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Puntas dobladas.} La larga trabaja como voladizo y llega al 55\,\% de la rotura, sin contar la concentración en el codo.
+  \item \textbf{Punta doblada.} Es corta y trabaja al 13\,\% de la rotura, sin contar la concentración en el codo.
   \item \textbf{Eje.} Perno templado de \o1,5~mm (DIN 6325). Ya contra el piso aguanta unos 64~N en la bola.
   \item \textbf{Tiro sin cuña a 40~W.} Llegan al piso unos 13~mJ: se estiman 420~N y 1260~MPa en el eje. El borde de aluminio se puede marcar. Es para un tiro errado, no para repetirlo.
 \end{itemize}
@@ -273,17 +274,38 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \subsection{Chasis}
 \begin{figure}[H]\centering
 \includegraphics[width=0.8\linewidth]{fig_chasis.png}
-\caption{Chasis cerrado y sin una de las mitades.}
+\caption{Chasis visto del lado del robot y cortado por el plano medio.}
 \end{figure}
 
 \begin{itemize}
   \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo (47~mm) y el barrido de la bola (18~mm).
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza (\texttt{cad/retencion.py}). El émbolo solo retrocede hasta la pared de atrás. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
-  \item \textbf{Mecanizado.} Las dos mitades se fresan desde la cara de unión, salvo las ventanas y los alojamientos de las cabezas. El eje entra en dos agujeros ciegos.
-  \item \textbf{Tornillos.} Dos shoulder screws de catálogo, sin cortar: hombro \o3~$\times$~6~mm, cabeza 5~$\times$~2 y rosca M2: Accu SSHE-M2-3-6-A2, hombro \o3~+0/$-$0,025 y largo 6~+0,05/0~mm. El hombro además alinea las mitades. Los 4~mm de rosca figuran para otros largos de la serie; falta confirmarlos en este.
-  \item \textbf{Que no se aflojen.} Las cabezas van contra una pared del robot. Para salir de la rosca tendrían que asomar 4~mm: con la pared a menos de 3~mm no se pueden soltar.
-  \item \textbf{Falta definir} cómo se fija el módulo al robot. No se calculó la rigidez de las mitades ni la temperatura del solenoide.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza (\texttt{cad/retencion.py}). La prueba incluye la pared del robot. El émbolo solo retrocede hasta la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm y 38~mm de fondo desde atrás, una ventana pasante para el balancín y agujeros desde el costado del robot. Abajo el solenoide queda a 0,15~mm de la cara, por eso esa ventana llega hasta atrás.
+  \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
+  \item \textbf{Pared del robot.} Es la barrera que los encierra: tiene que ser maciza, tapar los dos agujeros y el sensor, y quedar apoyada. Con más de 0,5~mm de separación el eje pierde apoyo del lado ciego. Fuera del robot, el eje y la tapa se pueden salir.
+  \item \textbf{Falta definir} cómo se fija el módulo al robot. No se calculó la rigidez del chasis ni la temperatura del solenoide.
+\end{itemize}
+
+\subsection{Medición de la velocidad angular}
+Un sensor óptico reflectivo mira el costado del balancín por una ventana de 0,8~$\times$~2~mm, a 3,4~mm del eje. Al girar, el brazo la destapa y la señal baja con el ángulo. La velocidad es la pendiente de la señal calibrada.
+
+\begin{table}[H]\centering\small
+\caption{Parte de la ventana tapada por el balancín (geometría, \texttt{cad/sensor.py}).}
+\begin{tabular}{l c c c c c c c}
+\toprule
+Ángulo & +4° & $-$0,8° (3~mm) & $-$10° & $-$20° & $-$25° & $-$28° & $-$31° (10~mm) \\
+\midrule
+Ventana tapada, \% & 99 & 85 & 59 & 32 & 17 & 9 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Sensor.} Vishay VCNT2020: 2,5~$\times$~2~$\times$~0,8~mm, alcance de 0,2 a 2,5~mm, respuesta típica de 10 a 15~µs (datos de distribuidores). A 213~rad/s son 0,2° de atraso. Va sobre una placa de 1~mm, a 0,9~mm del balancín.
+  \item \textbf{Encierro.} La ventana es más chica que el sensor, y la pared del robot lo tapa por atrás. Los cables corren por un canal hasta la salida trasera.
+  \item \textbf{Coeficiente de la cuña.} El cociente entre la velocidad justo después y justo antes del golpe. Hay que cortar la corriente antes, para que el vástago no siga empujando; si no, el valor mezcla las dos cosas.
+  \item \textbf{Límites.} A 3~mm la señal útil empieza unos 5° antes del golpe. A 10~mm los últimos 3° casi no cambian, y hay que extrapolar. El juego lateral de $\pm$0,3~mm y el polvo cambian la intensidad: calibrar en banco, tomar el reposo como referencia en cada tiro y tapar la ventana con resina transparente al ras.
 \end{itemize}
 
 \section{Comparación de solenoides}
