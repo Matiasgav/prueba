@@ -14,8 +14,8 @@ def balancin(ranura=True):
         e=min(s.edges('|Y').vals(),key=lambda e:math.hypot(e.Center().x-x,e.Center().z-z)); c=e.Center(); assert math.hypot(c.x-x,c.z-z)<.3,(x,z,c.x,c.z)
         return s.newObject([e]).fillet(r)
     s=fil(s,1.666,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
-    if ranura:                            # ranura de 3,4 mm fresada desde abajo, hasta 1,7 mm sobre el eje, y perno de 1 mm a 3,2 mm del eje
-        s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],3.4,21.7).edges('|Z').fillet(1.65).translate(((RAN[0]+RAN[1])/2,0,1.7-21.7/2)))
+    if ranura:                            # ranura de 4 mm fresada desde abajo, hasta 2,1 mm sobre el eje, y perno de 1 mm a 3,2 mm del eje
+        s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],4.,21.7).edges('|Z').fillet(1.95).translate(((RAN[0]+RAN[1])/2,0,2.1-21.7/2)))
         s=s.cut(cq.Workplane('XZ',origin=(3.2,E,0)).circle(.5).extrude(2*E))
     return s.cut(cq.Workplane('XZ',origin=(0,E,0)).circle(.75).extrude(2*E)).clean()
 def prop(s,rho=RHO):

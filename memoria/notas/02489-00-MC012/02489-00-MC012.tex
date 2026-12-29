@@ -137,18 +137,18 @@
   \item \textbf{El pivote abajo es correcto.} El golpe llega con unos 18° de resbale a
     3~mm y 36° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
   \item \textbf{Balancín de una sola pieza de acero}, con la forma del M12202 original: brazo recto, brazo de empuje a 84° y
-    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 5,6~g, con una ranura central para el resorte.
+    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 5,4~g, con una ranura central para el resorte.
   \item \textbf{Sin vuelo libre:} el vástago empuja directo al balancín hasta la cuña, sin disco ni perno.
   \item \textbf{Solenoide propuesto: Ledex 195203-231, de empuje}, \o13,2~$\times$~26,7~mm. Necesita \textbf{14~mm} de
     alto libre, en lugar de 11. Vida declarada: 25~millones de golpes. Se vende por DigiKey y Mouser.
-  \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 7,5~mJ a 3~mm, 10,4 a 5~mm y 16,1 a 8~mm.
-    El golpe se ajusta con la potencia: 5~mJ salen con unos 26~W a 3~mm, 18~W a 5~mm y 10~W a 8~mm (este último, extrapolado).
+  \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 7,3~mJ a 3~mm, 10,3 a 5~mm y 15,8 a 8~mm.
+    El golpe se ajusta con la potencia: 5~mJ salen con unos 27~W a 3~mm, 19~W a 5~mm y 10~W a 8~mm (este último, extrapolado).
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda a 0,5~mm del techo, contra una goma fina.
-  \item \textbf{Resorte de retorno de torsión, sobre el eje, que no se puede zafar:} cada pata termina en un ojal pasado por un
-    perno. Es a medida, de alambre de piano \o0,25~mm. Casi no le saca energía al golpe.
-  \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 3,8~mJ a 3~mm y 8,8 a 8~mm. Deja de moverse recién con roce 0,8.
+  \item \textbf{Resorte de retorno comercial, de torsión, sobre el eje:} Accu HSPRT-270R-9.52-1.57-5.31-SS. A cada pata se le dobla un
+    ojal que pasa por un perno, para que no se pueda zafar. Casi no le saca energía al golpe.
+  \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 3,7~mJ a 3~mm y 8,5 a 8~mm. Deja de moverse recién con roce 0,8.
   \item \textbf{Arranca con margen:} 7~veces el par del resorte a 40~W y 3~veces a 16~W. Con todo mal a la vez
-    (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 2,3~mJ a 3~mm a 40~W, con margen 2,1. A 24~W el margen es 1,3 y a 16~W no arranca: con suciedad, usar 24~W o más.
+    (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 2,2~mJ a 3~mm a 40~W, con margen 2,1. A 24~W el margen es 1,3 y a 16~W no arranca: con suciedad, usar 24~W o más.
   \item \textbf{Presión de contacto.} La bola da de 1200 a 1400~MPa a 40~W, sobre los 640~MPa de límite del G11:
     puede dejar una marca chica. Por decisión de diseño no se usó como límite.
   \item \textbf{Pendiente:} confirmar precio y stock, medir en banco la fuerza del solenoide y del resorte antes de fabricar, y después la energía real. La selección
@@ -199,13 +199,13 @@ Pivote al centro de la bola & 14~mm & optimizado, redondeado \\
 Pivote a la punta de empuje, a 84° & 5,6~mm & optimizado; original, 6 \\
 Bola & \o8,6~mm & original, agrandada \\
 Alto del brazo & 3~mm & original \\
-Peso, con la ranura & 5,6~g & calculado \\
+Peso, con la ranura & 5,4~g & calculado \\
 Avance del vástago, a 3~mm / a 8~mm & 3,2 / 5,2~mm & calculado \\
 Eje del solenoide a la cara del chasis & 6,8~mm & definido \\
 Entrehierro al golpear, a 3~mm / a 8~mm & 2,5 / 0,5~mm & calculado \\
-Ranura del resorte: ancho / largo desde el eje & 3,4 / 5,8~mm & definido \\
+Ranura del resorte: ancho / largo desde el eje & 4 / 5,8~mm & definido \\
 Perno del resorte en el brazo, desde el eje & \o1~mm, a 3,2~mm & definido \\
-Perno fijo, detrás del eje / desde la cara & \o1~mm, a 3,2 / 1,2~mm & definido \\
+Perno fijo, detrás del eje / desde la cara & \o1~mm, a 3,1 / 2,3~mm & calculado \\
 Giro hasta 3~mm / hasta 8~mm & 34° / 55° & calculado \\
 \bottomrule
 \end{tabular}
@@ -221,9 +221,8 @@ Giro hasta 3~mm / hasta 8~mm & 34° / 55° & calculado \\
     en los 14~mm: va con dos caras paralelas al techo y se aprieta girando el cuerpo. El entrehierro se ajusta con el largo del vástago o con arandelas. El vástago se corta a 12,6~mm desde el cuerpo. En reposo la bola apoya en una goma de 0,5~mm pegada al techo.
     El conjunto está en \texttt{cad/conjunto\_reposo.step}, con un modelo propio del solenoide hecho con las medidas de catálogo.
   \item \textbf{Alimentación.} La bobina de 9,56~$\Omega$ toma 40~W con 19,6~V y 2~A. Directo a 24~V serían 60~W, fuera de la hoja.
-  \item \textbf{Espesor.} Los 8~mm dejan costados de 2,3~mm a cada lado de la ranura.
-  \item \textbf{Resistencia.} En el peor golpe (40~W a 8~mm) el pico en la cuña es de unos 710~N y el émbolo, al frenar, carga la punta con 173~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 200~MPa en la zona de la ranura, y el cuello de
-    2~mm en unos 130~MPa. Cálculo de cuerpo rígido, sin concentración de tensiones.
+  \item \textbf{Espesor.} Los 8~mm dejan costados de 2~mm a cada lado de la ranura.
+  \item \textbf{Resistencia.} En el peor golpe (40~W a 8~mm) el pico en la cuña es de unos 700~N y el émbolo, al frenar, carga la punta con 172~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 230~MPa en la zona de la ranura, y la base del brazo de empuje, con la ranura, en unos 160~MPa. Cálculo de cuerpo rígido, sin concentración de tensiones.
   \item \textbf{Final de carrera.} A 8~mm quedan 0,5~mm de entrehierro al golpear. Si la cuña está todavía más lejos,
     el balancín recorre solo la diferencia.
   \item \textbf{Corte de corriente.} El vástago sigue apoyado durante el golpe. Hay que cortar el pulso
@@ -231,17 +230,19 @@ Giro hasta 3~mm / hasta 8~mm & 34° / 55° & calculado \\
 \end{itemize}
 
 \subsection{Resorte de retorno}
-De torsión, enrollado sobre el eje de \o1,5~mm y adentro de la ranura de 3,4~mm, sin agregar ancho.
+De torsión, comercial, enrollado sobre el eje de \o1,5~mm y adentro de la ranura de 4~mm, sin agregar ancho.
 \begin{itemize}
+  \item \textbf{Código.} Accu HSPRT-270R-9.52-1.57-5.31-SS: inoxidable, alambre 0,30~mm, para eje de 1,57~mm, patas de 9,52~mm, 5,31~N·mm a 270°, hasta 3,53~mm de
+    largo. La ficha no da bien el diámetro ni las espiras: se tomaron 2,62~mm y 9,75 del equivalente MW TO-5000RSCS.
   \item \textbf{Sujeción.} Cada pata termina en un ojal de \o1,2~mm interior. Uno va en un perno \o1~mm que cruza la ranura del balancín. El otro, en un
     perno \o1~mm fijo en los costados del chasis que sostienen el eje. Para que se suelte tiene que romperse una pata o salirse un perno: montarlos a presión.
-  \item \textbf{Para fabricarlo.} Alambre de piano \o0,25~mm, diámetro interior 1,85~mm, 9,7~espiras, rollo de 2,7~mm y patas de 3,2~mm del centro del
-    rollo al centro del ojal, a 32° entre sí sin carga. Los ojales van uno en cada extremo del rollo. Al cargarlo, el rollo se cierra.
-  \item \textbf{Montaje.} Se pone el rollo en la ranura, se pasa el eje, se coloca el perno del balancín y se giran unos 120° hasta poder pasar el perno fijo.
-  \item \textbf{Par.} 1,2~N·mm en reposo, contra 0,7 del peso del balancín y el émbolo: los devuelve en cualquier orientación. A 8~mm sube a 1,8~N·mm.
-  \item \textbf{Resistencia.} Llega a 1252~MPa, el 46\,\% de la rotura (Shigley, ec.~10-43 y 10-44). Falta ensayar la fatiga.
-  \item \textbf{Espacio.} El rollo pasa de 1,85 a 1,75~mm de diámetro interior y no aprieta el eje. En el modelo 3D nada choca en todo el giro (\texttt{cad/choque\_resorte.py}).
-  \item \textbf{Alternativa.} Uno de tracción comprado hecho (0,3~$\times$~3~$\times$~10~mm) también entra, pero es más duro: el golpe a 3~mm baja a 6,4~mJ.
+  \item \textbf{Preparación.} Cortar cada pata a 7,9~mm del rollo, dejar 3,2~mm rectos y doblar el resto en un ojal cerrado, del lado del eje. No hay que cambiar el
+    ángulo entre patas. Un error de 5° mueve el par en reposo 0,1~N·mm.
+  \item \textbf{Montaje.} Se pone el rollo en la ranura, se pasa el eje, se coloca el perno del balancín y se giran unos 57° hasta poder pasar el perno fijo. El rollo
+    tiene que cerrarse al cargarlo; si se abre, va dado vuelta.
+  \item \textbf{Par.} 1,2~N·mm en reposo, contra 0,7 del peso del balancín y el émbolo: los devuelve en cualquier orientación. A 8~mm sube a 2,4~N·mm.
+  \item \textbf{Resistencia.} Llega a 982~MPa, el 44\,\% de la rotura (Shigley, ec.~10-43 y 10-44). Falta ensayar la fatiga, sobre todo en el doblez del ojal.
+  \item \textbf{Espacio.} El rollo pasa de 2,02 a 1,95~mm de diámetro interior y no aprieta el eje. En el modelo 3D nada choca en todo el giro (\texttt{cad/choque\_resorte.py}).
 \end{itemize}
 
 \section{Comparación de solenoides}
@@ -260,7 +261,7 @@ Ledex B12P (8,1~$\times$~10,2), 13~W & 0,7 & 1,5 & 3,6 & 0,60 & 1,7 \\
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Con el reposo final}, el Ledex 195203 sube a 7,6, 10,6 y 16,3~mJ, y con el resorte final queda en 7,5, 10,4 y 16,1~mJ. Los otros dos no tienen carrera o fuerza para arrancar desde ahí.
+  \item \textbf{Con el reposo final}, el Ledex 195203 sube a 7,6, 10,6 y 16,3~mJ, y con el resorte final queda en 7,3, 10,3 y 15,8~mJ. Los otros dos no tienen carrera o fuerza para arrancar desde ahí.
   \item \textbf{Regulado para cada distancia}, y con un brazo de 4,2~mm, el S-69-38-H daba 3,3~mJ a 3~mm y 4,3 a 8~mm.
   \item \textbf{Ledex tamaño 50} (\o13,2~$\times$~14~mm): su carrera máxima es de 2,5~mm y hacen falta 5,2. Descartado.
   \item \textbf{NSF SDT1020S:} su curva termina a 4~mm y acá arranca a 5,7. No sirve sin regularlo.

@@ -1,16 +1,18 @@
-"""Resorte de torsión sobre el eje del balancín, en una ranura de 3,4 mm. Las dos patas terminan en ojal: una en un perno del balancín, la otra
-en un perno fijo del chasis. Shigley 8.ª ed.: ec. 10-14 y tabla 10-4 (Sut), 10-43/44 (tensión), 10-48 (espiras de las patas), 10-51 (rigidez)."""
+"""Resorte de torsión comercial sobre el eje del balancín: Accu HSPRT-270R-9.52-1.57-5.31-SS (alambre 0,30, 5,31 N·mm a 270°, para eje de 1,57, patas de
+9,52 mm). Diámetro y espiras (2,62; 9,75), del equivalente MW TO-5000RSCS, porque la ficha de Accu no los da bien. Las patas se cortan y se les dobla un ojal, tangente
+a la pata, que pasa por un perno Ø1 (uno en el balancín, otro en el chasis). Shigley 8.ª ed.: ec. 10-14, 10-43/44, 10-48 y 10-51."""
 import json,os,numpy as np
-d,D,VUELTAS,M0=.25,2.1,10,1.2; E=196.5e3; Sut=2211/d**.145     # alambre de piano; mm, N·mm, MPa
-Q0,Q3,Q8=np.arcsin(7.7/14),np.radians(-.82),np.radians(-21.8)
-RM=3.2; FX,FY=-3.2,1.2                                          # perno del balancín a 3,2 mm del eje; perno fijo desde el eje y desde la cara del chasis
-RF=np.hypot(FX,FY-1.5); AF=np.pi+np.arctan((FY-1.5)/FX); tg=lambda r:np.arccos(D/2/r); pata=lambda r:np.sqrt(r*r-D*D/4)
-NR=VUELTAS+((AF-tg(RF))-(Q0+tg(RM)))/(2*np.pi)                  # espiras del cuerpo en reposo; al cargar, el rollo se cierra
-NB=NR
-for _ in range(50): NA=NB+(pata(RM)+pata(RF))/(3*np.pi*D); k=E*d**4/(64*D*NA); NB=NR-M0/k/(2*np.pi)
-par=lambda q:M0+k*(Q0-q)
+d,DE,NC=.30,2.62,9.75; D=DE-d; R=D/2; KC=5.31/np.radians(270); E=193e3; Sut=1867/d**.146     # mm, N·mm, MPa; inoxidable 302
+Q0,Q3,Q8=np.arcsin(7.7/14),np.radians(-.82),np.radians(-21.8); RP=3.2; RO=.75; AF=np.radians(165.6)   # RP: eje a perno; RO: radio medio del ojal
+FX,FY=RP*np.cos(AF),1.5+RP*np.sin(AF); OF=np.arcsin((R-RO)/RP); LP=np.sqrt(RP**2-(R-RO)**2)  # LP: tramo recto de pata
+dA=lambda q:q-OF; dB=AF+OF                                       # dirección de la pata móvil y de la fija; libres difieren 90° (9,75 espiras)
+giro=lambda q:dB-dA(q)-np.pi/2; NA=E*d**4/(64*D*KC)-2*(9.52-LP)/(3*np.pi*D); k=E*d**4/(64*D*NA)   # más rígido al cortar las patas
+par=lambda q:k*giro(q); vueltas=lambda q:NC+giro(q)/(2*np.pi)
+def patas(q):   # (punto tangente, dirección, centro del ojal) de la fija y de la móvil, en el plano, con el eje en el origen
+    f=lambda a,s,p:((R*np.cos(a+s*np.pi/2),R*np.sin(a+s*np.pi/2)),(np.cos(a),np.sin(a)),p)
+    return f(dB,-1,(FX,FY-1.5)),f(dA(q),1,(RP*np.cos(q),RP*np.sin(q)))
 if __name__=='__main__':
-    C=D/d; Ki=(4*C*C-C-1)/(4*C*(C-1)); s=lambda m:Ki*32*m/(np.pi*d**3); N8=NR+(Q0-Q8)/(2*np.pi)
-    r=dict(k_Nmm_rad=k,M_reposo=M0,M_3=par(Q3),M_8=par(Q8),espiras_libre=NB,espiras_reposo=NR,giro_previo_grados=np.degrees(M0/k),angulo_libre_entre_patas=np.degrees(AF-Q0-M0/k),
-     pata_balancin=pata(RM),pata_fija=pata(RF),tension_max=s(par(Q8)),Sut=Sut,pct=100*s(par(Q8))/Sut,int_libre=D-d,int_minimo=NB*D/N8-d,ext=D+d,largo_libre=d*(NB+1),largo_max=d*(N8+1),fuerza_en_ojal_8=par(Q8)/RM)
+    C=D/d; Ki=(4*C*C-C-1)/(4*C*(C-1)); s=lambda m:Ki*32*m/(np.pi*d**3); m8=par(Q8)
+    r=dict(k_Nmm_rad=k,k_catalogo=KC,M_reposo=par(Q0),M_3=par(Q3),M_8=m8,giro_previo_grados=np.degrees(giro(Q0)),M_reposo_si_5_grados_menos=par(Q0)-k*np.radians(5),M_reposo_si_5_grados_mas=par(Q0)+k*np.radians(5),
+     perno_fijo_x=FX,perno_fijo_altura=FY,pata_recta=LP,cortar_pata_a=LP+2*np.pi*RO,tension_max=s(m8),Sut=Sut,pct=100*s(m8)/Sut,int_libre=D-d,int_minimo=NC*D/vueltas(Q8)-d,largo_max=3.53+d*giro(Q8)/(2*np.pi),fuerza_en_ojal_8=m8/RP)
     r={a:round(float(b),3) for a,b in r.items()}; json.dump(r,open(os.path.dirname(os.path.abspath(__file__))+'/resorte.json','w'),indent=1); print(r)
