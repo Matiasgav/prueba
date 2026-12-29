@@ -144,7 +144,7 @@
   \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 6,4~mJ a 3~mm, 8,9 a 5~mm y 13,5 a 8~mm.
     El golpe se ajusta con la potencia: 5~mJ salen con unos 32~W a 3~mm, 24~W a 5~mm y 16~W a 8~mm.
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda a 0,5~mm del techo, contra una goma fina.
-  \item \textbf{Resorte de retorno comercial, que no se puede zafar:} de tracción, inoxidable, 0,3~$\times$~3~$\times$~10~mm, con cada ojal pasado por un
+  \item \textbf{Resorte de retorno comercial, que no se puede zafar:} de tracción, de acero inoxidable, con alambre de 0,3~mm, \o3~mm y 10~mm de largo, con cada ojal pasado por un
     perno. Reemplaza al de torsión a medida. Cuesta 1,2~mJ de golpe a 3~mm, porque es más duro.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,8~mJ a 3~mm y 6,1 a 8~mm. Deja de moverse recién con roce 0,8.
   \item \textbf{Arranca con margen:} 4~veces el par del resorte a 40~W y 2~veces a 16~W. Con todo mal a la vez
@@ -252,15 +252,15 @@ El resorte de torsión anterior era a medida y sus patas solo apoyaban. Se cambi
  & \multicolumn{3}{c}{Golpe, mJ} & Vibración & Margen de \\
 Solenoide & 3~mm & 5~mm & 8~mm & a 3~mm & arranque \\
 \midrule
-\textbf{Ledex 195203, 40~W} & 5,5 & 8,5 & 14,4 & 1,70 & 11,6 \\
-MSS S-69-38-H (\o9,7), 20~W & 1,0 & 1,9 & 4,7 & 0,70 & 2,0 \\
-Ledex B12P (8,1~$\times$~10,2), 13~W & 0,7 & 1,5 & 3,6 & 0,62 & 1,7 \\
+\textbf{Ledex 195203, 40~W} & 5,5 & 8,5 & 14,4 & 1,68 & 11,6 \\
+MSS S-69-38-H (\o9,7), 20~W & 0,9 & 1,9 & 4,7 & 0,69 & 2,0 \\
+Ledex B12P (8,1~$\times$~10,2), 13~W & 0,7 & 1,5 & 3,6 & 0,60 & 1,7 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Con el reposo final}, el Ledex 195203 sube a 7,6, 10,6 y 16,3~mJ. Los otros dos no tienen carrera o fuerza para arrancar desde ahí.
+  \item \textbf{Con el reposo final}, el Ledex 195203 sube a 7,6, 10,6 y 16,3~mJ, y con el resorte final queda en 6,4, 8,9 y 13,5~mJ. Los otros dos no tienen carrera o fuerza para arrancar desde ahí.
   \item \textbf{Regulado para cada distancia}, y con un brazo de 4,2~mm, el S-69-38-H daba 3,3~mJ a 3~mm y 4,3 a 8~mm.
   \item \textbf{Ledex tamaño 50} (\o13,2~$\times$~14~mm): su carrera máxima es de 2,5~mm y hacen falta 5,2. Descartado.
   \item \textbf{NSF SDT1020S:} su curva termina a 4~mm y acá arranca a 5,7. No sirve sin regularlo.
@@ -296,8 +296,7 @@ M12202 original, solo empujado & 4,2 & 3,8 & -- & -- & 1,13 \\
 
 \section{Limitaciones}
 \begin{itemize}
-  \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura de 11 a
-    21~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
+  \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura de 11 a 23~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
   \item \textbf{Entrehierro final de 0,5~mm.} El último tramo es el de más fuerza; el resultado depende de ese ajuste.
   \item \textbf{Polvo dentro del solenoide.} No se calculó. El hueco del émbolo queda abierto atrás y hay que taparlo.
   \item \textbf{Cuñas.} Medidas y propiedades representativas, no de una máquina concreta. El modelo no está validado en banco.

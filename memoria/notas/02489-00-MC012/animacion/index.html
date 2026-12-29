@@ -149,7 +149,7 @@ const plates=()=>{const nw=narrow();
  view('s5',-8,20,-8,8,()=>{ // desde arriba, con el brazo horizontal
   for(const y of[-6.2,4.7])rc(-2.2,y,12,1.5,'var(--wall)');rc(-1.5,-4,19.8,8,'var(--rock)',edge);rc(2.8,-1.7,9.2,3.4,'#0a2f50',edge);
   rc(-.75,-6.2,1.5,12.4,'var(--steel)',edge);rc(RS-.5,-4,1,8,'var(--steel)',edge);for(let i=0;i<8;i++)out.push(`<ellipse cx="${f(5.2+i*.27)}" cy="0" rx=".45" ry="1.35" fill="none" stroke="var(--ham)" stroke-width=".22"/>`);rc(FX-.5,-6.2,1,12.4,'var(--steel)',edge);
-  out.push('<g style="--ink:#fff">');dim(15.4,-4,15.4,4,'8',{side:-1,a:'start',gap:6});dim(10.4,-1.7,10.4,1.7,'3,4',{side:-1,a:'start',gap:3});out.push('</g>');ld(FX,5.5,13.5,6.6,'perno fijo');ld(0,-5.5,-4,-7.4,'eje','middle')});
+  out.push('<g style="--ink:#fff">');dim(15.4,-4,15.4,4,'8',{side:-1,a:'start',gap:6});dim(10.4,-1.7,10.4,1.7,'3,4',{side:-1,a:'start',gap:3});out.push('</g>');ld(FX,5.5,13.5,6.6,'perno fijo');ld(0,5.5,-4,6.6,'eje','end')});
  view('s3',-52,4,-9,24,()=>{const g=gap(Q0);sol(g,1);rod(Q0);dim(XR,AX+6.6,XB,AX+6.6,'26,7',{off:3.2,dx:-7});dim(XB,AX+6.6,XT,AX+6.6,'6,4',{off:3.2});dim(XR-g-2.77,AX+6.6,XR,AX+6.6,'atrás '+cm(g+2.77),{off:3.2});
   dim(-47.5,AX-6.6,-47.5,AX+6.6,'Ø13,2',{side:1,dy:-8.6,dx:1.2});ld(XT+.3,AX,-1,20,'vástago Ø1,6','middle');ld(XR+15,AX-4.6,XR+16,-4.6,'bobina','middle');ld(XR+3,AX-1,XR+1,-4.6,'émbolo','middle');ld(POLE-g/2,AX+2,POLE-6,20,'entrehierro '+cm(g),'middle');ld(XB+3,AX-4,XB+4,-4.6,'rosca','middle')});
  const e=$('ch'),w=e.clientWidth||600,H=Math.max(260,w*.5),l=44,b=44;CX=x=>l+(w-l-14)*x/6;CY=y=>H-b-(H-b-16)*y/7.5;e.setAttribute('viewBox',`0 0 ${w} ${H}`);
