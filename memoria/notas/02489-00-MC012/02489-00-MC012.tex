@@ -126,43 +126,124 @@
 \begin{document}
 \cabecera
 
-%-----------------------------------------------------------------------
-%  RESULTADOS  (siempre primero, lo único obligatorio)
-%  Qué se sabe ahora. Cada punto se entiende sin leer el resto.
-%  Si hay un número, ponelo: «error < 2 mm», no «error bajo».
-%-----------------------------------------------------------------------
 \section{Resultados}
 \begin{itemize}
-  \item Primer resultado, en una frase: qué se midió o se decidió y cuánto dio.
-  \item Segundo resultado. Lo que \emph{no} funcionó también es un resultado.
+  \item \textbf{Más energía hace sonar más la cuña, pero cada vez rinde menos:} con
+    cuña floja, pasar de 3 a 12~mJ sube la vibración unas 2 veces.
+  \item \textbf{El peso del martillo cuenta tanto como la energía.} A 5~mJ y con cuña floja, 4~g la hacen
+    vibrar un 71\,\% más que 1~g. Arriba de 6~g ya casi no mejora.
+  \item \textbf{Conviene poder regular el golpe.} En la cuña chica (50~mm), entre 5 y
+    8~mJ la ajustada también empieza a despegar, y el contraste con la floja cae de 34 a 6 veces.
+  \item \textbf{El pivote abajo es correcto.} El martillo llega con 19° de resbale a
+    3~mm y 32° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
+  \item \textbf{Solenoide propuesto: MSS S-69-38-H, de empuje}, \o9,7~$\times$~17,5~mm,
+    USD~44,48. Da 4,3~mJ a 3~mm y 4,0~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
+    Con un 25\,\% menos de fuerza, 3,1 y 2,8~mJ. El S-10-38-H da 3,4 y 3,0~mJ.
+  \item \textbf{Frente a la geometría del CAD, la cuña vibra cerca del doble} con el mismo
+    solenoide. La mejora viene sobre todo del martillo, de 0,9 a 4,3~g.
+  \item \textbf{Una bola de \o6 marcaría la cuña:} unos 1290~MPa de contacto, contra
+    640~MPa de límite del G11. Con punta de radio 12~mm bajan a 579~MPa.
+  \item \textbf{Pendiente:} medir en banco la fuerza dinámica y la energía real. La selección
+    de la MC005 no se modificó.
 \end{itemize}
 
-%-----------------------------------------------------------------------
-%  DE AQUÍ PARA ABAJO, TODO ES LIBRE.
-%  Borrá, renombrá o agregá secciones según lo que la nota necesite.
-%  Una nota de media página es una nota válida.
-%-----------------------------------------------------------------------
+\section{Qué se pidió}
+\begin{itemize}
+  \item La bola acelera dentro del chasis y ya tiene energía suficiente con la cuña a
+    3~mm. También golpea con la cuña a 8~mm.
+  \item Pivote lo más cerca posible de la cuña y solenoide de empuje, de sección $\leq$ 11~mm.
+  \item La máxima excitación posible, con cuñas de distinto material y tamaño.
+\end{itemize}
 
-\section{Contexto}
-Por qué se hizo esto y qué pregunta se quería responder. Dos o tres líneas
-alcanzan.
+\section{Qué excita más a la cuña}
+Se usó el modelo no lineal de impacto de \texttt{impacto\_wtd}, con cuatro cuñas y
+tres estados de ajuste. La vibración es la velocidad RMS de la cuña a 12,5~mm
+del golpe, entre 0,5 y 20~kHz.
 
-\section{Desarrollo}
-Qué se hizo, cómo y con qué. Los datos de detalle van aquí, no en los
-resultados.
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\linewidth]{fig_cuna.pdf}
+\caption{Efecto de la energía (martillo de 2,5~g) y de la masa. Contraste: floja sobre ajustada.}
+\end{figure}
 
-\begin{table}[htbp]\centering
-  \caption{Ejemplo de tabla (borrar si no se usa).}
-  \begin{tabular}{l r l}
-    \toprule
-    Ensayo & Valor & Observación \\
-    \midrule
-    Prueba 1 & 12,4 & Referencia \\
-    Prueba 2 & 9,8 & Tras ajuste \\
-    \bottomrule
-  \end{tabular}
+\begin{itemize}
+  \item \textbf{Energía.} La vibración de la cuña floja crece aproximadamente con la raíz de la energía.
+  \item \textbf{Masa.} Un martillo liviano rebota y se lleva la energía. Uno más pesado empuja más tiempo y la entrega.
+  \item \textbf{Exceso.} Si el golpe es muy fuerte, la cuña ajustada también se levanta y suena.
+    Por eso conviene tener margen y bajarlo por tensión o duración del pulso, repitiendo el tiro a dos o tres energías.
+\end{itemize}
+
+\section{Mecanismo propuesto}
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{fig_mecanismo.pdf}
+\caption{Balancín a escala. La animación está en \texttt{figuras/animacion.gif}.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Medidas del punto de diseño.}
+\begin{tabular}{l l l}
+\toprule
+Parámetro & Valor & Origen \\
+\midrule
+Altura del pivote sobre la cara del chasis & 1,5~mm & supuesto \\
+Brazo del martillo & 14,5~mm & optimizado \\
+Brazo de la leva & 8~mm & optimizado \\
+Carrera usada del solenoide & 3,3~mm & calculado \\
+Giro hasta 3~mm / hasta 8~mm & 26° / 45° & calculado \\
+Martillo de tungsteno & \o8~$\times$~5~mm, 4,3~g & optimizado \\
+Punta & radio 12~mm & \texttt{impacto\_wtd} \\
+\bottomrule
+\end{tabular}
 \end{table}
 
-% Figura:  \figura{mi-imagen.png}{0.8}{Qué muestra la imagen.}
+\begin{itemize}
+  \item \textbf{Leva de contacto, no articulada.} El vástago termina en un disco plano que
+    empuja un rodillo del balancín. El brazo útil es la altura del rodillo sobre el
+    pivote: de 6,7 a 7,9~mm en toda la carrera.
+  \item \textbf{Vuelo libre.} El vástago llega a su tope justo antes de los 3~mm y el
+    martillo sigue solo. El émbolo no frena el rebote ni da un segundo golpe, y la
+    energía es casi la misma en todo el rango: no crece con la distancia, pero el golpe es repetible.
+  \item \textbf{Retorno.} Un resorte de torsión de 1~N·mm vence el peso en cualquier
+    orientación del robot y también devuelve el émbolo.
+  \item \textbf{Tope con amortiguación.} El émbolo llega a 0,7~m/s. Sin una arandela
+    blanda, ese choque puede ensuciar la medición.
+\end{itemize}
+
+\section{Comparación de solenoides}
+\begin{table}[H]\centering\small
+\caption{Energía del martillo con la misma geometría, a 20~W. $\eta$: fuerza real sobre fuerza de tabla. Vibración relativa a un martillo de 1~g con 5~mJ.}
+\begin{tabular}{l c c c c c}
+\toprule
+ & \multicolumn{2}{c}{$\eta=1$} & \multicolumn{2}{c}{$\eta=0{,}75$} & Vibración \\
+Solenoide & 3~mm & 8~mm & 3~mm & 8~mm & a 3~mm, $\eta=1$ \\
+\midrule
+\textbf{S-69-38-H, empuja} & \textbf{4,3} & \textbf{4,0} & \textbf{3,1} & \textbf{2,8} & \textbf{1,58} \\
+S-10-38-H, empuja & 3,4 & 3,0 & 2,4 & 2,1 & 1,41 \\
+S-69-38, tira & 5,4 & 5,0 & 3,9 & 3,6 & 1,77 \\
+S-10-38, tira & 3,7 & 3,3 & 2,7 & 2,3 & 1,46 \\
+S-69-38-H + S-69-38 & 9,0 & 8,6 & -- & -- & 2,30 \\
+\midrule
+CAD actual, bola \o6, S-69-38-H & 3,7 & -- & -- & -- & 0,82 \\
+CAD actual, bola \o6, S-10-38-H & 2,9 & -- & -- & -- & 0,72 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Uno que tira también sirve con el pivote abajo}, si se lo pone del lado del
+    martillo. El vástago tiene que pasar entre las dos ramas de una horquilla, y vibra solo un 12\,\% más.
+  \item \textbf{Los dos juntos}, uno empujando y otro tirando, duplican la energía. Es la
+    reserva si el banco da poco, a cambio de largo. A plena potencia superan el límite de presión (671~MPa).
+\end{itemize}
+
+\section{Limitaciones}
+\begin{itemize}
+  \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura unos
+    15~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
+  \item \textbf{Entrehierro final de 0,5~mm.} El último tramo es el de más fuerza; el resultado depende de ese ajuste.
+  \item \textbf{Cuñas.} Medidas y propiedades representativas, no de una máquina concreta. El modelo no está validado en banco.
+  \item \textbf{CAD.} Medido sobre la imagen ($\pm$0,3~mm); la bola de \o6 es la de la simulación anterior.
+  \item \textbf{Horquilla y doble solenoide.} Se calculó la energía, no la interferencia entre piezas.
+  \item \textbf{Fuentes.} Tablas de fuerza y precios de MSS en electromechanicsonline.com (SOTUH010018, SOTUH010025, SOTUL010018, SOTUL010025).
+\end{itemize}
 
 \end{document}
