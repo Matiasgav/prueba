@@ -1,17 +1,17 @@
 {
  "k_Nmm_rad": 0.583,
  "M_reposo": 0.85,
- "M_3": 1.091,
- "M_8": 1.301,
+ "M_3": 1.067,
+ "M_8": 1.28,
  "giro_previo_grados": 83.569,
- "tension_max": 930.313,
+ "tension_max": 915.674,
  "Sut": 2703.258,
- "relacion": 0.344,
+ "relacion": 0.339,
  "int_libre": 1.85,
- "int_minimo": 1.777,
+ "int_minimo": 1.778,
  "ext": 2.35,
  "largo": 2.7,
- "largo_max": 2.789,
- "E_extra_3": 0.05,
- "E_extra_8": 0.174
+ "largo_max": 2.787,
+ "E_extra_3": 0.04,
+ "E_extra_8": 0.159
 }

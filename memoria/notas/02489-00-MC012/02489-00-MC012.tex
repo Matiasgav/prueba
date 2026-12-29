@@ -134,20 +134,20 @@
     vibrar un 71\,\% más que 1~g. Arriba de 6~g ya casi no mejora.
   \item \textbf{Conviene poder regular el golpe.} En la cuña chica (50~mm), entre 5 y
     8~mJ la ajustada también empieza a despegar, y el contraste con la floja cae de 34 a 6 veces.
-  \item \textbf{El pivote abajo es correcto.} El golpe llega con 19° de resbale a
-    3~mm y 33° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
-  \item \textbf{Balancín de una sola pieza de acero}, en chapa de 8~mm. Pesa 4,9~g, lleva el
-    resorte adentro y trabaja a unos 80~MPa: alcanza cualquier acero común.
+  \item \textbf{El pivote abajo es correcto.} El golpe llega con unos 18° de resbale a
+    3~mm y 36° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
+  \item \textbf{Balancín de una sola pieza de acero}, con la forma del M12202 original: brazo recto y
+    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 5,6~g, con el resorte adentro.
   \item \textbf{Sin vuelo libre:} el vástago empuja directo al balancín hasta la cuña, sin disco ni perno.
   \item \textbf{Solenoide propuesto: MSS S-69-38-H, de empuje}, \o9,7~$\times$~17,5~mm,
     USD~44,48. Se regula con su rosca según la distancia de la cuña: 1,7~vueltas entre 3 y 8~mm.
-  \item \textbf{Regulado, da 3,4~mJ a 3~mm, 3,9 a 5~mm y 4,2 a 8~mm} con 20~W. Con un 25\,\% menos
-    de fuerza, 2,4 y 3,0~mJ en los extremos.
-  \item \textbf{Si queda fijo para 8~mm}, golpea también más cerca, pero a 3~mm da solo 1,3~mJ.
-  \item \textbf{Arranca con margen:} de 3,0 a 6,5 veces el par del resorte. Con 25\,\% menos de fuerza,
-    más roce y 0,5~mm de desajuste a la vez, 1,5 veces en el peor caso.
-  \item \textbf{La cabeza original marcaría la cuña:} su radio de 3,25~mm da entre 1040 y
-    1310~MPa de contacto, contra 640~MPa de límite del G11. Con radio 12~mm bajan a 576~MPa.
+  \item \textbf{Regulado, da 3,2~mJ a 3~mm, 3,7 a 5~mm y 4,2 a 8~mm} con 20~W. Con un 25\,\% menos
+    de fuerza, 2,3 y 2,9~mJ en los extremos.
+  \item \textbf{Si queda fijo para 8~mm}, golpea también más cerca, pero a 3~mm da solo 1,2~mJ.
+  \item \textbf{Arranca con margen:} de 3,2 a 7,3 veces el par del resorte. Con 25\,\% menos de fuerza,
+    más roce y 0,5~mm de desajuste a la vez, 1,6 veces en el peor caso.
+  \item \textbf{Presión de contacto.} La bola da unos 1060~MPa, sobre los 640~MPa de límite del G11:
+    puede dejar una marca chica. Por decisión de diseño no se usó como límite.
   \item \textbf{Pendiente:} medir en banco la fuerza del solenoide antes de fabricar, y después la energía real. La selección
     de la MC005 no se modificó.
 \end{itemize}
@@ -192,14 +192,14 @@ Parámetro & Valor & Origen \\
 \midrule
 Material y espesor & acero, chapa de 8~mm & calculado \\
 Altura del pivote sobre la cara del chasis & 1,5~mm & supuesto \\
-Pivote al centro de la cabeza & 14~mm & optimizado, redondeado \\
+Pivote al centro de la bola & 14~mm & optimizado, redondeado \\
 Pivote a la punta de empuje & 4~mm & optimizado, redondeado \\
-Cabeza & 9~$\times$~5,5~mm & optimizado, redondeado \\
-Cara de golpe & radio 12~mm, abombada & \texttt{impacto\_wtd} \\
-Peso, con la ranura & 4,9~g & calculado \\
-Avance del vástago, a 3~mm / a 8~mm & 1,6 / 3,0~mm & calculado \\
-Regulación del solenoide, de 3 a 8~mm & 1,35~mm & calculado \\
-Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
+Bola & \o8,6~mm & original, agrandada \\
+Alto del brazo & 3~mm & original \\
+Peso, con la ranura & 5,6~g & calculado \\
+Avance del vástago, a 3~mm / a 8~mm & 1,5 / 2,9~mm & calculado \\
+Regulación del solenoide, de 3 a 8~mm & 1,37~mm & calculado \\
+Giro hasta 3~mm / hasta 8~mm & 21° / 42° & calculado \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -210,13 +210,13 @@ Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
   \item \textbf{Brazo corto.} Acorta la carrera, y el solenoide arranca más cerca de su zona fuerte.
     Con el brazo de 8~mm empujado hasta 8~mm arrancaría con la fuerza justa.
   \item \textbf{Espesor.} Con 6~mm la vibración baja un 8\,\% y con 5~mm, un 14\,\%.
-  \item \textbf{Resistencia.} Con un pico de 390~N en la cuña, el brazo llega a 78~MPa y el
-    eje de \o1,5, a 16~MPa de corte. Es un cálculo de cuerpo rígido, sin concentración de tensiones.
+  \item \textbf{Resistencia.} El pico en la cuña es de 316~N. La versión previa, con brazo de 2,6~mm y 384~N, daba 78~MPa en el
+    brazo; esta, con brazo de 3~mm y menos fuerza, queda por debajo. Cálculo de cuerpo rígido, sin concentración de tensiones.
   \item \textbf{Final de carrera.} Al golpear quedan 0,5~mm de entrehierro. Si la cuña está más lejos
     que lo regulado, el balancín recorre solo la diferencia.
   \item \textbf{Corte de corriente.} El vástago sigue apoyado durante el golpe. Hay que cortar el pulso
     a tiempo para que no apague la vibración ni golpee dos veces.
-  \item \textbf{Retorno.} Un resorte de torsión en una ranura central de 3~mm, sin agregar ancho (alambre de piano \o0,25~mm, 9,8~espiras, 930~MPa como máximo, 34\,\% de la rotura). Con 0,85~N·mm en reposo vence el peso en cualquier
+  \item \textbf{Retorno.} Un resorte de torsión en una ranura central de 3~mm, sin agregar ancho (alambre de piano \o0,25~mm, 9,8~espiras, 916~MPa como máximo, 34\,\% de la rotura). Con 0,85~N·mm en reposo vence el peso en cualquier
     orientación del robot y también devuelve el émbolo.
 \end{itemize}
 
@@ -228,8 +228,8 @@ Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
  & \multicolumn{2}{c}{$\eta=1$} & \multicolumn{2}{c}{$\eta=0{,}75$} & Vibración \\
 Solenoide & 3~mm & 8~mm & 3~mm & 8~mm & a 3~mm, $\eta=1$ \\
 \midrule
-\textbf{Diseño final, S-69-38-H regulado} & \textbf{3,4} & \textbf{4,2} & \textbf{2,4} & \textbf{3,0} & \textbf{1,33} \\
-Diseño final, fijo para 8~mm & 1,3 & 4,2 & -- & 3,0 & 0,84 \\
+\textbf{Diseño final, S-69-38-H regulado} & \textbf{3,2} & \textbf{4,2} & \textbf{2,3} & \textbf{2,9} & \textbf{1,27} \\
+Diseño final, fijo para 8~mm & 1,2 & 4,2 & -- & 2,9 & 0,80 \\
 \midrule
 S-69-38-H, empuja & 4,3 & 4,0 & 3,1 & 2,8 & 1,58 \\
 S-10-38-H, empuja & 3,4 & 3,0 & 2,4 & 2,1 & 1,41 \\
