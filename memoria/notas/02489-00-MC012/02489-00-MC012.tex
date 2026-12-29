@@ -217,8 +217,9 @@ Giro hasta 3~mm / hasta 8~mm & 34° / 55° & calculado \\
   \item \textbf{Roce.} La fuerza lateral acuña el vástago en su guía. Se supuso que solo lo guía la nariz, de 6,35~mm, y
     que asoma hasta 5,8~mm (\texttt{cad/empujado.py}). El vástago lleva chaflán de 0,3~mm y el contacto queda a 0,45~mm o más del
     borde. No hay choque con el vástago corrido $\pm$0,2~mm en altura (\texttt{cad/choque.py}).
-  \item \textbf{Montaje.} La nariz roscada 3/8-32 pasa por el soporte y se fija con su tuerca, de 12,7~mm entre caras, que entra en los
-    14~mm. El vástago se corta a 12,6~mm desde el cuerpo. En reposo la bola apoya en una goma de 0,5~mm pegada al techo.
+  \item \textbf{Montaje.} La nariz roscada 3/8-32 pasa por el soporte y se fija con su tuerca, de 12,7~mm entre caras y 14,7 entre puntas. No puede girar
+    en los 14~mm: va con dos caras paralelas al techo y se aprieta girando el cuerpo. El entrehierro se ajusta con el largo del vástago o con arandelas. El vástago se corta a 12,6~mm desde el cuerpo. En reposo la bola apoya en una goma de 0,5~mm pegada al techo.
+    El conjunto está en \texttt{cad/conjunto\_reposo.step}, con un modelo propio del solenoide hecho con las medidas de catálogo.
   \item \textbf{Alimentación.} La bobina de 9,56~$\Omega$ toma 40~W con 19,6~V y 2~A. Directo a 24~V serían 60~W, fuera de la hoja.
   \item \textbf{Espesor.} Los 8~mm dejan costados de 2,3~mm a cada lado de la ranura.
   \item \textbf{Resistencia.} En el peor golpe (40~W a 8~mm) el pico en la cuña es de unos 710~N y el émbolo, al frenar, carga la punta con 173~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 200~MPa en la zona de la ranura, y el cuello de
