@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balancín del impactador</title>
+<meta name="claude:search" content="Animación a escala de un martillo de impacto movido por un solenoide de empuje y un balancín. Se puede pausar, recorrer el movimiento, cambiar la distancia de la cuña de 3 a 8 mm y ver las cotas del balancín, del anclaje y del solenoide en corte. Simulador de mecanismo, lámina técnica interactiva.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#141a20,#eceff2);--mut:light-dark(#55616c,#a5b0ba);--fig:light-dark(#e9e4d8,#1c242b);--wall:light-dark(#8d948f,#66727c);--steel:light-dark(#c3cad0,#7f8b96);--steel2:light-dark(#8b97a2,#aab4bd);--cu:light-dark(#c9783f,#c9783f);--rock:light-dark(#0b4f8a,#5fa8e6);--ham:light-dark(#c1121f,#ef5561);--wed:light-dark(#c4a25a,#97793a);--line:light-dark(#d5d9dc,#323c45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Saira Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:600;margin:24px 0 6px}h2{font-size:clamp(26px,3.6vw,34px);line-height:1.1;font-weight:600;margin:0 0 8px}
+p{max-width:68ch;margin:0 0 14px}.mut{color:var(--mut)}
+.fig{background:var(--fig)}svg{display:block;width:100%;height:auto;overflow:hidden}svg text{fill:var(--ink);font-family:inherit}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 0}
+.ctl label{display:flex;align-items:center;gap:10px;flex:1 1 230px;min-height:44px}.ctl .chk{flex:0 0 auto}
+input[type=range]{flex:1;accent-color:var(--ham);height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--rock)}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:3px}
+#play{background:var(--ink);color:var(--bg);min-width:104px}:focus-visible{outline:3px solid var(--rock);outline-offset:2px}
+.ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
+.ph button{border:0;border-radius:0;text-align:start;padding:10px;line-height:1.25;background:none;display:flex;flex-direction:column;justify-content:flex-start}.ph small{font-size:14px;color:var(--mut)}.ph .on{background:var(--ink);color:var(--bg)}.ph .on small{color:inherit}
+.num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:18px 0 34px}.num b{display:block;font-size:clamp(23px,3.4vw,34px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}.num span{font-size:15px;color:var(--mut)}
+section{border-top:1px solid var(--line);padding-block:38px}.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px 38px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:16px}td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:end;padding-inline-start:14px;font-weight:500}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:repeat(2,minmax(0,1fr))}.num{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<div class="w"><h1>Balancín del impactador</h1>
+<p>El solenoide empuja un disco, el disco empuja el rodillo del balancín y el martillo baja contra la cuña. Todo está dibujado a escala, en milímetros.</p></div>
+<div class="fig"><div class="w"><svg id="main" role="img" aria-label="Animación del solenoide, el balancín y el martillo golpeando la cuña"></svg></div></div>
+<div class="w">
+<div class="ctl"><button id="play">Pausar</button>
+<label for="pos">Recorrido<input id="pos" type="range" min="0" max="1000" value="0"></label>
+<label for="dist"><span>Cuña a <b id="dv">3,0</b> mm</span><input id="dist" type="range" min="3" max="8" step=".5" value="3"></label>
+<select id="vel" aria-label="Velocidad"><option value="100">100 veces más lento</option><option value="250" selected>250 veces más lento</option><option value="600">600 veces más lento</option></select>
+<label class="chk" for="cot"><input id="cot" type="checkbox" checked>Cotas</label></div>
+<div class="ph" id="ph"></div>
+<div class="num"><div><b id="nt"></b><span>tiempo</span></div><div><b id="ng"></b><span>entrehierro</span></div><div><b id="nf"></b><span>fuerza del solenoide</span></div><div><b id="nv"></b><span>velocidad del martillo</span></div><div><b id="ne"></b><span>energía del martillo</span></div></div>
+
+<section class="two"><div class="fig"><svg id="s1" role="img" aria-label="Balancín acotado"></svg></div>
+<div><h2>Balancín</h2><p>Una sola pieza en L que gira sobre un eje fijo, pegado a la cara de abajo del chasis. Son dos chapas paralelas de aluminio, con el rodillo entre ellas y el martillo en la punta.</p>
+<table><tr><td>Pivote al centro del martillo</td><td>14,5 mm</td></tr><tr><td>Pivote al centro del rodillo</td><td>8 mm</td></tr><tr><td>Ángulo entre el rodillo y la línea de 14,5</td><td>86,9°</td></tr><tr><td>Altura del pivote sobre la cara</td><td>1,5 mm</td></tr><tr><td>Buje / eje del pivote</td><td>Ø3 / Ø1,5</td></tr><tr><td>Chapas</td><td>2 de 1 mm, a 3,2 mm</td></tr><tr><td>Martillo, tungsteno</td><td>Ø8 × 5, unos 4 g</td></tr><tr><td>Cara de golpe</td><td>radio 12 mm</td></tr><tr><td>Resorte de torsión en el eje</td><td>1 N·mm</td></tr></table></div></section>
+
+<section class="two"><div class="fig"><svg id="s2" role="img" aria-label="Anclaje entre el vástago y el balancín"></svg></div>
+<div><h2>Anclaje al solenoide</h2><p>El vástago y el balancín no van atornillados entre sí: se tocan. El disco empuja, y el resorte del balancín lo devuelve. Así el martillo puede seguir solo cuando el émbolo llega al tope.</p><p>El rodillo sube 1,2 mm sobre el disco mientras avanza. Por eso el disco es más grande que el vástago.</p>
+<table><tr><td>Disco</td><td>Ø8,6 × 0,7 mm</td></tr><tr><td>Cubo, pegado al vástago</td><td>Ø3,5 × 2 mm</td></tr><tr><td>Rodillo</td><td>Ø2 × 3 mm</td></tr><tr><td>Muñones del rodillo</td><td>Ø1 mm</td></tr><tr><td>Palanca útil, inicio a fin</td><td>6,7 a 7,9 mm</td></tr><tr><td>Avance del disco</td><td>3,3 mm</td></tr></table></div></section>
+
+<section class="two"><div class="fig"><svg id="s3" role="img" aria-label="Solenoide en corte y acotado"></svg></div>
+<div><h2>Solenoide MSS S-69-38-H</h2><p>Es de empuje: al energizarlo, el émbolo entra al cuerpo y el vástago sale por adelante. En reposo el émbolo asoma por atrás, así que hay que dejarle lugar.</p>
+<table><tr><td>Cuerpo</td><td>Ø9,7 × 17,5 mm</td></tr><tr><td>Rosca delantera 5/16-32</td><td>6,4 mm</td></tr><tr><td>Vástago</td><td>Ø1,6 mm</td></tr><tr><td>Vástago afuera, de fábrica</td><td>19,1 mm</td></tr><tr><td>Vástago afuera, cortado</td><td>13,4 mm</td></tr><tr><td>Émbolo / peso total</td><td>1,8 / 10,8 g</td></tr><tr><td>Lugar atrás, en reposo</td><td>6,8 mm máx.</td></tr></table>
+<p class="mut" style="margin-top:14px">La tuerca de fábrica mide 11,1 mm entre caras y no entra en la banda de 11. La rosca va directo al soporte.</p></div></section>
+
+<section class="two"><div><svg id="ch" role="img" aria-label="Fuerza del solenoide según el entrehierro"></svg></div>
+<div><h2>La fuerza crece al cerrar</h2><p>Curva de tabla a 20 W. El punto marca el instante de la animación. El empuje arranca con 3,8 mm de entrehierro y termina con 0,5 mm, donde lo frena una arandela blanda.</p></div></section>
+
+<section><h2>Qué es dato y qué es propuesta</h2>
+<p><b>Del fabricante:</b> las medidas exteriores del solenoide, los pesos y la curva de fuerza. El interior dibujado es esquemático.</p>
+<p><b>Calculado en la nota MC012:</b> los brazos, los ángulos, el martillo y las energías, con la fuerza de tabla y sin demora eléctrica. El golpe real va a ser menor.</p>
+<p><b>Propuesto para fabricar, sin verificar por resistencia:</b> chapas, rodillo, disco, cubo y ejes. El retorno de la animación es esquemático.</p></section></div>
+<script>
+{
+const $=i=>document.getElementById(i),cm=(v,n=1)=>v.toFixed(n).replace('.',',');
+const YP=1.5,R=14.5,A=8,N=7,T=5,D=8,RT=12,AX=5.5,GE=.5,Q3=10.248*Math.PI/180,Q0=35.781*Math.PI/180,BE=Math.asin(-1/8);
+const XB=-14.9,XT=XB+6.4,XR=XB-17.5,POLE=XB-6;               // frente del cuerpo, fin de rosca, fondo, cara del polo
+const PX=q=>A*Math.sin(BE-(q-Q3)),PH=q=>A*Math.cos(BE-(q-Q3)); // rodillo respecto del pivote
+const face=q=>PX(Math.max(q,Q3))-1,gap=q=>GE+PX(Q3)-PX(Math.max(q,Q3));
+const FC=[[.254,4.031],[1.27,2.530],[2.54,1.140],[3.81,.584],[5.08,.306],[6.35,.139]];
+const F=g=>{if(g<=FC[0][0])return FC[0][1];for(let i=1;i<FC.length;i++)if(g<=FC[i][0]){const[a,b]=FC[i-1],[c,d]=FC[i];return b+(d-b)*(g-a)/(c-a)}return FC[5][1]};
+const low=q=>YP+R*Math.sin(q)+(RT-N)*Math.cos(q)-RT;
+const qAt=d=>{let a=-.6,b=Q3+.01;for(let i=0;i<50;i++){const m=(a+b)/2;low(m)>-d?b=m:a=m}return(a+b)/2};
+// dinámica: energía a lo largo del giro
+const m=4.273,Me=1.95,Ts=.989,J=m*(R*R+(N-T/2)**2+D*D/16+T*T/12)+.35*R*R/3+.15*A*A/3,n=600,tr=[];
+{let E=0,t=0,w0=0;const dq=(Q0-Q3)/n;for(let i=0;i<=n;i++){const q=Q0-i*dq,h=PH(q);if(i){const qm=q+dq/2;E+=(F(gap(qm))*PH(qm)*.9-Ts)*dq}
+ const w=Math.sqrt(2e6*Math.max(E,0)/(J+Me*h*h));if(i)t+=dq/((w+w0)/2)*1e3;tr.push([t,q,w,E*J/(J+Me*h*h)]);w0=w}}
+const t3=tr[n][0],E3=tr[n][3],w3=Math.sqrt(2e6*E3/J);
+let d=3,qd,tf,t=0,total,on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HOLD=1.6,RET=9,END=2.5;
+const setD=v=>{d=v;qd=d===3?Q3:qAt(d);const wd=Math.sqrt(w3*w3-2e6*Ts*(Q3-qd)/J);tf=t3+(Q3-qd)/((w3+wd)/2)*1e3;total=tf+HOLD+RET+END;$('dv').textContent=cm(d)};
+const st=t=>{ // estado: giro, velocidad angular, energía, fase
+ if(t<=t3){let a=0,b=n;while(b-a>1){const k=a+b>>1;tr[k][0]>t?b=k:a=k}const u=(t-tr[a][0])/(tr[b][0]-tr[a][0]||1),L=k=>tr[a][k]+(tr[b][k]-tr[a][k])*u;return{q:L(1),w:L(2),E:L(3),p:t<.02?0:1}}
+ if(t<tf){const q=Q3-(Q3-qd)*(t-t3)/(tf-t3),E=E3-Ts*(Q3-q);return{q,E,w:Math.sqrt(2e6*E/J),p:2}}
+ const E=E3-Ts*(Q3-qd);if(t<tf+HOLD)return{q:qd,E,w:Math.sqrt(2e6*E/J),p:3};
+ const u=Math.min(1,(t-tf-HOLD)/RET),s=1-(1-u)**2;return{q:qd+(Q0-qd)*s,E:0,w:0,p:u<1?4:0,r:1}};
+// ---- dibujo: x hacia la derecha, y hacia arriba, en mm
+let S,out;const f=v=>+v.toFixed(3),pt=(x,y)=>f(x)+','+f(-y);
+const pg=(P,c,x='')=>out.push(`<polygon points="${P.map(p=>pt(...p)).join(' ')}" fill="${c}" ${x}/>`);
+const rc=(x,y,w,h,c,x2='')=>out.push(`<rect x="${f(x)}" y="${f(-y-h)}" width="${f(w)}" height="${f(h)}" fill="${c}" ${x2}/>`);
+const ci=(x,y,r,c,x2='')=>out.push(`<circle cx="${f(x)}" cy="${f(-y)}" r="${r}" fill="${c}" ${x2}/>`);
+const ln=(x,y,X,Y,w=1,c='var(--ink)',x2='')=>out.push(`<line x1="${f(x)}" y1="${f(-y)}" x2="${f(X)}" y2="${f(-Y)}" stroke="${c}" stroke-width="${f(w/S)}" ${x2}/>`);
+const tx=(x,y,s,a='middle',c='')=>out.push(`<text x="${f(x)}" y="${f(-y)}" font-size="${f(14/S)}" text-anchor="${a}" ${c}>${s}</text>`);
+const ar=(x,y,a)=>{const L=8/S,k=.32;pg([[x,y],[x-L*Math.cos(a-k),y-L*Math.sin(a-k)],[x-L*Math.cos(a+k),y-L*Math.sin(a+k)]],'var(--ink)')};
+const dim=(x,y,X,Y,s,o={})=>{ // cota entre dos puntos, corrida o (mm) sobre la normal
+ const a=Math.atan2(Y-y,X-x),nx=-Math.sin(a),ny=Math.cos(a),k=o.off||0,P=[x+nx*k,y+ny*k],Q=[X+nx*k,Y+ny*k];
+ if(k){ln(x,y,P[0],P[1],.7,'var(--mut)');ln(X,Y,Q[0],Q[1],.7,'var(--mut)')}ln(...P,...Q);
+ ar(...Q,a);ar(...P,a+Math.PI);const e=(o.side||1)*(o.gap||7)/S;tx((P[0]+Q[0])/2+nx*e+(o.dx||0),(P[1]+Q[1])/2+ny*e+(o.dy||0)-(Math.abs(ny)<.5?5/S:o.side<0?9/S:0),s,o.a||'middle')};
+const ld=(x,y,X,Y,s,a='start')=>{ln(x,y,X,Y,.9);ci(x,y,f(2.2/S),'var(--ink)');tx(X+(a==='start'?4:a==='end'?-4:0)/S,Y-(a==='middle'?(Y<y?15/S:-5/S):5/S),s,a)};
+const view=(id,x0,x1,y0,y1,fn)=>{const e=$(id);S=(e.clientWidth||700)/(x1-x0);out=[];fn();e.setAttribute('viewBox',`${x0} ${-y1} ${x1-x0} ${y1-y0}`);e.innerHTML=out.join('')};
+const rot=(q,x,y)=>[x*Math.cos(q)-y*Math.sin(q),YP+x*Math.sin(q)+y*Math.cos(q)];
+const LP=BE+Q3,P=[A*Math.sin(LP),A*Math.cos(LP)];
+const edge='stroke="var(--ink)" stroke-width=".12"';
+const rocker=q=>{const g=(a,b,r1,r2,c)=>{ // brazo cónico entre dos círculos
+  const an=Math.atan2(b[1]-a[1],b[0]-a[0]),A1=[],n=10;for(let i=0;i<=n;i++){const u=an+Math.PI/2+Math.PI*i/n;A1.push([a[0]+r1*Math.cos(u),a[1]+r1*Math.sin(u)])}for(let i=0;i<=n;i++){const u=an-Math.PI/2+Math.PI*i/n;A1.push([b[0]+r2*Math.cos(u),b[1]+r2*Math.sin(u)])}pg(A1.map(p=>rot(q,...p)),c,edge)};
+ const H=[];for(let i=0;i<=16;i++){const x=-4+i*.5;H.push([R+x,-N+RT-Math.sqrt(RT*RT-x*x)])}H.push([R+4,-N+T],[R-4,-N+T]);pg(H.map(p=>rot(q,...p)),'var(--ham)',edge);
+ g([0,0],[11.6,-4.3],1.2,.9,'var(--rock)');g([0,0],P,1.45,.8,'var(--rock)');
+ ci(...rot(q,11.6,-4.3),.45,'var(--fig)',edge);ci(0,YP,1.5,'var(--rock)',edge);ci(0,YP,.75,'var(--steel)',edge);ci(...rot(q,...P),1,'var(--steel)',edge);ci(...rot(q,...P),.5,'var(--steel2)',edge)};
+const rod=(q,cut=1)=>{const x=face(q);rc(POLE-gap(q),AX-.8,x-(POLE-gap(q)),1.6,'var(--steel2)',edge);rc(x-2.7,AX-1.75,2,3.5,'var(--steel)',edge);rc(x-.7,AX-4.3,.7,8.6,'var(--steel)',edge)};
+const sol=(g,hot)=>{const y=AX-4.85;rc(XR,y,17.5,9.7,'var(--steel2)',edge);rc(XB,AX-3.95,6.4,7.9,'var(--steel2)',edge);
+ for(let i=1;i<11;i++)ln(XB+i*.6,AX-3.95,XB+i*.6-.25,AX+3.95,.6,'var(--ink)','opacity=".45"');
+ for(const s of[y+.8,AX+2.6])rc(XR+1.2,s,14.6,1.45,'var(--cu)',edge+(hot?'':' opacity=".55"'));
+ rc(XR,AX-2.5,POLE-XR,5,'var(--fig)');rc(XB-6,AX-.95,12.4,1.9,'var(--fig)');
+ rc(POLE-g-13.5,AX-2.3,13.5,4.6,'var(--steel)',edge);rc(XR-GE,AX-3,GE,6,'var(--ink)');rc(XR-g-1.5,AX-3,1.5,6,'var(--steel)',edge)};
+const chassis=()=>{rc(-60,11,100,1.2,'var(--wall)');rc(-60,-.9,61.6,.9,'var(--wall)');rc(20.6,-.9,30,.9,'var(--wall)');rc(XB+.6,0,4.2,AX-3.95,'var(--wall)');rc(XB+.6,AX+3.95,4.2,11-AX-3.95,'var(--wall)')};
+const narrow=()=>innerWidth<620;
+const draw=()=>{const s=st(t),nw=narrow(),c=$('cot').checked,g=gap(s.q),hot=!s.r&&s.p>0&&s.p<4;
+ view('main',nw?-41:-44,nw?23:27,nw?-16:-14.5,nw?19:16.5,()=>{chassis();rc(4,-d-3.4,40,3.4,'var(--wed)');tx(nw?14:23,-d-3.4+(nw?.9:1.2),'cuña');
+  sol(g,hot);rod(s.q);rocker(s.q);
+  if(c){dim(1.7,0,1.7,-d,'',{});tx(0.9,-d/2-5/S,'cuña a '+cm(d),'end');if(!nw){dim(-40.5,0,-40.5,11,'11',{side:1});ld(XR+9,AX+3.3,XR+6,14,'bobina','middle');ld(XR+4,AX,XR-3,14,'émbolo','middle')}
+   ld(face(s.q)-.3,AX+3.4,nw?-12:-10,14,'disco','middle');ld(...rot(s.q,...P),nw?-2:-1,14,'rodillo','middle');ld(...rot(s.q,R,-4),nw?16:15,14,'martillo','middle');ld(0,YP,nw?-17:-15,-3,'pivote fijo','end')}});
+ $('nt').textContent=cm(Math.min(t,tf))+' ms';$('ng').textContent=cm(g)+' mm';$('nf').textContent=cm(hot?F(g):0)+' N';$('nv').textContent=cm(s.w*R*1e-3,2)+' m/s';$('ne').textContent=cm(s.E)+' mJ';
+ [...$('ph').children].forEach((b,i)=>b.classList.toggle('on',i===s.p));$('pos').value=t/total*1000;const k=$('dot');if(k){k.setAttribute('cx',CX(g));k.setAttribute('cy',CY(F(g)))}};
+$('ph').innerHTML=[['Reposo','el resorte sostiene el martillo'],['Empuje','3,3 mm de avance del disco'],['Vuelo libre','desde 3 mm, sin contacto'],['Golpe','el émbolo ya está en su tope'],['Retorno','el resorte devuelve todo']].map(([a,b],i)=>`<button id="f${i}">${a}<small>${b}</small></button>`).join('');
+let CX=x=>x,CY=y=>y;
+const plates=()=>{const nw=narrow();
+ view('s1',-7,24,-11,15,()=>{rocker(0);const p=rot(0,...P);ln(0,YP,R,YP,.8,'var(--mut)','stroke-dasharray=".5 .4"');dim(0,YP,R,YP,'14,5',{off:4.6});dim(0,YP,...p,'8',{off:3.6,side:1,dx:-.2});
+  dim(R-4,-5.5+.7,R+4,-5.5+.7,'Ø8',{off:-3.2,side:-1,gap:12});dim(R+4,-5.5+.7-.01,R+4,-.5,'',{off:-1.6});tx(R+6.2,-3.1,'5','start');ld(R,-5.5,R-7,-8.6,'radio 12','middle');ld(...p,3.4,12.8,'rodillo Ø2');ld(0,YP-.3,-3,-4.2,'eje Ø1,5','middle');ld(R+1,-2,R+3,6.6,'tungsteno','middle');ld(5.5,-.3,4.6,-5.2,'2 chapas','middle');tx(1.7,2.2,'86,9°','start')});
+ view('s2',-13,7,-3.5,16.5,()=>{const q=Q0;rc(-20,11,40,1,'var(--wall)');rc(-20,-.9,21.6,.9,'var(--wall)');out.push('<g opacity=".28">');rod(Q3);rocker(Q3);out.push('</g>');rod(q);rc(-20,AX-3.95,20+XT,7.9,'var(--steel2)',edge);rocker(q);
+  const x=face(q);dim(x,14.2,face(Q3),14.2,'avance 3,3');ln(x,9.8,x,14.5,.7,'var(--mut)');ln(face(Q3),9.8,face(Q3),14.5,.7,'var(--mut)');ld(x-.35,AX-3.9,-7.8,-2,'disco Ø8,6','middle');ld(x-1.7,AX+1.2,-9.6,12.6,'cubo','middle');
+  const p=rot(q,...P);dim(1.9,YP,1.9,p[1],'6,7',{side:-1,a:'start',gap:5});ln(p[0],p[1],2.2,p[1],.7,'var(--mut)');ln(0,YP,2.2,YP,.7,'var(--mut)');dim(4.6,YP,4.6,YP+PH(Q3),'7,9',{side:-1,a:'start',gap:5});ln(PX(Q3),YP+PH(Q3),4.9,YP+PH(Q3),.7,'var(--mut)')});
+ view('s3',-46,1,-9,21,()=>{const g=gap(Q0);sol(g,1);rod(Q0);dim(XR,AX+4.85,XB,AX+4.85,'17,5',{off:3.2});dim(XB,AX+4.85,XT,AX+4.85,'6,4',{off:3.2});dim(XR-g-2,AX+4.85,XR,AX+4.85,'atrás 5,8',{off:3.2});
+  dim(-42.2,AX-4.85,-42.2,AX+4.85,'Ø9,7',{side:1,a:'middle',dy:-6.6,dx:.6});ld(XT+.25,AX,-5.5,17.5,'vástago Ø1,6','middle');ld(XR+8,AX-3.3,XR+9.5,-4.6,'bobina','middle');ld(XR+3,AX-1,XR-1.5,-4.6,'émbolo','middle');ld(POLE-g/2,AX,POLE+11.5,-4.6,'entrehierro '+cm(g),'middle');ld(XR-.25,AX+2.7,XR+2,17.5,'arandela de tope','middle')});
+ const e=$('ch'),W=e.clientWidth||600,H=Math.max(260,W*.5),l=44,b=44;CX=x=>l+(W-l-14)*x/6;CY=y=>H-b-(H-b-16)*y/4.5;e.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let s='';for(let i=0;i<=4;i++)s+=`<line x1="${l}" x2="${W-14}" y1="${CY(i)}" y2="${CY(i)}" stroke="var(--line)"/><text x="${l-8}" y="${CY(i)+5}" text-anchor="end" font-size="14">${i}</text>`;for(let i=0;i<=6;i++)s+=`<text x="${CX(i)}" y="${H-24}" text-anchor="middle" font-size="14">${i}</text>`;
+ s+=`<rect x="${CX(.5)}" y="${CY(4.5)}" width="${CX(3.824)-CX(.5)}" height="${CY(0)-CY(4.5)}" fill="var(--fig)"/><text x="${CX(2.5)}" y="${CY(4)}" text-anchor="middle" font-size="15">tramo usado</text><polyline fill="none" stroke="var(--rock)" stroke-width="3" points="${FC.filter(p=>p[0]<6).map(p=>CX(p[0])+','+CY(p[1])).join(' ')}"/><circle id="dot" r="8" fill="var(--ham)"/><text x="${W-14}" y="${H-4}" text-anchor="end" font-size="14">entrehierro, mm</text><text x="${l+4}" y="13" font-size="14">fuerza, N</text>`;e.innerHTML=s};
+const run=v=>{on=v;$('play').textContent=on?'Pausar':'Animar'};
+$('play').onclick=()=>run(!on);$('pos').oninput=e=>{run(false);t=e.target.value/1000*total;draw()};$('dist').oninput=e=>{const k=t/total;setD(+e.target.value);t=k*total;draw()};$('cot').onchange=draw;
+[...$('ph').children].forEach((b,i)=>b.onclick=()=>{run(false);if(i===2&&d===3){$('dist').value=8;setD(8)}t=[0,t3*.72,(t3+tf)/2,tf+HOLD/2,tf+HOLD+RET*.35][i];draw()});
+let last=0;const loop=T=>{const dt=Math.min(60,T-last);last=T;if(on){t+=dt/ +$('vel').value;if(t>total)t=0;draw()}requestAnimationFrame(loop)};
+setD(3);const all=()=>{plates();draw()};const ro=new ResizeObserver(all);ro.observe($('main'));all();run(on);requestAnimationFrame(loop);
+window.dbg={E3,t3,E8:E3-Ts*(Q3-qAt(8)),rot,Q0,Q3,q8:qAt(8),set:(D,x)=>{run(false);setD(D);t=x<0?tf+.1:x*t3;draw()}};
+}
+</script></body></html>
