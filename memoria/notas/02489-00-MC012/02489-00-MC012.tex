@@ -143,9 +143,10 @@
     alto libre, en lugar de 11. Vida declarada: 25~millones de golpes. Se vende por DigiKey y Mouser.
   \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 5,8~mJ a 3~mm, 8,2 a 5~mm y 16,9 a 10~mm.
     El golpe se ajusta con la potencia: 5~mJ salen con unos 35~W a 3~mm, 25~W a 5~mm y 10~W a 10~mm (este último, extrapolado). Llegar a 10~mm en vez de 8 cuesta un 20\,\% del golpe a 3~mm.
-  \item \textbf{La bola usa todo el alto disponible.} En reposo queda a 0,5~mm del techo, contra una goma fina.
+  \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Cada pata termina en un ojal pasado por un perno, para que no se pueda zafar.
-  \item \textbf{Forzado, no se rompe.} El chasis frena el balancín a 56° bajo la horizontal, con la bola 14~mm afuera. Ahí el resorte de cuerda de piano está al 50\,\% de la rotura.
+  \item \textbf{Forzado, no se rompe.} Un perno tope frena el balancín a 40° bajo la horizontal, con la bola 11,8~mm afuera. Ahí el resorte de cuerda de piano está al 44\,\% de la rotura.
+  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, en dos mitades unidas por dos tornillos cautivos. Al cerrarse encierran todas las piezas, sin pegamento, tuerca ni goma.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -160,7 +161,7 @@
   \item La bola acelera dentro del chasis y ya tiene energía suficiente con la cuña a
     3~mm. También golpea con la cuña a 10~mm (antes, 8).
   \item Pivote lo más cerca posible de la cuña y solenoide de empuje, de sección $\leq$ 11~mm, relajada después a 13~mm con 14~mm de alto libre.
-  \item Que forzándolo no se pueda romper. La máxima excitación posible, con cuñas de distinto material y tamaño.
+  \item Que forzándolo no se pueda romper. Chasis de aluminio 7075 mecanizado, lo más compacto posible, y ninguna pieza que se pueda desprender: todo retenido por barreras sólidas, no por pegamento. La máxima excitación posible, con cuñas de distinto material y tamaño.
   \item Un solo solenoide, sin vuelo libre y sin ocupar más ancho que el balancín. Tiene que funcionar en el primer prototipo.
 \end{itemize}
 
@@ -193,7 +194,7 @@ del golpe, entre 0,5 y 20~kHz.
 \toprule
 Parámetro & Valor & Origen \\
 \midrule
-Material y espesor & acero, chapa de 8~mm & calculado \\
+Material y espesor & acero templado, 8~mm & calculado \\
 Altura del pivote sobre la cara del chasis & 1,5~mm & supuesto \\
 Pivote al centro de la bola & 14~mm & optimizado, redondeado \\
 Pivote a la punta de empuje, a 87° & 5,8~mm & optimizado; original, 6 \\
@@ -207,7 +208,8 @@ Ranura del resorte: ancho / largo desde el eje & 4 / 5,8~mm & definido \\
 Perno del resorte en el brazo, desde el eje & \o1~mm, a 3,2~mm & definido \\
 Perno fijo, detrás del eje / desde la cara & \o1~mm, a 3,1 / 2,3~mm & calculado \\
 Giro hasta 3~mm / hasta 10~mm & 34° / 64° & calculado \\
-Borde de la ventana, detrás del eje (tope) & 0,8 $\pm$ 0,1~mm & calculado \\
+Giro máximo, contra el tope & 40° bajo la horizontal & definido \\
+Chasis: alto / ancho / largo & 14 / 14 / 70~mm & definido \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -218,9 +220,7 @@ Borde de la ventana, detrás del eje (tope) & 0,8 $\pm$ 0,1~mm & calculado \\
   \item \textbf{Roce.} La fuerza lateral acuña el vástago en su guía. Se supuso que solo lo guía la nariz, de 6,35~mm, y
     que asoma hasta 6,8~mm (\texttt{cad/empujado.py}). El vástago lleva chaflán de 0,3~mm y el contacto queda a 0,3~mm o más del
     borde. No hay choque con el vástago corrido $\pm$0,2~mm en altura (\texttt{cad/choque.py}).
-  \item \textbf{Montaje.} La nariz roscada 3/8-32 pasa por el soporte y se fija con su tuerca, de 12,7~mm entre caras y 14,7 entre puntas. No puede girar
-    en los 14~mm: va con dos caras paralelas al techo y se aprieta girando el cuerpo. El entrehierro se ajusta con el largo del vástago o con arandelas. El vástago se corta a 13,6~mm desde el cuerpo. En reposo la bola apoya en una goma de 0,5~mm pegada al techo.
-    El conjunto está en \texttt{cad/conjunto\_reposo.step}, con un modelo propio del solenoide hecho con las medidas de catálogo.
+  \item \textbf{Montaje del solenoide.} Las dos mitades abrazan el cuerpo. Adelante lo frena un tabique, atravesado por la nariz, y atrás otra pared. No lleva tuerca. El vástago se corta a 13,6~mm desde el cuerpo, y con ese largo se ajusta el entrehierro.
   \item \textbf{Alimentación.} La bobina de 9,56~$\Omega$ toma 40~W con 19,6~V y 2~A. Directo a 24~V serían 60~W, fuera de la hoja.
   \item \textbf{Espesor.} Los 8~mm dejan costados de 2~mm a cada lado de la ranura.
   \item \textbf{Resistencia.} En el peor golpe (40~W a 10~mm) el pico en la cuña es de unos 730~N y el émbolo, al frenar, carga la punta con 161~N. Escalando el cálculo previo (78~MPa con brazo de 2,6~mm y 384~N) el brazo queda en unos 240~MPa en la zona de la ranura, y la base del brazo de empuje, con la ranura, en unos 160~MPa. Cálculo de cuerpo rígido, sin concentración de tensiones.
@@ -241,7 +241,7 @@ De torsión, enrollado sobre el eje de \o1,5~mm y adentro de la ranura de 4~mm, 
 \begin{itemize}
   \item \textbf{Alambre.} \o0,30~mm, medida de catálogo. Cuerda de piano, por el margen; hay que aceitarla para que no se oxide. En inoxidable 302 el par es casi el mismo, con menos margen.
   \item \textbf{Bobinado.} El rollo se abre al soltarlo. Para llegar a 2,62~mm se estima un mandril de unos 1,55~mm y 12,3~vueltas en cuerda de piano, o 1,6~mm y 12~vueltas en inoxidable. Ajustar con una prueba.
-  \item \textbf{Sujeción.} Un ojal va en un perno \o1~mm que cruza la ranura del balancín. El otro, en un perno \o1~mm fijo en los costados del chasis que sostienen el eje. Montarlos a presión.
+  \item \textbf{Sujeción.} Un ojal va en un perno \o1~mm que cruza la ranura del balancín. Ese perno se remacha en los dos avellanados: a 10~mm sale del chasis y no lo tapan las paredes. El otro ojal va en un perno \o1~mm encerrado entre las dos mitades.
   \item \textbf{Montaje.} Se pone el rollo en la ranura, se pasa el eje, se coloca el perno del balancín y se giran unos 57° hasta poder pasar el perno fijo. El rollo tiene que cerrarse al cargarlo; si se abre, va dado vuelta.
   \item \textbf{Par.} 1,2~N·mm en reposo, contra 0,7 del peso del balancín y el émbolo: los devuelve en cualquier orientación. A 10~mm sube a 2,6. Un error de 5° entre patas mueve 0,1~N·mm.
   \item \textbf{Espacio.} En el modelo 3D nada choca en todo el giro (\texttt{cad/choque\_resorte.py}), con 0,03~mm de luz mínima entre una pata y la ranura.
@@ -249,7 +249,7 @@ De torsión, enrollado sobre el eje de \o1,5~mm y adentro de la ranura de 4~mm, 
 \end{itemize}
 
 \subsection{Tope para que no se rompa}
-El borde trasero de la ventana del chasis queda 0,8~mm detrás del eje. Si se fuerza el balancín, la cara de abajo del brazo apoya ahí y no gira más. No agrega piezas.
+Un perno de \o1,5~mm cruza la punta de empuje. Sus extremos corren por una ranura curva en cada mitad del chasis. Un final de la ranura fija el reposo y el otro, el giro máximo.
 
 \begin{table}[H]\centering\small
 \caption{Tensión del resorte (Shigley, ec.~10-43, 10-44 y 10-57; cálculo en \texttt{tope.py}).}
@@ -258,17 +258,32 @@ El borde trasero de la ventana del chasis queda 0,8~mm detrás del eje. Si se fu
  & Golpe a 10~mm & \multicolumn{2}{c}{Contra el tope} \\
 Alambre de 0,30~mm & \% de la rotura & \% de la rotura & margen a la fluencia \\
 \midrule
-Cuerda de piano & 41 & 50 & 1,57 \\
-Inoxidable 302 & 48 & 58 & 1,06 \\
+Cuerda de piano & 41 & 44 & 1,77 \\
+Inoxidable 302 & 48 & 51 & 1,19 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Verificado en 3D} (\texttt{cad/choque\_tope.py}). El brazo toca el borde a unos 57° y antes no toca nada más. Con el borde 0,1~mm más lejos, la cuerda de piano queda con margen 1,51.
-  \item \textbf{Eje.} El tope trabaja a 0,8~mm del eje y lo carga mucho. Tiene que ser un perno templado (DIN 6325), no de inoxidable A1. Aguanta unos 28~N de fuerza sostenida en la bola con 1500~MPa.
-  \item \textbf{Tiro sin cuña a 40~W.} El tope recibe unos 16~mJ: unos 460~N y 1400~MPa en el eje. Es una estimación. Sirve para un tiro errado, no para repetirlo.
-  \item \textbf{Chasis.} El borde tiene que ser de acero o llevar un inserto; en aluminio se marca.
+  \item \textbf{Fuerza a mano.} Aguanta unos 340~N sostenidos en la bola.
+  \item \textbf{Tiro sin cuña a 40~W.} El tope recibe unos 17~mJ. Se estiman 1000~N en el perno, con 1800~MPa en él y 970~MPa en el brazo. Por eso el perno y el eje van templados (DIN 6325) y el balancín, a unos 45~HRC. Es para un tiro errado, no para repetirlo.
+  \item \textbf{Aluminio.} La ranura recibe unos 190~MPa de aplastamiento, lejos del límite del 7075-T6.
+\end{itemize}
+
+\subsection{Chasis}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{fig_chasis.png}
+\caption{Chasis cerrado y sin una de las mitades.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo (47~mm) y el barrido de la bola (18~mm).
+  \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo y a 10~mm: siempre la frena otra pieza maciza (\texttt{cad/retencion.py}). El émbolo solo retrocede hasta la pared de atrás. El resorte queda enhebrado en el eje y en los dos pernos.
+  \item \textbf{Mecanizado.} Las dos mitades se fresan desde la cara de unión, salvo las ventanas y los alojamientos de las cabezas. El eje, el perno fijo y el perno tope entran en agujeros y ranuras ciegos.
+  \item \textbf{Tornillos.} Dos Accu SSCA-M2.5-10-A2, cautivos, cortados a 8,5~mm. Un labio roscado de 1,2~mm en la mitad A no los deja salir cuando se aflojan. Agarran 3,5~mm en la mitad B.
+  \item \textbf{Que no se aflojen.} Cautivo no quiere decir trabado. Para salir de la rosca, la cabeza tiene que asomar 3,5~mm: si esa cara queda a menos de 3~mm de una pared del robot, no se pueden soltar. Si no hay pared, hace falta alambre de seguridad.
+  \item \textbf{Falta definir} cómo se fija el módulo al robot. No se calculó la rigidez de las mitades ni la temperatura del solenoide.
 \end{itemize}
 
 \section{Comparación de solenoides}
@@ -325,7 +340,7 @@ M12202 original, solo empujado & 4,2 & 3,8 & -- & -- & 1,13 \\
 \begin{itemize}
   \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura de 12 a 27~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
   \item \textbf{Entrehierro final de 0,5~mm.} El último tramo es el de más fuerza; el resultado depende de ese ajuste.
-  \item \textbf{Polvo dentro del solenoide.} No se calculó. El hueco del émbolo queda abierto atrás y hay que taparlo.
+  \item \textbf{Polvo dentro del solenoide.} No se calculó. La pared de atrás del chasis cierra el hueco del émbolo, pero el vástago y las ventanas quedan expuestos.
   \item \textbf{Cuñas.} Medidas y propiedades representativas, no de una máquina concreta. El modelo no está validado en banco.
   \item \textbf{Original.} Masa e inercia salen del STEP 02489-00-M12202 (3,6~g). El pivote a
     1,5~mm del chasis y la unión por perno son supuestos. Cálculo en \texttt{cad/comparar.py}.

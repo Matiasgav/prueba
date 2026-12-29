@@ -17,6 +17,8 @@ def balancin(ranura=True):
     if ranura:                            # ranura de 4 mm fresada desde abajo, hasta 2,3 mm sobre el eje, y perno de 1 mm a 3,2 mm del eje
         s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],4.,21.7).edges('|Z').fillet(1.95).translate(((RAN[0]+RAN[1])/2,0,2.3-21.7/2)))
         s=s.cut(cq.Workplane('XZ',origin=(3.2,E,0)).circle(.5).extrude(2*E))
+        for y,n in((E/2,-1),(-E/2,1)): s=s.cut(cq.Workplane(obj=cq.Solid.makeCone(.85,.5,.35,cq.Vector(3.2,y,0),cq.Vector(0,n,0))))   # avellanado para remachar el perno
+        s=s.cut(cq.Workplane('XZ',origin=(P[0],E,P[1])).circle(.75).extrude(2*E))     # perno tope de 1,5 mm en la punta
     return s.cut(cq.Workplane('XZ',origin=(0,E,0)).circle(.75).extrude(2*E)).clean()
 def prop(s,rho=RHO):
     v=s.val(); I=cq.Shape.matrixOfInertia(v); c=v.Center(); m=v.Volume()*rho

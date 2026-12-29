@@ -6,9 +6,9 @@
   "arranque": 2.42,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 21.65,
+  "ms": 21.6,
   "F_cuna": 207.63,
-  "F_vastago": 61.49,
+  "F_vastago": 61.76,
   "v": 0.98
  },
  "16 W, cuña a 3, roce 0,5": {
@@ -18,10 +18,10 @@
   "arranque": 1.0,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 124.47,
+  "ms": 124.19,
   "F_cuna": 107.3,
-  "F_vastago": 31.78,
-  "v": 0.56
+  "F_vastago": 31.92,
+  "v": 0.57
  },
  "16 W, cuña a 3, 75 % de fuerza": {
   "E": 1.32,
@@ -30,9 +30,9 @@
   "arranque": 1.82,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 28.1,
+  "ms": 28.04,
   "F_cuna": 158.56,
-  "F_vastago": 46.96,
+  "F_vastago": 47.17,
   "v": 0.78
  },
  "16 W, cuña a 3, todo junto mal": {
@@ -46,9 +46,9 @@
   "arranque": 2.42,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 23.51,
+  "ms": 23.46,
   "F_cuna": 263.51,
-  "F_vastago": 75.91,
+  "F_vastago": 76.25,
   "v": 1.18
  },
  "16 W, cuña a 5, roce 0,5": {
@@ -58,9 +58,9 @@
   "arranque": 1.0,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 126.8,
+  "ms": 126.51,
   "F_cuna": 149.29,
-  "F_vastago": 43.01,
+  "F_vastago": 43.2,
   "v": 0.74
  },
  "16 W, cuña a 5, 75 % de fuerza": {
@@ -70,10 +70,10 @@
   "arranque": 1.82,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 30.41,
+  "ms": 30.34,
   "F_cuna": 203.77,
-  "F_vastago": 58.7,
-  "v": 0.95
+  "F_vastago": 58.97,
+  "v": 0.96
  },
  "16 W, cuña a 5, todo junto mal": {
   "E": 0.0,
@@ -86,9 +86,9 @@
   "arranque": 2.42,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 25.78,
+  "ms": 25.72,
   "F_cuna": 367.43,
-  "F_vastago": 93.9,
+  "F_vastago": 94.33,
   "v": 1.48
  },
  "16 W, cuña a 8, roce 0,5": {
@@ -98,9 +98,9 @@
   "arranque": 1.0,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 129.13,
+  "ms": 128.84,
   "F_cuna": 223.74,
-  "F_vastago": 57.18,
+  "F_vastago": 57.44,
   "v": 0.98
  },
  "16 W, cuña a 8, 75 % de fuerza": {
@@ -110,9 +110,9 @@
   "arranque": 1.82,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 33.2,
+  "ms": 33.12,
   "F_cuna": 289.03,
-  "F_vastago": 73.86,
+  "F_vastago": 74.2,
   "v": 1.21
  },
  "16 W, cuña a 8, todo junto mal": {
@@ -126,21 +126,21 @@
   "arranque": 2.42,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 27.05,
+  "ms": 26.99,
   "F_cuna": 458.78,
-  "F_vastago": 100.69,
+  "F_vastago": 101.16,
   "v": 1.66
  },
  "16 W, cuña a 10, roce 0,5": {
   "E": 3.35,
-  "vib": 1.25,
+  "vib": 1.24,
   "MPa": 1019.11,
   "arranque": 1.0,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 130.25,
+  "ms": 129.95,
   "F_cuna": 277.28,
-  "F_vastago": 60.85,
+  "F_vastago": 61.14,
   "v": 1.09
  },
  "16 W, cuña a 10, 75 % de fuerza": {
@@ -150,9 +150,9 @@
   "arranque": 1.82,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 34.75,
+  "ms": 34.67,
   "F_cuna": 364.77,
-  "F_vastago": 80.05,
+  "F_vastago": 80.43,
   "v": 1.37
  },
  "16 W, cuña a 10, todo junto mal": {
@@ -167,9 +167,9 @@
   "arranque": 3.46,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 16.6,
+  "ms": 16.56,
   "F_cuna": 277.52,
-  "F_vastago": 82.18,
+  "F_vastago": 82.55,
   "v": 1.25
  },
  "24 W, cuña a 3, roce 0,5": {
@@ -179,9 +179,9 @@
   "arranque": 1.43,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 33.63,
+  "ms": 33.55,
   "F_cuna": 162.93,
-  "F_vastago": 48.25,
+  "F_vastago": 48.47,
   "v": 0.8
  },
  "24 W, cuña a 3, 75 % de fuerza": {
@@ -191,9 +191,9 @@
   "arranque": 2.6,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 20.45,
+  "ms": 20.4,
   "F_cuna": 220.38,
-  "F_vastago": 65.26,
+  "F_vastago": 65.56,
   "v": 1.03
  },
  "24 W, cuña a 3, todo junto mal": {
@@ -207,10 +207,10 @@
   "arranque": 3.46,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 18.07,
+  "ms": 18.02,
   "F_cuna": 346.68,
-  "F_vastago": 99.87,
-  "v": 1.48
+  "F_vastago": 100.32,
+  "v": 1.49
  },
  "24 W, cuña a 5, roce 0,5": {
   "E": 2.19,
@@ -219,9 +219,9 @@
   "arranque": 1.43,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 35.86,
+  "ms": 35.78,
   "F_cuna": 214.87,
-  "F_vastago": 61.9,
+  "F_vastago": 62.18,
   "v": 1.0
  },
  "24 W, cuña a 5, 75 % de fuerza": {
@@ -231,9 +231,9 @@
   "arranque": 2.6,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 22.23,
+  "ms": 22.18,
   "F_cuna": 276.91,
-  "F_vastago": 79.77,
+  "F_vastago": 80.13,
   "v": 1.23
  },
  "24 W, cuña a 5, todo junto mal": {
@@ -247,9 +247,9 @@
   "arranque": 3.46,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 19.89,
+  "ms": 19.84,
   "F_cuna": 468.09,
-  "F_vastago": 119.62,
+  "F_vastago": 120.18,
   "v": 1.81
  },
  "24 W, cuña a 8, roce 0,5": {
@@ -259,10 +259,10 @@
   "arranque": 1.43,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 38.52,
+  "ms": 38.43,
   "F_cuna": 301.99,
-  "F_vastago": 77.18,
-  "v": 1.25
+  "F_vastago": 77.53,
+  "v": 1.26
  },
  "24 W, cuña a 8, 75 % de fuerza": {
   "E": 5.59,
@@ -271,9 +271,9 @@
   "arranque": 2.6,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 24.42,
+  "ms": 24.36,
   "F_cuna": 376.87,
-  "F_vastago": 96.31,
+  "F_vastago": 96.76,
   "v": 1.51
  },
  "24 W, cuña a 8, todo junto mal": {
@@ -287,9 +287,9 @@
   "arranque": 3.46,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 20.95,
+  "ms": 20.9,
   "F_cuna": 567.17,
-  "F_vastago": 124.47,
+  "F_vastago": 125.06,
   "v": 1.98
  },
  "24 W, cuña a 10, roce 0,5": {
@@ -299,10 +299,10 @@
   "arranque": 1.43,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 40.05,
+  "ms": 39.96,
   "F_cuna": 360.34,
-  "F_vastago": 79.08,
-  "v": 1.35
+  "F_vastago": 79.45,
+  "v": 1.36
  },
  "24 W, cuña a 10, 75 % de fuerza": {
   "E": 7.76,
@@ -311,9 +311,9 @@
   "arranque": 2.6,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 25.68,
+  "ms": 25.62,
   "F_cuna": 458.89,
-  "F_vastago": 100.71,
+  "F_vastago": 101.18,
   "v": 1.66
  },
  "24 W, cuña a 10, todo junto mal": {
@@ -328,21 +328,21 @@
   "arranque": 5.43,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 12.43,
+  "ms": 12.4,
   "F_cuna": 385.03,
-  "F_vastago": 114.02,
+  "F_vastago": 114.53,
   "v": 1.64
  },
  "40 W, cuña a 3, roce 0,5": {
   "E": 2.69,
-  "vib": 1.2,
+  "vib": 1.19,
   "MPa": 975.45,
   "arranque": 2.24,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 21.35,
+  "ms": 21.3,
   "F_cuna": 243.15,
-  "F_vastago": 72.0,
+  "F_vastago": 72.33,
   "v": 1.12
  },
  "40 W, cuña a 3, 75 % de fuerza": {
@@ -352,9 +352,9 @@
   "arranque": 4.07,
   "gap0": 6.67,
   "gap1": 3.35,
-  "ms": 14.87,
+  "ms": 14.84,
   "F_cuna": 313.51,
-  "F_vastago": 92.84,
+  "F_vastago": 93.26,
   "v": 1.38
  },
  "40 W, cuña a 3, todo junto mal": {
@@ -364,9 +364,9 @@
   "arranque": 1.51,
   "gap0": 7.17,
   "gap1": 3.85,
-  "ms": 31.11,
+  "ms": 31.04,
   "F_cuna": 173.67,
-  "F_vastago": 51.43,
+  "F_vastago": 51.66,
   "v": 0.84
  },
  "40 W, cuña a 5": {
@@ -376,9 +376,9 @@
   "arranque": 5.43,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 13.56,
+  "ms": 13.53,
   "F_cuna": 474.55,
-  "F_vastago": 136.7,
+  "F_vastago": 137.32,
   "v": 1.93
  },
  "40 W, cuña a 5, roce 0,5": {
@@ -388,9 +388,9 @@
   "arranque": 2.24,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 22.97,
+  "ms": 22.92,
   "F_cuna": 310.93,
-  "F_vastago": 89.57,
+  "F_vastago": 89.98,
   "v": 1.36
  },
  "40 W, cuña a 5, 75 % de fuerza": {
@@ -400,34 +400,34 @@
   "arranque": 4.07,
   "gap0": 6.67,
   "gap1": 2.53,
-  "ms": 16.2,
+  "ms": 16.17,
   "F_cuna": 387.39,
-  "F_vastago": 111.6,
+  "F_vastago": 112.1,
   "v": 1.63
  },
  "40 W, cuña a 5, todo junto mal": {
   "E": 2.37,
-  "vib": 1.1,
+  "vib": 1.09,
   "MPa": 951.22,
   "arranque": 1.51,
   "gap0": 7.17,
   "gap1": 3.03,
-  "ms": 33.25,
+  "ms": 33.17,
   "F_cuna": 225.48,
-  "F_vastago": 64.95,
+  "F_vastago": 65.25,
   "v": 1.04
  },
  "40 W, cuña a 8": {
   "E": 12.88,
-  "vib": 2.48,
+  "vib": 2.47,
   "MPa": 1334.06,
   "arranque": 5.43,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 14.98,
+  "ms": 14.94,
   "F_cuna": 621.99,
-  "F_vastago": 158.96,
-  "v": 2.29
+  "F_vastago": 159.69,
+  "v": 2.3
  },
  "40 W, cuña a 8, roce 0,5": {
   "E": 6.63,
@@ -436,10 +436,10 @@
   "arranque": 2.24,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 24.96,
+  "ms": 24.91,
   "F_cuna": 417.66,
-  "F_vastago": 106.74,
-  "v": 1.64
+  "F_vastago": 107.23,
+  "v": 1.65
  },
  "40 W, cuña a 8, 75 % de fuerza": {
   "E": 9.23,
@@ -448,9 +448,9 @@
   "arranque": 4.07,
   "gap0": 6.67,
   "gap1": 1.31,
-  "ms": 17.88,
+  "ms": 17.84,
   "F_cuna": 509.39,
-  "F_vastago": 130.18,
+  "F_vastago": 130.78,
   "v": 1.94
  },
  "40 W, cuña a 8, todo junto mal": {
@@ -460,22 +460,22 @@
   "arranque": 1.51,
   "gap0": 7.17,
   "gap1": 1.81,
-  "ms": 35.83,
+  "ms": 35.75,
   "F_cuna": 306.68,
-  "F_vastago": 78.37,
+  "F_vastago": 78.73,
   "v": 1.27
  },
  "40 W, cuña a 10": {
   "E": 16.9,
-  "vib": 2.8,
+  "vib": 2.79,
   "MPa": 1408.52,
   "arranque": 5.43,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 15.82,
+  "ms": 15.78,
   "F_cuna": 732.05,
-  "F_vastago": 160.66,
-  "v": 2.44
+  "F_vastago": 161.41,
+  "v": 2.45
  },
  "40 W, cuña a 10, roce 0,5": {
   "E": 8.46,
@@ -484,9 +484,9 @@
   "arranque": 2.24,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 26.14,
+  "ms": 26.08,
   "F_cuna": 483.2,
-  "F_vastago": 106.05,
+  "F_vastago": 106.54,
   "v": 1.73
  },
  "40 W, cuña a 10, 75 % de fuerza": {
@@ -496,10 +496,10 @@
   "arranque": 4.07,
   "gap0": 6.67,
   "gap1": 0.5,
-  "ms": 18.88,
+  "ms": 18.83,
   "F_cuna": 600.58,
-  "F_vastago": 131.8,
-  "v": 2.07
+  "F_vastago": 132.42,
+  "v": 2.08
  },
  "40 W, cuña a 10, todo junto mal": {
   "E": 5.06,
@@ -508,9 +508,9 @@
   "arranque": 1.51,
   "gap0": 7.17,
   "gap1": 1.0,
-  "ms": 37.36,
+  "ms": 37.27,
   "F_cuna": 355.26,
-  "F_vastago": 77.97,
+  "F_vastago": 78.33,
   "v": 1.34
  },
  "40 W: roce al que deja de moverse": 0.71,
@@ -532,7 +532,7 @@
   "altura_max": 5.8,
   "al_borde": 0.3,
   "desliza": 1.78,
-  "par_peso": 0.71,
+  "par_peso": 0.7,
   "punta_a_rosca": 0.58
  }
 }
