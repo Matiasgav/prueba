@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balancín del impactador</title>
-<meta name="claude:search" content="Animación a escala de un martillo de impacto movido por un solenoide de empuje y un balancín. Se puede pausar, recorrer el movimiento, cambiar la distancia de la cuña de 3 a 8 mm y ver las cotas del balancín, del anclaje y del solenoide en corte. Simulador de mecanismo, lámina técnica interactiva.">
+<meta name="claude:search" content="Animación a escala de un martillo de impacto movido por un solenoide de empuje y un balancín. Se puede pausar, recorrer el movimiento, cambiar la distancia de la cuña de 3 a 10 mm y ver las cotas del balancín, del anclaje y del solenoide en corte. Simulador de mecanismo, lámina técnica interactiva.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#11161b);--ink:light-dark(#141a20,#eceff2);--mut:light-dark(#55616c,#a5b0ba);--fig:light-dark(#e9e4d8,#1c242b);--wall:light-dark(#8d948f,#66727c);--steel:light-dark(#c3cad0,#7f8b96);--steel2:light-dark(#8b97a2,#aab4bd);--cu:light-dark(#c9783f,#c9783f);--rock:light-dark(#0b4f8a,#5fa8e6);--ham:light-dark(#c1121f,#ef5561);--wed:light-dark(#c4a25a,#97793a);--line:light-dark(#d5d9dc,#323c45)}
@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}td{padding:7px 0;border
 <div class="w">
 <div class="ctl"><button id="play">Pausar</button>
 <label for="pos">Recorrido<input id="pos" type="range" min="0" max="1000" value="0"></label>
-<label for="dist"><span>Cuña a <b id="dv">3,0</b> mm</span><input id="dist" type="range" min="3" max="8" step=".5" value="3"></label>
+<label for="dist"><span>Cuña a <b id="dv">3,0</b> mm</span><input id="dist" type="range" min="3" max="10" step=".5" value="3"></label>
 <label for="pw"><span>Potencia <b id="pv">40</b> W</span><input id="pw" type="range" min="16" max="40" step="2" value="40"></label>
 <select id="vel" aria-label="Velocidad"><option value="100">100 veces más lento</option><option value="250" selected>250 veces más lento</option><option value="600">600 veces más lento</option></select>
 <label class="chk" for="cot"><input id="cot" type="checkbox" checked>Cotas</label></div>
@@ -38,46 +38,46 @@ table{width:100%;border-collapse:collapse;font-size:16px}td{padding:7px 0;border
 <div class="num"><div><b id="nt"></b><span>tiempo</span></div><div><b id="ng"></b><span>entrehierro</span></div><div><b id="nf"></b><span>fuerza del solenoide</span></div><div><b id="nv"></b><span>velocidad del golpe</span></div><div><b id="ne"></b><span>energía del golpe</span></div></div>
 
 <section class="two"><div class="fig"><svg id="s1" role="img" aria-label="Balancín acotado"></svg></div>
-<div><h2>Balancín</h2><p>Una sola pieza de acero, cortada de perfil en chapa de 8 mm, con una ranura en el centro para el resorte, que se fresa desde abajo. Conserva la forma del M12202 original: brazo recto y cabeza de bola. Cambian el espesor, el tamaño de la bola y el brazo de empuje, que mide 5,6 mm en vez de 6 y no lleva agujero. Después del corte se mecaniza la media bola de abajo.</p>
-<table><tr><td>Espesor, parejo</td><td>8 mm</td></tr><tr><td>Pivote al centro de la bola</td><td>14 mm</td></tr><tr><td>Pivote a la punta de empuje</td><td>5,6 mm</td></tr><tr><td>Ángulo entre la punta y la línea de 14</td><td>84°</td></tr><tr><td>Agujero del pivote</td><td>Ø1,5 mm</td></tr><tr><td>Radio del buje / de la punta</td><td>1,5 / 1,5 mm</td></tr><tr><td>Cuello del brazo de empuje</td><td>2 mm</td></tr><tr><td>Alto del brazo</td><td>3 mm</td></tr><tr><td>Bola</td><td>Ø8,6 mm</td></tr><tr><td>Ranura, ancho</td><td>4 mm</td></tr><tr><td>Ranura, desde el eje hacia la bola</td><td>5,8 mm</td></tr><tr><td>Ranura, hasta arriba del eje</td><td>2,1 mm</td></tr><tr><td>Agujero del perno del resorte</td><td>Ø1 mm, a 3,2 del eje</td></tr><tr><td>Peso</td><td>5,4 g</td></tr></table></div></section>
+<div><h2>Balancín</h2><p>Una sola pieza de acero, cortada de perfil en chapa de 8 mm, con una ranura en el centro para el resorte, que se fresa desde abajo. Conserva la forma del M12202 original: brazo recto y cabeza de bola. Cambian el espesor, el tamaño de la bola y el brazo de empuje, que mide 5,8 mm en vez de 6 y no lleva agujero. Después del corte se mecaniza la media bola de abajo.</p>
+<table><tr><td>Espesor, parejo</td><td>8 mm</td></tr><tr><td>Pivote al centro de la bola</td><td>14 mm</td></tr><tr><td>Pivote a la punta de empuje</td><td>5,8 mm</td></tr><tr><td>Ángulo entre la punta y la línea de 14</td><td>87°</td></tr><tr><td>Agujero del pivote</td><td>Ø1,5 mm</td></tr><tr><td>Radio del buje / de la punta</td><td>1,5 / 1,5 mm</td></tr><tr><td>Cuello del brazo de empuje</td><td>2 mm</td></tr><tr><td>Alto del brazo</td><td>3 mm</td></tr><tr><td>Bola</td><td>Ø8,6 mm</td></tr><tr><td>Ranura, ancho</td><td>4 mm</td></tr><tr><td>Ranura, desde el eje hacia la bola</td><td>5,8 mm</td></tr><tr><td>Ranura, hasta arriba del eje</td><td>2,3 mm</td></tr><tr><td>Agujero del perno del resorte</td><td>Ø1 mm, a 3,2 del eje</td></tr><tr><td>Peso</td><td>5,4 g</td></tr></table></div></section>
 
 <section class="two"><div class="fig"><svg id="s2" role="img" aria-label="Anclaje entre el vástago y el balancín"></svg></div>
-<div><h2>Anclaje al solenoide</h2><p>El vástago empuja directo la punta del balancín: no lleva disco, ni pegamento, ni perno. El resorte mantiene la punta apoyada contra el vástago en todo el recorrido, de ida y de vuelta.</p><p>La nariz del solenoide pasa por un agujero del soporte y el cuerpo apoya contra él. Con la cuña a 8 mm tienen que quedar 0,5 mm de entrehierro: se ajusta una sola vez, al armar, con el largo del vástago o con arandelas finas detrás del soporte.</p><p>La tuerca mide 14,7 mm entre puntas y no puede girar en los 14 mm de alto. Se pone con dos caras paralelas al techo y se aprieta girando el cuerpo del solenoide.</p><p>La punta desliza 1,3 mm sobre el vástago. El extremo del vástago lleva un chaflán de 0,3 mm y el contacto queda a 0,45 mm del borde, para que no se enganche. En reposo la bola sube casi hasta el techo, contra una goma fina de 0,5 mm, para tener todo el recorrido posible.</p>
-<table><tr><td>Eje del solenoide a la cara del chasis</td><td>6,8 mm</td></tr><tr><td>Palanca útil</td><td>5,0 a 5,6 mm</td></tr><tr><td>Avance del vástago, a 3 / a 8 mm</td><td>3,2 / 5,2 mm</td></tr><tr><td>Entrehierro al golpear, a 3 / a 8 mm</td><td>2,5 / 0,5 mm</td></tr></table></div></section>
+<div><h2>Anclaje al solenoide</h2><p>El vástago empuja directo la punta del balancín: no lleva disco, ni pegamento, ni perno. El resorte mantiene la punta apoyada contra el vástago en todo el recorrido, de ida y de vuelta.</p><p>La nariz del solenoide pasa por un agujero del soporte y el cuerpo apoya contra él. Con la cuña a 10 mm tienen que quedar 0,5 mm de entrehierro: se ajusta una sola vez, al armar, con el largo del vástago o con arandelas finas detrás del soporte.</p><p>La tuerca mide 14,7 mm entre puntas y no puede girar en los 14 mm de alto. Se pone con dos caras paralelas al techo y se aprieta girando el cuerpo del solenoide.</p><p>La punta desliza 1,8 mm sobre el vástago. El extremo del vástago lleva un chaflán de 0,3 mm y el contacto queda a 0,3 mm del borde, para que no se enganche. En reposo la bola sube casi hasta el techo, contra una goma fina de 0,5 mm, para tener todo el recorrido posible.</p>
+<table><tr><td>Eje del solenoide a la cara del chasis</td><td>6,8 mm</td></tr><tr><td>Palanca útil</td><td>4,8 a 5,8 mm</td></tr><tr><td>Avance del vástago, a 3 / a 10 mm</td><td>3,3 / 6,2 mm</td></tr><tr><td>Entrehierro al golpear, a 3 / a 10 mm</td><td>3,4 / 0,5 mm</td></tr></table></div></section>
 
 <section class="two"><div class="fig"><svg id="s4" role="img" aria-label="Resorte en reposo, enganchado en sus dos pernos"></svg><svg id="s5" role="img" aria-label="Resorte y ranura vistos desde arriba"></svg></div>
-<div><h2>Resorte</h2><p>Es de torsión, comercial, de Accu. Va enrollado sobre el eje, adentro de la ranura, sin agregar ancho. Las patas vienen rectas: se cortan y se les dobla un ojal. Cada ojal queda pasado por un perno, así que no se puede zafar. Un perno va en el brazo del balancín y el otro en los costados del chasis que sostienen el eje. Abajo, visto desde abajo.</p>
-<table><tr><td>Accu</td><td>HSPRT-270R-9.52-<wbr>1.57-5.31-SS</td></tr><tr><td>Equivalente, de MW</td><td>TO-5000RSCS</td></tr><tr><td>Alambre inoxidable</td><td>Ø0,30 mm</td></tr><tr><td>Diámetro exterior</td><td>2,62 mm</td></tr><tr><td>Espiras</td><td>9,75</td></tr><tr><td>Cortar cada pata a</td><td>7,9 mm</td></tr><tr><td>Tramo recto que queda</td><td>3,2 mm</td></tr><tr><td>Ojales, por dentro</td><td>Ø1,2 mm</td></tr><tr><td>Giro al montarlo</td><td>57°</td></tr><tr><td>Perno fijo, detrás del eje</td><td>3,1 mm</td></tr><tr><td>Perno fijo, desde la cara del chasis</td><td>2,3 mm</td></tr><tr><td>Par en reposo / a 8 mm</td><td>1,2 / 2,4 N·mm</td></tr></table></div></section>
+<div><h2>Resorte</h2><p>Es de torsión, para fabricar en alambre estándar de 0,30 mm. Va enrollado sobre el eje, adentro de la ranura, sin agregar ancho. Cada pata termina en un ojal cerrado, pasado por un perno: no se puede zafar. Un perno va en el brazo del balancín y el otro en los costados del chasis que sostienen el eje.</p><p>Si se fuerza el balancín, el brazo apoya en el borde de la ventana del chasis, 0,8 mm detrás del eje, y no gira más. Ahí el resorte de cuerda de piano está al 50 % de la rotura. Abajo, visto desde abajo.</p>
+<table><tr><td>Alambre</td><td>cuerda de piano Ø0,30</td></tr><tr><td>Alternativa</td><td>inoxidable 302, Ø0,30</td></tr><tr><td>Diámetro exterior</td><td>2,62 mm</td></tr><tr><td>Espiras</td><td>9,75</td></tr><tr><td>Ángulo entre patas, libre</td><td>90°</td></tr><tr><td>Centro del rollo al ojal</td><td>3,2 mm</td></tr><tr><td>Ojales, por dentro</td><td>Ø1,2 mm</td></tr><tr><td>Giro al montarlo</td><td>57°</td></tr><tr><td>Perno fijo, detrás del eje</td><td>3,1 mm</td></tr><tr><td>Perno fijo, desde la cara del chasis</td><td>2,3 mm</td></tr><tr><td>Par en reposo / a 10 mm</td><td>1,2 / 2,6 N·mm</td></tr><tr><td>Tope: giro máximo del brazo</td><td>56° bajo la horizontal</td></tr></table></div></section>
 
 <section class="two"><div class="fig"><svg id="s3" role="img" aria-label="Solenoide en corte y acotado"></svg></div>
 <div><h2>Solenoide Ledex 195203-231</h2><p>Es de empuje, de Johnson Electric, tamaño 51. Al energizarlo, el émbolo entra al cuerpo y el vástago sale por adelante. En reposo el émbolo asoma por atrás, así que hay que dejarle lugar.</p>
-<table><tr><td>Cuerpo</td><td>Ø13,2 × 26,7 mm máx.</td></tr><tr><td>Rosca delantera 3/8-32</td><td>6,4 mm</td></tr><tr><td>Tuerca, entre caras</td><td>12,7 mm</td></tr><tr><td>Vástago</td><td>Ø1,6 mm</td></tr><tr><td>Vástago afuera, de fábrica</td><td>19,1 mm</td></tr><tr><td>Vástago afuera, cortado</td><td>12,6 mm</td></tr><tr><td>Émbolo / peso total</td><td>3,1 / 25,2 g</td></tr><tr><td>Lugar atrás, en reposo</td><td>8,5 mm máx.</td></tr><tr><td>Bobina</td><td>9,56 Ω</td></tr><tr><td>Pulso de 40 W</td><td>19,6 V, 2 A</td></tr><tr><td>Vida declarada</td><td>25 millones de golpes</td></tr></table>
+<table><tr><td>Cuerpo</td><td>Ø13,2 × 26,7 mm máx.</td></tr><tr><td>Rosca delantera 3/8-32</td><td>6,4 mm</td></tr><tr><td>Tuerca, entre caras</td><td>12,7 mm</td></tr><tr><td>Vástago</td><td>Ø1,6 mm</td></tr><tr><td>Vástago afuera, de fábrica</td><td>19,1 mm</td></tr><tr><td>Vástago afuera, cortado</td><td>13,6 mm</td></tr><tr><td>Émbolo / peso total</td><td>3,1 / 25,2 g</td></tr><tr><td>Lugar atrás, en reposo</td><td>9,5 mm máx.</td></tr><tr><td>Bobina</td><td>9,56 Ω</td></tr><tr><td>Pulso de 40 W</td><td>19,6 V, 2 A</td></tr><tr><td>Vida declarada</td><td>25 millones de golpes</td></tr></table>
 <p class="mut" style="margin-top:14px">No conectarlo directo a 24 V: serían 60 W y la hoja llega a 40.</p></div></section>
 
 <section class="two"><div><svg id="ch" role="img" aria-label="Fuerza del solenoide según el entrehierro"></svg></div>
-<div><h2>La fuerza crece al cerrar</h2><p>Curva de tabla a la potencia elegida. El punto marca el instante de la animación. El empuje arranca siempre con 5,7 mm de entrehierro. Con la cuña a 8 mm golpea cuando faltan 0,5 mm; a 3 mm, cuando faltan 2,5.</p></div></section>
+<div><h2>La fuerza crece al cerrar</h2><p>Curva de tabla a la potencia elegida. El punto marca el instante de la animación. El empuje arranca siempre con 6,7 mm de entrehierro. Con la cuña a 10 mm golpea cuando faltan 0,5 mm; a 3 mm, cuando faltan 3,4.</p></div></section>
 
-<section><h2>Golpe según la potencia</h2><p>Sin tocar el solenoide, la bola golpea a cualquier distancia. Cuanto más lejos está la cuña, más fuerte pega; se compensa bajando la potencia del pulso. Seco y con polvo (roce 0,5) pierde cerca de la mitad, pero no se traba. Con mucha suciedad hay que usar 24 W o más.</p>
-<table><tr><td>Cuña a</td><td>3 mm</td><td>5 mm</td><td>8 mm</td></tr><tr><td>40 W</td><td>7,3 mJ</td><td>10,3 mJ</td><td>15,8 mJ</td></tr><tr><td>24 W</td><td>4,4 mJ</td><td>6,4 mJ</td><td>10,5 mJ</td></tr><tr><td>16 W</td><td>2,9 mJ</td><td>4,3 mJ</td><td>7,5 mJ</td></tr><tr><td>40 W, seco y con polvo</td><td>3,7 mJ</td><td>5,4 mJ</td><td>8,5 mJ</td></tr></table></section>
+<section><h2>Golpe según la potencia</h2><p>Sin tocar el solenoide, la bola golpea a cualquier distancia. Cuanto más lejos está la cuña, más fuerte pega; se compensa bajando la potencia del pulso. Seco y con polvo (roce 0,5) pierde cerca de la mitad, pero no se traba. Con mucha suciedad hay que usar 40 W.</p>
+<table><tr><td>Cuña a</td><td>3 mm</td><td>5 mm</td><td>10 mm</td></tr><tr><td>40 W</td><td>5,8 mJ</td><td>8,2 mJ</td><td>16,9 mJ</td></tr><tr><td>24 W</td><td>3,4 mJ</td><td>4,9 mJ</td><td>11,0 mJ</td></tr><tr><td>16 W</td><td>2,1 mJ</td><td>3,1 mJ</td><td>7,8 mJ</td></tr><tr><td>40 W, seco y con polvo</td><td>2,7 mJ</td><td>4,1 mJ</td><td>8,5 mJ</td></tr></table></section>
 
 <section><h2>Qué es dato y qué es propuesta</h2>
 <p><b>Del fabricante:</b> las medidas exteriores del solenoide, los pesos, la vida y las curvas de 16 y 40 W. Entre las dos se interpola. El interior dibujado es esquemático.</p>
 <p><b>Calculado en la nota MC012:</b> las medidas del balancín, su resistencia y las energías, con la fuerza de tabla y sin demora eléctrica. El golpe real va a ser menor.</p>
-<p><b>Propuesto:</b> el resorte, calculado con medidas nominales y sin ensayo. El diámetro y las espiras son del equivalente de MW. Hay que medir el que llegue. El desgaste de la punta contra el vástago está sin verificar. El retorno de la animación es esquemático.</p></section></div>
+<p><b>Propuesto:</b> el resorte, calculado con medidas nominales y sin ensayo. Hay que medir el par del que se fabrique. El desgaste de la punta contra el vástago está sin verificar. El retorno de la animación es esquemático.</p></section></div>
 <script>
 {
 const $=i=>document.getElementById(i),cm=(v,n=1)=>v.toFixed(n).replace('.',',');
-const YP=1.5,R=14,A=5.6,N=4.3,RT=4.3,AX=6.8,GE=.5,Q3=-.819*Math.PI/180,Q0=33.367*Math.PI/180,LP=84*Math.PI/180;
-let XB,XT,XR,POLE,QF;                                          // posición fija del solenoide: quedan 0,5 mm con la cuña a 8
+const YP=1.5,R=14,A=5.8,N=4.3,RT=4.3,AX=6.8,GE=.5,Q3=-.819*Math.PI/180,Q0=33.367*Math.PI/180,LP=87*Math.PI/180;
+let XB,XT,XR,POLE,QF;                                          // posición fija del solenoide: quedan 0,5 mm con la cuña a 10
 const PX=q=>A*Math.cos(LP+q),PH=q=>A*Math.sin(LP+q);           // centro de la punta respecto del pivote
-const face=q=>PX(q)-1.5,gap=q=>GE+PX(QF)-PX(q),ROD=12.6;
+const face=q=>PX(q)-1.5,gap=q=>GE+PX(QF)-PX(q),ROD=13.6;
 const place=q=>{QF=q;XB=face(q)+GE-ROD;XT=XB+6.35;XR=XB-26.67;POLE=XB-9};
 const GX=[0.4, 0.7, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7],F16=[4.91,4.21,3.65,2.93,2.41,2.02,1.71,1.46,1.27,1.10,0.97,0.85,0.75,0.59],F40=[6.91,6.40,5.91,5.19,4.58,4.05,3.58,3.17,2.81,2.49,2.20,1.94,1.71,1.32];let W=40;
 const F=g=>{const x=Math.max(GX[0],Math.min(g,7));let i=1;while(GX[i]<x)i++;const u=(x-GX[i-1])/(GX[i]-GX[i-1]),v=T=>T[i-1]+(T[i]-T[i-1])*u,a=v(F16);return a*(v(F40)/a)**(Math.log(W/16)/Math.log(2.5))};
 const low=q=>YP+R*Math.sin(q)+(RT-N)*Math.cos(q)-RT;
 const qAt=d=>{let a=-.6,b=Q3+.02;for(let i=0;i<50;i++){const m=(a+b)/2;low(m)>-d?b=m:a=m}return(a+b)/2};
 // dinámica: energía a lo largo del giro
-const Me=3.1,J=742.9,n=600;let tr=[];
+const Me=3.1,J=744.2,n=600;let tr=[];
 const RS=3.2,FX=-3.099,FY=2.296,CR=1.16,OJ=.75,OF=Math.asin((CR-OJ)/RS),TS=q=>1.194+1.201*(Q0-q); // resorte de torsión Accu: pernos, radios de rollo y ojal, par
 const push=qe=>{const o=[];let E=0,t=0,w0=0;const dq=(Q0-qe)/n;for(let i=0;i<=n;i++){const q=Q0-i*dq,h=PH(q);if(i){const qm=q+dq/2;E+=(F(gap(qm))*PH(qm)*.9-TS(qm))*dq}
  const w=Math.sqrt(2e6*Math.max(E,0)/(J+Me*h*h));if(i)t+=dq/((w+w0)/2)*1e3;o.push([t,q,w,E]);w0=w}return o};
@@ -108,9 +108,9 @@ const edge='stroke="var(--ink)" stroke-width=".12"';
 const rocker=q=>{const S=[],n=30,g=(a,b,r1,r2)=>{ // una sola chapa: buje, brazo de empuje, brazo y cabeza
   const an=Math.atan2(b[1]-a[1],b[0]-a[0]),o=[];for(let i=0;i<=n;i++){const u=an+Math.PI/2+Math.PI*i/n;o.push([a[0]+r1*Math.cos(u),a[1]+r1*Math.sin(u)])}for(let i=0;i<=n;i++){const u=an-Math.PI/2+Math.PI*i/n;o.push([b[0]+r2*Math.cos(u),b[1]+r2*Math.sin(u)])}S.push(o)};
  g([0,0],[0,.001],1.5,1.5);g(P,[P[0],P[1]+.001],1.5,1.5);g([R,0],[R,.001],RT,RT);S.push([[0,1.5],[R,1.5],[R,-1.5],[0,-1.5]]);
- const arc=(c,r,a,b,m=14)=>[...Array(m+1)].map((_,i)=>{const u=a+(b-a)*i/m;return[c[0]+r*Math.cos(u),c[1]+r*Math.sin(u)]}),C=so(2.8,3.513),up=LP; // curva de radio 3 detrás de la punta
- S.push([so(0,-1.5),so(5.6,-1.5),so(5.6,0),...arc(C,3,up+Math.atan2(-2.342,1.867),up+Math.atan2(-2.342,-1.867)),so(0,0)]);
- S.push([[0,1.4],[1.4,1.4],...arc([3.332,3],1.5,174*Math.PI/180,1.5*Math.PI),[3.5,1.4]]);const xj=R-4.98;S.push([[xj-1,1.4],...arc([xj,3],1.5,-Math.PI/2,-.54,10),[R,1.4]]);
+ const arc=(c,r,a,b,m=14)=>[...Array(m+1)].map((_,i)=>{const u=a+(b-a)*i/m;return[c[0]+r*Math.cos(u),c[1]+r*Math.sin(u)]}),C=so(2.9,3.431),up=LP; // curva de radio 3 detrás de la punta
+ S.push([so(0,-1.5),so(5.8,-1.5),so(5.8,0),...arc(C,3,up+Math.atan2(-2.287,1.933),up+Math.atan2(-2.287,-1.933)),so(0,0)]);
+ S.push([[0,1.4],[1.4,1.4],...arc([3.161,3],1.5,177*Math.PI/180,1.5*Math.PI),[3.5,1.4]]);const xj=R-4.98;S.push([[xj-1,1.4],...arc([xj,3],1.5,-Math.PI/2,-.54,10),[R,1.4]]);
  for(const o of S)pg(o.map(p=>rot(q,...p)),'var(--ink)','stroke="var(--ink)" stroke-width=".22" stroke-linejoin="round"');for(const o of S)pg(o.map(p=>rot(q,...p)),'var(--rock)');
  ci(0,YP,.75,'var(--steel)',edge)};
 const wire=(p,w=.3)=>out.push(`<polyline points="${p.map(a=>pt(...a)).join(' ')}" fill="none" stroke="var(--ham)" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`);
@@ -124,40 +124,40 @@ const sol=(g,hot)=>{rc(XR,AX-6.6,26.67,13.2,'var(--steel2)',edge);rc(XB,AX-4.76,
  for(const s of[AX-5.7,AX+3.5])rc(XR+1.6,s,23.2,2.2,'var(--cu)',edge+(hot?'':' opacity=".55"'));
  rc(XR,AX-3.3,POLE-XR,6.6,'var(--fig)');rc(POLE,AX-.95,XT-POLE,1.9,'var(--fig)');
  const u=POLE-g;pg([[XR-g-2.77,AX-3],[u-3,AX-3],[u,AX-1],[u,AX+1],[u-3,AX+3],[XR-g-2.77,AX+3]],'var(--steel)',edge)};
-const chassis=()=>{rc(-70,14,110,1.2,'var(--wall)');rc(-70,-.9,68.82,.9,'var(--wall)');rc(20.6,-.9,30,.9,'var(--wall)');rc(9.7,13.5,4,.5,'#3a3f45')};
+const chassis=()=>{rc(-70,14,110,1.2,'var(--wall)');rc(-70,-.9,69.2,.9,'var(--wall)');rc(20.6,-.9,30,.9,'var(--wall)');rc(9.7,13.5,4,.5,'#3a3f45')};
 const mount=()=>{rc(XB,0,3.5,AX-4.76,'var(--wall)');rc(XB,AX+4.76,3.5,14-AX-4.76,'var(--wall)');rc(XB+3.5,AX-6.35,2.3,1.59,'var(--steel)',edge);rc(XB+3.5,AX+4.76,2.3,1.59,'var(--steel)',edge)};
 const narrow=()=>innerWidth<620;
 const draw=()=>{const s=st(t),nw=narrow(),c=$('cot').checked,g=gap(s.q),hot=!s.r&&s.p>0;
  view('main',nw?-47.5:-50.5,nw?23:27,nw?-18:-14.5,nw?22:20,()=>{chassis();rc(4,-d-3.4,40,3.4,'var(--wed)');tx(nw?14:23,-d-3.4+(nw?.9:1.2),'cuña');
   sol(g,hot);mount();rod(s.q);rocker(s.q);spring(s.q);
-  if(c){dim(1.7,0,1.7,-d,'',{});tx(0.9,-d/2-5/S,'cuña a '+cm(d),'end');if(!nw){dim(-48,0,-48,14,'14',{side:-1});ld(XR+14,AX+4.6,XR+14,17,'bobina','middle');ld(XR+4,AX,XR+3,17,'émbolo','middle');ld(XB+4.6,AX+5.6,XB+1,17,'tuerca','middle')}
+  if(c){dim(1.7,0,1.7,-d,'',{});tx(0.9,-d/2-5/S,'cuña a '+cm(d),'end');if(!nw){dim(-48.9,0,-48.9,14,'14',{side:-1});ld(XR+14,AX+4.6,XR+14,17,'bobina','middle');ld(XR+4,AX,XR+3,17,'émbolo','middle');ld(XB+4.6,AX+5.6,XB+1,17,'tuerca','middle')}
    ld(face(s.q)-1,AX+.4,nw?-9:-3.4,17,'vástago','middle');ld(...rot(s.q,R,0),nw?17:20.5,17,nw?'balancín':'balancín, una pieza','middle');if(!nw)ld(11.7,13.75,12.6,17,'goma 0,5','middle');ld(0,YP,nw?-17:-15,-3,'pivote fijo','end');ld(...rot(s.q,2,.45),nw?4:5,17,'resorte','middle')}});
  $('nt').textContent=cm(Math.min(t,tf))+' ms';$('ng').textContent=cm(g)+' mm';$('nf').textContent=cm(hot?F(g):0)+' N';$('nv').textContent=cm(s.w*R*1e-3,2)+' m/s';$('ne').textContent=cm(s.E)+' mJ';
  [...$('ph').children].forEach((b,i)=>b.classList.toggle('on',i===s.p));$('pos').value=t/total*1000;const k=$('dot');if(k){k.setAttribute('cx',CX(g));k.setAttribute('cy',CY(F(g)))}};
 $('ph').innerHTML=[['Reposo','el resorte sostiene el balancín'],['Empuje','el vástago no se despega'],['Golpe','la bola pega en la cuña'],['Retorno','el resorte devuelve todo']].map(([a,b],i)=>`<button id="f${i}">${a}<small>${b}</small></button>`).join('');
 let CX=x=>x,CY=y=>y;
 const plates=()=>{const nw=narrow();
- view('s1',-7,22,-9,13.5,()=>{rocker(0);ci(RS,YP,.5,'var(--fig)',edge);const p=rot(0,...P);ln(0,YP,R,YP,.8,'var(--mut)','stroke-dasharray=".5 .4"');dim(0,YP,R,YP,'14',{off:3.2});dim(0,YP,...p,'5,6',{off:3,side:1,dx:-.2});
-  ld(R+2.6,-1.9,R+3,-7.6,'bola Ø8,6','middle');dim(7.6,0,7.6,3,'3',{side:-1,a:'start',gap:6});ld(p[0]-.3,p[1]+.8,3.4,10.8,'punta, radio 1,5');ld(0,YP-.3,-3,-4.2,'agujero Ø1,5','middle');ld(RS,YP-.2,4.4,-4.2,'agujero Ø1','middle');ld(9,YP-.8,6,-7.6,'acero, 8 mm de espesor','middle');tx(2.9,3.7,'84°','start')});
- view('s2',-15,7,-3.5,17,()=>{const q=Q0;rc(-20,14,40,1,'var(--wall)');rc(-20,-.9,18.82,.9,'var(--wall)');out.push('<g opacity=".28">');rod(qd);rocker(qd);out.push('</g>');rod(q);rc(-20,AX-6.6,20+XB,13.2,'var(--steel2)',edge);rc(XB,AX-4.76,6.35,9.52,'var(--steel2)',edge);mount();rocker(q);spring(q);
+ view('s1',-7,22,-9,13.5,()=>{rocker(0);ci(RS,YP,.5,'var(--fig)',edge);const p=rot(0,...P);ln(0,YP,R,YP,.8,'var(--mut)','stroke-dasharray=".5 .4"');dim(0,YP,R,YP,'14',{off:3.2});dim(0,YP,...p,'5,8',{off:3,side:1,dx:-.2});
+  ld(R+2.6,-1.9,R+3,-7.6,'bola Ø8,6','middle');dim(7.6,0,7.6,3,'3',{side:-1,a:'start',gap:6});ld(p[0]-.3,p[1]+.8,3.4,10.8,'punta, radio 1,5');ld(0,YP-.3,-3,-4.2,'agujero Ø1,5','middle');ld(RS,YP-.2,4.4,-4.2,'agujero Ø1','middle');ld(9,YP-.8,6,-7.6,'acero, 8 mm de espesor','middle');tx(2.9,3.7,'87°','start')});
+ view('s2',-15,7,-3.5,17,()=>{const q=Q0;rc(-20,14,40,1,'var(--wall)');rc(-20,-.9,19.2,.9,'var(--wall)');out.push('<g opacity=".28">');rod(qd);rocker(qd);out.push('</g>');rod(q);rc(-20,AX-6.6,20+XB,13.2,'var(--steel2)',edge);rc(XB,AX-4.76,6.35,9.52,'var(--steel2)',edge);mount();rocker(q);spring(q);
   const x=face(q),xf=face(qd);dim(x,10.4,xf,10.4,'avance '+cm(xf-x));ln(x,7.4,x,10.7,.7,'var(--mut)');ln(xf,7,xf,10.7,.7,'var(--mut)');ld(XB+4.6,AX+5.6,-3.6,15.8,'tuerca','middle');ld(XB+1.5,AX+5.6,-9.4,15.8,'soporte','middle');ld(x-.3,AX-.4,-4.2,-2.4,'vástago Ø1,6','middle');});
- view('s4',-9,19,-4,17.5,()=>{const q=Q0;rc(-20,14,60,1,'var(--wall)');rc(-20,-.9,18.82,.9,'var(--wall)');rocker(q);spring(q);
+ view('s4',-9,19,-4,17.5,()=>{const q=Q0;rc(-20,14,60,1,'var(--wall)');rc(-20,-.9,19.2,.9,'var(--wall)');rocker(q);spring(q);
   ld(FX,FY,-5.2,-2.8,'perno fijo Ø1','middle');ld(...rot(q,RS,0),6.5,-1.6,'perno Ø1 en el brazo');ld(.9,YP+.5,2.4,10.6,'resorte','middle')});
  view('s5',-9,19,-8,8,()=>{ // desde abajo, con el brazo horizontal
   for(const y of[-6.2,4.7])rc(-5,y,8,1.5,'var(--wall)');rc(-1.5,-4,19.8,8,'var(--rock)',edge);rc(-1.5,-2,7.3,4,'#0a2f50',edge);
   rc(-.75,-6.2,1.5,12.4,'var(--steel)',edge);rc(RS-.5,-4,1,8,'var(--steel)',edge);rc(FX-.5,-6.2,1,12.4,'var(--steel)',edge);
   for(let i=0;i<11;i++)wire([[-CR,-1.68+i*.32],[CR,-1.52+i*.32]],.26);for(const[a,b,y]of[[0,RS+.9,-1.65],[FX-.9,0,1.65]])wire([[a,y],[b,y]],.3);
   out.push('<g style="--ink:#fff">');dim(14.6,-4,14.6,4,'8',{side:-1,a:'start',gap:6});dim(5,-2,5,2,'4',{side:-1,a:'start',gap:12});out.push('</g>');ld(FX,5.5,-6,6.8,'perno fijo','middle');ld(0,5.5,3.5,6.8,'eje')});
- view('s3',-52,4,-9,24,()=>{const g=gap(Q0);sol(g,1);rod(Q0);dim(XR,AX+6.6,XB,AX+6.6,'26,7',{off:3.2,dx:-7});dim(XB,AX+6.6,XT,AX+6.6,'6,4',{off:3.2});dim(XR-g-2.77,AX+6.6,XR,AX+6.6,'atrás '+cm(g+2.77),{off:3.2});
-  dim(-47.5,AX-6.6,-47.5,AX+6.6,'Ø13,2',{side:1,dy:-8.6,dx:1.2});ld(XT+.3,AX,-1,20,'vástago Ø1,6','middle');ld(XR+15,AX-4.6,XR+16,-4.6,'bobina','middle');ld(XR+3,AX-1,XR+1,-4.6,'émbolo','middle');ld(POLE-g/2,AX+2,POLE-6,20,'entrehierro '+cm(g),'middle');ld(XB+3,AX-4,XB+4,-4.6,'rosca','middle')});
- const e=$('ch'),w=e.clientWidth||600,H=Math.max(260,w*.5),l=44,b=44;CX=x=>l+(w-l-14)*x/6;CY=y=>H-b-(H-b-16)*y/7.5;e.setAttribute('viewBox',`0 0 ${w} ${H}`);
- let s='';for(let i=0;i<=7;i++)s+=`<line x1="${l}" x2="${w-14}" y1="${CY(i)}" y2="${CY(i)}" stroke="var(--line)"/><text x="${l-8}" y="${CY(i)+5}" text-anchor="end" font-size="14">${i}</text>`;for(let i=0;i<=6;i++)s+=`<text x="${CX(i)}" y="${H-24}" text-anchor="middle" font-size="14">${i}</text>`;
- s+=`<rect x="${CX(gap(qd))}" y="${CY(7.5)}" width="${CX(gap(Q0))-CX(gap(qd))}" height="${CY(0)-CY(7.5)}" fill="var(--fig)"/><text x="${CX((gap(qd)+gap(Q0))/2)}" y="${CY(6.9)}" text-anchor="middle" font-size="15">tramo usado</text><polyline fill="none" stroke="var(--rock)" stroke-width="3" points="${GX.filter(x=>x<=6).map(x=>CX(x)+','+CY(F(x))).join(' ')}"/><circle id="dot" r="8" fill="var(--ham)"/><text x="${w-14}" y="${H-4}" text-anchor="end" font-size="14">entrehierro, mm</text><text x="${l+4}" y="13" font-size="14">fuerza, N</text>`;e.innerHTML=s};
+ view('s3',-54,4,-9,24,()=>{const g=gap(Q0);sol(g,1);rod(Q0);dim(XR,AX+6.6,XB,AX+6.6,'26,7',{off:3.2,dx:-7});dim(XB,AX+6.6,XT,AX+6.6,'6,4',{off:3.2});dim(XR-g-2.77,AX+6.6,XR,AX+6.6,'atrás '+cm(g+2.77),{off:3.2});
+  dim(-49.6,AX-6.6,-49.6,AX+6.6,'Ø13,2',{side:1,dy:-8.6,dx:1.2});ld(XT+.3,AX,-1,20,'vástago Ø1,6','middle');ld(XR+15,AX-4.6,XR+16,-4.6,'bobina','middle');ld(XR+3,AX-1,XR+1,-4.6,'émbolo','middle');ld(POLE-g/2,AX+2,POLE-6,20,'entrehierro '+cm(g),'middle');ld(XB+3,AX-4,XB+4,-4.6,'rosca','middle')});
+ const e=$('ch'),w=e.clientWidth||600,H=Math.max(260,w*.5),l=44,b=44;CX=x=>l+(w-l-14)*x/7;CY=y=>H-b-(H-b-16)*y/7.5;e.setAttribute('viewBox',`0 0 ${w} ${H}`);
+ let s='';for(let i=0;i<=7;i++)s+=`<line x1="${l}" x2="${w-14}" y1="${CY(i)}" y2="${CY(i)}" stroke="var(--line)"/><text x="${l-8}" y="${CY(i)+5}" text-anchor="end" font-size="14">${i}</text>`;for(let i=0;i<=7;i++)s+=`<text x="${CX(i)}" y="${H-24}" text-anchor="middle" font-size="14">${i}</text>`;
+ s+=`<rect x="${CX(gap(qd))}" y="${CY(7.5)}" width="${CX(gap(Q0))-CX(gap(qd))}" height="${CY(0)-CY(7.5)}" fill="var(--fig)"/><text x="${CX((gap(qd)+gap(Q0))/2)}" y="${CY(6.9)}" text-anchor="middle" font-size="15">tramo usado</text><polyline fill="none" stroke="var(--rock)" stroke-width="3" points="${GX.filter(x=>x<=7).map(x=>CX(x)+','+CY(F(x))).join(' ')}"/><circle id="dot" r="8" fill="var(--ham)"/><text x="${w-14}" y="${H-4}" text-anchor="end" font-size="14">entrehierro, mm</text><text x="${l+4}" y="13" font-size="14">fuerza, N</text>`;e.innerHTML=s};
 const run=v=>{on=v;$('play').textContent=on?'Pausar':'Animar'};
 $('play').onclick=()=>run(!on);$('pos').oninput=e=>{run(false);t=e.target.value/1000*total;draw()};$('dist').oninput=e=>{const k=t/total;setD(+e.target.value);t=k*total;plates();draw()};$('pw').oninput=e=>{const k=t/total;W=+e.target.value;$('pv').textContent=W;setD(d);t=k*total;plates();draw()};$('cot').onchange=draw;
 [...$('ph').children].forEach((b,i)=>b.onclick=()=>{run(false);t=[0,tf*.8,tf+HOLD/2,tf+HOLD+RET*.35][i];draw()});
 let last=0;const loop=T=>{const dt=Math.min(60,T-last);last=T;if(on){t+=dt/ +$('vel').value;if(t>total)t=0;draw()}requestAnimationFrame(loop)};
-place(qAt(8));setD(3);const all=()=>{plates();draw()};const ro=new ResizeObserver(all);ro.observe($('main'));all();run(on);requestAnimationFrame(loop);
+place(qAt(10));setD(3);const all=()=>{plates();draw()};const ro=new ResizeObserver(all);ro.observe($('main'));all();run(on);requestAnimationFrame(loop);
 window.dbg={get E(){return[d,tr[n][3],tf,gap(Q0)]},rot,Q0,Q3,q8:qAt(8),set:(D,x)=>{run(false);setD(D);t=x<0?tf+.1:x*tf;draw()}};
 }
 </script></body></html>

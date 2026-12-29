@@ -1,0 +1,18 @@
+{
+ "inoxidable 302": {
+  "mandril": 1.59,
+  "vueltas": 11.96,
+  "k": 1.2,
+  "par_reposo": 1.19,
+  "par_10": 2.54,
+  "pct": 47.7
+ },
+ "piano": {
+  "mandril": 1.54,
+  "vueltas": 12.32,
+  "k": 1.22,
+  "par_reposo": 1.22,
+  "par_10": 2.59,
+  "pct": 41.06
+ }
+}
