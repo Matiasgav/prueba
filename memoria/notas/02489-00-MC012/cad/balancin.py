@@ -14,11 +14,9 @@ def balancin(ranura=True):
         e=min(s.edges('|Y').vals(),key=lambda e:math.hypot(e.Center().x-x,e.Center().z-z)); c=e.Center(); assert math.hypot(c.x-x,c.z-z)<.3,(x,z,c.x,c.z)
         return s.newObject([e]).fillet(r)
     s=fil(s,1.666,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
-    if ranura:                            # ranura de 4 mm fresada desde abajo, hasta 2,3 mm sobre el eje, y perno de 1 mm a 3,2 mm del eje
+    if ranura:                            # ranura de 4 mm fresada desde abajo, hasta 2,3 mm sobre el eje
         s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],4.,21.7).edges('|Z').fillet(1.95).translate(((RAN[0]+RAN[1])/2,0,2.3-21.7/2)))
-        s=s.cut(cq.Workplane('XZ',origin=(3.2,E,0)).circle(.5).extrude(2*E))
-        for y,n in((E/2,-1),(-E/2,1)): s=s.cut(cq.Workplane(obj=cq.Solid.makeCone(.85,.5,.35,cq.Vector(3.2,y,0),cq.Vector(0,n,0))))   # avellanado para remachar el perno
-        s=s.cut(cq.Workplane('XZ',origin=(P[0],E,P[1])).circle(.75).extrude(2*E))     # perno tope de 1,5 mm en la punta
+        s=s.cut(cq.Workplane('XZ',origin=(3.2,0,0)).circle(.25).extrude(E))      # agujero de 0,5 en un costado: punta doblada del resorte
     return s.cut(cq.Workplane('XZ',origin=(0,E,0)).circle(.75).extrude(2*E)).clean()
 def prop(s,rho=RHO):
     v=s.val(); I=cq.Shape.matrixOfInertia(v); c=v.Center(); m=v.Volume()*rho

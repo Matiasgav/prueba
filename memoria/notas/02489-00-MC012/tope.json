@@ -1,24 +1,41 @@
 {
- "angulo": -40.0,
- "salida_bola": 11.8,
- "giro_resorte": 130.32,
+ "angulo": -100.39,
+ "giro_resorte": 190.5,
+ "par_tope": 4.0,
+ "int_rollo": 1.9,
+ "largo_rollo": 3.69,
  "inoxidable": {
-  "MPa": 1140.85,
-  "pct_rotura": 51.26,
-  "margen_fluencia": 1.19
+  "golpe_10": {
+   "rollo_MPa": 1061.86,
+   "rollo_pct": 47.71,
+   "margen_fluencia": 1.28,
+   "punta_pct": 40.42
+  },
+  "tope": {
+   "rollo_MPa": 1670.95,
+   "rollo_pct": 75.07,
+   "margen_fluencia": 0.81,
+   "punta_pct": 63.6
+  }
  },
  "piano": {
-  "MPa": 1161.53,
-  "pct_rotura": 44.12,
-  "margen_fluencia": 1.77
+  "golpe_10": {
+   "rollo_MPa": 1081.11,
+   "rollo_pct": 41.06,
+   "margen_fluencia": 1.9,
+   "punta_pct": 34.79
+  },
+  "tope": {
+   "rollo_MPa": 1701.25,
+   "rollo_pct": 64.62,
+   "margen_fluencia": 1.21,
+   "punta_pct": 54.75
+  }
  },
  "tiro_sin_cuna_40W": {
-  "energia_mJ": 16.9,
-  "fuerza_en_perno": 1005.68,
-  "perno_MPa": 1821.11,
-  "brazo_MPa": 972.15,
-  "base_empuje_MPa": 771.3,
-  "aluminio_MPa": 186.24
+  "energia_mJ": 12.93,
+  "fuerza_N": 418.7,
+  "eje_MPa": 1263.65
  },
- "fuerza_en_bola_para_1000_MPa_N": 343.17
+ "fuerza_en_bola_para_1500_MPa_en_eje_N": 63.9
 }
