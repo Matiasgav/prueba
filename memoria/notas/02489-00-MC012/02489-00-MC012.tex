@@ -136,16 +136,19 @@
     8~mJ la ajustada también empieza a despegar, y el contraste con la floja cae de 34 a 6 veces.
   \item \textbf{El pivote abajo es correcto.} El golpe llega con 19° de resbale a
     3~mm y 33° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
-  \item \textbf{Balancín de una sola pieza de acero}, cortada en chapa de 8~mm, sin
-    rodillo ni martillo aparte. Pesa 5,5~g, lleva el resorte adentro y trabaja a unos 80~MPa: alcanza cualquier acero común.
+  \item \textbf{Balancín de una sola pieza de acero}, en chapa de 8~mm. Pesa 4,9~g, lleva el
+    resorte adentro y trabaja a unos 80~MPa: alcanza cualquier acero común.
+  \item \textbf{Sin vuelo libre:} el vástago empuja directo al balancín hasta la cuña, sin disco ni perno.
   \item \textbf{Solenoide propuesto: MSS S-69-38-H, de empuje}, \o9,7~$\times$~17,5~mm,
-    USD~44,48. Da 4,0~mJ a 3~mm y 3,6~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
-    Con un 25\,\% menos de fuerza, 2,9 y 2,5~mJ.
-  \item \textbf{Frente al balancín original (M12202) unido por perno, la cuña vibra un 90\,\% más
-    a 3~mm} y un 6\,\% menos a 8~mm. El golpe pasa a ser casi parejo en todo el rango.
+    USD~44,48. Se regula con su rosca según la distancia de la cuña: 1,7~vueltas entre 3 y 8~mm.
+  \item \textbf{Regulado, da 3,4~mJ a 3~mm, 3,9 a 5~mm y 4,2 a 8~mm} con 20~W. Con un 25\,\% menos
+    de fuerza, 2,4 y 3,0~mJ en los extremos.
+  \item \textbf{Si queda fijo para 8~mm}, golpea también más cerca, pero a 3~mm da solo 1,3~mJ.
+  \item \textbf{Arranca con margen:} de 3,0 a 6,5 veces el par del resorte. Con 25\,\% menos de fuerza,
+    más roce y 0,5~mm de desajuste a la vez, 1,5 veces en el peor caso.
   \item \textbf{La cabeza original marcaría la cuña:} su radio de 3,25~mm da entre 1040 y
-    1310~MPa de contacto, contra 640~MPa de límite del G11. Con radio 12~mm bajan a 571~MPa.
-  \item \textbf{Pendiente:} medir en banco la fuerza dinámica y la energía real. La selección
+    1310~MPa de contacto, contra 640~MPa de límite del G11. Con radio 12~mm bajan a 576~MPa.
+  \item \textbf{Pendiente:} medir en banco la fuerza del solenoide antes de fabricar, y después la energía real. La selección
     de la MC005 no se modificó.
 \end{itemize}
 
@@ -155,6 +158,7 @@
     3~mm. También golpea con la cuña a 8~mm.
   \item Pivote lo más cerca posible de la cuña y solenoide de empuje, de sección $\leq$ 11~mm.
   \item La máxima excitación posible, con cuñas de distinto material y tamaño.
+  \item Un solo solenoide, sin vuelo libre y sin ocupar más ancho que el balancín. Tiene que funcionar en el primer prototipo.
 \end{itemize}
 
 \section{Qué excita más a la cuña}
@@ -189,40 +193,43 @@ Parámetro & Valor & Origen \\
 Material y espesor & acero, chapa de 8~mm & calculado \\
 Altura del pivote sobre la cara del chasis & 1,5~mm & supuesto \\
 Pivote al centro de la cabeza & 14~mm & optimizado, redondeado \\
-Pivote a la punta de empuje & 8~mm & optimizado, redondeado \\
+Pivote a la punta de empuje & 4~mm & optimizado, redondeado \\
 Cabeza & 9~$\times$~5,5~mm & optimizado, redondeado \\
 Cara de golpe & radio 12~mm, abombada & \texttt{impacto\_wtd} \\
-Peso, con la ranura & 5,5~g & calculado \\
-Carrera usada del solenoide & 3,1~mm & calculado \\
+Peso, con la ranura & 4,9~g & calculado \\
+Avance del vástago, a 3~mm / a 8~mm & 1,6 / 3,0~mm & calculado \\
+Regulación del solenoide, de 3 a 8~mm & 1,35~mm & calculado \\
 Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Contacto directo.} El vástago termina en un disco plano que empuja la
-    punta redondeada del balancín. La palanca útil va de 6,9 a 7,9~mm.
+  \item \textbf{Contacto directo.} El extremo del vástago empuja la punta redonda del balancín. La
+    palanca va de 3,5 a 4~mm, y el resorte los mantiene apoyados.
+  \item \textbf{Brazo corto.} Acorta la carrera, y el solenoide arranca más cerca de su zona fuerte.
+    Con el brazo de 8~mm empujado hasta 8~mm arrancaría con la fuerza justa.
   \item \textbf{Espesor.} Con 6~mm la vibración baja un 8\,\% y con 5~mm, un 14\,\%.
-  \item \textbf{Resistencia.} Con un pico de 384~N en la cuña, el brazo llega a 78~MPa y el
+  \item \textbf{Resistencia.} Con un pico de 390~N en la cuña, el brazo llega a 78~MPa y el
     eje de \o1,5, a 16~MPa de corte. Es un cálculo de cuerpo rígido, sin concentración de tensiones.
-  \item \textbf{Vuelo libre.} El vástago llega a su tope justo antes de los 3~mm y el
-    balancín sigue solo. El émbolo no frena el rebote ni da un segundo golpe, y la
-    energía es casi la misma en todo el rango: no crece con la distancia, pero el golpe es repetible.
-  \item \textbf{Retorno.} Un resorte de torsión en una ranura central de 3~mm, sin agregar ancho (alambre de piano \o0,25~mm, 9,7~espiras, 933~MPa como máximo, 35\,\% de la rotura). Con 0,85~N·mm en reposo vence el peso en cualquier
+  \item \textbf{Final de carrera.} Al golpear quedan 0,5~mm de entrehierro. Si la cuña está más lejos
+    que lo regulado, el balancín recorre solo la diferencia.
+  \item \textbf{Corte de corriente.} El vástago sigue apoyado durante el golpe. Hay que cortar el pulso
+    a tiempo para que no apague la vibración ni golpee dos veces.
+  \item \textbf{Retorno.} Un resorte de torsión en una ranura central de 3~mm, sin agregar ancho (alambre de piano \o0,25~mm, 9,8~espiras, 930~MPa como máximo, 34\,\% de la rotura). Con 0,85~N·mm en reposo vence el peso en cualquier
     orientación del robot y también devuelve el émbolo.
-  \item \textbf{Tope con amortiguación.} El émbolo llega a unos 0,8~m/s. Sin una arandela
-    blanda, ese choque puede ensuciar la medición.
 \end{itemize}
 
 \section{Comparación de solenoides}
 \begin{table}[H]\centering\small
-\caption{Energía del golpe a 20~W. Los solenoides se compararon con una primera versión, con martillo de tungsteno de 4,3~g. $\eta$: fuerza real sobre fuerza de tabla. Vibración relativa a un martillo de 1~g con 5~mJ.}
+\caption{Energía del golpe a 20~W. Los solenoides se compararon con una versión anterior, con vuelo libre y martillo de tungsteno de 4,3~g. $\eta$: fuerza real sobre fuerza de tabla. Vibración relativa a un martillo de 1~g con 5~mJ.}
 \begin{tabular}{l c c c c c}
 \toprule
  & \multicolumn{2}{c}{$\eta=1$} & \multicolumn{2}{c}{$\eta=0{,}75$} & Vibración \\
 Solenoide & 3~mm & 8~mm & 3~mm & 8~mm & a 3~mm, $\eta=1$ \\
 \midrule
-\textbf{Pieza única de acero, S-69-38-H} & \textbf{4,0} & \textbf{3,6} & \textbf{2,9} & \textbf{2,5} & \textbf{1,45} \\
+\textbf{Diseño final, S-69-38-H regulado} & \textbf{3,4} & \textbf{4,2} & \textbf{2,4} & \textbf{3,0} & \textbf{1,33} \\
+Diseño final, fijo para 8~mm & 1,3 & 4,2 & -- & 3,0 & 0,84 \\
 \midrule
 S-69-38-H, empuja & 4,3 & 4,0 & 3,1 & 2,8 & 1,58 \\
 S-10-38-H, empuja & 3,4 & 3,0 & 2,4 & 2,1 & 1,41 \\
@@ -230,7 +237,7 @@ S-69-38, tira & 5,4 & 5,0 & 3,9 & 3,6 & 1,77 \\
 S-10-38, tira & 3,7 & 3,3 & 2,7 & 2,3 & 1,46 \\
 S-69-38-H + S-69-38 & 9,0 & 8,6 & -- & -- & 2,30 \\
 \midrule
-M12202 original, unido por perno & 1,6 & 5,1 & -- & -- & 0,75 \\
+M12202 original, unido por perno, fijo para 8~mm & 1,6 & 5,1 & -- & -- & 0,75 \\
 M12202 original, solo empujado & 4,2 & 3,8 & -- & -- & 1,13 \\
 \bottomrule
 \end{tabular}
@@ -245,8 +252,8 @@ M12202 original, solo empujado & 4,2 & 3,8 & -- & -- & 1,13 \\
 
 \section{Limitaciones}
 \begin{itemize}
-  \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura unos
-    12~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
+  \item \textbf{Fuerza estática.} Las tablas son con corriente establecida. El disparo dura de 10 a
+    21~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
   \item \textbf{Entrehierro final de 0,5~mm.} El último tramo es el de más fuerza; el resultado depende de ese ajuste.
   \item \textbf{Cuñas.} Medidas y propiedades representativas, no de una máquina concreta. El modelo no está validado en banco.
   \item \textbf{Original.} Masa e inercia salen del STEP 02489-00-M12202 (3,6~g). El pivote a

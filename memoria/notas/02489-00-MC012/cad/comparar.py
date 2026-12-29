@@ -1,4 +1,4 @@
-"""Compara el balancín original 02489-00-M12202 con el modificado: S-69-38-H, 20 W, fuerza de tabla, transmisión 0,9."""
+"""Energía del balancín original 02489-00-M12202: S-69-38-H, 20 W, fuerza de tabla, transmisión 0,9."""
 import os,sys,json,numpy as np
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/..'); import mecanismo as M
 from scipy.optimize import brentq
@@ -17,6 +17,4 @@ def caso(n,k,RH,z0,rt,a,al,q0,tope,eta=1):   # RH brazo, z0 centro de la esfera,
 qo=np.arcsin((10.7-YP-3.25)/12.5)
 caso('original, unido por perno','original',12.5,0,3.25,6,np.pi/3,qo,8)
 caso('original, empujado (sin unir)','original',12.5,0,3.25,6,np.pi/3,qo,3)
-caso('modificado','modificado',14,5,12,8,np.radians(90-3.464),np.radians(34.32),3)
-caso('modificado, 75 % de fuerza','modificado',14,5,12,8,np.radians(90-3.464),np.radians(34.32),3,.75)
 json.dump(out,open(D+'/comparacion.json','w'),indent=1,ensure_ascii=False)
