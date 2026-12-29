@@ -1,5 +1,6 @@
 """El mismo balancín con otros solenoides, fijos para 8 mm. Curvas de ../02489-00-MC005/curvas.json, MSS de mecanismo.py y Ledex 51 de empujado.py."""
 import json,numpy as np,empujado as B
+B.q0,B.AL,B.ROD=np.arcsin(.35),np.radians(90.),11.5   # comparación con el reposo bajo (bola a 10,7 mm)
 C=json.load(open(B.D+'/../../02489-00-MC005/curvas.json')); out={}
 def cur(m,p): a=np.array(C[m][p]); return lambda g:np.interp(g,a[:,0],a[:,1],right=0)
 L={'Ledex 195203, 40 W':(None,3.1),'Ledex B12P, 13 W':(cur('Ledex B12','13 W (10% ED)'),1.4),'MSS S-69-38-H, 20 W':(lambda g:B.M.F(['S-69-38-H push'],g),1.8),'NSF SDT1020S, 23 W':(cur('NSF SDT1020S','23 W (10% ED)'),3.)}

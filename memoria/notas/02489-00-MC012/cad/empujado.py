@@ -5,7 +5,7 @@ import os,sys,json,numpy as np
 from scipy.optimize import brentq
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/..'); import mecanismo as M
 J=json.load(open(D+'/propiedades.json'))['modificado']['J_pivote']; RS=json.load(open(D+'/../resorte.json')); TS,KS=RS['M_reposo'],RS['k_Nmm_rad']
-A=5.6; AL=np.radians(90.); RN=1.5; ROD=11.5; NARIZ=6.35; ALTO=5.4; q0=np.arcsin(4.9/14)      # ALTO: eje del vástago sobre el pivote
+A=5.6; AL=np.radians(84.); RN=1.5; ROD=12.6; NARIZ=6.35; ALTO=5.3; q0=np.arcsin(7.7/14)      # ALTO: eje del vástago sobre el pivote
 C=json.load(open(D+'/curvas_tubulares.json')); G=np.linspace(0,12,2401); f16,f40=[np.interp(G,*np.array(C[f'51 cónico 60° {p} W']).T) for p in(16,40)]; EX=np.log(f40/f16)/np.log(2.5)
 y=lambda q:1.5+14*np.sin(q)-4.3; qd=lambda d:brentq(lambda q:y(q)+d,-.75,q0); X=lambda q:A*np.cos(AL+q)
 def E(d,P=40,T=8,eta=1,tr=.9,ge=.5,mu=None,F=None,ME=3.1):
