@@ -1,0 +1,76 @@
+{
+ "cuña a 3, mu 0.15": {
+  "E": 3.14,
+  "margen": 6.71,
+  "sobresale": 3.6
+ },
+ "cuña a 3, mu 0.3": {
+  "E": 2.44,
+  "margen": 5.18,
+  "sobresale": 3.6
+ },
+ "cuña a 3, mu 0.5": {
+  "E": 1.52,
+  "margen": 3.25,
+  "sobresale": 3.6
+ },
+ "cuña a 3, mu 0.5 y 75 % de fuerza": {
+  "E": 1.05,
+  "margen": 2.44,
+  "sobresale": 3.6
+ },
+ "cuña a 3: mu al que deja de moverse, fuerza 100 y 75 %": [
+  0.86,
+  0.79
+ ],
+ "cuña a 5, mu 0.15": {
+  "E": 3.76,
+  "margen": 4.39,
+  "sobresale": 3.6
+ },
+ "cuña a 5, mu 0.3": {
+  "E": 2.98,
+  "margen": 3.42,
+  "sobresale": 3.6
+ },
+ "cuña a 5, mu 0.5": {
+  "E": 1.92,
+  "margen": 2.19,
+  "sobresale": 3.6
+ },
+ "cuña a 5, mu 0.5 y 75 % de fuerza": {
+  "E": 1.31,
+  "margen": 1.64,
+  "sobresale": 3.6
+ },
+ "cuña a 5: mu al que deja de moverse, fuerza 100 y 75 %": [
+  0.76,
+  0.68
+ ],
+ "cuña a 8, mu 0.15": {
+  "E": 4.31,
+  "margen": 2.87,
+  "sobresale": 3.6
+ },
+ "cuña a 8, mu 0.3": {
+  "E": 3.49,
+  "margen": 2.27,
+  "sobresale": 3.6
+ },
+ "cuña a 8, mu 0.5": {
+  "E": 2.34,
+  "margen": 1.5,
+  "sobresale": 3.6
+ },
+ "cuña a 8, mu 0.5 y 75 % de fuerza": {
+  "E": 1.56,
+  "margen": 1.12,
+  "sobresale": 3.6
+ },
+ "cuña a 8: mu al que deja de moverse, fuerza 100 y 75 %": [
+  0.66,
+  0.55
+ ],
+ "contacto al borde del vástago, mm": 0.57,
+ "deslizamiento en la punta, mm": 0.59
+}

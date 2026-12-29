@@ -3,7 +3,7 @@ distancia T queden 0,5 mm de entrehierro. Fuerza de tabla a 20 W, transmisión 0
 import os,sys,json,numpy as np
 from scipy.optimize import brentq
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/..'); import mecanismo as M
-J=json.load(open(D+'/propiedades.json'))['modificado']['J_pivote']; ME=1.8; S=['S-69-38-H push']; q0=np.arcsin(4.9/14); AL=np.radians(81.8); A=4.; KS=json.load(open(D+'/../resorte.json'))['k_Nmm_rad']
+J=json.load(open(D+'/propiedades.json'))['modificado']['J_pivote']; ME=1.8; S=['S-69-38-H push']; q0=np.arcsin(4.9/14); AL=np.radians(85.8); A=4.2; KS=json.load(open(D+'/../resorte.json'))['k_Nmm_rad']
 y=lambda q:1.5+14*np.sin(q)-4.3; qd=lambda d:brentq(lambda q:y(q)+d,-.75,q0); X=lambda q:A*np.cos(AL+q)
 def E(d,T,eta=1,tr=.9,ge=.5,Ts=.85):
     q=qd(d); Q=np.linspace(q0,q,800); H=A*np.sin(AL+Q); g=ge+X(qd(T))-X(Q)

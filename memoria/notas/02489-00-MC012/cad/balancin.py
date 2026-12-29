@@ -2,18 +2,18 @@
 pivote en el origen, espesor según Y, brazo hacia +X, golpe hacia -Z. Requiere cadquery."""
 import os,re,math,json,cadquery as cq
 D=os.path.dirname(os.path.abspath(__file__)); RHO=7.85e-3
-E=8.; R=14.; RB=4.3; AL=math.radians(81.8); U=(math.cos(AL),math.sin(AL)); P=(4*U[0],4*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
+E=8.; R=14.; RB=4.3; AL=math.radians(85.8); U=(math.cos(AL),math.sin(AL)); P=(4.2*U[0],4.2*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
 def balancin(ranura=True):
     # misma forma que el original: brazo recto de 3 mm, cabeza de bola y curva suave detrás de la punta
     pris=lambda L,e:cq.Workplane('XZ',origin=(0,e/2,0)).polyline(L).close().extrude(e)
     cil=lambda c,r:cq.Workplane('XZ',origin=(c[0],E/2,c[1])).circle(r).extrude(E)
-    lev=pris([so(0,1.5),so(4,1.3),so(4,-1.3),so(0,-1.5)],E).cut(cil(so(2.17,2.746),2.))
+    lev=pris([so(0,0),so(1.05,1.071),so(3.15,1.071),so(4.2,0),so(4.2,-1.5),so(0,-1.5)],E).cut(cil(so(2.1,2.142),1.5))
     cab=cil((R,0),RB).intersect(cq.Workplane('XY').box(20,E,20,centered=(True,True,False)).translate((R,0,-1.5))).union(cq.Workplane('XY').sphere(RB).translate((R,0,0)).intersect(cq.Workplane('XY').box(20,E,8.5,centered=(True,True,False)).translate((R,0,-10))))
-    s=lev.union(cil((0,0),1.5)).union(cil(P,1.3)).union(pris([(0,1.5),(R,1.5),(R,-1.5),(0,-1.5)],E)).union(cab).clean()
+    s=lev.union(cil((0,0),1.5)).union(cil(P,1.5)).union(pris([(0,1.5),(R,1.5),(R,-1.5),(0,-1.5)],E)).union(cab).clean()
     def fil(s,x,z,r):
         e=min(s.edges('|Y').vals(),key=lambda e:math.hypot(e.Center().x-x,e.Center().z-z)); c=e.Center(); assert math.hypot(c.x-x,c.z-z)<.3,(x,z,c.x,c.z)
         return s.newObject([e]).fillet(r)
-    s=fil(s,1.72,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
+    s=fil(s,1.61,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
     if ranura:                            # alojamiento del resorte: 3 mm de ancho, centrado; los 2 costados de 2,5 mm quedan enteros
         hub=cq.Workplane('XZ',origin=(0,1.5,0)).circle(1.7).extrude(3)
         pata=pris([so(*c) for c in((.9,1.2),(2,1.2),(2,.34),(2.6,.04),(2.85,.04),(2.85,-2.6),(1.55,-2.6),(1.2,-1.2))],3)
