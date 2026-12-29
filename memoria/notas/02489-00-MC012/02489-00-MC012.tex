@@ -141,10 +141,10 @@
   \item \textbf{Solenoide propuesto: MSS S-69-38-H, de empuje}, \o9,7~$\times$~17,5~mm,
     USD~44,48. Da 4,1~mJ a 3~mm y 3,8~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
     Con un 25\,\% menos de fuerza, 3,0 y 2,7~mJ.
-  \item \textbf{Frente a la geometría del CAD, la cuña vibra un 80\,\% más} con el mismo
-    solenoide. La mejora viene sobre todo del peso.
-  \item \textbf{Una bola de \o6 marcaría la cuña:} unos 1290~MPa de contacto, contra
-    640~MPa de límite del G11. Con cara de radio 12~mm bajan a 573~MPa.
+  \item \textbf{Frente al balancín original (M12202) unido por perno, la cuña vibra un 90\,\% más
+    a 3~mm} y un 6\,\% menos a 8~mm. El golpe pasa a ser casi parejo en todo el rango.
+  \item \textbf{La cabeza original marcaría la cuña:} su radio de 3,25~mm da entre 1060 y
+    1320~MPa de contacto, contra 640~MPa de límite del G11. Con radio 12~mm bajan a 573~MPa.
   \item \textbf{Pendiente:} medir en banco la fuerza dinámica y la energía real. La selección
     de la MC005 no se modificó.
 \end{itemize}
@@ -230,8 +230,8 @@ S-69-38, tira & 5,4 & 5,0 & 3,9 & 3,6 & 1,77 \\
 S-10-38, tira & 3,7 & 3,3 & 2,7 & 2,3 & 1,46 \\
 S-69-38-H + S-69-38 & 9,0 & 8,6 & -- & -- & 2,30 \\
 \midrule
-CAD actual, bola \o6, S-69-38-H & 3,7 & -- & -- & -- & 0,82 \\
-CAD actual, bola \o6, S-10-38-H & 2,9 & -- & -- & -- & 0,72 \\
+M12202 original, unido por perno & 1,7 & 5,4 & -- & -- & 0,77 \\
+M12202 original, solo empujado & 4,3 & 4,1 & -- & -- & 1,14 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -249,7 +249,8 @@ CAD actual, bola \o6, S-10-38-H & 2,9 & -- & -- & -- & 0,72 \\
     12~ms y no se modeló la subida de corriente; $\eta=0{,}75$ es un supuesto.
   \item \textbf{Entrehierro final de 0,5~mm.} El último tramo es el de más fuerza; el resultado depende de ese ajuste.
   \item \textbf{Cuñas.} Medidas y propiedades representativas, no de una máquina concreta. El modelo no está validado en banco.
-  \item \textbf{CAD.} Medido sobre la imagen ($\pm$0,3~mm); la bola de \o6 es la de la simulación anterior.
+  \item \textbf{Original.} Masa e inercia salen del STEP 02489-00-M12202 (3,6~g). El pivote a
+    1,5~mm del chasis y la unión por perno son supuestos. Cálculo en \texttt{cad/comparar.py}.
   \item \textbf{Horquilla y doble solenoide.} Se calculó la energía, no la interferencia entre piezas.
   \item \textbf{Fuentes.} Tablas de fuerza y precios de MSS en electromechanicsonline.com (SOTUH010018, SOTUH010025, SOTUL010018, SOTUL010025).
 \end{itemize}
