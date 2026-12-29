@@ -137,14 +137,14 @@
   \item \textbf{El pivote abajo es correcto.} El golpe llega con 19° de resbale a
     3~mm y 33° a 8~mm. Con el pivote arriba serían unos 41° y 50°.
   \item \textbf{Balancín de una sola pieza de acero}, cortada en chapa de 8~mm, sin
-    rodillo ni martillo aparte. Pesa 5,9~g y trabaja a unos 80~MPa: alcanza cualquier acero común.
+    rodillo ni martillo aparte. Pesa 5,5~g, lleva el resorte adentro y trabaja a unos 80~MPa: alcanza cualquier acero común.
   \item \textbf{Solenoide propuesto: MSS S-69-38-H, de empuje}, \o9,7~$\times$~17,5~mm,
-    USD~44,48. Da 4,1~mJ a 3~mm y 3,8~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
-    Con un 25\,\% menos de fuerza, 3,0 y 2,7~mJ.
+    USD~44,48. Da 4,0~mJ a 3~mm y 3,6~mJ a 8~mm con 20~W, sin pérdidas dinámicas.
+    Con un 25\,\% menos de fuerza, 2,9 y 2,5~mJ.
   \item \textbf{Frente al balancín original (M12202) unido por perno, la cuña vibra un 90\,\% más
     a 3~mm} y un 6\,\% menos a 8~mm. El golpe pasa a ser casi parejo en todo el rango.
-  \item \textbf{La cabeza original marcaría la cuña:} su radio de 3,25~mm da entre 1060 y
-    1320~MPa de contacto, contra 640~MPa de límite del G11. Con radio 12~mm bajan a 573~MPa.
+  \item \textbf{La cabeza original marcaría la cuña:} su radio de 3,25~mm da entre 1040 y
+    1310~MPa de contacto, contra 640~MPa de límite del G11. Con radio 12~mm bajan a 571~MPa.
   \item \textbf{Pendiente:} medir en banco la fuerza dinámica y la energía real. La selección
     de la MC005 no se modificó.
 \end{itemize}
@@ -192,7 +192,7 @@ Pivote al centro de la cabeza & 14~mm & optimizado, redondeado \\
 Pivote a la punta de empuje & 8~mm & optimizado, redondeado \\
 Cabeza & 9~$\times$~5,5~mm & optimizado, redondeado \\
 Cara de golpe & radio 12~mm, abombada & \texttt{impacto\_wtd} \\
-Peso & 5,9~g & calculado \\
+Peso, con la ranura & 5,5~g & calculado \\
 Carrera usada del solenoide & 3,1~mm & calculado \\
 Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
 \bottomrule
@@ -208,7 +208,7 @@ Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
   \item \textbf{Vuelo libre.} El vástago llega a su tope justo antes de los 3~mm y el
     balancín sigue solo. El émbolo no frena el rebote ni da un segundo golpe, y la
     energía es casi la misma en todo el rango: no crece con la distancia, pero el golpe es repetible.
-  \item \textbf{Retorno.} Un resorte de torsión de 0,85~N·mm vence el peso en cualquier
+  \item \textbf{Retorno.} Un resorte de torsión en una ranura central de 3~mm, sin agregar ancho (alambre de piano \o0,25~mm, 9,7~espiras, 933~MPa como máximo, 35\,\% de la rotura). Con 0,85~N·mm en reposo vence el peso en cualquier
     orientación del robot y también devuelve el émbolo.
   \item \textbf{Tope con amortiguación.} El émbolo llega a unos 0,8~m/s. Sin una arandela
     blanda, ese choque puede ensuciar la medición.
@@ -222,7 +222,7 @@ Giro hasta 3~mm / hasta 8~mm & 24° / 44° & calculado \\
  & \multicolumn{2}{c}{$\eta=1$} & \multicolumn{2}{c}{$\eta=0{,}75$} & Vibración \\
 Solenoide & 3~mm & 8~mm & 3~mm & 8~mm & a 3~mm, $\eta=1$ \\
 \midrule
-\textbf{Pieza única de acero, S-69-38-H} & \textbf{4,1} & \textbf{3,8} & \textbf{3,0} & \textbf{2,7} & \textbf{1,48} \\
+\textbf{Pieza única de acero, S-69-38-H} & \textbf{4,0} & \textbf{3,6} & \textbf{2,9} & \textbf{2,5} & \textbf{1,45} \\
 \midrule
 S-69-38-H, empuja & 4,3 & 4,0 & 3,1 & 2,8 & 1,58 \\
 S-10-38-H, empuja & 3,4 & 3,0 & 2,4 & 2,1 & 1,41 \\
@@ -230,8 +230,8 @@ S-69-38, tira & 5,4 & 5,0 & 3,9 & 3,6 & 1,77 \\
 S-10-38, tira & 3,7 & 3,3 & 2,7 & 2,3 & 1,46 \\
 S-69-38-H + S-69-38 & 9,0 & 8,6 & -- & -- & 2,30 \\
 \midrule
-M12202 original, unido por perno & 1,7 & 5,4 & -- & -- & 0,77 \\
-M12202 original, solo empujado & 4,3 & 4,1 & -- & -- & 1,14 \\
+M12202 original, unido por perno & 1,6 & 5,1 & -- & -- & 0,75 \\
+M12202 original, solo empujado & 4,2 & 3,8 & -- & -- & 1,13 \\
 \bottomrule
 \end{tabular}
 \end{table}

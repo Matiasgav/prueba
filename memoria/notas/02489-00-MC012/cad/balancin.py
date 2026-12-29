@@ -7,7 +7,7 @@ def cono(a,b,r1,r2):                      # brazo con extremos redondos y lados 
     d=math.hypot(b[0]-a[0],b[1]-a[1]); an=math.atan2(b[1]-a[1],b[0]-a[0]); s=math.acos((r1-r2)/d); p=lambda c,r,t:(c[0]+r*math.cos(t),c[1]+r*math.sin(t))
     return (cq.Workplane('XZ',origin=(0,E/2,0)).moveTo(*p(a,r1,an+s)).lineTo(*p(b,r2,an+s)).threePointArc(p(b,r2,an),p(b,r2,an-s))
             .lineTo(*p(a,r1,an-s)).threePointArc(p(a,r1,an+math.pi),p(a,r1,an+s)).close().extrude(E))
-def balancin():
+def balancin(ranura=True):
     cab=cq.Workplane('XY').box(LC,E,HC,centered=(True,True,False)).translate((R,0,ZF)).edges('|Y and >Z').fillet(.4)
     cab=cab.intersect(cq.Workplane('XY').sphere(RT).translate((R,0,ZF+RT)))       # cara abombada, radio 12
     s=cono((0,0),P,1.5,1.).union(cono((0,0),FIN,1.5,1.3)).union(cab).clean()
@@ -17,7 +17,11 @@ def balancin():
             if math.hypot(c.x-x,c.z-z)<.45: return s.newObject([e]).fillet(r)
         raise ValueError((x,z,[(round(e.Center().x,2),round(e.Center().z,2)) for e in s.edges('|Y').vals()]))
     s=fil(s,1.5,.95,1.); s=fil(s,9.5,-2.45,.7)
-    return s.cut(cq.Workplane('XZ',origin=(0,E,0)).circle(.75).extrude(2*E))
+    if ranura:                            # alojamiento del resorte: 3 mm de ancho, centrado; los 2 costados de 2,5 mm quedan enteros
+        hub=cq.Workplane('XY').box(8,3,3.2).translate((-1,0,0)).rotate((0,0,0),(0,1,0),-32)
+        pata=cq.Workplane('XZ',origin=(0,1.5,0)).polyline([(-1.1,1.),(-.089,4.2),(0,4.5),(2.5,4.5),(2.5,1.)]).close().extrude(3)
+        s=s.cut(hub).cut(pata)
+    return s.cut(cq.Workplane('XZ',origin=(0,E,0)).circle(.75).extrude(2*E)).clean()
 def disco():                              # eje del vástago según X, cara de empuje en x=0
     return cq.Workplane('YZ').circle(4.3).extrude(-.7).faces('<X').workplane().circle(1.75).extrude(2).cut(cq.Workplane('YZ',origin=(-.4,0,0)).circle(.81).extrude(-4)).edges('%CIRCLE and >X').fillet(.15)
 def prop(s,rho=RHO):

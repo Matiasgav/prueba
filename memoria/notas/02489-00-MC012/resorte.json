@@ -1,0 +1,17 @@
+{
+ "k_Nmm_rad": 0.588,
+ "M_reposo": 0.85,
+ "M_3": 1.093,
+ "M_8": 1.304,
+ "giro_previo_grados": 82.887,
+ "tension_max": 932.966,
+ "Sut": 2703.258,
+ "relacion": 0.345,
+ "int_libre": 1.85,
+ "int_minimo": 1.776,
+ "ext": 2.35,
+ "largo": 2.68,
+ "largo_max": 2.768,
+ "E_extra_3": 0.05,
+ "E_extra_8": 0.176
+}
