@@ -2,7 +2,7 @@
 pivote en el origen, espesor según Y, brazo hacia +X, golpe hacia -Z. Requiere cadquery."""
 import os,re,math,json,cadquery as cq
 D=os.path.dirname(os.path.abspath(__file__)); RHO=7.85e-3
-RAN=(-9.,5.8); E=8.; R=14.; RB=4.3; AL=math.radians(87); U=(math.cos(AL),math.sin(AL)); P=(5.8*U[0],5.8*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
+RAN=(-9.,5.8); E=8.; R=14.; RB=4.3; RS=5.6; AL=math.radians(87); U=(math.cos(AL),math.sin(AL)); P=(5.8*U[0],5.8*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
 def balancin(ranura=True):
     # misma forma que el original: brazo recto de 3 mm, cabeza de bola y curva suave detrás de la punta
     pris=lambda L,e:cq.Workplane('XZ',origin=(0,e/2,0)).polyline(L).close().extrude(e)
@@ -14,6 +14,8 @@ def balancin(ranura=True):
         e=min(s.edges('|Y').vals(),key=lambda e:math.hypot(e.Center().x-x,e.Center().z-z)); c=e.Center(); assert math.hypot(c.x-x,c.z-z)<.3,(x,z,c.x,c.z)
         return s.newObject([e]).fillet(r)
     s=fil(s,1.666,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
+    s=s.union(cil((0,0),RS).intersect(pris([(0,0),(12,0),(12,12),(.63,12)],E))).clean()       # codo relleno hasta RS: ahí va la escala del encoder
+    s=s.cut(cq.Workplane('XZ',origin=(0,E/2,0)).circle(5.2).circle(4.1).extrude(.1))           # pista hundida 0,1 mm en el costado +Y, para que no roce la pared
     if ranura:                            # ranura de 4 mm fresada desde abajo, hasta 2,3 mm sobre el eje
         s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],4.,21.7).edges('|Z').fillet(1.95).translate(((RAN[0]+RAN[1])/2,0,2.3-21.7/2)))
         s=s.cut(cq.Workplane('XZ',origin=(3.2,0,0)).circle(.25).extrude(E))      # agujero de 0,5 en un costado: punta doblada del resorte

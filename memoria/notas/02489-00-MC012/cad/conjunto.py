@@ -22,11 +22,12 @@ def chasis():                  # prisma 7075 entero de 14 x 14
     c=c.cut(caja(XR+2,XB-1.6,-3,3,5,20)).cut(caja(XT-1,XB,-3,3,-9,5)).cut(caja(XR+2,XB-1.6,-9,9,EJ-3,EJ+3))                    # ventanas; la de abajo llega hasta atrás
     c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,-5,5,-9,2.2)))                             # ventana del balancín, con el piso y el escalón
     c=c.cut(cy(*HP,.4,9)).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
-    c=c.cut(caja(XS-.4,XS+.4,4,5,ZS-1,ZS+1)).cut(caja(XS-1.05,XS+1.05,4.9,9,ZS-1.3,ZS+1.3)).cut(caja(XS-1.75,XS+2.85,5.7,9,ZS-1.45,ZS+1.45)).cut(caja(XT-1,XS,6.2,9,1.3,2.2))      # alojamiento escalonado del sensor y canal de sus cables
+    c=c.cut(enc(1.9,5.4,1.,4,6)).cut(enc(1.4,5.7,2.15,YS,9)).cut(enc(1.3,5.8,2.25,YS+1.05,9)).cut(caja(3,10.2,YS+1.05,9,2.6,6.)).cut(caja(6.3,10.2,YS+.05,9,2.6,6.)).cut(caja(XT-1,1,6.1,9,1.25,2.25))   # ventana, asiento del encoder, placa, capacitores y canal de cables
     return c.clean()
-XS,ZS=3.4,.75                  # sensor óptico reflectivo VCNT2020 (2,5 x 2 x 0,8) en la pared del lado del robot, mirando el costado del balancín por una ventana de 0,8 x 2
-def sensor(): return caja(XS-1,XS+1,4.9,5.7,ZS-1.25,ZS+1.25)
-def placa(): return caja(XS-1.7,XS+2.8,5.7,6.7,ZS-1.4,ZS+1.4)
+AS=45.; YS=5.                  # encoder Broadcom AEDR-9820 (4 x 4 x 1,05): centro óptico a 4,6 mm del eje, a AS grados de la horizontal; cara a 1 mm del costado del balancín
+def enc(r0,r1,w,y0,y1): return caja(r0,r1,y0,y1,-w,w).rotate((0,0,0),(0,1,0),-AS)      # caja en ejes radial/tangencial del encoder
+def sensor(): return enc(1.55,5.55,2.,YS,YS+1.05).cut(enc(1.95,5.3,.95,YS-1,YS+.4))
+def placa(): return enc(1.45,5.65,2.1,YS+1.05,YS+1.65).union(caja(3.2,10,YS+1.05,YS+1.65,2.8,5.8)).union(caja(6.6,8.2,YS+.2,YS+1.05,3.,3.8)).union(caja(6.6,8.2,YS+.2,YS+1.05,4.6,5.4)).clean()   # placa de 0,6 y dos capacitores
 def tapa():                    # taco 7075 de 13,2: encierra solenoide y émbolo, con salida de cables
     return cx(XT,6.6,XR-XT-.05).cut(cx(XT+1,2.7,20)).cut(cy(*PT2,1.,-9,9)).cut(caja(XT-1,XR+1,-1.6,1.6,-9,EJ-4.2)).clean()
 def pared(): return caja(XT-3,XF+3,7,10,-4,15)      # pared del robot, para las pruebas de encierro
