@@ -3,6 +3,8 @@ import vtk,numpy as np,cadquery as cq
 def render(ps,f,ojo,foco,escala,tam=(1500,950),arriba=(0,0,1)):
     ren=vtk.vtkRenderer(); ren.SetBackground(1,1,1)
     for w,c,op in ps:
+        if isinstance(w,tuple):      # tubo: (puntos, radio)
+            p=vtk.vtkPoints(); [p.InsertNextPoint(*q) for q in w[0]]; l=vtk.vtkCellArray(); l.InsertNextCell(len(w[0])); [l.InsertCellPoint(i) for i in range(len(w[0]))]; d=vtk.vtkPolyData(); d.SetPoints(p); d.SetLines(l); tf=vtk.vtkTubeFilter(); tf.SetInputData(d); tf.SetRadius(w[1]); tf.SetNumberOfSides(24); tf.CappingOn(); m=vtk.vtkPolyDataMapper(); m.SetInputConnection(tf.GetOutputPort()); a=vtk.vtkActor(); a.SetMapper(m); a.GetProperty().SetColor(*c); a.GetProperty().SetAmbient(.25); a.GetProperty().SetSpecular(.2); ren.AddActor(a); continue
         for s in w.vals():
             pd=s.toVtkPolyData(.02,.15); n=vtk.vtkPolyDataNormals(); n.SetInputData(pd); n.SetFeatureAngle(25); n.SplittingOn(); m=vtk.vtkPolyDataMapper(); m.SetInputConnection(n.GetOutputPort()); m.ScalarVisibilityOff()
             a=vtk.vtkActor(); a.SetMapper(m); a.GetProperty().SetColor(*c); a.GetProperty().SetOpacity(op); a.GetProperty().SetSpecular(.15); a.GetProperty().SetAmbient(.25); ren.AddActor(a)

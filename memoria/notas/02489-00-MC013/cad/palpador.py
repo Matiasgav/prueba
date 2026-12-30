@@ -10,7 +10,8 @@ def pris(P,y0,y1):             # polígono de shapely (x, z) extruido en y
 TOL=.004; AN=5.2; PL=.8; YI=AN-PL        # medio ancho del brazo, espesor de los costados
 LA=math.hypot(*F.CS); RH=3.; DP=2.                   # maza y perno
 XB,ZB=F.CT; ZF=F.CS[1]-F.RS    # punta; fondo del patín
-ZL=ZF+1.22; TL=.27; YB=-.5     # plano de apoyo de la lámina, espesor, y del botón
+ZQ=ZF+1.22; ZL=ZF+2.7; TL=.25; YB=0.     # piso del patín; plano de la lámina y su espesor; botón al medio
+CL=2.8; CD=3.7; HM=2.0; HPL=.8; ALZA=F.HUND       # medio largo de las patas (la fuerza cae en la mitad: el marco sube sin inclinarse); marco de acero; placa
 def contorno():
     n=F.nariz(); cs=F.CS; dx,dz=-cs[0],-cs[1]; L=math.hypot(dx,dz); a=math.atan2(dz,dx)+math.asin((F.RS-RH)/L)      # tangente de abajo entre el arco y la maza
     arco=[(cs[0]+F.RS*math.sin(t),cs[1]-F.RS*math.cos(t)) for t in np.linspace(a,0,25)[:-1]]
@@ -35,51 +36,64 @@ def brazo():
     s=B.buffer(-1.25).intersection(box(-14.9,-9,-3.9,9)); s=s.buffer(-.8).buffer(.8)
     if s.geom_type!='Polygon': s=max(s.geoms,key=lambda g:g.area)
     ven.append(s); b=b.cut(pris(s,-9,9))
-    # zapata de la lámina: apoyo plano, agujero del botón, dos agujeros roscados
-    zap=pris(O.intersection(box(XB-2.6,-20,XB+2.6,ZL)),-YI,YI); b=b.union(zap).cut(caja(XB-2.3,XB+2.3,-YI,YI,ZL,ZL+2.2)).cut(cz(XB,YB,1.15,-20,ZL+1)).cut(cz(XB,YB,1.65,ZL-.47,ZL+1).intersect(caja(XB-1.25,XB+1.25,-9,9,ZL-9,ZL+9)))   # alojamiento de la pestaña que retiene el botón
-    for x in(-1.2,1.2): b=b.cut(cz(XB+x,3.,.6,-20,ZL+1))
-    for y in(-3.1,3.1): b=b.cut(inc(cz(XS,y,.6,-9,0)))
-    b=b.cut(inc(caja(LA-4.4,LA,-YR-.55,-YR+.55,-9,0)))      # paso de la pata del resorte en el piso
+    # zapata: piso con el agujero del botón y el alojamiento de su pestaña; más atrás, el apoyo de la lámina con dos agujeros roscados
+    zap=pris(O.intersection(box(XB-2.6,-20,XB+2.6,ZQ)),-YI,YI).union(pris(O.intersection(box(XB+CD,-20,XB+CD+2.5,ZL)),-YI,YI)); b=b.union(zap).cut(caja(XB-CL-.65,XB,-YI,YI,ZL-.25,ZL+3)).cut(caja(XB,XB+CD+2.5,-YI,YI,ZL,ZL+2.5)).cut(cz(XB,YB,1.15,-20,ZL))
+    b=b.cut(cz(XB,YB,1.65,ZQ-.47,ZQ+1).intersect(caja(XB-1.25,XB+1.25,-9,9,-20,20)))
+    for y in(-YT,YT): b=b.cut(cz(XB+CD+1.25,y,.6,-20,ZL+1))
+    b=b.cut(inc(caja(LA-4.4,LA,-YI,-YR+.55,-9,0)))      # paso de la pata del resorte en el piso
     return b.clean()
 ven=[]
-XS=6.6; SX=6.0                 # placa del sensor: centro a lo largo del piso y largo
-def lamina():                  # 17-7PH de 0,22: dos patas, travesaño y lengüeta central; se cotiza por corte químico
-    L=caja(-1.95,1.95,2.3,YI-.1,0,TL)
-    for s in(-1,1): L=L.union(caja(*sorted((s*1.2,s*1.95)),-3.3,2.3,0,TL))
-    L=L.union(caja(-1.95,1.95,-4.05,-3.3,0,TL)).union(caja(-.8,.8,-3.4,YB,0,TL)).union(cz(0,YB,.95,0,TL))
-    for s in(-1,1): L=L.union(caja(*sorted((s*.8,s*1.2)),-3.31,-3.1,0,TL).cut(cz(s*1.,-3.1,.2,-1,1)))      # fondo de las ranuras redondeado, R 0,2
-    for s in(-1,1): L=L.cut(caja(*sorted((s*1.55,s*2)),-4.1,-3.65,-1,1).cut(cz(s*1.55,-3.65,.4,-2,2)))   # esquinas de afuera, R 0,4
-    for x in(-1.2,1.2): L=L.cut(cz(x,3.,.65,-1,1))
-    return L.clean().translate((XB,0,ZL))
-def boton():                   # acero 1.4125 templado, hueco, soldado con láser a la lengüeta
-    zb=XB,YB; z0=F.CT[1]-F.R-F.HUND; h=ZL-z0; e=cq.Workplane('XY',origin=(*zb,z0+F.R)).sphere(F.R).intersect(cz(*zb,.95,z0-1,ZL)).union(cz(*zb,.95,z0+.3,ZL)); e=e.union(cz(*zb,1.5,ZL-.37,ZL-.2).intersect(caja(XB-1.1,XB+1.1,-9,9,-20,20)))      # pestaña con dos chaflanes planos: más larga que el agujero del patín, no sale aunque falle la soldadura
-    return e.cut(cz(*zb,.62,z0+.5,ZL+1)).clean()
-def brida():                   # 7075: aprieta la lámina y frena la lengüeta si algo angosto la hunde más allá del patín
-    z=ZL+TL; b=caja(-1.95,1.95,2.3,YI-.1,0,1.25).union(caja(-1.95,1.95,-1.6,2.4,.5,1.25))
-    for x in(-1.2,1.2): b=b.cut(cz(x,3.,.65,-1,3))
-    return b.clean().translate((XB,0,z))
+YT=2.6                          # tornillos de la brida
+BP,BA,VX,VY,MX,MY=.8,.65,2.2,2.5,2.8,3.1      # ancho de pata y de brazo de la araña; medias medidas de la ventana y del marco
+def lamina2d():                # contorno plano, origen en el botón. Una sola chapa: marco, araña central en S y dos patas por afuera
+    c=lambda a,b_,c_,d: box(min(a,b_),min(c_,d),max(a,b_),max(c_,d)); ya,yb=MY+.3,MY+.3+BP
+    S=[c(-MX,MX,-MY,MY).difference(c(-VX,VX,-VY,VY)),c(-.6,.6,-2.1,2.1),Point(0,0).buffer(.95,24)]
+    for s in(-1,1): S+=[c(s*1.2,s*(1.2+BA),s*(VY+.1),-s*2.1),c(0,s*(1.2+BA),-s*2.1,-s*1.5)]       # brazo de la araña y su unión con la barra central
+    for s in(-1,1): S+=[c(-CL-.55,CD+.1,s*ya,s*yb),c(-CL-.55,-CL+.15,s*(MY-1.2),s*yb)]             # pata y su unión con el marco, del lado de la nariz
+    S.append(c(CD,CD+2.4,-yb,yb)); g=unary_union(S); g=g.buffer(.12,16).buffer(-.12,16); g=g.buffer(-.15,16).buffer(.15,16)
+    for y in(-YT,YT): g=g.difference(Point(CD+1.25,y).buffer(.65,24))
+    for s in(-1,1): g=g.difference(Point(-CL+.42,s*(ya-.17)).buffer(.27,24))      # ojal al fondo de la ranura
+    return g
+pris2=lambda p,a,b:cq.Workplane('XY',origin=(0,0,a)).polyline(p).close().extrude(b-a)
+MF=2.85                         # medio ancho del marco de acero: la lámina sobresale 0,25
+def chapa(g,z0,z1):
+    w=cq.Workplane('XY',origin=(0,0,z0)).polyline(list(g.exterior.simplify(.003).coords)[:-1]).close().extrude(z1-z0)
+    for h in g.interiors: w=w.cut(cq.Workplane('XY',origin=(0,0,z0-1)).polyline(list(h.simplify(.003).coords)[:-1]).close().extrude(z1-z0+2))
+    return w
+def lamina(): return chapa(lamina2d(),0,TL).translate((XB,0,ZL))        # 17-7PH CH900 de 0,20, grabado químico
+def boton():                   # acero 1.4125 templado, hueco, soldado con láser a la araña. La pestaña apoya en el patín cuando no hay cuña (deja la lámina precargada) y lo retiene
+    zb=XB,YB; z0=F.CT[1]-F.R-F.HUND; e=cq.Workplane('XY',origin=(*zb,z0+F.R)).sphere(F.R).intersect(cz(*zb,.95,z0-1,ZL)).union(cz(*zb,.95,z0+.3,ZL))
+    e=e.union(cz(*zb,1.5,ZQ-.46,ZQ-.26).intersect(caja(XB-1.1,XB+1.1,-9,9,-20,20))); return e.cut(cz(*zb,.70,z0+.45,ZL+1)).clean()
+CH=.8                          # chaflán del marco junto a la raíz de las patas: reparte la flexión
+def marco(): return pris2([(-MX+CH,-MF),(MX,-MF),(MX,MF),(-MX+CH,MF),(-MX,MF-CH),(-MX,-MF+CH)],TL,TL+HM).cut(caja(-VX,VX,-VY,VY,0,9)).translate((XB,0,ZL))          # acero inoxidable, soldado con láser a la lámina; la placa va soldada con estaño encima
+def brida(): 
+    b=caja(CD,CD+2.4,-YI+.1,YI-.1,TL,TL+.8)
+    for y in(-YT,YT): b=b.cut(cz(CD+1.25,y,.65,-1,3))
+    return b.translate((XB,0,ZL))
 def torn(l=2.2): return cz(0,0,.6,-l,0).union(cz(0,0,1.1,0,.75)).cut(caja(-2,2,-.15,.15,.5,2))
 def tornillos():
-    o=None; T=[torn(2.1).translate((XB+x,3.,ZL+TL+1.25)) for x in(-1.2,1.2)]+[inc(torn(1.6).translate((XS,y,ZI+.8))) for y in(-3.1,3.1)]
-    for t in T: o=t if o is None else o.union(t)
+    o=None
+    for y in(-YT,YT): w=torn(2.0).translate((XB+CD+1.25,y,ZL+TL+.8)); o=w if o is None else o.union(w)
     return o
-def placa():
-    p=caja(XS-SX/2,XS+SX/2,-YI+.1,YI-.1,ZI,ZI+.8)
-    for y in(-3.1,3.1): p=p.cut(cz(XS,y,.65,-9,9))
-    return inc(p)
-def chip(): return inc(caja(XS-1.4,XS+1.4,-1.45,1.45,ZI+.8,ZI+1.67)).union(inc(caja(XS+1.7,XS+2.2,-1.6,-.6,ZI+.8,ZI+1.3))).union(inc(caja(XS+1.7,XS+2.2,.6,1.6,ZI+.8,ZI+1.3)))
+def placa(): return caja(XB-MX,XB+MX,-MY,MY,ZL+TL+HM,ZL+TL+HM+HPL)
+def chip():
+    z=ZL+TL+HM+HPL; w=caja(XB-1.4,XB+1.4,-1.45,1.45,z,z+.87)
+    for s in(-1,1): w=w.union(caja(XB-.5,XB+.5,*sorted((s*1.9,s*2.4)),z,z+.5))
+    return w
 def perno(): return cy(0,0,DP/2,-6.,6.)
 # resorte de torsión: alambre 0,90; rollo sobre el perno; pata A empuja el piso del brazo, pata B el techo del chasis
-DW=.9; DM=5.; NA=6.25; YR=DW*NA/2; ZT=9.7
+DW=.9; DM=5.; NA=8.25; YR=3.83; ZT=9.7
 def resorte(t):
     R=DM/2
     def tang(p,s): d=math.hypot(*p); return math.atan2(p[1],p[0])+s*math.acos(R/d)   # ángulo del punto de tangencia
     A=F.rot(np.array(ej(LA-5.7,ZI+DW/2+.24)),t)             # la pata A apoya sobre el piso, a 5,7 mm del perno; B=np.array([-6.,ZT-DW/2-.02])
     B=np.array([-6.,ZT-DW/2-.02]); ta=tang(A,1); tb=tang(B,-1); return A,B,ta,tb
-def resorte3d(t):
+def resorte3d(t,tubo=False):   # tubo: el rollo como cilindro hueco que lo contiene, para verificar choques rápido
     A,B,ta,tb=resorte(t); R=DM/2; n=NA; pt=lambda a:np.array([R*math.cos(a),R*math.sin(a)]); giro=(tb-ta)%(2*math.pi); vu=giro+2*math.pi*(int(NA)-(1 if giro>math.pi else 0))
-    N=160; pts=[cq.Vector(R*math.cos(ta+vu*i/N),-YR+2*YR*i/N,R*math.sin(ta+vu*i/N)) for i in range(N+1)]; e=cq.Edge.makeSpline(pts); w=cq.Wire.assembleEdges([e])
-    s=cq.Workplane(cq.Plane(origin=pts[0].toTuple(),normal=e.tangentAt(0).toTuple())).circle(DW/2).sweep(cq.Workplane(obj=w),isFrenet=False).val(); o=[s]
+    m=0 if tubo else math.ceil(vu/2.5); o=[cy(0,0,R+DW/2,-YR-DW/2,YR+DW/2).cut(cy(0,0,R-DW/2,-9,9)).val()] if tubo is True else [cq.Solid.makeTorus(R,DW/2-.005,cq.Vector(0,-YR+DW/2*0+2*YR*i/8,0),cq.Vector(0,1,0)) for i in range(9)] if tubo=='aros' else []                    # el rollo, por tramos cortos: hélice con vueltas casi pegadas
+    for i in range(m):
+        pts=[cq.Vector(R*math.cos(ta+vu*u),-YR+2*YR*u,R*math.sin(ta+vu*u)) for u in np.linspace(i/m,(i+1)/m,7)]; e=cq.Edge.makeSpline(pts,tangents=[cq.Vector(-R*vu*math.sin(ta+vu*u),2*YR,R*vu*math.cos(ta+vu*u)).normalized() for u in(i/m,(i+1)/m)])
+        o.append(cq.Workplane(cq.Plane(origin=pts[0].toTuple(),normal=e.tangentAt(0).toTuple())).circle(DW/2).sweep(cq.Workplane(obj=cq.Wire.assembleEdges([e])),isFrenet=False).val())
     for p,q,y in((pt(ta),A,-YR),(pt(tb),B,YR)): v=cq.Vector(q[0]-p[0],0,q[1]-p[1]); o.append(cq.Solid.makeCylinder(DW/2,v.Length,cq.Vector(p[0],y,p[1]),v))
     return cq.Workplane(obj=cq.Compound.makeCompound(o)),vu/2/math.pi
 X0,X1=22.5-F.XP,52.5-F.XP      # el módulo, en los ejes del perno: 30 mm a continuación del balancín
@@ -94,11 +108,18 @@ TX=.3                          # cara de los resaltos
 def cuerpo():                  # brazo con dos talones: giran con él y apoyan en los resaltos del techo a la bajada máxima
     P=[(TX+.02,6.3),(TX+1.4,5.8),(2.4,1.),(TX+.02,1.)]; Q=Polygon(F.rot(P,-F.TB)).convex_hull
     return brazo().union(pris(Q,-AN,AN).cut(caja(-20,20,-YI,YI,-20,20))).cut(cy(0,0,DP/2+.01,-9,9)).clean()
-def partes(t,cuna=None):
-    g=lambda w:w.rotate((0,0,0),(0,1,0),-math.degrees(t)); R,_=resorte3d(t); al=C(.70,.73,.76)
-    o=dict(palp_chasis=(chasis(),al),palp_brazo=(g(cuerpo()),C(.85,.45,.10)),palp_lamina=(g(lamina()),C(.25,.28,.32)),palp_boton=(g(boton()),C(.75,.07,.12)),palp_brida=(g(brida()),C(.36,.62,.45)),
+def partes(t,tubo=False):
+    g=lambda w:w.rotate((0,0,0),(0,1,0),-math.degrees(t)); R,_=resorte3d(t,tubo); al=C(.70,.73,.76)
+    o=dict(palp_chasis=(chasis(),al),palp_brazo=(g(cuerpo()),C(.85,.45,.10)),palp_lamina=(g(lamina()),C(.25,.28,.32)),palp_boton=(g(boton()),C(.75,.07,.12)),palp_marco=(g(marco()),C(.45,.5,.6)),palp_brida=(g(brida()),C(.36,.62,.45)),
       palp_tornillos=(g(tornillos()),C(.2,.2,.22)),palp_placa=(g(placa()),C(.05,.45,.2)),palp_sensor=(g(chip()),C(.1,.1,.12)),palp_perno=(perno(),C(.9,.91,.93)),palp_resorte=(R,C(.55,.1,.5)))
     return o
+def eje_rollo(t):              # puntos del eje del alambre, para dibujar
+    A,B,ta,tb=resorte(t); R=DM/2; vu=resorte3d(t,True)[1]*2*math.pi; o=[(A[0],-YR,A[1])]+[(R*math.cos(ta+vu*u),-YR+2*YR*u,R*math.sin(ta+vu*u)) for u in np.linspace(0,1,400)]+[(B[0],YR,B[1])]; return o
+PUN=[]
+def cable(t):                  # esquemático: seis hilos finos, sujetos al brazo cerca del perno, con el lazo junto al giro
+    q=[F.rot(p,t) for p in((XB+2.6,ZL+TL+HM+HPL+.3),(XB+CD+2.6,ZL+2.),(-9.2,-1.6),(-5.2,2.6))]; pts=[cq.Vector(p[0],y,p[1]) for p,y in zip(q,(1.2,.6,0,0))]+[cq.Vector(-.6,1.8,7.),cq.Vector(1.6,4.4,7.4),cq.Vector(1.2,6.35,7.4),cq.Vector(-4,6.45,7.4),cq.Vector(X0+.2,6.45,7.4)]
+    e=cq.Edge.makeSpline(pts); PUN[:]=[e.positionAt(u).toTuple() for u in np.linspace(0,1,200)]
+    return cq.Workplane(cq.Plane(origin=pts[0].toTuple(),normal=e.tangentAt(0).toTuple())).circle(.3).sweep(cq.Workplane(obj=cq.Wire.assembleEdges([e])))
 def choques(ps):
     X={}
     for (i,(p,_)),(j,(k,_)) in itertools.combinations(ps.items(),2):
@@ -108,16 +129,16 @@ def choques(ps):
         if v>2e-3: X[f'{i[5:]} / {j[5:]}']=round(v,3)
     return X
 RHO=dict(palp_brazo=2.81e-3,palp_brida=2.81e-3,palp_lamina=7.8e-3,palp_boton=7.7e-3,palp_tornillos=7.9e-3,palp_placa=1.85e-3,palp_sensor=2.3e-3)
-def masas():                   # todo lo que gira, en los ejes del brazo a mitad de carrera
-    ps=dict(palp_brazo=cuerpo(),palp_brida=brida(),palp_tornillos=tornillos(),palp_placa=placa(),palp_sensor=chip()); m=mx=mz=J=0; o={}
+def masas():                   # brazo con lo que va fijo a él (gira) y, aparte, la plataforma y la punta
+    ps=dict(palp_brazo=cuerpo(),palp_brida=brida(),palp_tornillos=tornillos()); m=mx=mz=J=0; rp=math.hypot(*F.CT)
     for n,w in ps.items():
-        for v in w.solids().vals():
-            r=RHO[n]; k=v.Volume()*r; c=v.Center(); I=cq.Shape.matrixOfInertia(v)[1][1]*r; dJ=I+k*(c.x**2+c.z**2); m+=k; mx+=k*c.x; mz+=k*c.z; J+=dJ; a=o.setdefault(n[5:],[0,0]); a[0]+=k; a[1]+=dJ
-    lm=lamina().val().Volume()*7.8e-3; bo=boton().val().Volume()*7.7e-3; rp=abs(XB)
-    return dict(masa_g=m,xg=mx/m,zg=mz/m,J=J,Meq_g=J/rp**2,percusion=J/(m*math.hypot(mx/m,mz/m)),lamina_mg=lm*1e3,boton_mg=bo*1e3,detalle={k:[round(v,3) for v in w] for k,w in o.items()})
+        for v in w.solids().vals(): r=RHO[n]; k=v.Volume()*r; c=v.Center(); J+=cq.Shape.matrixOfInertia(v)[1][1]*r+k*(c.x**2+c.z**2); m+=k; mx+=k*c.x; mz+=k*c.z
+    vol=lambda w:sum(v.Volume() for v in w.solids().vals()); g=lamina2d(); ring=g.intersection(box(-MX,-MY,MX,MY)).difference(box(-VX,-VY,VX,VY)).area*TL*7.8e-3; ara=g.intersection(box(-VX,-VY,VX,VY)).area*TL*7.8e-3
+    pl=dict(marco=vol(marco())*7.8e-3,placa=vol(placa())*1.85e-3,sensor=vol(chip())*2.3e-3,estano=.01,lamina=ring); bo=vol(boton())*7.7e-3
+    return dict(brazo_g=m,xg=mx/m,zg=mz/m,J=J,Meq_g=J/rp**2,plataforma_mg={k:v*1e3 for k,v in pl.items()},mp_mg=sum(pl.values())*1e3+ara*.3e3,boton_mg=bo*1e3,mt_mg=bo*1e3+ara*.5e3)
 if __name__=='__main__':
     M=masas(); print(M); json.dump(M,open(D+'/masas.json','w'),indent=1)
-    for n,w in dict(brazo=cuerpo(),lamina=lamina(),boton=boton(),brida=brida(),chasis=chasis()).items():
+    for n,w in dict(brazo=cuerpo(),lamina=lamina(),boton=boton(),brida=brida(),marco=marco(),chasis=chasis()).items():
         s=w.solids().vals(); b=w.val().BoundingBox(); print(n,'sólidos',len(s),'válido',w.val().isValid(),'vol',round(sum(v.Volume() for v in s),2),'caja',[round(v,2) for v in(b.xlen,b.ylen,b.zlen)])
     for nom,t in(('retraído',F.TR),('3 mm',F.giro(3)),('10 mm',F.giro(10)),('tope de bajada',F.TB)):
-        ps=partes(t); print(nom,'choques mm3:',choques(ps) or 'ninguno','abajo del brazo z=%.2f (cara %.2f)'%(min(ps[k][0].val().BoundingBox(1e-4).zmin for k in('palp_brazo','palp_boton')),Z0),'vueltas %.2f'%resorte3d(t)[1])
+        ps=partes(t,True); print(nom,'choques mm3:',choques(ps) or 'ninguno','abajo del brazo z=%.2f (cara %.2f)'%(min(ps[k][0].val().BoundingBox(1e-4).zmin for k in('palp_brazo','palp_boton')),Z0),'vueltas %.2f'%resorte3d(t,True)[1])

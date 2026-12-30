@@ -5,10 +5,10 @@ def vol(a,b): return sum(z.Volume() for u in a.solids().vals() for w in b.solids
 if __name__=='__main__':
     if sys.argv[1]=='giro':
         i,k=int(sys.argv[2]),int(sys.argv[3])
-        for t in np.linspace(F.TR,F.TB,16)[i::k]: print('%.1f°'%np.degrees(t),P.choques(P.partes(t)) or 'sin choques',flush=True)
+        for t in np.linspace(F.TR,F.TB,16)[i::k]: print('%.1f°'%np.degrees(t),P.choques(P.partes(t,True)) or 'sin choques',flush=True)
     else:
         for nom,t in(('retraído',F.TR),('10 mm',F.giro(10))):
-            ps={k[5:]:w for k,(w,_) in P.partes(t).items()}; ps['pared del robot']=P.caja(-60,60,7.,12,-20,30); ps['balancín']=P.caja(P.X0-3.4,P.X0,-7,7,P.Z0,P.Z1)
+            ps={k[5:]:w for k,(w,_) in P.partes(t,True).items()}; ps['pared del robot']=P.caja(-60,60,7.,12,-20,30); ps['balancín']=P.caja(P.X0-3.4,P.X0,-7,7,P.Z0,P.Z1)
             for n in('perno','resorte','brazo','boton','lamina','brida','placa'):
                 o=[]
                 for d,v in(('+x',(1,0,0)),('-x',(-1,0,0)),('+y',(0,1,0)),('-y',(0,-1,0)),('+z',(0,0,1)),('-z',(0,0,-1))):
