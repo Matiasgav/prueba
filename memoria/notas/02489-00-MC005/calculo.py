@@ -246,6 +246,20 @@ def nsf_sdo0421l(pdf):
     return c
 
 
+def nsf_sdt1020s(pdf):
+    # Hoja NSF SDT-1020S (Rev 02/25). Calibración en pt con la grilla:
+    # x = 0 mm en 79.5, x = 4 mm en 261.4; y = 0 N en 691.2, y = 6 N en 539.45.
+    # Curva roja = 10 % ED (23 W); verde = 25 % ED (9,2 W).
+    page = pymupdf.open(pdf)[0]
+    z, clip = 4, pymupdf.Rect(75, 535, 275, 695)
+    fx = lambda px: (clip.x0 + px / z - 79.5) * 4.0 / (261.4 - 79.5)
+    fy = lambda py: (691.2 - (clip.y0 + py / z)) * 6.0 / (691.2 - 539.45)
+    c = raster(page, clip, z, {'23 W (10% ED)': (255, 0, 0),
+                               '9.2 W (25% ED)': (112, 173, 71)}, fx, fy, tol=60,
+               excluir=pymupdf.Rect(203, 535, 275, 603))
+    return {k: [p for p in v if 0 <= p[0] <= 4.01] for k, v in c.items()}
+
+
 # --------------------------------------------------------------------------
 # Datos tabulados en la hoja (no hace falta digitalizar)
 # --------------------------------------------------------------------------
@@ -288,6 +302,7 @@ def extraer():
     res['Geeplus RD-A420'] = geeplus_rda420(os.path.join(FUE, 'geeplus_RD-A420.pdf'))
     res['Transmotec K0420S'] = transmotec_k0420s(os.path.join(FUE, 'transmotec_K0420S.pdf'))
     res['NSF SDO-0421L'] = nsf_sdo0421l(os.path.join(FUE, 'nsf_SDO-0421L.pdf'))
+    res['NSF SDT1020S'] = nsf_sdt1020s(os.path.join(FUE, 'nsf_SDT-1020S.pdf'))
     res.update(TABULADOS)
     return res
 
@@ -303,6 +318,7 @@ CANDIDATOS = [
     ('NSF SDO-0421L', '11 W (10% ED)', 4.0, 1.9, 'NSF SDO-0421L', 'pull', 'no', False),
     ('Geeplus RD-A420', '11 W (10% ED)', 4.0, 2.0, 'Geeplus RD-A420', 'pull', 'no', False),
     ('Transmotec K0420S', '10 W (10% ED)', 4.0, None, 'Transmotec K0420S', 'push, enclavamiento', 'sí (18 gf a 3 mm)', False),
+    ('NSF SDT1020S', '23 W (10% ED)', 4.0, 3.0, 'NSF SDT1020S', 'push', 'no', False),
     ('Ledex B12', '5.2 W (25% ED)', 4.0, 1.4, 'Ledex B12P-255 (25 %)', 'push', 'no', False),
     ('Takaha CA0422', '24 W (6% ED)', 3.0, None, 'Takaha CA0422 (S = 3)', 'pull', 'no', False),
 ]
@@ -360,6 +376,23 @@ def analizar(data):
     return res
 
 
+def takaha_forma_rda420(data):
+    """CA0422, S = 4 mm: el tramo 3-4 mm con la forma medida del RD-A420 (mismo
+    bastidor), escalada para empalmar a 3 mm. Alternativa a la recta."""
+    xt, ft = curva(data, 'Takaha CA0422', '24 W (6% ED)')
+    xr, fr = curva(data, 'Geeplus RD-A420', '11 W (10% ED)')
+    esc = np.interp(3.0, xt, ft) / np.interp(3.0, xr, fr)
+    w = integral(xt, ft, 1.6, 3.0) + esc * integral(xr, fr, 3.0, 4.0)
+    return dict(W_mJ=round(w, 2), F_ini_N=round(float(esc * np.interp(4.0, xr, fr)), 2))
+
+
+def voice_coil():
+    """Sensata LAH04-10-000A: sin curva disponible; fuerza constante (SUPUESTO)."""
+    km = 0.84  # constante de actuador [N/W^0.5]
+    return {k: dict(F_N=f, W_mJ=round(f * 2.4, 2), P_W=round((f / km) ** 2, 1))
+            for k, f in (('pico', 1.89), ('continua', 1.11))}
+
+
 def validacion(data):
     """Controles cruzados contra valores publicados."""
     out = {}
@@ -397,8 +430,8 @@ def fmt(v, d=1):
 
 
 def figuras(data, res):
-    orden = res[:5]
-    fig, axs = plt.subplots(1, 5, figsize=(7.2, 2.3), sharey=True)
+    orden = res[:6]
+    fig, axs = plt.subplots(1, 6, figsize=(7.8, 2.3), sharey=True)
     for ax, r, (modelo, clave, S, *_rest) in zip(axs, orden, CANDIDATOS):
         x, f = curva(data, modelo, clave)
         sel = x <= 6.0
@@ -425,7 +458,7 @@ def figuras(data, res):
     fig.tight_layout(w_pad=0.4)
     guardar(fig, 'fig_curvas')
 
-    rs = res[:6]
+    rs = res[:7]
     fig, ax = plt.subplots(figsize=(6.4, 2.6))
     y = np.arange(len(rs))[::-1]
     ax.axvspan(3, 5, color=S3, alpha=0.15, lw=0)
@@ -485,6 +518,7 @@ def hojas():
         (os.path.join(FUE, 'kendrion_BI13.pdf'), 0, 'ds_kendrion_BI13', ['Bistable design', 'Armature weight'], []),
         (os.path.join(FUE, 'transmotec_K0420S.pdf'), 0, 'ds_transmotec_K0420S', ['Life time'], [R(140, 378, 238, 391)]),
         (os.path.join(FUE, 'msa_312.pdf'), 1, 'ds_msa_312', ['Armature Weight'], []),
+        (os.path.join(FUE, 'nsf_SDT-1020S.pdf'), 0, 'ds_nsf_SDT-1020S', ['Plunger Weight:'], []),
         (os.path.join(FUE, 'nsf_SDO-0421L.pdf'), 0, 'ds_nsf_SDO-0421L', ['Standard Life 500,000 cycles', 'Plunger Weight: 1.9g'], []),
     ]
     for f, i, nombre, textos, rects in trabajos:
@@ -505,7 +539,9 @@ def main():
     val = validacion(data)
     json.dump(dict(supuestos=dict(fraccion_carrera=FRAC, masa_punta_g=M_PUNTA * 1e3,
                                   masa_estimada_g=MASA_ESTIMADA),
-                   validacion=val, candidatos=res),
+                   validacion=val, candidatos=res,
+                   takaha_S4_forma_rda420=takaha_forma_rda420(data),
+                   voice_coil_LAH04=voice_coil()),
               open(os.path.join(HERE, 'resultados.json'), 'w'), indent=1, ensure_ascii=False)
     for r in res:
         print(f"{r['etiqueta']:24s} W={r['W_mJ']:5.2f} mJ  F {r['F_ini_N']:.2f}->{r['F_imp_N']:.2f} N"

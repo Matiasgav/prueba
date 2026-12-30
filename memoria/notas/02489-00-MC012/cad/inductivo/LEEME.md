@@ -1,0 +1,22 @@
+# Sensor inductivo
+## Diseño adoptado: dos LDC1101 en una placa (numpy, scipy, shapely, matplotlib y KiCad 7)
+1. `dos_bobinas.py`: pistas de las dos bobinas y control de separaciones. `placa_datos.py`: componentes, patas y posiciones.
+2. `rutear.py 0..3 [segundos]` en paralelo, y después `armar.py`: une todo y escribe `placa/rutas.json`.
+3. `/usr/bin/python3 kicad.py -f`: arma `placa/sensor.kicad_pcb`, corre el control de reglas (`placa/control.txt`) y exporta `placa/gerber`. Los 22 avisos son huellas sin biblioteca.
+4. `figuras.py`: figuras de la nota.
+5. `reales.py 0..4` en paralelo y `reales_errores.py`: errores de ángulo y velocidad, ruido y temperatura. `reales.py 5 8` y `reales.py 6 6.06`: resistencia equivalente de cada bobina, de -20 a 70 °C. `ruido_golpe.py`: ruido según el tramo de giro.
+
+## Alternativa: IPS2550
+Orden (python con numpy, scipy, shapely, ezdxf, matplotlib):
+1. `real.py 0|1|2|3`: campo de la emisora con todos los metales (unos 2 min cada parte, en paralelo). `real.py 0 30 mub` y `real.py 0 300 mu`: otra permeabilidad del acero.
+2. `tx.py`: inductancia y resistencia en alterna de la emisora. `layout.py 0|1|2`: búsqueda de los bordes de los lóbulos (alternativas probadas).
+3. `final.py`: diseño adoptado contra los límites de la hoja, errores y corrección por temperatura; escribe `ips2550.json`.
+4. `trazado.py`: pistas reales, control de separaciones, figura y `bobinas.dxf`. `verif.py`: continuidad y señal de esas pistas. `lugar.py`: componentes. `circuito.py`: figura.
+5. `una.py 0|1|2|3` y `ldc1101.py`: comparación con el LDC1101 y una sola bobina. `dos_lados.py 0|1|2|3`: una bobina de cada lado. `ldc1101_carga.py 2|4`: si el chip puede excitarla.
+6. Primera estimación de los dos LDC1101 en una placa: `par.py 0|1|2|3|4` en paralelo, después `par_errores.py`, `par_carga.py 6.5 5` y `par_figura.py`.
+7. Imán con TMAG6180 (carpeta `../iman`): `errores.py 0..5`; `sol.py amper-vueltas entrehierro`, campo que escapa del solenoide (medidas internas supuestas).
+
+Modelo (`sim.py`): metales como chapas con flujo normal nulo; acero con impedancia de superficie a 4,5 MHz (permeabilidad relativa 100, resistividad 2,5e-7 ohm m, supuestas). Validado al 3 % con la fórmula de una espira frente a una chapa.
+Tensión de la emisora: 4/pi por corriente por resistencia equivalente; supuesto, coincide con los límites de la hoja. Factor 10 entre la corriente de referencia (registro 0x07) y la de la emisora: deducido de 2016 uA y 20 mA máximos.
+
+Fuentes: hoja del IPS2550 https://www.renesas.com/us/en/document/dst/ips2550-datasheet ; manual de programación https://www.renesas.com/document/man/ips2550-programming-guide ; guía de bobinas con blindaje R36AN0026EE0100 (Renesas); LDC1101 https://www.ti.com/lit/ds/symlink/ldc1101.pdf ; TMAG6180-Q1 https://www.ti.com/lit/ds/symlink/tmag6180-q1.pdf ; solenoide, 130 °C máximo en la bobina https://www.farnell.com/datasheets/3208119.pdf

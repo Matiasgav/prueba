@@ -1,0 +1,41 @@
+{
+ "angulo": -100.39,
+ "giro_resorte": 190.5,
+ "par_tope": 4.0,
+ "int_rollo": 1.9,
+ "largo_rollo": 3.69,
+ "inoxidable": {
+  "golpe_10": {
+   "rollo_MPa": 1061.86,
+   "rollo_pct": 47.71,
+   "margen_fluencia": 1.28,
+   "punta_pct": 9.43
+  },
+  "tope": {
+   "rollo_MPa": 1670.95,
+   "rollo_pct": 75.07,
+   "margen_fluencia": 0.81,
+   "punta_pct": 14.84
+  }
+ },
+ "piano": {
+  "golpe_10": {
+   "rollo_MPa": 1081.11,
+   "rollo_pct": 41.06,
+   "margen_fluencia": 1.9,
+   "punta_pct": 8.12
+  },
+  "tope": {
+   "rollo_MPa": 1701.25,
+   "rollo_pct": 64.62,
+   "margen_fluencia": 1.21,
+   "punta_pct": 12.77
+  }
+ },
+ "tiro_sin_cuna_40W": {
+  "energia_mJ": 12.93,
+  "fuerza_N": 418.7,
+  "eje_MPa": 1263.65
+ },
+ "fuerza_en_bola_para_1500_MPa_en_eje_N": 63.9
+}
