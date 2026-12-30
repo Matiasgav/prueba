@@ -147,9 +147,9 @@
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
   \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, entero y sin tornillos. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor.
-  \item \textbf{Velocidad angular medida adentro del módulo,} con un sensor inductivo Renesas IPS2550, sin imán ni marcas. Verificado contra su hoja de datos, también a 70~°C. Error simulado en 10° de giro: 1,3\,\%, o 1,6\,\% si el eje se corre 0,01~mm mientras se mide.
-  \item \textbf{El sensor es robusto, pero no inmediato:} pide una placa propia, programarlo una vez y calibrar cada módulo. La bobina, a esta escala, está sin probar. Conviene ensayarla antes de mecanizar el chasis.
-  \item \textbf{A 70~°C} el sensor cumple si se corrige con la lectura en reposo; sin eso, la velocidad erra un 17\,\%. El solenoide es lo que limita: corriente regulada de 2~A y hasta un golpe por segundo, estimado.
+  \item \textbf{Velocidad angular medida adentro del módulo,} con un sensor inductivo sin imán ni marcas. De cuatro opciones simuladas, la más fácil es poner \textbf{dos LDC1101 en una sola placa}: cancela el juego lateral, no se graba y casi no depende de la temperatura.
+  \item \textbf{Su precisión:} cerca de 1\,\% por ruido midiendo la velocidad en 20° de giro, más 2,4\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. El IPS2550 es más preciso cerca del golpe y queda como alternativa. Ninguno se probó todavía.
+  \item \textbf{A 70~°C} los dos sensores cumplen. El solenoide es lo que limita: corriente regulada de 2~A y hasta un golpe por segundo, estimado.
   \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen 2: unos 240~MPa junto al eje.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
@@ -291,7 +291,9 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
   \item \textbf{Falta definir} cómo se fija el módulo al robot. 
 \end{itemize}
 
-\subsection{Medición de la velocidad angular: sensor inductivo}
+\subsection{Medición de la velocidad angular: sensor IPS2550}
+Alternativa de mayor precisión. La opción elegida por facilidad está en la sección 4.10; el modelo 3D todavía tiene esta placa.
+
 Una bobina emite un campo de 4,5~MHz y dos bobinas receptoras lo captan. El acero del codo del balancín cambia lo que recibe cada una según el ángulo. Con las dos señales se calculan el ángulo y la separación, así que el juego lateral se corrige. Las tres bobinas son pistas de una placa de 6 capas.
 
 \begin{figure}[H]\centering
@@ -457,32 +459,53 @@ Resorte y chasis & sin cambio apreciable & cumple \\
   \item \textbf{Cadencia.} El catálogo da 4~W continuos a 20~°C, montado sobre una placa de aluminio de 50~mm. A 70~°C quedan unos 2,2~W, y cada golpe gasta hasta 1,5~J: \textbf{un golpe por segundo como máximo}, hasta medir la temperatura en el módulo.
 \end{itemize}
 
-\subsection{Otros sensores inductivos}
+\subsection{Elección del sensor: la opción más fácil}
+\textbf{Se elige poner dos LDC1101 en una sola placa.} Es la que menos trabajo pide y alcanza la precisión, si se mide en 20° de giro. Las secciones 4.4 a 4.9 describen el IPS2550, que queda como alternativa si hace falta medir más cerca del golpe.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_dos_ldc.png}
+\caption{Dos bobinas en la misma placa. Al bajar el balancín, la 2 pierde acero y la 1 casi no cambia. Si se corre de costado cambian las dos, y así se distingue.}
+\end{figure}
+
 \begin{table}[H]\centering\small
-\caption{Comparación para esta medición.}
+\caption{Comparación, todo simulado. Errores de velocidad; ruido con la cuña a 10~mm.}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l l l}
+\begin{tabular}{l l l l l}
 \toprule
- & A favor & En contra \\
+ & \textbf{Dos LDC1101, una placa} & IPS2550 & Dos LDC1101, uno por lado & Imán y TMAG6180 \\
 \midrule
-\textbf{IPS2550} & separa giro y juego lateral; analógico, sin límite de muestreo & placa propia; programar y calibrar \\
-LDC1101 & bobina simple; digital; casi no depende del cobre & pide una placa de cada lado; menos resolución \\
-LDC1614 & hoja y ejemplos buenos & 3 a 6 lecturas en los últimos 10° \\
-LX34070 & igual principio & hoja solo a pedido; ganancia automática \\
+Bobinas & 2 espirales simples & 3, dos con lóbulos cruzados & 2 espirales simples & ninguna \\
+Placa & 6 capas & 6 capas & 2 placas de 4 capas & 2 capas \\
+Programación & por SPI, al encender & grabarlo con equipo de Renesas & por SPI, al encender & ninguna \\
+Lectura & digital & 2 entradas analógicas rápidas & digital & 2 entradas analógicas \\
+Calibración & ángulo y separación & ángulo, separación y temperatura & ángulo & ángulo \\
+Chasis & el lugar actual & el lugar actual & calar la otra pared & lugar actual; imán en el balancín \\
+\midrule
+Corrido 0,05~mm de costado & casi 0 & casi 0 & hasta 0,25° & 0,03° \\
+Eje que se corre 0,01~mm en 10° & 2,4\,\% & 1,6\,\% & 1,3\,\% & 2 a 4\,\% \\
+Ruido, en 10° & 3,5\,\% & 0,3\,\% & 2,2\,\% & menos de 1\,\% \\
+Ruido, en 20° & 0,9\,\% & menos de 0,3\,\% & 0,5\,\% & menos de 0,5\,\% \\
+70~°C sin corregir & hasta 2\,\% & 17\,\% & menos de 2\,\% & 0,4\,\% típico \\
+Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\,\% por mT} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{LDC1101 con juego menor que 0,05~mm.} Se simuló con la mejor de ocho formas de bobina. Correrse 0,05~mm equivale a entre 2 y 5° de giro. Si el corrimiento es fijo, se corrige en reposo. Pero si el golpe mueve el balancín 0,01~mm mientras se mide, la velocidad cambia entre 4 y 10\,\%, y por resolución se suma un 3\,\% a 10~mm de distancia. Con el IPS2550 ese mismo corrimiento casi no influye.
-  \item \textbf{Dos LDC1101, una bobina de cada lado.} Al correrse, una se acerca y la otra se aleja: el promedio da el giro y la diferencia, el corrimiento. Con 0,05~mm el error baja de 2 a 5° a entre 0,1 y 0,25°. \textbf{Es el plan B.}
-  \item \textbf{Qué pide ese plan.} Bobinas de 24 vueltas en 4 capas a 8~MHz: dan 1,4~k$\Omega$ o más a 70~°C y el chip pide 1,25; con 12 vueltas no alcanza. Son 8 hilos y una segunda placa en la pared opuesta, que hoy es maciza.
-  \item \textbf{Su límite es la resolución.} A 10~mm de distancia conviene tomar unas 3 lecturas en 10°, con un error de velocidad del 2,2\,\%; en 20° baja a 0,5\,\%. El IPS2550 da unas 80 lecturas en 10°.
+  \item \textbf{Qué lleva.} Dos LDC1101 de 3~$\times$~3~mm, un reloj de 16~MHz y unos 7 capacitores, contra 24 componentes. Son 7 hilos. El kit LDC1101EVM trae una bobina de muestra y sirve para empezar.
+  \item \textbf{Bobinas.} De $-$3° a 43° y de 47° a 143°, 36 vueltas cada una en 6 capas. A 6,5 y 5~MHz, con 220 y 180~pF, dan de 1,4 a 4,6~k$\Omega$ a 70~°C; el chip pide entre 1,25 y 90. Con 4 capas, la chica no llega.
+  \item \textbf{Medir en 20°.} El chip conviene usarlo lento: unas 3 lecturas por tramo. Hay 34° libres antes del golpe a 3~mm y 64° a 10~mm. Como la velocidad cambia en ese tramo, se ajusta una curva y no una recta.
+  \item \textbf{Temperatura.} Límite del chip, 125~°C. El cobre solo mueve la velocidad un 0,3\,\% entre 20 y 70~°C; los capacitores C0G, hasta 2\,\%. La lectura en reposo corrige buena parte.
+  \item \textbf{Por qué no el imán.} Es el circuito más simple y mide la dirección del campo, no su intensidad. Pero a 40~W escapan del solenoide 1 a 3~mT hasta el sensor, según una cuenta con medidas internas supuestas (\texttt{cad/iman}), y el émbolo sigue empujando hasta el golpe.
+  \item \textbf{Por qué no uno por lado.} Mide un poco mejor, pero pide dos placas y debilita la pared maciza.
+  \item \textbf{Falta probar} que las dos bobinas no se perturben: comparten un 10\,\% del campo y por eso trabajan a frecuencias distintas. Es el primer ensayo. Falta también dibujar la placa y ubicar los componentes.
 \end{itemize}
 
 \subsection{Riesgos y ensayos antes de mecanizar}
+Con los dos LDC1101, los ensayos 1 y 2 se reemplazan por: placa con las dos bobinas, leer una con la otra apagada y encendida, y seguir si la diferencia es menor que 0,01\,\%. Los ensayos 3 a 6 son los mismos.
+
 \begin{table}[H]\centering\small
-\caption{Orden de los ensayos y criterio para seguir.}
+\caption{Orden de los ensayos con el IPS2550 y criterio para seguir.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{c l l}
 \toprule
