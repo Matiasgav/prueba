@@ -15,14 +15,14 @@ def resorte(q):
 XR=XB-26.67; XT=XR-10.95; XF=21.;
 XP=punta(33.367); XL=-1.8; LIM=-2*math.degrees(math.atan(-XL/1.5))      # XP: pared donde apoya la punta en reposo; XL: borde del piso que frena el brazo si se lo fuerza
 XE=-2.7; HP=(-3.2,.38,.8); PT2=(-43.5,9.7)      # XE: frente del escalón; HP: agujero de Ø1,6 donde engancha la pata recta del resorte (x, z, radio); PT2: perno de la tapa
-YE=(-6.,6.); YT=(-5.7,6.3)                      # eje de 1,5 x 12 y perno de la tapa de 2 x 12 (DIN 6325), entran por +Y, el lado de la pared del robot
+YE=(-6.,6.); YT=(-6.,6.)                      # eje de 1,5 x 12 y perno de la tapa de 2 x 12 (DIN 6325), entran por +Y, el lado de la pared del robot
 cx=lambda x,r,l:cq.Workplane('YZ',origin=(x,0,EJ)).circle(r).extrude(l); cy=lambda x,z,r,y0,y1:cq.Workplane('XZ',origin=(x,y1,z)).circle(r).extrude(y1-y0)
 def chasis():                  # prisma 7075 entero de 14 x 14
     c=caja(XT,XF,-7,7,-1.5,12.5).cut(cx(XT-1,6.65,XB-XT+1)).cut(cx(XB-1,4.8,7.4)).cut(cx(XB,1.1,9))                              # agujero del solenoide, desde atrás
     c=c.cut(caja(XR+2,XB-1.6,-3,3,5,20)).cut(caja(XT-1,XB,-3,3,-9,5)).cut(caja(XR+2,XB-1.6,-9,9,EJ-3,EJ+3))                    # ventanas; la de abajo llega hasta atrás
     c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,-5,5,-9,2.2)))                             # ventana del balancín, con el piso y el escalón
     c=c.cut(cy(*HP,.4,9)).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
-    c=c.cut(aba(2.05,6.6,-5,149,4,9)).cut(pcb(.1).translate((0,0,0))).cut(caja(6,16.7,YP+.7,9,1.2,9.8)).cut(aba(2.05,7.2,-5,152,YP+.7,9)).cut(caja(XT-1,-1.6,6.1,9,1.25,2.25))   # ventana de las bobinas, asiento de la placa, lugar del chip y canal de cables
+    c=c.cut(aba(2.05,6.6,-5,149,4,9)).cut(pcb(.1)).cut(caja(6,16.7,YP+.7,9,1.2,9.8)).cut(aba(2.05,7.2,-5,152,YP+.7,9)).cut(caja(XT-1,6.5,6.1,9,8.35,9.35))   # ventana de las bobinas, asiento de la placa, lugar del chip y canal de cables, por arriba para no pasar detrás de las bobinas
     return c.clean()
 YP=4.7; EP=.8                  # sensor inductivo: cara de la placa a 0,7 mm del costado del balancín; placa de 6 capas y 0,8 mm
 def aba(r0,r1,a,b,y0,y1):      # abanico alrededor del eje del balancín, ángulos desde la horizontal, sin pasar la cara de abajo

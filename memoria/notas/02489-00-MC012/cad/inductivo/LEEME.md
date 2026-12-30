@@ -1,4 +1,12 @@
-# Sensor inductivo de tres bobinas (adoptado)
-Orden: `barrido.py .8 1.5 5.6 A` (acoplamiento en aire), `barrido3.py final 1.0 acero 0|1|2|3` (~2 min cada una, en paralelo), `opt3.py final 1|2|3|4`, `dibujo.py`. Se adopta el primer caso de `resultados.txt`.
-Modelo: metales como chapas con flujo normal nulo; acero con impedancia de superficie a 5 MHz (mu relativa 100 y resistividad 2,5e-7 ohm m, supuestas). Bobinas en un solo plano a 1,0 mm del balancín; pared del robot metálica 2,0 mm detrás.
-Validación: espira frente a chapa plana, 3 % respecto de la fórmula exacta. Ruido: 2 mV sobre 1,4 V, dato del IPS2200 (supuesto igual en el IPS2550).
+# Sensor inductivo IPS2550: cálculo de las bobinas
+Orden (python con numpy, scipy, shapely, ezdxf, matplotlib):
+1. `real.py 0|1|2|3`: campo de la emisora con todos los metales (unos 2 min cada parte, en paralelo). `real.py 0 30 mub` y `real.py 0 300 mu`: otra permeabilidad del acero.
+2. `tx.py`: inductancia y resistencia en alterna de la emisora. `layout.py 0|1|2`: búsqueda de los bordes de los lóbulos (alternativas probadas).
+3. `final.py`: diseño adoptado contra los límites de la hoja, errores y corrección por temperatura; escribe `ips2550.json`.
+4. `trazado.py`: pistas reales, control de separaciones, figura y `bobinas.dxf`. `verif.py`: continuidad y señal de esas pistas. `lugar.py`: componentes. `circuito.py`: figura.
+5. `una.py 0|1|2|3` y `ldc1101.py`: comparación con el LDC1101 y una sola bobina.
+
+Modelo (`sim.py`): metales como chapas con flujo normal nulo; acero con impedancia de superficie a 4,5 MHz (permeabilidad relativa 100, resistividad 2,5e-7 ohm m, supuestas). Validado al 3 % con la fórmula de una espira frente a una chapa.
+Tensión de la emisora: 4/pi por corriente por resistencia equivalente; supuesto, coincide con los límites de la hoja. Factor 10 entre la corriente de referencia (registro 0x07) y la de la emisora: deducido de 2016 uA y 20 mA máximos.
+
+Fuentes: hoja del IPS2550 https://www.renesas.com/us/en/document/dst/ips2550-datasheet ; manual de programación https://www.renesas.com/document/man/ips2550-programming-guide ; guía de bobinas con blindaje R36AN0026EE0100 (Renesas); LDC1101 https://www.ti.com/lit/ds/symlink/ldc1101.pdf ; solenoide, 130 °C máximo en la bobina https://www.farnell.com/datasheets/3208119.pdf
