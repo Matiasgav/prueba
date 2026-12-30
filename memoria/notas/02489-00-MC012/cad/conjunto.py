@@ -24,14 +24,20 @@ def chasis():                  # prisma 7075 entero de 14 x 14
     c=c.cut(cy(*HP,.4,9)).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
     c=c.cut(aba(2.05,6.6,-5,149,4,9)).cut(pcb(.1)).cut(caja(6,16.7,YP+.7,9,1.2,9.8)).cut(aba(2.05,7.2,-5,152,YP+.7,9)).cut(caja(XT-1,6.5,6.1,9,8.35,9.35))   # ventana de las bobinas, asiento de la placa, lugar del chip y canal de cables, por arriba para no pasar detrás de las bobinas
     return c.clean()
-YP=4.7; EP=.8                  # sensor inductivo: cara de la placa a 0,7 mm del costado del balancín; placa de 6 capas y 0,8 mm
+YP=4.7; EP=.8                  # sensor inductivo: cara de la placa a 0,7 mm del costado del balancín; placa de 6 capas y 0,8 mm (inductivo/placa)
 def aba(r0,r1,a,b,y0,y1):      # abanico alrededor del eje del balancín, ángulos desde la horizontal, sin pasar la cara de abajo
     L=[(r*math.cos(math.radians(t)),r*math.sin(math.radians(t))) for r,T in((r1,range(a,b+1,2)),(r0,range(b,a-1,-2))) for t in T]
     return cq.Workplane('XZ',origin=(0,y1,0)).polyline(L).close().extrude(y1-y0)
-def pcb(h=0.):                 # placa: abanico con las bobinas y, al costado, el lugar del chip; h: huelgo del asiento
-    return aba(2.15-h,7.1+h,-4 if not h else -5,150 if not h else 152,YP,YP+EP if not h else 9).union(caja(5.,16.6+h,YP,YP+EP if not h else 9,1.3-h,9.7+h)).clean()
-def sensor(): return caja(8.6,13.6,YP+EP,YP+EP+1.1,3.3,7.7).union(caja(8.8,13.4,YP+EP,YP+EP+.3,2.3,8.7)).clean()      # Renesas IPS2550, TSSOP de 16
-def placa(): return pcb().union(caja(14.4,15.4,YP+EP,YP+EP+.6,3,5)).union(caja(14.4,15.4,YP+EP,YP+EP+.6,6,8)).clean()   # con capacitores
+def pcb(h=0.):                 # placa: abanico con las bobinas, con el borde de abajo recto, y al costado el lugar de los chips; h: huelgo del asiento
+    y1=YP+EP if not h else 9; return aba(2.15-h,7.1+h,-10,150 if not h else 152,YP,y1).intersect(caja(-9,9,0,20,-.6-h,20)).union(caja(5.,16.6+h,YP,y1,1.3-h,9.7+h)).clean()
+sys.path.insert(1,D+'/inductivo'); from placa_datos import P as COMP
+def comp(f):                   # componentes de la placa: nombre: (valor, x, z, medio ancho, medio alto, altura, patas)
+    o=None
+    for n,(_,x,z,a,b,h,_) in COMP.items():
+        if f(n): c=caja(x-a,x+a,YP+EP,YP+EP+h,z-b,z+b); o=c if o is None else o.union(c)
+    return o
+def sensor(): return comp(lambda n:n[0] in 'UY')      # dos LDC1101 (VSON de 3 x 3 x 1) y el reloj de 16 MHz
+def placa(): return pcb().union(comp(lambda n:n[0] in 'CR')).clean()
 def tapa():                    # taco 7075 de 13,2: encierra solenoide y émbolo, con salida de cables
     return cx(XT,6.6,XR-XT-.05).cut(cx(XT+1,2.7,20)).cut(cy(*PT2,1.,-9,9)).cut(caja(XT-1,XR+1,-1.6,1.6,-9,EJ-4.2)).clean()
 def pared(): return caja(XT-3,XF+3,7,10,-4,15)      # pared del robot, para las pruebas de encierro

@@ -147,10 +147,10 @@
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
   \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, entero y sin tornillos. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor.
-  \item \textbf{Velocidad angular medida adentro del módulo,} con un sensor inductivo sin imán ni marcas. De cuatro opciones simuladas, la más fácil es poner \textbf{dos LDC1101 en una sola placa}: cancela el juego lateral, no se graba y casi no depende de la temperatura.
-  \item \textbf{Su precisión:} cerca de 1\,\% por ruido midiendo la velocidad en 20° de giro, más 2,4\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. El IPS2550 es más preciso cerca del golpe y queda como alternativa. Ninguno se probó todavía.
-  \item \textbf{A 70~°C} los dos sensores cumplen. El solenoide es lo que limita: corriente regulada de 2~A y hasta un golpe por segundo, estimado.
-  \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen 2: unos 240~MPa junto al eje.
+  \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y dos chips LDC1101, sin imán ni marcas. Cancela el juego lateral. La placa está terminada: circuito, pistas y archivos para fabricarla.
+  \item \textbf{Su precisión, simulada:} cerca de 2\,\% por ruido en la velocidad justo al golpear, midiendo en 30° a 40° de giro, más 2,5\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
+  \item \textbf{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C.} El sensor cumple en todo el rango. El solenoide necesita corriente regulada de 2~A y hasta un golpe por segundo a 70~°C, estimado. En frío falta confirmar sus cables y ensayar el arranque.
+  \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen cercano a 2: unos 260~MPa junto al eje.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -287,186 +287,200 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
   \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm y 38~mm de fondo desde atrás, una ventana pasante para el balancín y agujeros desde el costado del robot. Abajo el solenoide queda a 0,15~mm de la cara, por eso esa ventana llega hasta atrás.
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
   \item \textbf{Pared del robot.} Es la barrera que los encierra: tiene que ser maciza, tapar los dos agujeros y la placa del sensor, y quedar apoyada. Con más de 0,5~mm de separación el eje pierde apoyo del lado ciego. Fuera del robot, el eje y la tapa se pueden salir.
-  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) la pared calada por el sensor llega a unos 240~MPa, contra unos 500 de fluencia del 7075, y el eje cede 0,04~mm. Dos mallas dan lo mismo. En las aristas vivas hay picos puntuales mayores: redondearlas con 0,2~mm o más. Falta la fatiga (\texttt{cad/resistencia}).
+  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) la pared calada por el sensor llega a unos 260~MPa, contra unos 500 de fluencia del 7075, y el eje cede 0,04~mm. Dos mallas dan lo mismo. En las aristas vivas hay picos puntuales mayores: redondearlas con 0,2~mm o más. Falta la fatiga (\texttt{cad/resistencia}).
   \item \textbf{Falta definir} cómo se fija el módulo al robot. 
 \end{itemize}
 
-\subsection{Medición de la velocidad angular: sensor IPS2550}
-Alternativa de mayor precisión. La opción elegida por facilidad está en la sección 4.10; el modelo 3D todavía tiene esta placa.
-
-Una bobina emite un campo de 4,5~MHz y dos bobinas receptoras lo captan. El acero del codo del balancín cambia lo que recibe cada una según el ángulo. Con las dos señales se calculan el ángulo y la separación, así que el juego lateral se corrige. Las tres bobinas son pistas de una placa de 6 capas.
+\subsection{Medición de la velocidad angular: dos LDC1101}
+Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero del balancín. Cada una forma un circuito resonante con un capacitor. Al girar el balancín cambia la inductancia y con ella la frecuencia, que es lo que mide cada chip. Se mide el ángulo muchas veces y la velocidad sale de cómo cambia en el tiempo.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.4\linewidth]{fig_sensor.png}
-\caption{Placa del sensor (verde), con el chip atrás, frente al costado del balancín. Sin el chasis.}
+\includegraphics[width=0.5\linewidth]{fig_sensor.png}
+\caption{Placa del sensor (verde) frente al costado del balancín, con los dos chips y el reloj atrás. Sin el chasis.}
 \end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{fig_inductivo.png}
-\caption{Pistas reales de las tres bobinas, en mm. Los círculos son los agujeros que unen capas. Archivo para el fabricante: \texttt{cad/inductivo/bobinas.dxf}.}
-\end{figure}
-
-\begin{itemize}
-  \item \textbf{¿Es robusto?} El principio, sí: sin imán, sin contacto y sin luz; el polvo no metálico no lo afecta. El chip es de uso automotor, trabaja de $-$40 a 160~°C y soporta 18~V e inversión de polaridad. Lo que falta probar es nuestra bobina: es más chica que las de 25 a 30~mm que Renesas da como típicas.
-  \item \textbf{¿Es fácil?} No es enchufar y usar. Hay que fabricar una placa propia, programar el chip una vez, calibrar cada módulo y leer dos señales analógicas. Es electrónica común, pero lleva una vuelta de prototipo.
-  \item \textbf{Encierro.} La placa entra desde el lado del robot y no pasa hacia el balancín, porque la ventana es más chica. La pared del robot la tapa por atrás. Quedan 0,3~mm de huelgo detrás del chip: rellenar ese hueco con resina para que la placa no vibre. La resina no es la que la retiene.
-\end{itemize}
-
-\subsection{Verificación contra la hoja del IPS2550}
-Hoja de datos de Renesas del 20 de junio de 2022, 52 páginas; las direcciones de todas las hojas usadas están en \texttt{cad/inductivo/LEEME.md}. Los valores propios salen de la simulación de las bobinas (\texttt{cad/inductivo}).
-
-\begin{table}[H]\centering\small
-\caption{Lo que pide el chip y lo que da el diseño, a 20 y a 70~°C.}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{l l l c}
-\toprule
- & Hoja del IPS2550 & Diseño & Página \\
-\midrule
-Alimentación & 4,5 a 5,5~V & 5~V & 13 \\
-Consumo & hasta 12~mA más la emisora & 28~mA máximo & 10 \\
-Temperatura ambiente & $-$40 a 160~°C & 70~°C & 10 \\
-Frecuencia & 2,0 a 5,6~MHz & 4,5~MHz & 14 \\
-Resistencia equivalente de la emisora & 250~$\Omega$ o más & 363 a 505; a 70~°C, 323 a 436 & 14 \\
-Corriente de la emisora & hasta 20~mA & 16~mA & 14 \\
-Tensión en la emisora & 6 a 11~V pico a pico & 7,4 a 10,3; a 70~°C, 6,6 a 8,9 & 14 \\
-Señal de las receptoras & 15~mV pico a pico o más & 22 y 19; a 70~°C, 19 y 17 & 15 \\
-Ganancia & 2 a 120, o hasta 240 & 64, fija & 16, 28 \\
-Salida & 0,4 a 4,6~V & 1,3 a 3,7~V & 17 \\
-Ruido & 2~mV típico, 5 máximo & 0,07° típico, 0,18° máximo & 18 \\
-Rapidez & hasta 10~kHz; demora fija de 4~µs & unos 150~Hz & 24, 25 \\
-Blanco & cualquier metal, también acero & acero sin recubrir & 1 \\
-Medidas & 5,1~$\times$~6,6~$\times$~1,2~mm máximo & entra con 0,3~mm de sobra & 50 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{itemize}
-  \item \textbf{Qué cambió al leerla.} Las cuentas anteriores usaban la hoja del IPS2200. El IPS2550 pide 250~$\Omega$ en lugar de 100, y la emisora de 10 vueltas quedaba en el límite: ahora tiene 12. Las receptoras se simplificaron a dos vueltas y cuatro o cinco lóbulos.
-  \item \textbf{Resistencia equivalente.} No es la del cable, que con las pérdidas en el acero da entre 2,2 y 2,9~$\Omega$. Es $(\omega L)^2/R$: 1,15~µH a 4,5~MHz son unos 33~$\Omega$, y $33^2/2{,}5\approx430$ (ec.~4 de la hoja).
-  \item \textbf{Tipo de acero.} Se supuso una permeabilidad de 100. Con 30, el valor más desfavorable probado, a 70~°C quedan 293~$\Omega$: sigue cumpliendo.
-  \item \textbf{Tensión en la emisora.} La hoja no da la fórmula. Se tomó $4/\pi$ por corriente y resistencia, que reproduce sus límites (20~mA y 250~$\Omega$ dan 6,4~V). Es lo primero a medir.
-  \item \textbf{Metal cerca.} El chip y los capacitores quedan al costado de las bobinas, no detrás, como pide la guía de Renesas. El canal de los cables se pasó arriba para que no crucen por detrás.
-\end{itemize}
-
-\subsection{Circuito, placa y programación}
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{fig_circuito.png}
-\caption{Circuito, según las figuras 2 y 14 de la hoja, y lugar de cada componente. Todos los componentes chicos son 0402.}
-\end{figure}
-
-\begin{table}[H]\centering\small
-\caption{Placa y componentes de cada módulo.}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{l l}
-\toprule
-Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más; pista 0,1~mm, separación mínima 0,09~mm \\
-Agujeros & 0,15~mm con corona de 0,3~mm, pasantes \\
-Emisora & 12 vueltas en las capas 5 y 6; radio 2,3 a 6,2~mm, de $-$3° a 143° \\
-Receptora 1 & 2 vueltas en las capas 1 y 2; cambia de sentido en 30°, 60° y 100° \\
-Receptora 2 & 2 vueltas en las capas 3 y 4; cambia de sentido en 20°, 48°, 80° y 120° \\
-Chip & IPS2550DE1R, TSSOP de 16 patas \\
-Capacitores de la emisora & 2 de 2,2~nF, C0G, 2\,\% \\
-Resistencias de la emisora & 2 de 22~$\Omega$ \\
-Alimentación & 2 de 100~nF, X7R \\
-Salidas & 4 de 47~nF, X7R (no más: impedirían programarlo por los cables) \\
-Patas 1, 15 y 16 & 3 de 4,7~k$\Omega$ a 5~V \\
-Opcional & 4 de 100~pF, C0G, en las receptoras \\
-Cable & 6 hilos con aislación de PTFE \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[H]\centering\small
-\caption{Programación, una sola vez, por los mismos cables SIN y COS (manual de programación de Renesas).}
-\begin{tabular}{l l l}
-\toprule
-Registro & Valor & Qué hace \\
-\midrule
-0x00 & 0321h & apaga la ganancia automática; salida diferencial \\
-0x01 & 0001h & 5~V y patas en el orden de la figura (de fábrica) \\
-0x02 & 0350h & ganancia fija de 64 \\
-0x07 & 00F2h & corriente de la emisora: 1600~µA de referencia, unos 16~mA \\
-0x04, 0x06 & 0 & corrección de cero; no hace falta \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{itemize}
-  \item \textbf{La ganancia automática va apagada.} Viene encendida de fábrica. Si actúa, cambia la escala en medio del golpe y se pierde la separación.
-  \item \textbf{Con qué se programa.} Con la placa USB del kit IPS2550STKIT, que ya trae los programas. La ventana para entrar en programación es de 1,5 a 5~ms después de encenderlo, a 4~kHz.
-  \item \textbf{Lectura.} Dos entradas diferenciales de 12 bits o más, tomadas a la vez, a 100~mil muestras por segundo.
-\end{itemize}
-
-\subsection{Error de velocidad y temperatura}
-\begin{table}[H]\centering\small
-\caption{Error máximo simulado con las bobinas finales. El juego lateral pedido es menor que 0,05~mm.}
-\begin{tabular}{l c c c}
-\toprule
- & Ángulo & Velocidad en 10° & Velocidad en 5° \\
-\midrule
-Balancín 0,15~mm hacia un costado & 0,03° & 0,5\,\% & 0,5\,\% \\
-Eje corrido 0,02~mm, fijo & 0,31° & 1,3\,\% & 1,9\,\% \\
-Balancín inclinado 0,2° & 0,17° & 1,3\,\% & 1,4\,\% \\
-Eje que se corre 0,01~mm durante la medición & 0,16° & 1,6\,\% & 3\,\% \\
-Ruido del chip, típico, a 10~mm & 0,07° & 0,3\,\% & 0,8\,\% \\
-70~°C sin corregir & 1,6° & 17\,\% & 30\,\% \\
-\textbf{De 0 a 85~°C, corregido en reposo} & 0,03° & 0,3\,\% & 0,5\,\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{itemize}
-  \item \textbf{La temperatura hay que corregirla.} El cobre de la emisora sube 20\,\% su resistencia entre 20 y 70~°C, y la señal baja un 11\,\%. Sin corregir, la velocidad no sirve.
-  \item \textbf{Cómo se corrige.} En reposo el balancín apoya siempre en la misma pared, a 33,4°. Con el ángulo conocido, las dos señales dan la separación y la temperatura justo antes de cada golpe. No hace falta otro sensor.
-  \item \textbf{De qué depende.} De que el reposo se repita: si varía 0,05°, el error sube a 1,3\,\%. Una basura entre la punta y la pared lo arruina; se detecta porque la temperatura calculada salta.
-\end{itemize}
-
-\subsection{Calibración y coeficiente de la cuña}
-\begin{enumerate}[topsep=2pt,itemsep=2pt,leftmargin=1.6em]
-  \item Montar el módulo contra una placa del mismo metal que la pared del robot, que también cambia la señal.
-  \item Girar el balancín de 33° a $-$31° contra un ángulo de referencia, cada 3°, con tres separaciones, y guardar las dos señales. Repetir a 70~°C.
-  \item En cada golpe: leer el reposo, despejar separación y temperatura, cortar la corriente antes de tocar la cuña y grabar 5~ms.
-  \item Pasar cada par de señales a ángulo con la tabla. Descartar el tramo de contacto y ajustar una recta a los 10° anteriores y otra a los 10° posteriores.
-\end{enumerate}
-\begin{equation}
-  e=-\frac{\omega_{\text{después}}}{\omega_{\text{antes}}}
-\end{equation}
-\begin{itemize}
-  \item \textbf{Cuántas lecturas.} A 10~mm y 40~W el balancín llega a 212~rad/s: 10° duran 0,8~ms, unas 80 lecturas antes del golpe. A 3~mm son 140.
-  \item \textbf{Error esperado en $e$: cerca de 3\,\%.} Los dos tramos se miden en los mismos ángulos, así que los errores fijos casi se cancelan. Domina que el eje se corra con el golpe. Vale si la cuña no se mueve; si está floja, $e$ mezcla cuña y apoyo, que es justo lo que se quiere distinguir.
-\end{itemize}
-
-\subsection{Funcionamiento a 70~°C}
-\begin{table}[H]\centering\small
-\caption{Revisión del módulo completo a 70~°C de ambiente.}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{l l l}
-\toprule
- & Límite & Estado \\
-\midrule
-Chip del sensor & 160~°C & cumple \\
-Emisora & 250~$\Omega$ o más & cumple, 323 \\
-Placa, capacitores y cable & 125~°C, eligiéndolos como en la tabla de componentes & cumple \\
-Bobina del solenoide & 130~°C & \textbf{limita la cadencia; falta ensayar} \\
-Cables del solenoide & PVC, sin temperatura en el catálogo & \textbf{confirmar o cambiar} \\
-Resorte y chasis & sin cambio apreciable & cumple \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{itemize}
-  \item \textbf{Solenoide: corriente controlada.} Caliente, su resistencia pasa de 9,6 a 11,4~$\Omega$. Con los mismos 19,6~V la fuerza baja cerca de 30\,\%. Hay que regular 2~A, con una fuente de 28~V para que alcance aun con la bobina a 130~°C.
-  \item \textbf{Cadencia.} El catálogo da 4~W continuos a 20~°C, montado sobre una placa de aluminio de 50~mm. A 70~°C quedan unos 2,2~W, y cada golpe gasta hasta 1,5~J: \textbf{un golpe por segundo como máximo}, hasta medir la temperatura en el módulo.
-\end{itemize}
-
-\subsection{Elección del sensor: la opción más fácil}
-\textbf{Se elige poner dos LDC1101 en una sola placa.} Es la que menos trabajo pide y alcanza la precisión, si se mide en 20° de giro. Las secciones 4.4 a 4.9 describen el IPS2550, que queda como alternativa si hace falta medir más cerca del golpe.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{fig_dos_ldc.png}
 \caption{Dos bobinas en la misma placa. Al bajar el balancín, la 2 pierde acero y la 1 casi no cambia. Si se corre de costado cambian las dos, y así se distingue.}
 \end{figure}
 
+
+\begin{itemize}
+  \item \textbf{Por qué dos bobinas.} Con una sola, acercarse 0,05~mm de costado y girar dan el mismo cambio. Con dos hay dos datos y se despejan los dos.
+  \item \textbf{Robustez.} Sin imán, sin contacto y sin luz. El polvo no metálico no lo afecta. El chip es de Texas Instruments, de $-$40 a 125~°C.
+  \item \textbf{Encierro.} La placa entra desde el lado del robot y no pasa hacia el balancín, porque la ventana es más chica. La pared del robot la tapa por atrás. Rellenar con resina blanda, apta para $-$40~°C, el hueco detrás de los chips para que no vibre. La resina no es la que la retiene.
+  \item \textbf{Nada se mueve de lugar.} La placa ocupa el mismo hueco del chasis. Se repitieron en el modelo 3D las pruebas de choque, montaje y encierro, y la resistencia alrededor del eje: sin cambios.
+\end{itemize}
+
+\subsection{Verificación contra la hoja del LDC1101}
+Hoja de Texas Instruments SNOSD01D. Los valores propios salen de simular las pistas reales, con el balancín en todo su giro y de $-$20 a 70~°C (\texttt{cad/inductivo/reales.py}).
+
+\begin{table}[H]\centering\small
+\caption{Lo que pide el chip y lo que da el diseño.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l c}
+\toprule
+ & Hoja del LDC1101 & Diseño & Página \\
+\midrule
+Alimentación & 1,71 a 3,46~V & 3,3~V & 5 \\
+Temperatura de la juntura & $-$40 a 125~°C & $-$20 a 70~°C de ambiente & 5 \\
+Frecuencia de la bobina & 0,5 a 10~MHz & 8,0 a 8,2 y 5,8 a 6,1~MHz & 6 \\
+Resistencia equivalente, bobina 1 & 1,1 a 3,3~k$\Omega$ con 300~µA & 1,5 a 2,5~k$\Omega$ & 37 \\
+Resistencia equivalente, bobina 2 & 2,1 a 6,5~k$\Omega$ con 150~µA & \textbf{2,2 a 6,4~k$\Omega$, justo} & 37 \\
+Reloj & 1 a 16~MHz, 40 a 60\,\%, flanco menor que 5~ns & 16~MHz & 6 \\
+Reloj contra frecuencia medida & más de 4 veces & 7,8, dividiendo por 4 & 37, 38 \\
+Tiempo por lectura & $(55+16\cdot256)/f$ & 0,26~ms & 37 \\
+Un solo bus para los dos & una pata CSB por chip & CS1 y CS2 & 4 \\
+Capacitor en CLDO & 15~nF & 15~nF & 4 \\
+Capacitores en VDD & 1~µF y 0,1~µF & uno de cada uno por chip & 47 \\
+Capacitor de la bobina & pegado al chip & a 1~mm de las patas & 47 \\
+Alto máximo & 1,0~mm & entra con 0,5~mm de sobra & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Resistencia equivalente.} No es la del cable, que es de pocos ohm. Es $(\omega L)^2/R$: en resonancia, una bobina chica vista desde el chip parece de miles de ohm.
+  \item \textbf{Lo más ajustado} es la bobina 2 a $-$20~°C con el balancín a 10~mm: 6,4 contra 6,5~k$\Omega$. Si en banco se pasa, se baja la corriente por programa en esa zona.
+  \item \textbf{Frecuencias distintas.} Las bobinas comparten cerca del 10\,\% del campo. Separadas 2~MHz no deberían engancharse. \textbf{Es lo primero a ensayar.}
+\end{itemize}
+
+\subsection{Circuito, placa y programación}
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\linewidth]{fig_circuito.png}
+\caption{Circuito completo.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_inductivo.png}
+\caption{Placa terminada, vista del lado del robot, en mm. Los círculos grises son agujeros que unen capas. No se dibuja el plano de masa de la capa 5, debajo de los chips.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Componentes de cada módulo.}
+\begin{tabular}{l l l}
+\toprule
+U1, U2 & LDC1101DRCR & VSON de 10 patas, 3~$\times$~3~mm \\
+Y1 & oscilador de 16~MHz, 3,3~V, $-$40 a 85~°C & 2,0~$\times$~1,6~mm, frecuencia fija \\
+C11 / C21 & 150 / 130~pF & 0402, C0G, 1\,\% \\
+C13, C23 & 15~nF & 0402, X7R \\
+C12, C22, C5 & 100~nF & 0402, X7R \\
+C14, C24 & 1~µF & 0402, X7R \\
+R1 & 33~$\Omega$ & 0402 \\
+Cable & 7 hilos de hasta 0,3~mm con la aislación, PTFE & \\
+\midrule
+Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más & pista 0,1~mm, separación 0,09~mm \\
+Agujeros & 0,15~mm, corona de 0,3~mm & pasantes \\
+Bobina 1 & 36 vueltas, 6 por capa, de $-$3° a 42° & 2,5 a 2,6~µH \\
+Bobina 2 & 36 vueltas, 6 por capa, de 47° a 143° & 5,3 a 5,8~µH \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Archivos listos para cotizar} en \texttt{cad/inductivo/placa}: proyecto de KiCad, gerbers, taladrado y posiciones. El control de reglas de KiCad da 0 errores y 0 conexiones faltantes; quedan 22 avisos porque las huellas no vienen de una biblioteca. Las patas se compararon con la página 4 de la hoja.
+  \item \textbf{El fabricante} tiene que confirmar los agujeros de 0,15~mm y la separación de 0,09~mm.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Programación, por SPI, cada vez que se enciende. Los dos chips iguales, salvo 0x01.}
+\begin{tabular}{l l l}
+\toprule
+Registro & Valor & Qué hace \\
+\midrule
+0x01 & 06h en U1, 05h en U2 & corriente de la bobina: 300 y 150~µA \\
+0x04 & E3h & frecuencia mínima esperada: 4~MHz \\
+0x05, 0x0C & 01h & medir solo inductancia \\
+0x30, 0x31 & 00h, 01h & 256 cuentas: 0,26~ms por lectura \\
+0x34 & 02h & divide por 4 la frecuencia de la bobina \\
+0x0B & 00h & arranca; va al final \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Comprobar primero que 0x3F devuelva D4h. En cada lectura se leen 0x38, 0x39 y 0x3A, en ese orden. Si da FFFFFFh, la bobina no oscila. Los dos chips usan el mismo reloj: miden siempre con el mismo desfase, de pocos µs.
+
+\subsection{Error de velocidad y temperatura}
+\begin{table}[H]\centering\small
+\caption{Error máximo simulado. El juego lateral pedido es menor que 0,05~mm.}
+\begin{tabular}{l c c c}
+\toprule
+ & Ángulo & Velocidad en 10° & Velocidad en 20° \\
+\midrule
+Balancín 0,05~mm hacia un costado & casi 0 & casi 0 & casi 0 \\
+Balancín 0,15~mm hacia un costado & 0,2° & 0,9\,\% & -- \\
+Eje corrido 0,02~mm, fijo & 0,5° & 2,0\,\% & -- \\
+Eje que se corre 0,01~mm durante la medición & -- & 2,5\,\% & -- \\
+\midrule
+50~°C sin corregir & 0,4° & 1,5\,\% & 1,2\,\% \\
+70~°C sin corregir & 0,7° & 2,4\,\% & 2,1\,\% \\
+$-$20~°C sin corregir & 0,5° & 2,0\,\% & 1,7\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Error de velocidad por el ruido de lectura, según el tramo de giro que se usa.}
+\begin{tabular}{l c c c}
+\toprule
+Cuña y tramo & Lecturas & Velocidad media & Velocidad justo al golpear \\
+\midrule
+A 3~mm, 20° & 10 & 1,0\,\% & 3,8\,\% \\
+\textbf{A 3~mm, 30°} & 16 & 0,5\,\% & \textbf{1,9\,\%} \\
+A 10~mm, 20° & 6 & 1,3\,\% & 4,6\,\% \\
+\textbf{A 10~mm, 40°} & 12 & 0,5\,\% & \textbf{1,7\,\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Qué tramo usar:} 30° a 3~mm (hay 34° libres) y 40° a 10~mm (hay 64°). El balancín acelera hasta el golpe, así que se ajusta una parábola y se toma su pendiente final. Eso amplifica el ruido unas 4 veces respecto de la media.
+  \item \textbf{La temperatura se corrige en reposo.} El balancín apoya siempre en la misma pared, a 33,4°. Leer las dos bobinas antes de cada golpe corrige buena parte. Las filas de la tabla son sin corregir e incluyen capacitores C0G de $\pm$30~ppm/°C.
+\end{itemize}
+
+\subsection{Calibración y coeficiente de la cuña}
+\begin{enumerate}[topsep=2pt,itemsep=2pt,leftmargin=1.6em]
+  \item Montar el módulo contra una placa del mismo metal que la pared del robot, que también cambia la señal.
+  \item Girar el balancín de 33° a $-$31° contra un ángulo de referencia, cada 3°, con tres separaciones, y guardar las dos frecuencias. Repetir a $-$20 y a 70~°C en el primer módulo.
+  \item En cada golpe: leer el reposo, cortar la corriente antes de tocar la cuña y grabar 10~ms.
+  \item Pasar cada par de frecuencias a ángulo con la tabla. Descartar la lectura del contacto y ajustar una parábola antes y otra después.
+\end{enumerate}
+\begin{equation}
+  e=-\frac{\omega_{\text{después}}}{\omega_{\text{antes}}}
+\end{equation}
+\begin{itemize}
+  \item \textbf{Error esperado en $e$: 3 a 4\,\%,} estimado. Los dos tramos pasan por los mismos ángulos, así que los errores fijos casi se cancelan; quedan el ruido y el movimiento del eje. Repetir el golpe y promediar baja el ruido.
+  \item \textbf{Alcance.} Vale si la cuña no se mueve; si está floja, $e$ mezcla cuña y apoyo, que es justo lo que se quiere distinguir. Si el rebote es corto, hay menos lecturas y más error.
+\end{itemize}
+
+\subsection{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C}
+\begin{table}[H]\centering\small
+\caption{Revisión del módulo completo.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l}
+\toprule
+ & A $-$20~°C & A 70~°C \\
+\midrule
+Chips del sensor ($-$40 a 125~°C) & cumple & cumple \\
+Bobinas del sensor & cumple, justo en la 2 & cumple \\
+Capacitores, reloj, placa y cable & cumple, con los de la lista & cumple, con los de la lista \\
+Solenoide, resistencia (9,56~$\Omega$ a 20~°C) & 8,1~$\Omega$ & 11,4~$\Omega$ \\
+Solenoide, bobina (130~°C máximo) & sin límite inferior en el catálogo: \textbf{consultar} & \textbf{limita la cadencia} \\
+Cables del solenoide, PVC & se endurecen: \textbf{dejarlos fijos} & sin dato en el catálogo: \textbf{confirmar} \\
+Solenoide en su agujero, 0,1~mm de huelgo & pierde 0,006~mm & gana 0,008~mm \\
+Balancín en su ventana & pierde 0,004~mm & gana 0,005~mm \\
+Resorte & sin cambio apreciable & sin cambio apreciable \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Solenoide: corriente controlada en 2~A.} Con 19,6~V fijos daría 48~W a $-$20~°C y 30\,\% menos de fuerza caliente. Usar una fuente de 28~V, que alcanza aun con la bobina a 130~°C.
+  \item \textbf{Cadencia,} estimada con los 4~W continuos del catálogo y hasta 1,5~J por golpe: \textbf{dos golpes por segundo a 50~°C y uno a 70~°C} como máximo, hasta medir la temperatura en el módulo.
+  \item \textbf{Hielo.} Si el módulo húmedo baja de 0~°C, se puede pegar el eje o el vástago. No se calculó: ensayar un arranque en frío.
+\end{itemize}
+
+\subsection{Por qué dos LDC1101 y no otra opción}
 \begin{table}[H]\centering\small
 \caption{Comparación, todo simulado. Errores de velocidad; ruido con la cuña a 10~mm.}
 \resizebox{\linewidth}{!}{%
@@ -483,48 +497,39 @@ Chasis & el lugar actual & el lugar actual & calar la otra pared & lugar actual;
 \midrule
 Corrido 0,05~mm de costado & casi 0 & casi 0 & hasta 0,25° & 0,03° \\
 Eje que se corre 0,01~mm en 10° & 2,4\,\% & 1,6\,\% & 1,3\,\% & 2 a 4\,\% \\
-Ruido, en 10° & 3,5\,\% & 0,3\,\% & 2,2\,\% & menos de 1\,\% \\
-Ruido, en 20° & 0,9\,\% & menos de 0,3\,\% & 0,5\,\% & menos de 0,5\,\% \\
+Ruido, velocidad media en 10° & 3,5\,\% & 0,3\,\% & 2,2\,\% & menos de 1\,\% \\
+Ruido, velocidad media en 20° & 0,9\,\% & menos de 0,3\,\% & 0,5\,\% & menos de 0,5\,\% \\
 70~°C sin corregir & hasta 2\,\% & 17\,\% & menos de 2\,\% & 0,4\,\% típico \\
 Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\,\% por mT} \\
 \bottomrule
 \end{tabular}}
 \end{table}
-
 \begin{itemize}
-  \item \textbf{Qué lleva.} Dos LDC1101 de 3~$\times$~3~mm, un reloj de 16~MHz y unos 7 capacitores, contra 24 componentes. Son 7 hilos. El kit LDC1101EVM trae una bobina de muestra y sirve para empezar.
-  \item \textbf{Bobinas.} De $-$3° a 43° y de 47° a 143°, 36 vueltas cada una en 6 capas. A 6,5 y 5~MHz, con 220 y 180~pF, dan de 1,4 a 4,6~k$\Omega$ a 70~°C; el chip pide entre 1,25 y 90. Con 4 capas, la chica no llega.
-  \item \textbf{Medir en 20°.} El chip conviene usarlo lento: unas 3 lecturas por tramo. Hay 34° libres antes del golpe a 3~mm y 64° a 10~mm. Como la velocidad cambia en ese tramo, se ajusta una curva y no una recta.
-  \item \textbf{Temperatura.} Límite del chip, 125~°C. El cobre solo mueve la velocidad un 0,3\,\% entre 20 y 70~°C; los capacitores C0G, hasta 2\,\%. La lectura en reposo corrige buena parte.
-  \item \textbf{Por qué no el imán.} Es el circuito más simple y mide la dirección del campo, no su intensidad. Pero a 40~W escapan del solenoide 1 a 3~mT hasta el sensor, según una cuenta con medidas internas supuestas (\texttt{cad/iman}), y el émbolo sigue empujando hasta el golpe.
+  \item \textbf{Se eligió la más fácil que alcanza la precisión:} se programa por SPI, no se graba y la lectura es digital. La contra es que es lenta: hay que medir en 30° a 40° de giro.
+  \item \textbf{El IPS2550 queda como alternativa} si hace falta medir más cerca del golpe. Su placa y sus cuentas están en \texttt{cad/inductivo}.
+  \item \textbf{Por qué no el imán.} A 40~W escapan del solenoide 1 a 3~mT hasta el sensor, según una cuenta con medidas internas supuestas (\texttt{cad/iman}), y el émbolo sigue empujando hasta el golpe.
   \item \textbf{Por qué no uno por lado.} Mide un poco mejor, pero pide dos placas y debilita la pared maciza.
-  \item \textbf{Falta probar} que las dos bobinas no se perturben: comparten un 10\,\% del campo y por eso trabajan a frecuencias distintas. Es el primer ensayo. Falta también dibujar la placa y ubicar los componentes.
 \end{itemize}
 
 \subsection{Riesgos y ensayos antes de mecanizar}
-Con los dos LDC1101, los ensayos 1 y 2 se reemplazan por: placa con las dos bobinas, leer una con la otra apagada y encendida, y seguir si la diferencia es menor que 0,01\,\%. Los ensayos 3 a 6 son los mismos.
-
 \begin{table}[H]\centering\small
-\caption{Orden de los ensayos con el IPS2550 y criterio para seguir.}
+\caption{Orden de los ensayos y criterio para seguir.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{c l l}
 \toprule
  & Ensayo & Sigue si \\
 \midrule
-1 & Kit IPS2550STKIT: programar, leer, apagar la ganancia automática & se lee seno y coseno \\
-2 & Placa propia, sin chasis: inductancia y tensión de la emisora & 1,1 a 1,25~µH; 6 a 11~V \\
-3 & Con el balancín a mano, de 33° a $-$31° & 15~mV o más; ruido menor que 0,2° \\
+1 & Kit LDC1101EVM: leer y programar los registros de la tabla & una lectura cada 0,26~ms \\
+2 & Placa propia: leer una bobina con la otra apagada y encendida & cambia menos de 0,01\,\% \\
+3 & Con el balancín a mano, de 33° a $-$31° & ruido menor que 0,2° \\
 4 & Solenoide disparando al lado & no cambia la lectura \\
-5 & Lo mismo a 70~°C & error de velocidad menor que 2\,\% \\
+5 & Lo mismo a $-$20 y a 70~°C, con arranque en frío & error de velocidad menor que 2\,\% \\
 6 & Golpes contra una pieza de $e$ conocido & $e$ con 5\,\% de error o menos \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\begin{itemize}
-  \item \textbf{Alcance del cálculo.} Metales como chapas; coincide al 3\,\% con la fórmula de una espira frente a una chapa. Las pistas reales, seguidas de punta a punta, dan la misma señal que la usada en los errores, con un corrimiento fijo de hasta 11\,\% del pico, que absorbe la calibración. No incluye el campo del solenoide ni la vibración del brazo.
-  \item \textbf{Falta} terminar la placa: las pistas entre las bobinas, el chip y los cables. El lugar de cada componente ya está verificado.
-\end{itemize}
+\textbf{Alcance del cálculo.} Metales como chapas; coincide al 3\,\% con la fórmula de una espira frente a una chapa. Se supuso permeabilidad 100 para el acero. No incluye el campo del solenoide, la vibración del brazo ni la perturbación entre bobinas. Los errores de la primera tabla usan bobinas con los mismos ángulos y vueltas, pero de contorno ideal. Nada se probó en banco.
 
 \section{Comparación de solenoides}
 \begin{table}[H]\centering\small

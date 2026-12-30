@@ -63,7 +63,7 @@ if __name__=='__main__':
         for c,col in zip(cs,('#b5301c','#1f5fae')):
             for l in capas[c]: a.plot(*np.array(l).T,color=col,lw=1.5,alpha=.85,label=f'capa {c}' if l is capas[c][0] else None)
         a.plot(*np.array(vias).T,'o',mfc='w',mec='k',ms=5); a.set_aspect('equal'); a.set_title(t); a.legend(loc='lower left',fontsize=9); a.set_xlabel('mm'); a.set_xlim(-6.6,7.4); a.set_ylim(-1.6,7.3)
-    f.tight_layout(); f.savefig(os.path.dirname(os.path.abspath(__file__))+'/../../figuras/fig_inductivo.png',dpi=130,bbox_inches='tight')
+    f.tight_layout(); f.savefig(os.path.dirname(os.path.abspath(__file__))+'/../../figuras/fig_inductivo_ips2550.png',dpi=130,bbox_inches='tight')
     import ezdxf; d=ezdxf.new(units=4); m=d.modelspace()
     for c,L in capas.items():
         d.layers.add(f'CAPA_{c}')

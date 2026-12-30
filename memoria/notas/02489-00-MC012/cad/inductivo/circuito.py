@@ -26,4 +26,4 @@ for l in T.capas[6]: b.plot(*np.array([(-x,z) for x,z in l]).T,color='#9a6a00',l
 for n,r in R.items():
     x0,z0,x1,z1=r.bounds; c='#333' if n=='IPS2550' else('#b9c6d6' if n[0]!='c' else '#e8c46a'); b.add_patch(Rectangle((-x1,z0),x1-x0,z1-z0,fc=c,ec='k',lw=.6)); s=n.replace('cable ',''); b.text(-(x0+x1)/2,(z0+z1)/2,s,ha='center',va='center',fontsize=11 if n=='IPS2550' else 6.5,color='w' if n=='IPS2550' else 'k',rotation=90 if z1-z0>x1-x0 and n!='IPS2550' else 0)
 b.add_patch(plt.Circle((0,0),.75,fc='#ccc',ec='k')); b.set_title('Placa vista desde atrás (lado del robot)',fontsize=11); b.set_xlim(-17.2,7.4); b.set_ylim(-2.2,10.6); b.set_xticks([]); b.set_yticks([]); b.plot([-16.6,-11.6],[-1.4]*2,'k',lw=2); b.text(-14.1,-1.1,'5 mm',ha='center',fontsize=9)
-f.tight_layout(); f.savefig(os.path.dirname(os.path.abspath(__file__))+'/../../figuras/fig_circuito.png',dpi=130,bbox_inches='tight')
+f.tight_layout(); f.savefig(os.path.dirname(os.path.abspath(__file__))+'/../../figuras/fig_circuito_ips2550.png',dpi=130,bbox_inches='tight')
