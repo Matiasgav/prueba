@@ -17,7 +17,7 @@ def resorte(q,g=0):          # g: grados que se abre (+) o se baja (-) la pata d
     return cq.Workplane(obj=cq.Compound.makeCompound(o))
 XR=XB-26.67; XT=XR-10.95; XF=28.4;
 XP=punta(33.367); XL=-1.8; LIM=-2*math.degrees(math.atan(-XL/1.5))      # XP: pared donde apoya la punta en reposo; XL: borde del piso que frena el brazo si se lo fuerza
-XE=-2.7; HP=(-3.2,.38,.8); GP=(-3.85,.7,.6); GE=(-2.6,-3.85,-.1,.45); YG=2.; PT2=(-43.5,.3)      # XE: frente del escalón; HP: agujero de Ø1,6, desde el lado ciego, por donde pasa la pata del resorte (x, z, radio); GP: agujero donde queda la punta doblada, detrás de una pared; GE: ranura baja por donde entra, desde el lado de la placa; YG: cara de esa pared; PT2: perno de la tapa
+XE=-2.7; YG=2.; GP=(-3.86,.456,.4); GZ=-.1; PT2=(-43.5,.3)      # XE, YG: frente y cara interna del taco donde engancha la punta del resorte; GP: arriba de la ranura en J de 0,8 mm (x, z, radio), donde queda la punta; GZ: altura del tramo de entrada; PT2: perno de la tapa
 YE=(-6.,6.); YT=(-6.,6.)                      # eje de 1,5 x 12 y perno de la tapa de 2 x 12 (DIN 6325), entran por +Y, el lado de la pared del robot
 cx=lambda x,r,l:cq.Workplane('YZ',origin=(x,0,EJ)).circle(r).extrude(l); cy=lambda x,z,r,y0,y1:cq.Workplane('XZ',origin=(x,y1,z)).circle(r).extrude(y1-y0)
 YA,YB,ZT=-7.,7.,12.5              # costados y cara de arriba del chasis: 14 x 14, como el palpador
@@ -25,8 +25,8 @@ GA=((-41,-32),(-27,-14),(-6,6),(9,20)); GB=((-37,-27),(-22,-8))      # ganchos d
 def chasis():                  # bloque 7075 de una pieza
     c=caja(XT,XF,YA,YB,-1.5,ZT).cut(cx(XT-1,6.65,XB-XT+1)).cut(cx(XB-1,4.8,7.4)).cut(cx(XB,1.1,9))                              # agujero del solenoide, desde atrás
     c=c.cut(caja(XT-1,XB,-3,3,5,20)).cut(caja(XT-1,XB,-3,3,-9,5)).cut(caja(XR+2,XB-1.6,-9,9,EJ-3,EJ+3)).cut(caja(XT-1,XB,-9,-5,EJ-1.6,EJ+1.6))      # ventanas donde el solenoide queda casi a ras
-    c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,-5,5,-9,2.2)))                             # ventana del balancín, con el piso y el escalón
-    c=c.cut(cy(*HP,-9,YG)).cut(cy(*GP,1.2,9)).cut(cy(GE[0],GE[2],GE[3],1.2,9)).cut(cy(GE[1],GE[2],GE[3],1.2,9)).cut(caja(GE[1],GE[0],1.2,9,GE[2]-GE[3],GE[2]+GE[3])).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
+    c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,YG,5,-9,2.2)))                             # ventana del balancín, con el piso y el taco del resorte
+    c=c.cut(cy(*GP,YG-.5,9)).cut(cy(GP[0],GZ,GP[2],YG-.5,9)).cut(caja(GP[0]-GP[2],GP[0]+GP[2],YG-.5,9,GZ,GP[1])).cut(caja(GP[0],XE+.1,YG-.5,9,GZ-GP[2],GZ+GP[2])).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
     c=c.cut(sector(2.05,6.7,.3,4,9).cut(caja(-20,-4.75,3,9,4.2,20)).cut(sector(6.4,9,.3,3,9.5).intersect(caja(-20,-3.5,3,9,0,20)))).cut(pcb(.1)).cut(caja(-10.7,27.4,YP-.1,9,11.1,20)).cut(caja(-5.75,-4.9,YP-.2,YP+.1,EJ-1.4,EJ+1.4))      # ventana de las bobinas y asiento de la placa
     c=c.cut(caja(20.5,27.45,1.9,9,.05,20).cut(caja(24.85,31,0,9,-9,2.55)))                  # bolsillo de los componentes altos, adelante de la ventana del balancín
     c=c.cut(caja(XT-1,-10.4,5.85,9,8.3,20)).cut(caja(XR-3.6,XR,2,9,EJ+2.6,EJ+5.2))      # canal de cables; subida de los cables del solenoide
