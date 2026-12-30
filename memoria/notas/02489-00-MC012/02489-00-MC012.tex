@@ -34,7 +34,7 @@
 \newcommand{\codigo}{02489-00-MC012}          % 02489-00-MC###
 \newcommand{\titulo}{Balancín del impactador de cuñas}
 \newcommand{\autor}{Matías Gaviño}
-\newcommand{\fecha}{29/12/2026}                    % o p. ej. {24/09/2026}
+\newcommand{\fecha}{30/12/2026}                    % o p. ej. {24/09/2026}
 
 %=======================================================================
 %  ESTILO  (no hace falta tocar nada de aquí hasta \begin{document})
@@ -137,7 +137,7 @@
   \item \textbf{El pivote abajo es correcto.} El golpe llega con unos 18° de resbale a
     3~mm y 44° a 10~mm. Con el pivote arriba es peor.
   \item \textbf{Balancín de una sola pieza de acero}, con la forma del M12202 original: brazo recto, brazo de empuje a 87° y
-    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 6~g, con una ranura central para el resorte y el codo relleno, que es lo que mira el sensor.
+    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 6~g, con una ranura central para el resorte. El codo va relleno: del lado del sensor tiene un borde recto y radial, y en el medio, donde empuja el vástago, sigue curvo.
   \item \textbf{Sin vuelo libre:} el vástago empuja directo al balancín hasta la cuña, sin disco ni perno.
   \item \textbf{Solenoide propuesto: Ledex 195203-231, de empuje}, \o13,2~$\times$~26,7~mm. Necesita \textbf{14~mm} de
     alto libre, en lugar de 11. Vida declarada: 25~millones de golpes. Se vende por DigiKey y Mouser.
@@ -146,11 +146,11 @@
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, entero y sin tornillos. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor.
+  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~71,5~mm, de aluminio 7075, entero. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor con sus dos tornillos M1,2. La pared del robot también les tapa la cabeza.
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y dos chips LDC1101, sin imán ni marcas. Cancela el juego lateral. La placa está terminada: circuito, pistas y archivos para fabricarla.
-  \item \textbf{Su precisión, simulada:} cerca de 2\,\% por ruido en la velocidad justo al golpear, midiendo en 30° a 40° de giro, más 2,5\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
+  \item \textbf{Su precisión, simulada:} hasta 1,7\,\% por ruido en la velocidad justo al golpear, midiendo en 30° a 40° de giro, más 1,7\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
   \item \textbf{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C.} El sensor cumple en todo el rango. El solenoide necesita corriente regulada de 2~A y hasta un golpe por segundo a 70~°C, estimado. En frío falta confirmar sus cables y ensayar el arranque.
-  \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen cercano a 2: unos 260~MPa junto al eje.
+  \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen de 1,6: unos 310~MPa junto al eje.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -204,7 +204,8 @@ Pivote al centro de la bola & 14~mm & optimizado, redondeado \\
 Pivote a la punta de empuje, a 87° & 5,8~mm & optimizado; original, 6 \\
 Bola & \o8,6~mm & original, agrandada \\
 Alto del brazo & 3~mm & original \\
-Peso, con la ranura & 6,0~g & calculado \\
+Codo: radio / fondo del escalón / borde & 6,2 / 1,5~mm / 94,5° & definido \\
+Peso, con la ranura & 6,1~g & calculado \\
 Avance del vástago, a 3~mm / a 10~mm & 3,3 / 6,2~mm & calculado \\
 Eje del solenoide a la cara del chasis & 6,8~mm & definido \\
 Entrehierro al golpear, a 3~mm / a 10~mm & 3,4 / 0,5~mm & calculado \\
@@ -213,7 +214,7 @@ Agujero del resorte en el brazo, desde el eje & \o0,5~mm, a 3,2~mm & definido \\
 Enganche en el chasis: tras el eje / de la cara & \o1,6~mm, a 3,2 / 1,9~mm & definido \\
 Giro hasta 3~mm / hasta 10~mm & 34° / 64° & calculado \\
 Giro máximo, forzado & 100° bajo la horizontal & calculado \\
-Chasis: alto / ancho / largo & 14 / 14 / 70~mm & definido \\
+Chasis: alto / ancho / largo & 14 / 14 / 71,5~mm & definido \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -283,11 +284,11 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \begin{itemize}
   \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo (47~mm) y el barrido de la bola (18~mm).
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza (\texttt{cad/retencion.py}). La prueba incluye la pared del robot. El émbolo solo retrocede hasta la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 7 (\texttt{cad/retencion.py}). La prueba incluye la pared del robot. El émbolo retrocede hasta la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
   \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm y 38~mm de fondo desde atrás, una ventana pasante para el balancín y agujeros desde el costado del robot. Abajo el solenoide queda a 0,15~mm de la cara, por eso esa ventana llega hasta atrás.
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
   \item \textbf{Pared del robot.} Es la barrera que los encierra: tiene que ser maciza, tapar los dos agujeros y la placa del sensor, y quedar apoyada. Con más de 0,5~mm de separación el eje pierde apoyo del lado ciego. Fuera del robot, el eje y la tapa se pueden salir.
-  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) la pared calada por el sensor llega a unos 260~MPa, contra unos 500 de fluencia del 7075, y el eje cede 0,04~mm. Dos mallas dan lo mismo. En las aristas vivas hay picos puntuales mayores: redondearlas con 0,2~mm o más. Falta la fatiga (\texttt{cad/resistencia}).
+  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) la pared calada por el sensor llega a unos 310~MPa, contra unos 500 de fluencia del 7075, y el eje cede 0,04~mm. Con dos mallas da 286 y 313~MPa. En las aristas vivas hay picos puntuales mayores: redondearlas con 0,2~mm o más. Falta la fatiga (\texttt{cad/resistencia}).
   \item \textbf{Falta definir} cómo se fija el módulo al robot. 
 \end{itemize}
 
@@ -309,7 +310,35 @@ Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero d
   \item \textbf{Por qué dos bobinas.} Con una sola, acercarse 0,05~mm de costado y girar dan el mismo cambio. Con dos hay dos datos y se despejan los dos.
   \item \textbf{Robustez.} Sin imán, sin contacto y sin luz. El polvo no metálico no lo afecta. El chip es de Texas Instruments, de $-$40 a 125~°C.
   \item \textbf{Encierro.} La placa entra desde el lado del robot y no pasa hacia el balancín, porque la ventana es más chica. La pared del robot la tapa por atrás. Rellenar con resina blanda, apta para $-$40~°C, el hueco detrás de los chips para que no vibre. La resina no es la que la retiene.
-  \item \textbf{Nada se mueve de lugar.} La placa ocupa el mismo hueco del chasis. Se repitieron en el modelo 3D las pruebas de choque, montaje y encierro, y la resistencia alrededor del eje: sin cambios.
+  \item \textbf{Sujeción.} Dos tornillos M1,2~$\times$~3 de cabeza cilíndrica ranurada (DIN 84) la aprietan contra el chasis, donde es macizo. Entre la cabeza y la pared del robot quedan 0,7~mm: aunque se aflojen, no salen. Ponerles trabarrosca para que no vibren. Accu lista el de 2,4~mm, que también sirve; falta confirmar el de 3.
+  \item \textbf{Contorno.} Una sola cuña redondeada, sin orejas ni puntas. Las bobinas son arcos concéntricos con el eje y rectas paralelas a la radial que las separa. El chasis se alargó 1,5~mm para el tornillo de adelante.
+  \item \textbf{Se repitieron en el modelo 3D} las pruebas de choque, montaje y encierro, y la resistencia alrededor del eje.
+\end{itemize}
+
+\subsection{Forma del codo}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{fig_balancin.png}
+\caption{Balancín del lado del sensor: el escalón tiene el borde recto y radial. Atrás asoma el perfil curvo, donde empuja el vástago.}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Formas de codo simuladas con las mismas bobinas. Error máximo de velocidad en 10°.}
+\begin{tabular}{l c c}
+\toprule
+Codo & Eje que se corre 0,01~mm & 70~°C sin corregir \\
+\midrule
+Anterior, radio 5,6~mm, curvo & 2,4\,\% & 2,2\,\% \\
+Radio 6,2~mm, curvo & 1,7\,\% & 1,6\,\% \\
+\textbf{Radio 6,2~mm, borde recto a 95° en un escalón} & \textbf{1,6\,\%} & \textbf{1,9\,\%} \\
+Lo mismo, con el borde a 92° & 1,6\,\% & 3,4\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item \textbf{Lo que mejora la medición es el radio mayor.} El borde recto no la cambia casi, pero es más fácil de mecanizar y de controlar.
+  \item \textbf{Nada sobresale del perfil curvo.} El escalón, de 1,5~mm de fondo, se fresa de costado en una sola toma.
+  \item \textbf{El borde no puede ir más adentro de 94°:} a 92° el error por temperatura casi se duplica. El modelo final usa 94,5°.
+  \item \textbf{El golpe no cambia:} la inercia sube 0,8\,\%.
 \end{itemize}
 
 \subsection{Verificación contra la hoja del LDC1101}
@@ -324,11 +353,11 @@ Hoja de Texas Instruments SNOSD01D. Los valores propios salen de simular las pis
 \midrule
 Alimentación & 1,71 a 3,46~V & 3,3~V & 5 \\
 Temperatura de la juntura & $-$40 a 125~°C & $-$20 a 70~°C de ambiente & 5 \\
-Frecuencia de la bobina & 0,5 a 10~MHz & 8,0 a 8,2 y 5,8 a 6,1~MHz & 6 \\
-Resistencia equivalente, bobina 1 & 1,1 a 3,3~k$\Omega$ con 300~µA & 1,5 a 2,5~k$\Omega$ & 37 \\
-Resistencia equivalente, bobina 2 & 2,1 a 6,5~k$\Omega$ con 150~µA & \textbf{2,2 a 6,4~k$\Omega$, justo} & 37 \\
+Frecuencia de la bobina & 0,5 a 10~MHz & 9,5 a 9,7 y 7,3 a 7,7~MHz & 6 \\
+Resistencia equivalente, bobina 1 & 1,1 a 3,3~k$\Omega$ con 300~µA & 1,36 a 2,25~k$\Omega$ & 37 \\
+Resistencia equivalente, bobina 2 & 2,1 a 6,5~k$\Omega$ con 150~µA & 2,16 a 6,24~k$\Omega$, con R2 & 37 \\
 Reloj & 1 a 16~MHz, 40 a 60\,\%, flanco menor que 5~ns & 16~MHz & 6 \\
-Reloj contra frecuencia medida & más de 4 veces & 7,8, dividiendo por 4 & 37, 38 \\
+Reloj contra frecuencia medida & más de 4 veces & 6,6, dividiendo por 4 & 37, 38 \\
 Tiempo por lectura & $(55+16\cdot256)/f$ & 0,26~ms & 37 \\
 Un solo bus para los dos & una pata CSB por chip & CS1 y CS2 & 4 \\
 Capacitor en CLDO & 15~nF & 15~nF & 4 \\
@@ -341,8 +370,10 @@ Alto máximo & 1,0~mm & entra con 0,5~mm de sobra & -- \\
 
 \begin{itemize}
   \item \textbf{Resistencia equivalente.} No es la del cable, que es de pocos ohm. Es $(\omega L)^2/R$: en resonancia, una bobina chica vista desde el chip parece de miles de ohm.
-  \item \textbf{Lo más ajustado} es la bobina 2 a $-$20~°C con el balancín a 10~mm: 6,4 contra 6,5~k$\Omega$. Si en banco se pasa, se baja la corriente por programa en esa zona.
-  \item \textbf{Frecuencias distintas.} Las bobinas comparten cerca del 10\,\% del campo. Separadas 2~MHz no deberían engancharse. \textbf{Es lo primero a ensayar.}
+  \item \textbf{R2, de 20~k$\Omega$, va en paralelo con la bobina 2.} Sola variaba de 2,4 a 9,1~k$\Omega$ y se salía del rango. Quedan 3\,\% de margen abajo y 4\,\% arriba, con el acero supuesto: \textbf{medirlo en banco}. Si se pasa, se cambia la corriente por programa.
+  \item \textbf{La bobina 1 queda a 3\,\% del límite de 10~MHz.} Las pistas y las patas suman capacidad y la bajan. Si en banco se acerca, subir C11.
+  \item \textbf{Frecuencias distintas.} Las bobinas comparten parte del campo. Separadas 2~MHz no deberían engancharse. \textbf{Es lo primero a ensayar.}
+  \item \textbf{Es SPI, no I2C.} El chip no tiene dirección. Los dos comparten reloj, entrada y salida, y cada uno tiene su cable de selección (CS1 y CS2). Con 3,3~V y masa son 7 cables.
 \end{itemize}
 
 \subsection{Circuito, placa y programación}
@@ -362,24 +393,47 @@ Alto máximo & 1,0~mm & entra con 0,5~mm de sobra & -- \\
 \toprule
 U1, U2 & LDC1101DRCR & VSON de 10 patas, 3~$\times$~3~mm \\
 Y1 & oscilador de 16~MHz, 3,3~V, $-$40 a 85~°C & 2,0~$\times$~1,6~mm, frecuencia fija \\
-C11 / C21 & 150 / 130~pF & 0402, C0G, 1\,\% \\
+C11 / C21 & 130 / 82~pF & 0402, C0G, 1\,\% \\
 C13, C23 & 15~nF & 0402, X7R \\
 C12, C22, C5 & 100~nF & 0402, X7R \\
 C14, C24 & 1~µF & 0402, X7R \\
 R1 & 33~$\Omega$ & 0402 \\
+R2 & 20~k$\Omega$ & 0402, 1\,\% \\
+Tornillos & 2, M1,2~$\times$~3, DIN 84 & acero inoxidable \\
 Cable & 7 hilos de hasta 0,3~mm con la aislación, PTFE & \\
 \midrule
-Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más & pista 0,1~mm, separación 0,09~mm \\
-Agujeros & 0,15~mm, corona de 0,3~mm & pasantes \\
-Bobina 1 & 36 vueltas, 6 por capa, de $-$3° a 42° & 2,5 a 2,6~µH \\
-Bobina 2 & 36 vueltas, 6 por capa, de 47° a 143° & 5,3 a 5,8~µH \\
+Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más & pista 0,1~mm, separación 0,1~mm \\
+Agujeros & 0,2~mm, corona de 0,45~mm & pasantes \\
+Bobina 1 & 30 vueltas, 5 por capa, de 0 a 43° & 2,1 a 2,2~µH \\
+Bobina 2 & 36 vueltas, 6 por capa, de 48 a 143° & 5,2 a 5,9~µH \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Archivos listos para cotizar} en \texttt{cad/inductivo/placa}: proyecto de KiCad, gerbers, taladrado y posiciones. El control de reglas de KiCad da 0 errores y 0 conexiones faltantes; quedan 22 avisos porque las huellas no vienen de una biblioteca. Las patas se compararon con la página 4 de la hoja.
-  \item \textbf{El fabricante} tiene que confirmar los agujeros de 0,15~mm y la separación de 0,09~mm.
+  \item \textbf{Archivos listos para cotizar} en \texttt{cad/inductivo/placa}: proyecto de KiCad, gerbers, taladrado y posiciones. El control de reglas de KiCad da 0 errores y 0 conexiones faltantes; quedan 25 avisos porque las huellas no vienen de una biblioteca. Las patas se compararon con la página 4 de la hoja.
+  \item \textbf{El fabricante} tiene que confirmar las 6 capas en 0,8~mm de espesor: una página de JLCPCB da 1,0~mm como mínimo.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Reglas IPC aplicadas. Valores en mm.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l l}
+\toprule
+ & Pide & Diseño & Norma \\
+\midrule
+Separación en capas internas, hasta 15~V & 0,05 & 0,10 & IPC-2221, B1 \\
+Separación en capas externas, sin barniz & 0,10 & 0,10 & IPC-2221, B2 \\
+Separación entre patas de componentes & 0,13 & 0,13 desde las pistas & IPC-2221, A6 \\
+Corona para agujero de 0,15 terminado & 0,45 & 0,45 & IPC-2221: $a+2b+c$ \\
+Anillo de cobre mínimo, afuera / adentro & 0,050 / 0,025 & 0,125 nominal & IPC-6012, clase 3 \\
+Cobre al borde & 0,2 & 0,2 & fabricante \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{itemize}
+  \item \textbf{Los agujeros anteriores no cumplían:} con 0,15~mm y corona de 0,3 no quedaba lugar para el error de taladrado.
+  \item \textbf{Alcance.} Las normas son pagas y no se leyeron completas. Los valores salen de resúmenes públicos de \href{https://www.protoexpress.com/kb/ipc-class-3-pcb-design-and-manufacturing-standards/}{Sierra Circuits}, \href{https://resources.altium.com/p/meeting-standards-ipc-6012-class-3-annular-ring}{Altium} y \href{https://philipmcgaw.com/creepage-and-clearance/}{P.~McGaw}. La tolerancia de fabricación usada, $c=0{,}2$~mm, no se pudo confirmar. Pedir al fabricante la revisión contra IPC-6012.
 \end{itemize}
 
 \begin{table}[H]\centering\small
@@ -408,13 +462,13 @@ Comprobar primero que 0x3F devuelva D4h. En cada lectura se leen 0x38, 0x39 y 0x
  & Ángulo & Velocidad en 10° & Velocidad en 20° \\
 \midrule
 Balancín 0,05~mm hacia un costado & casi 0 & casi 0 & casi 0 \\
-Balancín 0,15~mm hacia un costado & 0,2° & 0,9\,\% & -- \\
-Eje corrido 0,02~mm, fijo & 0,5° & 2,0\,\% & -- \\
-Eje que se corre 0,01~mm durante la medición & -- & 2,5\,\% & -- \\
+Balancín 0,15~mm hacia un costado & 0,13° & 0,6\,\% & -- \\
+Eje corrido 0,02~mm, fijo & 0,33° & 1,2\,\% & -- \\
+Eje que se corre 0,01~mm durante la medición & -- & 1,7\,\% & -- \\
 \midrule
-50~°C sin corregir & 0,4° & 1,5\,\% & 1,2\,\% \\
-70~°C sin corregir & 0,7° & 2,4\,\% & 2,1\,\% \\
-$-$20~°C sin corregir & 0,5° & 2,0\,\% & 1,7\,\% \\
+50~°C sin corregir & 0,4° & 1,1\,\% & 1,1\,\% \\
+70~°C sin corregir & 0,7° & 1,9\,\% & 1,9\,\% \\
+$-$20~°C sin corregir & 0,5° & 1,5\,\% & 1,5\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -425,8 +479,8 @@ $-$20~°C sin corregir & 0,5° & 2,0\,\% & 1,7\,\% \\
 \toprule
 Cuña y tramo & Lecturas & Velocidad media & Velocidad justo al golpear \\
 \midrule
-A 3~mm, 20° & 10 & 1,0\,\% & 3,8\,\% \\
-\textbf{A 3~mm, 30°} & 16 & 0,5\,\% & \textbf{1,9\,\%} \\
+A 3~mm, 20° & 10 & 0,7\,\% & 2,6\,\% \\
+\textbf{A 3~mm, 30°} & 16 & 0,4\,\% & \textbf{1,3\,\%} \\
 A 10~mm, 20° & 6 & 1,3\,\% & 4,6\,\% \\
 \textbf{A 10~mm, 40°} & 12 & 0,5\,\% & \textbf{1,7\,\%} \\
 \bottomrule
@@ -449,7 +503,7 @@ A 10~mm, 20° & 6 & 1,3\,\% & 4,6\,\% \\
   e=-\frac{\omega_{\text{después}}}{\omega_{\text{antes}}}
 \end{equation}
 \begin{itemize}
-  \item \textbf{Error esperado en $e$: 3 a 4\,\%,} estimado. Los dos tramos pasan por los mismos ángulos, así que los errores fijos casi se cancelan; quedan el ruido y el movimiento del eje. Repetir el golpe y promediar baja el ruido.
+  \item \textbf{Error esperado en $e$: cerca de 3\,\%,} estimado. Los dos tramos pasan por los mismos ángulos, así que los errores fijos casi se cancelan; quedan el ruido y el movimiento del eje. Repetir el golpe y promediar baja el ruido.
   \item \textbf{Alcance.} Vale si la cuña no se mueve; si está floja, $e$ mezcla cuña y apoyo, que es justo lo que se quiere distinguir. Si el rebote es corto, hay menos lecturas y más error.
 \end{itemize}
 
@@ -462,7 +516,7 @@ A 10~mm, 20° & 6 & 1,3\,\% & 4,6\,\% \\
  & A $-$20~°C & A 70~°C \\
 \midrule
 Chips del sensor ($-$40 a 125~°C) & cumple & cumple \\
-Bobinas del sensor & cumple, justo en la 2 & cumple \\
+Bobinas del sensor & cumple & cumple, justo en la 2 \\
 Capacitores, reloj, placa y cable & cumple, con los de la lista & cumple, con los de la lista \\
 Solenoide, resistencia (9,56~$\Omega$ a 20~°C) & 8,1~$\Omega$ & 11,4~$\Omega$ \\
 Solenoide, bobina (130~°C máximo) & sin límite inferior en el catálogo: \textbf{consultar} & \textbf{limita la cadencia} \\
@@ -496,8 +550,8 @@ Calibración & ángulo y separación & ángulo, separación y temperatura & áng
 Chasis & el lugar actual & el lugar actual & calar la otra pared & lugar actual; imán en el balancín \\
 \midrule
 Corrido 0,05~mm de costado & casi 0 & casi 0 & hasta 0,25° & 0,03° \\
-Eje que se corre 0,01~mm en 10° & 2,4\,\% & 1,6\,\% & 1,3\,\% & 2 a 4\,\% \\
-Ruido, velocidad media en 10° & 3,5\,\% & 0,3\,\% & 2,2\,\% & menos de 1\,\% \\
+Eje que se corre 0,01~mm en 10° & 1,7\,\% & 1,6\,\% & 1,3\,\% & 2 a 4\,\% \\
+Ruido, velocidad media en 10° & 3,8\,\% & 0,3\,\% & 2,2\,\% & menos de 1\,\% \\
 Ruido, velocidad media en 20° & 0,9\,\% & menos de 0,3\,\% & 0,5\,\% & menos de 0,5\,\% \\
 70~°C sin corregir & hasta 2\,\% & 17\,\% & menos de 2\,\% & 0,4\,\% típico \\
 Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\,\% por mT} \\
@@ -509,6 +563,30 @@ Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\
   \item \textbf{El IPS2550 queda como alternativa} si hace falta medir más cerca del golpe. Su placa y sus cuentas están en \texttt{cad/inductivo}.
   \item \textbf{Por qué no el imán.} A 40~W escapan del solenoide 1 a 3~mT hasta el sensor, según una cuenta con medidas internas supuestas (\texttt{cad/iman}), y el émbolo sigue empujando hasta el golpe.
   \item \textbf{Por qué no uno por lado.} Mide un poco mejor, pero pide dos placas y debilita la pared maciza.
+\end{itemize}
+
+\subsection{Cables que salen del módulo: propuesta}
+El módulo va a llevar además un acelerómetro en el palpador, un micrófono y el disparo del solenoide.
+
+\begin{table}[H]\centering\small
+\caption{Cables con todo incluido. Todavía sin diseñar.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l c l}
+\toprule
+Estrategia & Cables & Qué lleva \\
+\midrule
+Como está, sumando los otros sensores & 12 & 7 de hoy, 1 del acelerómetro, 2 del micrófono y 2 del solenoide \\
+Sensores analógicos y un conversor en el módulo & 8 & alimentación (2), SPI (4) y solenoide (2) \\
+Microcontrolador en el módulo, solenoide manejado desde afuera & 6 & alimentación (2), par RS-485 (2) y solenoide (2) \\
+\textbf{Microcontrolador y manejo del solenoide en el módulo} & \textbf{4} & 28~V, masa y par RS-485 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{itemize}
+  \item \textbf{Recomendada: la de 4.} Las señales chicas no salen del módulo, y el par diferencial tolera mejor el pulso de 2~A.
+  \item \textbf{El micrófono, el golpe y el ángulo quedan con el mismo reloj,} porque los lee el mismo chip.
+  \item \textbf{No hace falta un enlace rápido.} Se graba el golpe y se manda después: 100~ms son unos 17~kB (ángulo 24~kB/s, un eje de aceleración 53 y sonido 96).
+  \item \textbf{Falta comprobar} el lugar: esta placa no alcanza para el manejo del solenoide y probablemente haga falta una segunda.
 \end{itemize}
 
 \subsection{Riesgos y ensayos antes de mecanizar}
@@ -529,7 +607,7 @@ Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\
 \end{tabular}}
 \end{table}
 
-\textbf{Alcance del cálculo.} Metales como chapas; coincide al 3\,\% con la fórmula de una espira frente a una chapa. Se supuso permeabilidad 100 para el acero. No incluye el campo del solenoide, la vibración del brazo ni la perturbación entre bobinas. Los errores de la primera tabla usan bobinas con los mismos ángulos y vueltas, pero de contorno ideal. Nada se probó en banco.
+\textbf{Alcance del cálculo.} Metales como chapas; coincide al 3\,\% con la fórmula de una espira frente a una chapa. Se supuso permeabilidad 100 para el acero. No incluye el campo del solenoide, la vibración del brazo ni la perturbación entre bobinas. Los errores salen de las pistas reales, sin los tornillos de la placa. Nada se probó en banco.
 
 \section{Comparación de solenoides}
 \begin{table}[H]\centering\small

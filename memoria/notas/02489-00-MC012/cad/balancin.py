@@ -2,7 +2,7 @@
 pivote en el origen, espesor según Y, brazo hacia +X, golpe hacia -Z. Requiere cadquery."""
 import os,re,math,json,cadquery as cq
 D=os.path.dirname(os.path.abspath(__file__)); RHO=7.85e-3
-RAN=(-9.,5.8); E=8.; R=14.; RB=4.3; RS=5.6; AL=math.radians(87); U=(math.cos(AL),math.sin(AL)); P=(5.8*U[0],5.8*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
+RAN=(-9.,5.8); E=8.; R=14.; RB=4.3; RS=6.2; BT=94.5; ESC=1.5; AL=math.radians(87); U=(math.cos(AL),math.sin(AL)); P=(5.8*U[0],5.8*U[1]); so=lambda s,o:(s*U[0]-o*U[1],s*U[1]+o*U[0])   # so: largo sobre el brazo de empuje, corrimiento hacia atrás
 def balancin(ranura=True):
     # misma forma que el original: brazo recto de 3 mm, cabeza de bola y curva suave detrás de la punta
     pris=lambda L,e:cq.Workplane('XZ',origin=(0,e/2,0)).polyline(L).close().extrude(e)
@@ -15,6 +15,8 @@ def balancin(ranura=True):
         return s.newObject([e]).fillet(r)
     s=fil(s,1.666,1.5,1.5); s=fil(s,R-math.sqrt(RB**2-1.5**2),1.5,1.5)
     s=s.union(cil((0,0),RS).intersect(pris([(0,0),(12,0),(12,12),(.63,12)],E))).clean()       # codo relleno hasta RS: es el metal que miran las bobinas
+    if ranura:                            # escalón del lado de la placa (+Y): sector limpio para las bobinas, borde radial a BT y arco de radio RS; el resto queda ESC más abajo y conserva el perfil curvo donde apoya el vástago
+        t=math.radians(BT); L=[(0,0),(12*math.cos(t),12*math.sin(t)),(-9,12),(-9,-1.5),(0,-1.5)]; m=pris([(0,0),(9,9),(12*math.cos(t),12*math.sin(t))],E).cut(cil((0,0),RS)).union(pris([(0,0),L[1],L[2],(-9,0)],E)).cut(cil((0,0),1.5)); s=s.cut(m.intersect(cq.Workplane('XY').box(40,ESC,40,centered=(True,False,True)).translate((0,E/2-ESC,0)))).clean()
     if ranura:                            # ranura de 4 mm fresada desde abajo, hasta 2,3 mm sobre el eje
         s=s.cut(cq.Workplane('XY').box(RAN[1]-RAN[0],4.,21.7).edges('|Z').fillet(1.95).translate(((RAN[0]+RAN[1])/2,0,2.3-21.7/2)))
         s=s.cut(cq.Workplane('XZ',origin=(3.2,0,0)).circle(.25).extrude(E))      # agujero de 0,5 en un costado: punta doblada del resorte

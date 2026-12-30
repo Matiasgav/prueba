@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2026-12-30T12:56:36+00:00"
+    "CreationDate": "2026-12-30T13:25:12+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -14,8 +14,8 @@
       "Revision": "rev?"
     },
     "Size": {
-      "X": 22.7988,
-      "Y": 10.35
+      "X": 28.75,
+      "Y": 12.2
     },
     "LayerNumber": 6,
     "BoardThickness": 0.8,
@@ -24,16 +24,16 @@
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.09,
-      "PadToTrack": 0.09,
-      "TrackToTrack": 0.09,
+      "PadToPad": 0.099,
+      "PadToTrack": 0.099,
+      "TrackToTrack": 0.099,
       "MinLineWidth": 0.1
     },
     {
       "Layers": "Inner",
-      "PadToPad": 0.09,
-      "PadToTrack": 0.09,
-      "TrackToTrack": 0.09,
+      "PadToPad": 0.099,
+      "PadToTrack": 0.099,
+      "TrackToTrack": 0.099,
       "MinLineWidth": 0.1,
       "TrackToRegion": 0.1,
       "RegionToRegion": 0.1
@@ -73,6 +73,11 @@
     {
       "Path": "sensor-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "sensor-F_Silkscreen.gto",
+      "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
