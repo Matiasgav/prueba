@@ -32,7 +32,7 @@ memoria/
 | [02489-00-MC009](pdf/02489-00-MC009.pdf) | Geometría de ranuras estatóricas en generadores ≥ 20 MW | 30/09/2026 |
 | [02489-00-MC010](pdf/02489-00-MC010.pdf) | Evaluación de la cámara NanEyeC | 01/10/2026 |
 | [02489-00-MC012](pdf/02489-00-MC012.pdf) | Balancín del impactador de cuñas: golpe a 3 a 10 mm | 29/12/2026 |
-| [02489-00-MC013](pdf/02489-00-MC013.pdf) | Palpador de aceleración de la cuña | 30/12/2026 | Matías Gaviño |
+| [02489-00-MC013](pdf/02489-00-MC013.pdf) | Palpador de aceleración de la cuña | 30/12/2026 |
 
 ## Escribir una nota nueva
 
