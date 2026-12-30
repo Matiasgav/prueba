@@ -147,7 +147,7 @@
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
   \item \textbf{Módulo completo: 14~$\times$~15,4~$\times$~79,1~mm}, con carcasa. El chasis es un solo bloque de aluminio 7075, de 77,4~mm de largo. No vuelve a los 71,5 de antes: ese largo era sin el manejo del solenoide ni la fuente.
-  \item \textbf{Carcasa de plástico negro:} solo el perímetro, sin piso ni techo, de 0,8~mm. Entra desde el lado del golpe y traba con seis ganchos, más un cordón de adhesivo. Encierra el eje, el perno, los tornillos y la placa, y evita que el aluminio toque la ranura. Falta elegir el material.
+  \item \textbf{Carcasa de plástico negro:} solo el perímetro, sin piso ni techo, de 0,8~mm. Entra desde el lado del golpe y traba con seis ganchos, más un cordón de adhesivo. Encierra el eje, el perno, los tornillos y la placa, y evita que el aluminio toque la ranura. Material: \textbf{PEEK negro sin carga}, aislante. A los costados, el metal queda 0,85~mm o más por adentro del plástico.
   \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. En una sola placa quedan el microcontrolador, el sensor del balancín, el manejo del solenoide y las entradas del acelerómetro y del micrófono.
   \item \textbf{Una sola placa, con espacio suficiente.} Todas las piezas entran sin tocarse, en las dos caras. \textbf{Las pistas no están trazadas:} se hace después, cuando la lista de componentes esté firme.
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y un chip LDC1612, sin imán ni marcas. Cancela el juego lateral.
@@ -309,29 +309,34 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
   \item \textbf{Traba.} Seis ganchos rectos de 1~mm: cuatro sobre la cara de arriba y dos sobre el piso del canal de cables. Al entrar, el plástico se estira hasta 2,1\,\%, calculado por elementos finitos (\texttt{cad/resistencia/carcasa.py}).
   \item \textbf{Los ganchos solos no alcanzan.} Abrirlos todos a la vez pide unos 30~N, y 10~N hacia afuera frente a la placa abren la pared 1,3 a 1,7~mm. Dentro de la ranura no puede abrirse. Para que afuera tampoco salga, \textbf{poner un cordón de adhesivo} en el labio y frente a la placa, después de probar el módulo. Los ganchos la retienen aunque el adhesivo falle.
   \item \textbf{Cables.} Las dos salidas están abiertas hacia arriba: la carcasa se pone con los cables ya soldados.
-  \item \textbf{Contacto.} La carcasa sobresale 0,1~mm del lado del golpe y 0,85 del otro: apoya el plástico, no el metal.
+  \item \textbf{El metal no toca la ranura.} Medido en el modelo, el metal queda 0,85~mm o más por adentro del plástico a los costados, en las puntas y, salvo la bola, arriba (0,4). Solo la bola sale, para golpear la cuña.
+  \item \textbf{Punto débil: la cara del golpe.} Ahí el plástico sobresale apenas 0,1~mm: con desgaste o una rebaba, el chasis podría tocar. Se propone anodizar duro el chasis como segunda barrera aislante. Falta ver su efecto en las medidas y en la fatiga.
   \item \textbf{Contra.} Sin techo, el polvo entra por la ventana del balancín. A cambio, el solenoide se enfría mejor que tapado.
 \end{itemize}
 
 \textbf{Clips de Accu, evaluados y descartados.} Los \emph{snap rivets} para agujero de 2,1~mm (\href{https://www.accu.co.uk/snap-rivets/588739-HSR-4-2-2-4-2-V3-N}{HSR-4.2-2.4-2-V3-N}, nylon negro) tienen la cabeza de \o4,2~$\times$~1,2~mm: no queda embutida en una pared de 0,8. Se sacan con 3~kgf cada uno, son piezas sueltas y la ficha los marca discontinuados.
 
 \begin{table}[H]\centering\small
-\caption{Materiales posibles para la carcasa, todos negros.}
+\caption{Materiales aislantes para la carcasa. Son valores de catálogo, de fabricantes y normas distintos.}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l l l}
+\begin{tabular}{l l l l}
 \toprule
-Material & Estiramiento a la rotura & Comentario \\
+Material & Estira hasta romper & Agua, saturado & Comentario \\
 \midrule
-PEEK negro (\href{https://www.ensingerplastics.com/en/shapes/peek-tecapeek-black}{TECAPEEK black}) & 3\,\% & justo: el gancho pide 2,1\,\% \\
-PEEK negro médico (\href{https://www.ensingerplastics.com/en-sg/shapes/medical-peek-tecapeek-mt-black}{TECAPEEK MT black}) & 13\,\% & \textbf{recomendado si va en PEEK} \\
-POM-C negro (\href{https://ensingerplastics.com/en/shapes/acetal-tecaform-ah-black}{TECAFORM AH black}) & sin confirmar & más barato, para el primer prototipo \\
+\textbf{PEEK negro médico} (\href{https://www.ensingerplastics.com/en-sg/shapes/medical-peek-tecapeek-mt-black}{TECAPEEK MT black}) & 13\,\% & sin dato & \textbf{elegido} \\
+PEEK natural, beige (\href{https://www.victrex.com/en/downloads/datasheets/victrex-peek-450g}{Victrex 450G}) & 25\,\% & 0,45\,\% & alternativa; 23~kV/mm con 2~mm de espesor \\
+PEEK negro común (\href{https://www.ensingerplastics.com/en/shapes/peek-tecapeek-black}{TECAPEEK black}) & 3\,\% & sin dato & descartado: el gancho pide 2,1\,\% \\
+PAI (\href{https://docs.rs-online.com/21ce/A700000008781487.pdf}{Torlon 4203}) & 10\,\% & 4,4\,\% & descartado: crece con la humedad \\
+PPSU negro (Röchling Sustason) & 30\,\% & sin dato & menos rígido (2500~MPa); no figura en RapidDirect \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Sin fibra de carbono ni de vidrio.} Con carga es más quebradizo, y la de carbono conduce y perturbaría las bobinas.
-  \item \textbf{Fabricación.} RapidDirect mecaniza \href{https://www.rapiddirect.com/materials/peek-cnc-machining/}{PEEK negro} con pared mínima de 0,8~mm. Su \href{https://www.rapiddirect.com/blog/cnc-thin-wall-machining-guide/}{guía de paredes finas} pide 1,0 como mínimo en plásticos y recomienda 1,5. \textbf{Consultarles los 0,8~mm} antes de cotizar. El labio y los ganchos piden una fresa en T; si es más barato, sirve inyectada o impresa para el prototipo.
+  \item \textbf{Por qué PEEK.} Aísla, casi no absorbe agua y se estira varias veces más de lo que pide el gancho. El PAI es más rígido, pero \href{https://drakeplastics.com/frequently-asked-questions/}{puede crecer un 0,5\,\%} con mucha humedad y calor: 0,4~mm en este largo.
+  \item \textbf{Qué pedir.} PEEK negro \textbf{sin carga}, con certificado del material, 10\,\% o más de estiramiento a la rotura y resistividad medida en ese color. El negro lleva pigmento, y no se encontró su dato eléctrico. Si no lo consiguen, PEEK natural beige.
+  \item \textbf{Nunca con fibra de carbono,} que conduce y perturbaría las bobinas. Tampoco con vidrio, que lo hace más quebradizo.
+  \item \textbf{Fabricación.} RapidDirect mecaniza \href{https://www.rapiddirect.com/materials/peek-cnc-machining/}{PEEK negro} con pared mínima de 0,8~mm. Su \href{https://www.rapiddirect.com/blog/cnc-thin-wall-machining-guide/}{guía de paredes finas} pide 1,0 como mínimo en plásticos y recomienda 1,5. \textbf{Consultarles los 0,8~mm} antes de cotizar. El labio y los ganchos piden una fresa en T.
   \item \textbf{No se ensayó} la traba ni el golpe contra el plástico.
 \end{itemize}
 
