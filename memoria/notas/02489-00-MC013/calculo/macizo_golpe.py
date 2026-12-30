@@ -1,7 +1,7 @@
 """Golpe sobre el brazo macizo, con sus modos propios (cad/macizo_fe.py modos): contacto de Hertz que puede abrirse, roce del perno como resorte de adherencia.  macizo_golpe.py archivo_de_modos k_estatica"""
 import sys,io,contextlib,json,math,perfil as F; arg=sys.argv[1:]; sys.argv=['x']
 with contextlib.redirect_stdout(io.StringIO()): from transferencia import *
-KB=KC*float(__import__('os').environ.get('FK','1'))         # contacto: FK 1 a 4, del perno apoyado en una punta al apoyo en toda la línea
+KB=KC*float(__import__('os').environ.get('FK','1'))         # contacto PEEK contra la cuña: FK 0,26 apoyado en una punta (cuña torcida), 1 intermedio, 9,5 apoyado en toda la línea
 @nb.njit(cache=True)
 def modal(tw,w,vw,h,N,om,pt,ps,z,F0,K,cr,chi,kf):      # q'' + 2 z om q' + om2 q = pt (f-F0);  a_sensor = sum ps q''.  cr: flexibilidad local que no traen los modos
     n=len(om); q=np.zeros(n); v=np.zeros(n); d0=(F0/K)**(2/3)+cr*F0; M=N//20; a=np.empty(M); fc=np.empty(M); j=0; f=F0

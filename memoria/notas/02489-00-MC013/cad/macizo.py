@@ -2,7 +2,7 @@
 Uso: macizo.py [verificar i k | piezas]"""
 import sys,os,math,itertools,numpy as np,cadquery as cq
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/../calculo'); import perfil as F
-F.R=1.; F.CT=(-16.6,-8.8); F.RC=math.hypot(*F.CT); F.AC=math.atan2(-F.CT[1],-F.CT[0]); F.TR=F.giro(0)-math.radians(.9); F.TB=F.giro(11.); F.CS=(F.CT[0],F.CT[1]-F.R+F.ASOMA+F.RS)      # punta: perno cruzado de R 1, paralelo al de giro; el patín no cambia
+F.R=3.; F.CT=(-16.6,-6.8); F.RC=math.hypot(*F.CT); F.AC=math.atan2(-F.CT[1],-F.CT[0]); F.TR=F.giro(0)-math.radians(.9); F.TB=F.giro(11.); F.CS=(F.CT[0],F.CT[1]-F.R+F.ASOMA+F.RS)      # punta: resalto cilíndrico de R 3 del mismo brazo, paralelo al perno de giro; el patín no cambia
 import palpador as P,flexible as FX
 from shapely.geometry import Polygon,Point,box,LineString; from shapely.ops import unary_union
 caja,cy,cz,pris=P.caja,P.cy,P.cz,P.pris
@@ -28,7 +28,7 @@ def ventana(): return unary_union([LineString([F.rot((XT,-3.6),-t),F.rot((XT,12.
 def tornillo(): return cz(XT,YT,DS/2,-3.15,P.Z1-.05).union(cq.Workplane('XY',origin=(XT,YT,P.Z1-.05)).circle(1.9).workplane(offset=-.9).circle(1.).loft()).cut(caja(XT-2,XT+2,YT-.25,YT+.25,-4,-2.35))      # M2 de cabeza fresada, puesto desde arriba; ranura en la punta
 def corredor(d): return cy(XT,ZP(d),DT/2,-6.9,YL-.15).cut(cz(XT,YT,DS/2,-9,12))      # perno roscado: es la tuerca
 LEN,EL,RAN=3.2,2.7,.8                    # lengüeta: voladizo desde la punta, espesor, ranura
-W2=2.2; YP0,YP1=-4.8,-.8      # perno de la punta, de y a y; medio ancho de la lengüeta en la punta: en planta es un trapecio, liviano adelante y ancho en la raíz
+W2=2.2; YP0,YP1=-4.8,-.8      # punta, de y a y; medio ancho de la lengüeta en la punta: en planta es un trapecio, liviano adelante y ancho en la raíz
 def lengueta():                # ranura en L: separa la lengüeta del cuerpo; se fresa de los dos costados
     s=lambda x:ZF+EL+max(0,(x-XB))*math.tan(abs(PEN)); x0,x1=XB-1.9,XB+LEN
     r=LineString([(x0-RAN/2,ZF-3),(x0-RAN/2,s(x0)+RAN/2),(XB+.3,s(XB+.3)+RAN/2),(x1-RAN/2,s(x1-RAN/2)+RAN/2)]).buffer(RAN/2-.001,join_style=1); return r
@@ -50,11 +50,11 @@ def cuerpo():
     b=b.cut(caja(-12.3,6,FYN-1.75,FYN+1.75,Z_,40)).cut(caja(PX0,-12.,YC0,YC1,ZC,30))
     for x,z in TRABAS: b=b.cut(cy(x,ZC+z,.6,YC1-.1,9))
     # ranura, planta en trapecio y rampa: que un resalto venido de adelante no enganche la raíz
-    L=lengueta(); b=b.cut(pris(L,-9,9)); x0=XB-1.9-RAN; pl=cq.Workplane('XY',origin=(0,0,-20)).polyline([(x0,YB+W2),(XB+1.2,YB+W2),(XB+LEN-RAN/2,5.3),(x0,5.3)]).close().extrude(20).intersect(pris(Polygon([(x0,-20),(XB+LEN,-20),(XB+LEN-.3,ZF+EL+LEN*math.tan(abs(PEN))+.2),(XB,ZF+EL+.4),(x0,ZF+EL+.4)]),-9,9)); b=b.cut(pl).cut(pris(Polygon([(XB+.8,ZF-2),(XB+.8,ZF+2.3),(XB+3.7,ZF+1.05),(XB+3.7,ZF-2)]),YB+W2,9)).cut(cy(XB,F.CT[1],F.R,-9,YP1)).cut(cy(XB,F.CT[1],.5,YP1-.1,9).intersect(caja(-30,0,-1,YB+W2+.1,-30,0)))      # agujero del perno de la punta: entra de costado; del otro lado, agujero chico para empujarlo
+    L=lengueta(); b=b.cut(pris(L,-9,9)); x0=XB-1.9-RAN; pl=cq.Workplane('XY',origin=(0,0,-20)).polyline([(x0,YB+W2),(XB+1.2,YB+W2),(XB+LEN-RAN/2,5.3),(x0,5.3)]).close().extrude(20).intersect(pris(Polygon([(x0,-20),(XB+LEN,-20),(XB+LEN-.3,ZF+EL+LEN*math.tan(abs(PEN))+.2),(XB,ZF+EL+.4),(x0,ZF+EL+.4)]),-9,9)); b=b.cut(pl).cut(pris(Polygon([(XB+.8,ZF-2),(XB+.8,ZF+2.3),(XB+3.7,ZF+1.05),(XB+3.7,ZF-2)]),YB+W2,9)).union(punta())
     s=sorted(b.solids().vals(),key=lambda v:-v.Volume()); cuerpo.sueltos=[round(v.Volume(),2) for v in s[1:]]; return cq.Workplane(obj=s[0])
 P.inc_=lambda _:Polygon([P.ej(-40,P.ZI),P.ej(60,P.ZI),P.ej(60,60),P.ej(-40,60)])      # arriba del piso inclinado
 TRABAS=((-16.4,1.6),(-13.3,3.6))      # agujeros cruzados que la resina llena: la traban en el bolsillo
-def punta(): return cy(XB,F.CT[1],F.R,YP0,YP1).edges().chamfer(.15)      # punta: perno de cerámica de 2 x 4
+def punta(): return cy(XB,F.CT[1],F.R,YP0,YP1).intersect(caja(XB-1.4,XB+1.4,YP0,YP1,ZF-1,ZF+.7)).edges('|Z').chamfer(.2)      # parte del brazo: no se puede salir
 def placa(): return caja(PX0+.1,-12.15,YC1-1.05,YC1-.5,ZC+.05,ZC+5.5)
 def chip(): y=YC1-1.05; b=YC1-.5; return caja(PX0+.35,PX0+5.35,y-1.8,y,ZC+.3,ZC+5.3).union(caja(PX0+1.,PX0+2.5,b,b+.4,ZC+1.,ZC+2.5)).union(caja(PX0+3.3,PX0+4.3,b,b+.4,ZC+1.,ZC+1.5)).union(caja(PX0+3.3,PX0+4.3,b,b+.4,ZC+2.2,ZC+2.7))      # conversor y capacitores, en la otra cara
 def resina():                  # llena el bolsillo; la traban dos agujeros cruzados
@@ -66,13 +66,13 @@ def chasis():
     return c
 def flex(t):
     a=F.rot([(-12.2,Z_+P.TF/2)]+P.EJF[1:-1],t); L=FX.lazo(t); zt=P.ZT-P.TF/2-.02; w=P.tira([tuple(p) for p in a]+[tuple(p) for p in L]+[(-14.,zt)],FYN-1.5,FYN+1.5); y=P.FYC; return w.union(cq.Workplane('XY',origin=(0,0,zt-P.TF/2)).polyline([(-13.9,FYN-1.5),(-14.2,FYN-1.5),(-18.5,y-1.5),(P.X0-.45,y-1.5),(P.X0-.45,y+1.5),(-18.5,y+1.5),(-14.2,FYN+1.5),(-13.9,FYN+1.5)]).close().extrude(P.TF))      # en el techo se corre de costado hasta la salida de siempre
-COL=dict(chasis=(.60,.65,.72),brazo=(.93,.80,.52),punta=(.85,.08,.12),resina=(.25,.27,.32),placa=(.05,.5,.22),sensor=(.1,.1,.12),perno=(.75,.77,.8),tope=(.15,.35,.8),tornillo=(.10,.62,.62),resorte=(.55,.1,.5),flexible=(.95,.62,.10))
+COL=dict(chasis=(.60,.65,.72),brazo=(.93,.80,.52),resina=(.25,.27,.32),placa=(.05,.5,.22),sensor=(.1,.1,.12),perno=(.75,.77,.8),tope=(.15,.35,.8),tornillo=(.10,.62,.62),resorte=(.55,.1,.5),flexible=(.95,.62,.10))
 def partes(t,tope=10.,tubo=True):
-    g=lambda w:w.rotate((0,0,0),(0,1,0),-math.degrees(t)); return dict(chasis=chasis(),brazo=g(cuerpo()),punta=g(punta()),resina=g(resina()),placa=g(placa()),sensor=g(chip()),perno=cy(0,0,DP/2,-6.,6.),tope=corredor(tope),tornillo=tornillo(),resorte=P.resorte3d(t,tubo)[0],flexible=flex(t))
-RHO=dict(brazo=1.3e-3,punta=3.2e-3,resina=1.3e-3,placa=1.85e-3,sensor=2.6e-3)
+    g=lambda w:w.rotate((0,0,0),(0,1,0),-math.degrees(t)); return dict(chasis=chasis(),brazo=g(cuerpo()),resina=g(resina()),placa=g(placa()),sensor=g(chip()),perno=cy(0,0,DP/2,-6.,6.),tope=corredor(tope),tornillo=tornillo(),resorte=P.resorte3d(t,tubo)[0],flexible=flex(t))
+RHO=dict(brazo=1.3e-3,resina=1.3e-3,placa=1.85e-3,sensor=2.6e-3)
 def masas():
     J=m=0; d={}
-    for n,w in dict(brazo=cuerpo(),punta=punta(),resina=resina(),placa=placa(),sensor=chip()).items():
+    for n,w in dict(brazo=cuerpo(),resina=resina(),placa=placa(),sensor=chip()).items():
         for v in w.solids().vals(): c=v.Center(); k=v.Volume()*RHO[n]; J+=cq.Shape.matrixOfInertia(v)[1][1]*RHO[n]+k*(c.x**2+c.z**2); d[n]=d.get(n,0)+k
     return dict(piezas_g=d,gira_g=sum(d.values()),J=J,Meq_g=J/F.RC**2)
 if __name__=='__main__':
