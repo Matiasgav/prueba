@@ -2,7 +2,7 @@
 Sensor: ADXL382, +-60 g, segundo orden a -3 dB en 8 kHz (Q 0,707, supuesto), ruido 55 ug/raiz(Hz), 16 kHz de muestreo (supuesto), solo el eje normal a la placa.
 Uso: verificacion.py  -> verificacion.json y tablas"""
 import json,math,os,sys,glob,numpy as np,dinamica as Q,perfil as F,resorte as S; from scipy.signal import butter,sosfiltfilt,sosfilt
-D=os.path.dirname(os.path.abspath(__file__)); M=json.load(open(D+'/../cad/masas.json'))
+D=os.path.dirname(os.path.abspath(__file__)); M=json.load(open(D+'/../cad/masas_lamina.json'))
 NIV=['muy_ajustada','ajustada','moderada','floja','muy_floja_juego']; ALT=(3,5,8,10); FS=16000
 r=F.RC*1e-3; LAM=json.load(open(D+'/../cad/lamina.json'))      # rigideces y tensiones de cad/fe.py
 BASE=dict(r=r,J=M['J']*1e-9,mp=M['mp_mg']*1e-6,mt=M['mt_mg']*1e-6,k1=LAM['k1']*1e3,k2=LAM['k2']*1e3,kx1=2e4,kx2=5e4,z=.005,R=2e-3,mu=.2,be=F.AC,fp=.2)

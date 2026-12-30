@@ -2,8 +2,7 @@
 import os,sys,cadquery as cq,palpador as P,perfil as F
 D=P.D+'/step'; os.makedirs(D,exist_ok=True); q=sys.argv[1]
 if q=='piezas':
-    for n in('chasis','cuerpo','lamina','boton','marco','brida','grapa','placa','perno'): cq.exporters.export(getattr(P,n)(),f'{D}/{"brazo" if n=="cuerpo" else n}.step')
-    cq.exporters.exportDXF(P.chapa(P.lamina2d(),0,P.TL),D+'/lamina.dxf')
+    for n in('chasis','cuerpo','puente','boton','tapa','grapa','placa','perno'): cq.exporters.export(getattr(P,n)(),f'{D}/{"brazo" if n=="cuerpo" else n}.step')
 elif q=='conexion':      # circuito flexible y micrófono entre módulos, y lo que hay que fresar en la pared del balancín (ejes del conjunto de la MC012)
     import conexion as X; a=cq.Assembly(name='conexion')
     for n,w,c in(('flexible_entre_modulos',X.flexible(),(.95,.62,.1)),('microfono_supuesto',X.micro(),(.1,.1,.12)),('bolsillo_a_fresar',X.bolsillo().intersect(P.caja(0,22.5,-7,7,-1.5,12.5)),(.8,.3,.3))): a.add(w,name=n,color=cq.Color(*c))

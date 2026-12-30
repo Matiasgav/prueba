@@ -1,4 +1,4 @@
-"""Elementos finitos (gmsh y CalculiX): tetraedros cuadráticos.  fe.py lamina | brazo | lateral   [tamaño de malla]"""
+"""Elementos finitos (gmsh y CalculiX): tetraedros cuadráticos.  fe.py puente | brazo | lateral   [tamaño de malla]"""
 import sys,os,subprocess,tempfile,math,json,numpy as np,cadquery as cq,gmsh; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import palpador as P,perfil as F
 def malla(w,h,fino=None):
     f=tempfile.mktemp('.step'); cq.exporters.export(w,f); gmsh.initialize(); gmsh.option.setNumber('General.Terminal',0); gmsh.model.occ.importShapes(f); gmsh.model.occ.synchronize(); o=gmsh.option.setNumber; o('Mesh.MeshSizeMax',h); o('Mesh.MeshSizeMin',h*.35); o('Mesh.MeshSizeFromCurvature',10); o('Mesh.ElementOrder',2); o('Mesh.HighOrderOptimize',1); o('Mesh.SecondOrderLinear',1)
@@ -43,30 +43,31 @@ def modos(d):
     return o[:8]
 if __name__=='__main__':
     q=sys.argv[1]; h=float(sys.argv[2])
-    if q=='lamina':
-        # la lámina con el botón, el marco, la placa y el sensor (como masa en la densidad de la placa); apretada bajo la brida
-        w=P.lamina().union(P.boton()).union(P.marco()).union(P.placa()); X,e=malla(w,h); M=P.masas(); cz=X[e].mean(1)
-        fij=np.where((X[:,0]>P.XB+P.CD)&(X[:,2]>P.ZL-1e-3)&(X[:,2]<P.ZL+P.TL+1e-3))[0]; z0=X[:,2].min(); pt=np.where(X[:,2]<z0+.03)[0]; n=len(pt); top=np.where((X[:,2]>P.ZL+P.TL+P.HM+P.HPL-1e-3)&(abs(X[:,0]-P.XB)<1.45)&(abs(X[:,1])<1.5))[0]
-        ep=np.where(cz[:,2]>P.ZL+P.TL+P.HM)[0]; el_=np.where((cz[:,2]<=P.ZL+P.TL+P.HM))[0]; A=X[e[:,:4]]; V=lambda i:abs(np.einsum('ij,ij->i',np.cross(A[i,1]-A[i,0],A[i,2]-A[i,0]),A[i,3]-A[i,0])).sum()/6
-        rp=(M['plataforma_mg']['placa']+M['plataforma_mg']['sensor']+10)*1e-9/V(ep); mats=[(el_,197e3,.3,7.8e-9),(ep,24e3,.2,rp)]
-        pr='*NODE PRINT,NSET=PT\nU\n*NODE PRINT,NSET=TOP\nU\n*EL PRINT,ELSET=E\nS\n'; st=lambda i,v:'*STEP\n*STATIC\n*CLOAD,OP=NEW\nPT,%d,%g\n%s*END STEP\n'%(i,v/n,pr); S_=dict(FIJ=fij,PT=pt,TOP=top)
-        d,o=ccx(X,e,mats,S_,st(3,1.)+st(1,1.)+st(2,1.),'*BOUNDARY\nFIJ,1,3\n')
-        nt=len(top); b_=bloques(d); u=[(b_[2*i].mean(0),b_[2*i+1]) for i in range(3)]; a=u[0][0][2]; tp=u[0][1]; T=tens(d); el,s=T[0]; c=X[e].mean(1)[el]; lam=(c[:,2]>P.ZL-1e-3)&(c[:,2]<P.ZL+P.TL)
-        Xt=X[top]; inc_=np.polyfit(Xt[:,0],tp[:,2],1)[0],np.polyfit(Xt[:,1],tp[:,2],1)[0]
-        h2=tp[:,2].mean()/a; print('nodos',len(X),'k total %.2f N/mm; la plataforma se mueve %.3f de la punta (k araña %.1f, k patas %.1f)'%(1/a,h2,1/(a*(1-h2)),1/(a*h2)),'inclinación por N: %.4f %.4f grados'%tuple(np.degrees(inc_)),'desvío lateral de la punta por mm: x %.3f y %.3f'%(u[0][0][0]/a,u[0][0][1]/a),'k lateral de la punta: x %.0f, y %.0f N/mm'%(1/u[1][0][0],1/u[2][0][1]))
-        if h==.3: json.dump(dict(k1=1/(a*(1-h2)),k2=1/(a*h2),ktot=1/a,MPa_por_N=float(s[lam].max()),MPa_vol=float(np.quantile(s[lam],.99)),incl=np.degrees(inc_).tolist()),open(D+'/lamina.json','w'))
-        im=np.argsort(np.where(lam,s,0))[-3:]; print('  máximo en (x, y del botón):',(c[im]-np.array([P.XB,P.YB,P.ZL])).round(2).tolist())
-        for F0 in(2.5,3.2,3.9,(P.F.HUND+P.F.ASOMA-.2)/a+3.5): print('  F=%.2f N: %.3f mm, máx %.0f MPa; superado en 1%% del volumen de la lámina %.0f'%(F0,F0*a,s[lam].max()*F0,np.quantile(s[lam],.99)*F0))
-        d,o=ccx(X,e,mats,S_,'*STEP\n*FREQUENCY\n6\n*NODE PRINT,NSET=TOP\nU\n*END STEP\n','*BOUNDARY\nFIJ,1,3\nPT,1,3\n')
-        for f_,m in zip(modos(d),bloques(d)): s_=abs(m).max(); print('   modo con la punta apoyada %.2f kHz'%(f_/1e3),'plataforma x y z',(m.mean(0)/s_).round(2),'dispersión z %.2f'%(np.ptp(m[:,2])/s_))
+    if q=='puente':
+        # puente de PEEK con el botón de acero; las puntas, apretadas entre el piso del brazo y la tapa
+        E_,b_=(float(sys.argv[3]),float(sys.argv[4])) if len(sys.argv)>4 else (4000.,P.BPU); P.BPU=b_; w=P.puente().union(P.boton()); X,e=malla(w,h); c=X[e].mean(1); r_=np.hypot(c[:,0]-P.XB,c[:,1]); ac=np.where((c[:,2]<P.ZP)|(r_<.5))[0]; pk=np.setdiff1d(np.arange(len(e)),ac)
+        fij=np.where((abs(X[:,0]-P.XB)>P.LP-1e-3)&((abs(X[:,2]-P.ZP)<1e-3)|(abs(X[:,2]-P.ZTA)<1e-3)))[0]; z0=X[:,2].min(); pt=np.where(X[:,2]<z0+.03)[0]; n=len(pt)
+        pr='*NODE PRINT,NSET=PT\nU\n*EL PRINT,ELSET=E\nS\n'; st=lambda i,v:'*STEP\n*STATIC\n*CLOAD,OP=NEW\nPT,%d,%g\n%s*END STEP\n'%(i,v/n,pr)
+        d,o=ccx(X,e,[(ac,200e3,.3,7.7e-9),(pk,E_,.38,1.3e-9)],dict(FIJ=fij,PT=pt),st(3,1.)+st(1,1.)+st(2,1.),'*BOUNDARY\nFIJ,1,3\n')
+        u=bloques(d); C_=np.array([v.mean(0) for v in u]); T=tens(d); kz,kx,ky=1/C_[0,2],1/C_[1,0],1/C_[2,1]
+        k_=lambda a:1/(math.cos(a)**2/kz+math.sin(a)**2/kx); print('E %.0f ancho %.1f nodos %d | k %.0f N/mm; lateral x %.0f y %.0f'%(E_,2*b_,len(X),kz,kx,ky),'| k en la normal de la cuña a 3, 6,5 y 10 mm:',[round(k_(F.giro(z))) for z in(3,6.5,10)])
+        for nm,(el,sg) in zip(('eje','x','y'),T):
+            m=np.isin(el,pk); a=np.isin(el,ac); print('  1 N en',nm,'PEEK máx %.2f MPa, 99,9 %% %.2f; acero %.1f'%(sg[m].max(),np.quantile(sg[m],.999),sg[a].max()),end=' |')
+        F1=kz*P.GAP; print('\n  toca el tope con %.0f N: PEEK %.0f MPa; con 4 N %.1f MPa'%(F1,F1*np.quantile(T[0][1][np.isin(T[0][0],pk)],.999),4*np.quantile(T[0][1][np.isin(T[0][0],pk)],.999)))
+        json.dump(dict(k=kz,kx=kx,ky=ky,k_altura={str(z):k_(F.giro(z)) for z in(3,5,6.5,8,10)},MPa_por_N=float(np.quantile(T[0][1][np.isin(T[0][0],pk)],.999)),tope_N=F1),open(D+'/puente.json','w')) if len(sys.argv)<=4 else None
+    elif q=='tapa':        # caída: el botón pasa la luz del tope y golpea la tapa con la cara del puente (el tetón queda 0,05 más abajo); la tapa, apoyada en los cuatro tornillos (sin contar la placa del sensor)
+        EM=float(sys.argv[3]) if len(sys.argv)>3 else 71.7e3; P.HT=float(sys.argv[4]) if len(sys.argv)>4 else P.HT; X,e=malla(P.tapa(),h); tz=X[:,2]; fij=np.where((np.minimum.reduce([np.hypot(X[:,0]-P.XB-a,X[:,1]-b) for a in(-P.SX,P.SX) for b in(-P.SY,P.SY)])<1.5)&(tz>P.ZTA+P.HT-1e-3))[0]; pt=np.where((np.hypot(X[:,0]-P.XB,X[:,1])<1.35)&(abs(tz-P.ZTA-P.GAP)<1e-3))[0]
+        d,o=ccx(X,e,(EM,.3,2.81e-9),dict(FIJ=fij,PT=pt),'*STEP\n*STATIC\n*CLOAD\nPT,3,%g\n*NODE PRINT,NSET=PT\nU\n*EL PRINT,ELSET=E\nS\n*END STEP\n'%(1/len(pt)),'*BOUNDARY\nFIJ,1,3\n'); kt=1/(bloques(d)[0].mean(0)[2]+P.TP/(4000*math.pi*(1.2**2-.5**2)));      # en serie, el PEEK aplastado entre la pestaña y la tapa
+        sg=float(np.quantile(tens(d)[0][1],.999)); M=P.masas()['gira_g'] and json.load(open(D+'/masas.json'))['Meq_g']*1e-3; kp=json.load(open(D+'/puente.json'))['k']
+        for H in(.3,1.,1.5): v=math.sqrt(2*9.81*H); Ec=.5*M*v*v*1e3; g=P.GAP; E1=.5*kp*g*g; x=(-kp*g+math.sqrt((kp*g)**2+2*(kp+kt)*max(Ec-E1,0)))/(kp+kt); Ft=kt*x; print('tapa %.0f N/mm; caída %.1f m: %.1f m/s, %.1f mJ, fuerza en el tope %.0f N, tapa %.0f MPa, PEEK bajo la pestaña %.0f, botón %.0f, por tornillo %.0f N'%(kt,H,v,Ec,Ft,Ft*sg,Ft/(math.pi*(1.2**2-.5**2)),(Ft+kp*(g+x))/(math.pi*.36),Ft/4))
     else:
-        P.TOL=.02; w=P.cuerpo(); rho=1.45e-6/w.val().Volume()      # la masa de placa, brida y tornillos, repartida
+        P.TOL=.02; w=P.cuerpo(); w=w.union(P.tapa()).union(P.placa()); [w:=w.union(P.cz(P.XB+a,b,1.3,P.ZTA-.1,P.ZTA+.1)) for a in(-P.SX,P.SX) for b in(-P.SY,P.SY)]; rho=2.5e-6/w.val().Volume()      # la masa de todo lo que gira, repartida
         X,e=malla(w,h); R=np.hypot(X[:,0],X[:,2]); o1=np.where((R<P.DP/2+.03)&(X[:,1]>0))[0]; o2=np.where((R<P.DP/2+.03)&(X[:,1]<0))[0]; N=len(X)
         ex=''.join(f'*NODE\n{N+1+2*k},0,{y},0\n{N+2+2*k},0,{y},0\n*RIGID BODY,NSET=O{k},REF NODE={N+1+2*k},ROT NODE={N+2+2*k}\n*BOUNDARY\n{N+1+2*k},1,3\n{N+2+2*k},1,1\n{N+2+2*k},3,3\n' for k,y in((0,4.8),(1,-4.8)))
         sets=dict(O0=o1,O1=o2)
         if q=='brazo':
             
-            ce=lambda p,r:np.argsort(((X-np.array(p))**2).sum(1))[:r]; sets.update(CHIP=ce((P.XB+P.CD+P.CX,0,P.ZL),20),PUN=ce((P.XB,P.YB,P.ZL),20)); d,o=ccx(X,e,(71.7e3,.33,rho),sets,'*STEP\n*FREQUENCY\n6,1.\n*NODE PRINT,NSET=N\nU\n*END STEP\n',ex)
+            ce=lambda p,r:np.argsort(((X-np.array(p))**2).sum(1))[:r]; sets.update(CHIP=ce((P.XB,0,P.ZTA+P.HT+P.HPL),20),PUN=ce((P.XB+P.LP+.4,P.YB,P.ZP),20)); d,o=ccx(X,e,(71.7e3,.33,rho),sets,'*STEP\n*FREQUENCY\n6,1.\n*NODE PRINT,NSET=N\nU\n*END STEP\n',ex)
             bl=[];b=None
             for l in dat(d).split('\n'):
                 if 'displacements' in l: b=[]; bl.append(b)

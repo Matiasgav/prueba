@@ -6,7 +6,7 @@ def hilos(t): return [((P.eje_rollo(t),P.DW/2),(.55,.1,.5),1)]
 NA,NE=(.95,.62,.10),(.1,.1,.12)
 mv=lambda i,v:(((([(q[0]+v[0],q[1]+v[1],q[2]+v[2]) for q in i[0][0]],i[0][1]) if isinstance(i[0],tuple) else i[0].translate(v)),i[1],i[2]))
 def corte(t,d,cab=True):
-    ps=P.partes(t,True); ps.pop('palp_resorte'); o=[(w.cut(med) if n in('palp_chasis','palp_brazo','palp_placa','palp_marco','palp_brida','palp_grapa','palp_lamina','palp_boton') else w,GR if n=='palp_chasis' else c.toTuple()[:3],1) for n,(w,c) in ps.items()]+hilos(t)
+    ps=P.partes(t,True); ps.pop('palp_resorte'); o=[(w.cut(med) if n in('palp_chasis','palp_brazo','palp_placa','palp_tapa','palp_grapa','palp_puente','palp_boton') else w,GR if n=='palp_chasis' else c.toTuple()[:3],1) for n,(w,c) in ps.items()]+hilos(t)
     if d is not None: o.append((P.caja(-29,5,-6,6,P.Z0-d-2.2,P.Z0-d),(.77,.64,.35),1))
     return o
 if q=='corte':
@@ -28,7 +28,7 @@ elif q=='ruta':
     ch=K_['chasis'][0].cut(X.bolsillo()).intersect(P.caja(8,60,-30,30,-40,40))
     R.render([(ch,GR,1),(K_['placa_sensor'][0].intersect(P.caja(8,60,-30,30,-40,40)),(.05,.45,.2),1),(K_['tornillos'][0].intersect(P.caja(8,60,-30,30,-40,40)),(.7,.7,.73),1),(X.flexible(),NA,1),(X.micro(),NE,1)],FIG+'conexion.png',(1.,.85,.35),(17.5,0,5.3),9.6,(1300,1150))
 else:
-    C=P.C; T=lambda w,z,x=0:w.translate((-P.XB+x,0,-P.ZL+z)); b=P.brida()
-    o=[(T(P.grapa(),3.),(.36,.62,.45),1),(T(P.boton(),-5.5),(.75,.07,.12),1),(T(P.lamina(),0),(.35,.4,.48),1),(T(P.marco(),2.6),(.62,.66,.72),1),(T(P.placa(),4.6),(.05,.45,.2),1),(T(P.chip(),6.4),(.1,.1,.12),1),(T(b,3.),(.36,.62,.45),1),(T(P.tornillos(),6.),(.2,.2,.22),1)]
-    R.render(o,FIG+'plataforma.png',(-.75,-1,.75),(3.2,0,1.6),13.,(1150,1300))
+    T=lambda w,z:w.translate((-P.XB,0,-P.ZP+z))
+    o=[(T(P.boton(),-3.),(.75,.07,.12),1),(T(P.puente(),0),(.80,.70,.50),1),(T(P.tapa(),2.6),(.62,.66,.72),1),(T(P.placa(),5.),(.05,.45,.2),1),(T(P.chip(),6.4),(.1,.1,.12),1),(T(P.tornillos().intersect(P.caja(P.XB-6,P.XB+6,-9,9,-30,30)),8.5),(.2,.2,.22),1)]
+    R.render(o,FIG+'plataforma.png',(-.75,-1,.6),(0,0,4.),10.5,(1000,1300))
     R.render(ex({k:v for k,v in P.partes(0,True).items() if k not in('palp_chasis','palp_resorte')})+hilos(0),FIG+'brazo.png',(-.75,-1,.95),(-10,0,0),13.4,(1300,1150))

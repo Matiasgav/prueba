@@ -9,7 +9,7 @@ giro=lambda d:math.asin((HP+d-R)/RC)-AC        # giro del brazo con la cuña a d
 def rot(p,t): c,s=math.cos(t),math.sin(t); p=np.asarray(p,float); return np.stack([p[...,0]*c-p[...,1]*s,p[...,0]*s+p[...,1]*c],-1)
 TR=giro(0)-math.radians(.9)    # tope de retracción: 0,9 grados más adentro que al ras
 TB=giro(11.)                   # tope de bajada
-RS=4.5; ASOMA=.20; HUND=.20   # arco del patín; lo que asoma la punta ya cargada y lo que se hundió al cargarse (libre asoma la suma)
+RS=4.5; ASOMA=.20; HUND=.006   # arco del patín; lo que asoma la punta ya cargada y lo que se hundió al cargarse (libre asoma la suma)
 CS=(CT[0],CT[1]-R+ASOMA+RS)    # centro del arco del patín
 MUD=.35                        # rozamiento de diseño para subir escalones
 RMAX=23.76                     # radio máximo de la nariz: a 0,24 de la pared delantera en todo el giro

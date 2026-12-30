@@ -128,24 +128,25 @@
 
 \section{Resultados}
 \begin{itemize}
-  \item \textbf{Hay un palpador que entra en 30~$\times$~14~$\times$~14~mm y cumple lo pedido.} Es un brazo de aluminio que pivotea, con el sensor sobre la punta. Está calculado y modelado en 3D; \textbf{nada se probó en banco}.
-  \item \textbf{Escala fina de 0 a 100, con error de $\pm$5 puntos a 5~mJ.} El 0 puede bajar hasta 0,04~MPa: el 6\,\% de la presión de una cuña ajustada (0,7~MPa). Todo lo más suelto se informa como 0. Es el diseño con filtro (sección~\ref{escala}).
-  \item \textbf{Ajustada: unos 0,7~MPa. Suelta: menos de 0,15~MPa.} Es el resorte ondulado de 0,8~mm comprimido al 80 y al 20\,\%. Con el de 0,9~mm son unos 1,0 y 0,3~MPa: falta saber cuál lleva este generador (sección~\ref{niveles}).
-  \item \textbf{Con el 0 en 0,15~MPa el error es de unos $\pm$10 puntos,} porque el mismo error se reparte en menos recorrido.
-  \item \textbf{La energía del solenoide decide hasta dónde se gradúa.} A 40~W da 5,8~mJ a 3~mm, 8,2 a 5 y 16,9 a 10: con filtro se distingue hasta unos 0,55, 0,7 y 1~MPa.
-  \item \textbf{Sin filtro, a 40~W, la punta salta casi siempre:} solo se queda apoyada desde 0,4~MPa a 3~mm y 0,7~MPa a 5~mm; a 10~mm, nunca. Bajando a 2,5~mJ llega a 0,2~MPa, pero ya no gradúa. \textbf{El filtro queda.}
-  \item \textbf{Cambia el sensor:} ADXL372, de $\pm$200~g. El de $\pm$60~g se saturaba y no dejaba bajar de 0,08~MPa.
+  \item \textbf{El filtro se puede hacer macizo.} Se elimina la lámina calada. En su lugar va un puente de PEEK de 1~mm de espesor, de 713~N/mm: 80 veces más rígido que la lámina. Está calculado y modelado en 3D; \textbf{nada se probó en banco}.
+  \item \textbf{Qué tiene que cumplir el filtro, sí o sí:} de 350 a 1000~N/mm entre la punta y el sensor; punta de 0,08~g o menos; y el sensor unido al brazo, con 1,3 a 2~g detrás.
+  \item \textbf{Trabaja a 8~MPa y el PEEK aguanta unos 100.} La lámina trabajaba a 1071 de 1590. Con más de 43~N el puente apoya en un tope. Soporta por cálculo una caída de 1~m sobre la punta (sección~\ref{resistencia}).
+  \item \textbf{Presión mínima a detectar: 0,14~MPa,} el resorte ondulado de 0,8~mm comprimido al 20\,\%. Ajustada son 0,68~MPa, al 80\,\%.
+  \item \textbf{No se despega desde 0,10~MPa con 5,8~mJ.} La lectura cambia de 14 a 16~dB entre 0,14 y 0,68~MPa, siempre en el mismo sentido.
+  \item \textbf{Más suelta que 0,10~MPa la punta salta, pero no confunde:} la lectura sube todavía más y se informa 0.
+  \item \textbf{Calibrar cada unidad.} Un puente 15\,\% más blando o más duro corre la lectura hasta 2~dB, unos 14 puntos de 100. Medido una vez, se descuenta.
+  \item \textbf{Conviene seguir cerca, a 15--21~mm.} Más allá de 50~mm no hace falta filtro ni con punta rígida, pero a 70~mm la señal es 50 a 90 veces más chica (sección~\ref{distancia}).
   \item \textbf{Pivotante, no vertical.} En 14~mm de alto, una punta vertical que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Sirve solo si alcanza con 5~mm.
   \item \textbf{Avanza y retrocede.} Sube escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35.
   \item \textbf{Cables: un solo circuito flexible,} con recorrido definido y sin choques en todo el giro. Une sensor, micrófono y placa (sección~\ref{cables}).
-  \item \textbf{RapidDirect puede hacer casi todo.} Quedan afuera la lámina de 0,25~mm y el resorte. Los tornillos son de Accu (sección~\ref{fabricacion}).
+  \item \textbf{RapidDirect puede hacer casi todo.} Queda afuera el resorte. Los tornillos son de Accu (sección~\ref{fabricacion}).
   \item \textbf{Fuerza sobre la cuña: 3,5 a 3,9~N} entre 10 y 3~mm; 4,2~N al ras. El límite era 5~N.
-  \item \textbf{Micrófono elegido: TDK T5838,} digital, 3,5~$\times$~2,65~$\times$~0,98~mm. Aguanta 133~dB; se estiman 130 a 139~dB de pico junto al golpe (sección~\ref{microfono}).
+  \item \textbf{Sensor ADXL372,} digital, de $\pm$200~g y 3,2~kHz de banda. Alcanza para medir de 1 a 2~kHz, con un error de $\pm$0,6 a $\pm$1,8~dB por golpe (sección~\ref{sensor}). \textbf{Micrófono TDK T5838,} digital, de 133~dB (sección~\ref{microfono}).
 \end{itemize}
 
 \begin{figure}[H]\centering
   \includegraphics[width=\linewidth]{conjunto_10mm.png}
-  \caption{Balancín de la MC012 (izquierda) y palpador (derecha), cortados por el plano medio, con la cuña a 10~mm. Naranja, brazo; rojo, botón; gris, lámina y marco; violeta, resorte; amarillo, circuito flexible.}
+  \caption{Balancín de la MC012 (izquierda) y palpador (derecha), cortados por el plano medio, con la cuña a 10~mm. Naranja, brazo; rojo, botón; crema, puente de PEEK; gris, tapa; violeta, resorte; amarillo, circuito flexible.}
 \end{figure}
 
 \section{Qué se pidió y qué da}
@@ -156,9 +157,9 @@ Extensión de 5~mm; mejor 10 & 11~mm desde el ras; trabaja con la cuña a 3--10~
 Hasta 5~N, casi constante & 3,5~N a 10~mm y 3,9~N a 3~mm; 4,2~N al ras \\
 30~$\times$~14~$\times$~14~mm & Cumple, con todo adentro al retraerse \\
 Subir obstáculos avanzando y retrocediendo & Escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35 \\
-Cargas en todas las direcciones & 50~N de costado y de frente, con margen de 2,2 o más \\
-Medir bien la aceleración & Sensor encima del contacto, unido por metal \\
-Usar la placa existente & Un circuito flexible, soldado a la placa; un solo hilo nuevo \\\bottomrule
+Cargas en todas las direcciones & 50~N de costado y de frente, con margen de 3,7 o más \\
+Medir bien la aceleración & Sensor encima del contacto, atornillado al brazo \\
+Usar la placa existente & Un circuito flexible, soldado a la placa; para el sensor, un solo hilo nuevo \\\bottomrule
 \end{tabular}
 \caption{Requisitos y resultado.}
 \end{table}
@@ -172,13 +173,15 @@ Usar la placa existente & Un circuito flexible, soldado a la placa; un solo hilo
 \begin{itemize}
   \item \textbf{Brazo.} De 7075, en una pieza, con forma de bandeja. Gira sobre un perno de \o2~mm en el extremo opuesto al impactador: 35° entre retraído y 10~mm.
   \item \textbf{Botón.} De acero templado, \o1,5~mm y punta de R~2~mm. Es lo único que toca la cuña. Mide a 15,5--21~mm del golpe.
-  \item \textbf{Lámina.} De 0,25~mm, con dos resortes en una pieza. La araña del centro une el botón con el marco: es el filtro. Las dos patas de afuera unen el marco con el brazo y lo guían derecho.
-  \item \textbf{Tope.} Si algo empuja fuerte, el botón se hunde 0,20~mm y apoya el patín. De ahí en más la carga va al brazo y al perno.
+  \item \textbf{Puente.} Una barra maciza de PEEK de 8,2~$\times$~2,8~$\times$~1~mm, sin calados. El botón empuja en el medio. Es el filtro.
+  \item \textbf{Tapa.} De titanio, 0,9~mm. Aprieta las dos puntas del puente contra el brazo.
+  \item \textbf{Placa del sensor.} Encima de la tapa. Los mismos cuatro tornillos M1,6 sujetan placa, tapa y puente. Sin pegamento: se cambia el puente aflojando cuatro tornillos.
+  \item \textbf{Tope.} Si algo empuja con más de 43~N, el puente baja 0,06~mm y apoya en la tapa. De ahí en más la carga va al brazo.
   \item \textbf{Resorte.} De torsión, sobre el perno. Siempre queda cargado, así que el perno no tiene juego.
 \end{itemize}
 \begin{figure}[H]\centering
   \begin{minipage}{0.53\linewidth}\centering\includegraphics[width=\linewidth]{brazo.png}\\(a) brazo armado\end{minipage}\hfill
-  \begin{minipage}{0.42\linewidth}\centering\includegraphics[width=\linewidth]{plataforma.png}\\(b) sensor, placa, marco, lámina, brida, grapa y botón\end{minipage}
+  \begin{minipage}{0.42\linewidth}\centering\includegraphics[width=\linewidth]{plataforma.png}\\(b) tornillos, sensor, placa, tapa, puente y botón\end{minipage}
   \caption{Partes móviles, sin el chasis.}
 \end{figure}
 
@@ -202,123 +205,129 @@ Vertical, asoma 10~mm, guiada 3~mm & 0,11 & 0,13 & 0,16 \\
   \item \textbf{Más de 5~mm:} el robot tiene que retraer o frenar. La nariz choca de frente contra una pared alta.
 \end{itemize}
 
-\section{Escala de ajuste y necesidad del filtro}\label{escala}
-La escala va de suelta (0) a ajustada (100), y lo que está más suelto que el 0 se informa como 0. La pregunta es cuán suelto puede ser ese 0. Se golpeó la cuña del modelo con 16 presiones de asiento, de 0 a 1,2~MPa, con variantes de energía ($\pm$10\,\%) y contacto ($\pm$30\,\%).
-
+\section{Presión mínima que hay que detectar}\label{niveles}
+La presión sobre la cuña la hace el resorte ondulado. Son hojas de fibra de vidrio con ondas de 30~mm y 1,8~mm de recorrido. En servicio se controla cuánto está comprimido.
 \begin{figure}[H]\centering
-  \includegraphics[width=\linewidth]{escala.pdf}
-  \caption{Izquierda, escala del diseño, a 3 y 10~mm. Derecha, lectura sin filtro con tres energías, a 3~mm. Barras: dispersión de las variantes. «Sin despegue»: menos del 1\,\% del tiempo en el aire.}
+  \includegraphics[width=0.82\linewidth]{ondulado.pdf}
+  \caption{Resorte ondulado Krempel. Línea llena, curva del fabricante; cortada, modelo propio a partir de la geometría; triángulos, mínimo de las hojas de datos; franja, tolerancia de espesor del de 0,8~mm.}
 \end{figure}
-
-\subsection{Qué es suelta y qué es ajustada}\label{niveles}
-La presión de asiento es la que el resorte ondulado hace sobre la cuña. En servicio se controla por cuánto está comprimido, sobre 1,8~mm. La presión sale de la curva típica de Krempel que publica \href{https://irispower.com/wp-content/uploads/2023/07/Stator-Winding-Wedge-Tightness-Evaluation-on-Large-Hydro-Generators-Chichkin-IRMC-2022.pdf}{Chichkin (BC Hydro, IRMC 2022)}. Los demás datos son de \href{https://irispower.com/wp-content/uploads/2023/07/Ripple-Spring-Ageing-in-Hydro-Units-Drommi-IRMC-2023.pdf}{Drommi (EDF, IRMC 2023)}.
 \begin{table}[H]\centering\small
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{5.6cm}cccl@{}}\toprule
-\textbf{Estado} & \textbf{Compresión} & \textbf{Resorte 0,8~mm} & \textbf{Resorte 0,9~mm} & \textbf{Fuente} \\\midrule
-Ajustada, recién instalada & 75 a 80\,\% & 0,6 a 0,7~MPa & 0,9 a 1,2~MPa & Drommi \\
-«Suelta» según BC Hydro & menos de 70\,\% & 0,5~MPa & 0,95~MPa & Chichkin \\
-Después de 30 años, medido & 5 a 50\,\% & 0,04 a 0,35~MPa & 0,07 a 0,65~MPa & Drommi \\
-Mínimo a potencia nominal & 20\,\% & 0,15~MPa & 0,3~MPa & Drommi \\
-Sin presión o con juego & 0 & 0 & 0 & --- \\\bottomrule
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Estado} & \textbf{Compresión} & \textbf{Resorte 0,8~mm} & \textbf{Fuerza} & \textbf{Resorte 0,9~mm} \\\midrule
+Ajustada, recién instalada & 80\,\% & 0,68~MPa & 4700~N & 1,21~MPa \\
+«Suelta» según BC Hydro & 70\,\% & 0,52~MPa & 3600~N & 0,93~MPa \\
+Lo mejor medido a los 30 años & 50\,\% & 0,36~MPa & 2500~N & 0,66~MPa \\
+\textbf{Mínimo a potencia nominal} & \textbf{20\,\%} & \textbf{0,14~MPa} & \textbf{950~N} & \textbf{0,26~MPa} \\
+Lo peor medido a los 30 años & 5\,\% & 0,036~MPa & 250~N & 0,07~MPa \\\bottomrule
 \end{tabular}
-\caption{Niveles de ajuste. Presiones leídas a ojo de la curva, $\pm$10\,\%; al 80\,\% Drommi da 0,6 y 0,9~MPa. El de 0,8~mm es el usual en hidro.}
+\caption{Curva de Krempel publicada por \href{https://irispower.com/wp-content/uploads/2023/07/Stator-Winding-Wedge-Tightness-Evaluation-on-Large-Hydro-Generators-Chichkin-IRMC-2022.pdf}{Chichkin (BC Hydro, 2022)}, digitalizada. Fuerza sobre una cuña de 35~$\times$~200~mm con el de 0,8. Mínimo y mediciones a 30 años: \href{https://irispower.com/wp-content/uploads/2023/07/Ripple-Spring-Ageing-in-Hydro-Units-Drommi-IRMC-2023.pdf}{Drommi (EDF, 2023)}.}
 \end{table}
 \begin{itemize}
-  \item \textbf{Propuesta para el de 0,8~mm: 100 = 0,7~MPa y 0 = 0,15~MPa.} El 0 puede bajarse hasta 0,04 y así cubrir todo lo medido a los 30 años.
-  \item \textbf{Para el de 0,9~mm} el 100 iría en 1~MPa. Eso solo se gradúa con unos 17~mJ, es decir, con la cuña a 10~mm.
-  \item \textbf{El criterio de BC Hydro queda al límite:} entre 0,55 y 0,7~MPa la lectura cambia 0,4~dB a 5~mJ y 1,6~dB a 16,9~mJ, contra una dispersión de $\pm$1~dB.
-  \item \textbf{En cortocircuito} la barra empuja la cuña con 0,16~MPa según Chichkin y 0,5 según Drommi, en máquinas distintas.
+  \item \textbf{Las fuentes coinciden.} \href{https://www.par.uk.com/files/1311%20Top%20Ripple%20Spring.pdf}{PAR} y \href{https://agaus.com.au/content/Technical-Data/Ripple%20Spring%20Sheet%20TDS.pdf}{AGA} dan, al 80\,\%, más de 0,60~MPa para 0,8~mm y más de 0,90 para 0,9~mm. La curva típica está por encima.
+  \item \textbf{El modelo propio también,} en la parte recta: 0,129 contra 0,136~MPa al 20\,\%. Al 80\,\% da 23\,\% menos, porque no incluye el aplastado real. Se usa la curva de Krempel.
+  \item \textbf{La tolerancia pesa.} El espesor va de 0,75 a 1,0~mm y la presión crece con el cubo: al 20\,\% puede haber de 0,11 a 0,25~MPa.
+  \item \textbf{La cuña se modeló apoyada en las crestas,} cada 30~mm. Golpear sobre una cresta o entre dos cambia la lectura 0,5~dB o menos.
+  \item \textbf{Si el resorte es de 0,9~mm,} el 0 y el 100 pasan a 0,26 y 1,2~MPa. Falta calcularlo.
 \end{itemize}
 
-\subsection{Energía del solenoide}
-La energía la pone el solenoide de la MC012. A 40~W y limpio da 5,8, 8,2 y 16,9~mJ con la cuña a 3, 5 y 10~mm; con polvo, 2,7~mJ a 3~mm.
+\section{Qué tiene que cumplir el filtro}\label{escala}
+Sin filtro, el acero sobre la cuña es tan rígido que la punta no la sigue y salta. El filtro es un elástico entre la punta y la masa del sensor. Se barrieron la rigidez y las masas.
 \begin{table}[H]\centering\small
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}\toprule
-\textbf{Golpe} & \textbf{Calculado con} & \textbf{Con filtro: gradúa hasta} & \textbf{Sin filtro: apoyada desde} \\\midrule
-3~mm, con polvo (2,7~mJ) & 2,5~mJ & unos 0,3~MPa & 0,2~MPa \\
-3~mm, 40~W (5,8~mJ) & 5~mJ & unos 0,55~MPa & 0,4~MPa \\
-5~mm, 40~W (8,2~mJ) & 8,2~mJ & unos 0,7~MPa & 0,7~MPa \\
-10~mm, 40~W (16,9~mJ) & 16,9~mJ & unos 1~MPa & nunca, hasta 1,2~MPa \\\bottomrule
+\begin{tabular}{@{}p{4.3cm}p{3.4cm}p{7.4cm}@{}}\toprule
+\textbf{Qué} & \textbf{Rango admitido} & \textbf{Por qué} \\\midrule
+Rigidez, punta a sensor & 350 a 1000~N/mm & Más rígido, la punta salta a 0,14~MPa. Más blando, la resonancia baja de 2,2~kHz y ensucia la medición \\
+Masa que se mueve con la punta & 0,08~g o menos & Con 0,10~g el margen baja a la mitad; con 0,15 ya salta \\
+Masa unida al sensor & 1,3 a 2~g & Con 0,3~g, como tenía la lámina, la resonancia queda alta solo con resortes muy blandos \\
+Fuerza sobre la cuña & 3~N o más & Con 3~N la mínima queda en 0,5~N \\
+Banda de medición & 1 a 2~kHz & Por debajo de la resonancia, que está en 3~kHz \\\bottomrule
 \end{tabular}
-\caption{Sin filtro: punta rígida de 4~g y 5~N, menos del 1\,\% del tiempo en el aire. Una corrida por presión.}
+\caption{Condiciones para no despegarse a 0,14~MPa con 5,8~mJ.}
 \end{table}
 \begin{itemize}
-  \item \textbf{El golpe tiene que vencer la presión de asiento.} Hasta donde la vence, la lectura cambia; más arriba, todas las cuñas se leen iguales. El límite crece con la raíz de la energía.
-  \item \textbf{Sin filtro las dos cosas se pisan:} donde la lectura empieza a cambiar, la punta empieza a saltar.
-  \item \textbf{A 3~mm manda el solenoide:} con 5,8~mJ no se pasa de 0,55~MPa. Con polvo se cae a 0,3 y no llega a ver una cuña ajustada: hay que medir la energía y descartar los golpes débiles.
-  \item \textbf{A 10~mm y 16,9~mJ} las cuñas de 0,04~MPa pasan los 200~g: el 0 más bajo posible sube a 0,08~MPa.
+  \item \textbf{El cambio de fondo es dónde va el sensor.} Antes iba en una plaquita suelta de 0,3~g, y eso obligaba a resortes finos. Atornillado al brazo tiene 1,9~g detrás y admite un elástico macizo.
+  \item \textbf{La vibración del chasis casi no llega:} el sensor quedó cerca del centro de percusión del brazo. Pasa un 5\,\% de lo que se mueve el perno.
 \end{itemize}
 
-\subsection{Con filtro: hasta 0,04~MPa, con 5~mJ}
+\subsection{Cómo construirlo}
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lcc@{}}\toprule
-\textbf{Presión de asiento} & \textbf{Parte de la ajustada} & \textbf{Lectura en la escala} \\\midrule
-Con 0,05~mm de juego & sin presión & $-$18 a $-$6: se informa 0 \\
-0,04~MPa & 6\,\% & $-$3 a 2 \\
-0,06~MPa & 9\,\% & 9 a 14 \\
-0,08~MPa (floja) & 11\,\% & 19 a 24 \\
-0,16~MPa & 23\,\% & 52 a 60 \\
-0,30~MPa (moderada) & 43\,\% & 76 a 85 \\
-0,70~MPa (ajustada) & 100\,\% & 94 a 104 \\
-1,20~MPa & 171\,\% & 96 a 106 \\\bottomrule
+\begin{tabular}{@{}p{4.2cm}p{2.5cm}p{8.4cm}@{}}\toprule
+\textbf{Opción} & \textbf{Rigidez, N/mm} & \textbf{Decisión} \\\midrule
+\textbf{Puente macizo de PEEK} & 713 & \textbf{Elegido.} Rigidez estable y tensión baja; se corta de placa \\
+Taco de poliuretano o goma & 200 a 800, según dureza & Cumple a temperatura fija. Su rigidez cambia mucho entre 20 y 50~°C y con los años, y correría la escala \\
+Punta maciza de polietileno UHMW, R~2 & 460 & Cumple y es lo más simple. Al gastarse se aplana y se endurece: pide recambio y recalibrar \\
+Punta maciza de acetal o PEEK & 730 a 1150 & Queda en el límite o salta \\
+Disco de acero de 0,15~mm & unos 700 & Cumple, pero vuelve a ser una pieza delgada \\\bottomrule
 \end{tabular}
-\caption{Diseño con filtro y ADXL372, golpe de 5~mJ. Lectura: $100\,(I-I_0)/(I_{100}-I_0)$, con $I$ la energía entre 1 y 3~kHz en dB.}
+\caption{Opciones. Puntas macizas calculadas con contacto de Hertz y módulos usuales; taco y disco, estimados.}
 \end{table}
-\begin{itemize}
-  \item \textbf{Por qué no más abajo.} Una cuña con juego real lee parecido a una de 0,02 a 0,03~MPa. Por debajo de 0,04 las dos se confunden, y las dos son sueltas.
-  \item \textbf{Por qué no más arriba de 100.} Desde 0,55~MPa la curva se aplana: 100 quiere decir «ajustada o más».
-  \item \textbf{La escala no es proporcional a la presión.} El 50 cae cerca de 0,15~MPa. Tiene más detalle en la zona floja, que es la que interesa.
-  \item \textbf{Con el sensor de $\pm$60~g} el límite era 0,08~MPa: más abajo se saturaba.
-\end{itemize}
 
-\subsection{Sin filtro}
-Punta de R~5~mm fija al brazo, con la fuerza máxima permitida (5~N). Cada energía se calculó con el modelo completo.
-\begin{table}[H]\centering\small
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}\toprule
- & \textbf{1~mJ} & \textbf{2,5~mJ} & \textbf{5~mJ} \\\midrule
-Lo más suelto sin despegue, punta rígida de 4~g & 0,08~MPa & 0,20~MPa & 0,40~MPa \\
-Lo más suelto sin despegue, punta rígida de 2~g & 0,20~MPa & 0,30~MPa & no hay \\
-Cambio de lectura de 0,2 a 0,7~MPa (4~g) & 1,2 a 1,6~dB & 4,6 a 5,3~dB & 7 a 9~dB \\
-Cambio de lectura de 0,3 a 0,7~MPa (4~g) & 0,8 a 1,0~dB & 1,1 a 1,5~dB & 4 a 5~dB \\
-Dispersión de una lectura & \multicolumn{3}{c}{$\pm$0,7 a $\pm$1,2~dB (calculada a 5~mJ)} \\\bottomrule
-\end{tabular}
-\caption{Límite de despegue y lectura sin filtro. Presiones probadas a 1 y 2,5~mJ: 0,08, 0,2, 0,3 y 0,7~MPa, una sola corrida cada una. Peor caso entre 3 y 10~mm.}
-\end{table}
-\begin{itemize}
-  \item \textbf{Lo que hace saltar la punta es lo mismo que delata la cuña suelta.} Un golpe suave no despega la punta, pero tampoco vence la presión de asiento: a 1~mJ una cuña de 0,2~MPa lee casi igual que una de 0,7.
-  \item \textbf{El mejor punto medio es 2,5~mJ con 4~g:} sin despegue desde 0,2~MPa. Sirve para decir si está por encima o por debajo de unos 0,25~MPa, no para graduar.
-  \item \textbf{Una punta más pesada salta menos,} no más: el contacto la aísla de lo agudo. Con 1~g salta hasta en cuñas ajustadas (3 a 57\,\% del tiempo a 5~mJ).
-  \item \textbf{Si se acepta que salte,} el despegue se detecta: en el aire la lectura queda clavada en $-F_0/m$. Pero en el medio de la escala una misma cuña puede dar entre 54 y 96 con 2~g.
-  \item \textbf{Con el brazo flexible real es peor:} con 2~g, a 2,5~mJ, todavía salta 1,4\,\% del tiempo a 0,30~MPa.
-  \item \textbf{Pide otro sensor:} $\pm$500~g analógico (\href{https://www.analog.com/en/products/adxl1004.html}{ADXL1004}, 5~$\times$~5~$\times$~1,8~mm) y un conversor rápido en la placa.
-\end{itemize}
-
-\subsection{Conclusión}
-\textbf{Dejar el filtro.} Mantiene el contacto con toda la energía del solenoide (hasta 2,5\,\% del tiempo en el aire a 16,9~mJ), que es la que hace falta para ver la presión de asiento. Lleva el 0 de 0,2 a 0,04~MPa: cinco veces más suelto. Los valores en MPa son del modelo; el 0 y el 100 definitivos se fijan con cuñas reales.
+\section{Verificación del diseño}
+El movimiento de la cuña, golpeada por el balancín en el modelo 3D, excita un modelo del palpador con contacto que puede despegarse.
 \begin{figure}[H]\centering
-  \includegraphics[width=\linewidth]{filtro.pdf}
-  \caption{Los cinco niveles a 5~mJ, con punta de R~2~mm. «Apoyo liviano»: punta y sensor de 0,3~g sobre patas blandas, sin la araña. Peor caso entre 3 y 10~mm.}
+  \includegraphics[width=\linewidth]{puente.pdf}
+  \caption{Izquierda, lectura del diseño. Derecha, energía entre 1 y 2~kHz según la distancia al golpe; la franja es nuestra posición.}
 \end{figure}
-
-\section{Verificación dinámica del diseño}
-Se golpeó la cuña en el modelo 3D de \texttt{impacto\_wtd/cuna3d} con la bola y la masa del balancín. Ese movimiento excita un modelo del palpador con contacto de Hertz, que puede despegarse. Cinco niveles, con la energía cambiada $\pm$10\,\% y la rigidez de contacto $\pm$30\,\%, más golpes de 10~mJ y defectos locales.
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lcc@{}}\toprule
-\textbf{Nivel} & \textbf{Fuerza mínima, N} & \textbf{Señal máxima, g} \\\midrule
-Muy ajustada & 1,77 & 12 \\
-Ajustada & 1,72 & 13 \\
-Moderada & 1,92 & 20 \\
-Floja & 0,48 & 69 \\
-Muy floja, con juego & 1,20 & 201 \\\bottomrule
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Presión de asiento} & \textbf{Fuerza mínima} & \textbf{Tiempo en el aire} & \textbf{Señal máxima} & \textbf{Lectura, 3 / 10~mm} \\\midrule
+0,035~MPa & 0 & 40\,\% & satura & 7 / 6~dB \\
+0,10~MPa & 0,9~N & 0 & 115~g & $-$9 / $-$11~dB \\
+\textbf{0,14~MPa} & \textbf{1,3~N} & \textbf{0} & 76~g & $-$13 / $-$16~dB \\
+0,20~MPa & 1,6~N & 0 & 45~g & $-$17 / $-$22~dB \\
+0,36~MPa & 2,2~N & 0 & 25~g & $-$22 / $-$28~dB \\
+0,68~MPa & 2,5~N & 0 & 17~g & $-$26 / $-$32~dB \\\bottomrule
 \end{tabular}
-\caption{Peor caso entre 3, 5, 8 y 10~mm. Golpe de 5~mJ.}
+\caption{Golpe de 5,8~mJ, el que da el solenoide a 40~W con la cuña a 3~mm.}
 \end{table}
 \begin{itemize}
-  \item \textbf{No se despega con 5~mJ.} Con 10~mJ y defectos locales, el peor caso se separa 0,3\,\% del tiempo.
-  \item \textbf{La escala depende de la altura de la cuña.} Hace falta una tabla por altura. La altura la da el ángulo del balancín en el golpe.
-  \item \textbf{Usar la misma energía a cada altura y medirla en cada golpe.} El índice cambia con la energía aunque se lo divida por ella. La energía sale de la velocidad del balancín.
-  \item \textbf{Muy ajustada y ajustada se confunden} siempre. Para eso, el rebote del balancín.
-  \item \textbf{Vibración del chasis.} Atornillar el módulo firme al robot: con 20~mm/s que llegaran enteros al marco, ajustada y moderada se empiezan a juntar.
+  \item \textbf{Con 8,2~mJ,} a 5 y 10~mm, tampoco se despega a 0,14~MPa. La fuerza mínima baja a 0,3~N: es el máximo recomendable.
+  \item \textbf{Con 16,9~mJ,} todo lo que da el solenoide a 10~mm, a 0,14~MPa se separa 3\,\% del tiempo. Hay que regularlo a 8~mJ o menos.
+  \item \textbf{Cuñas con juego real:} la lectura da de 7 a 18~dB si el golpe cae en la zona con juego. Siempre por encima de la suelta: se informa 0.
+  \item \textbf{Hace falta una tabla por altura.} Entre 3 y 10~mm la lectura cambia hasta 6~dB. La altura la da el ángulo del balancín.
+  \item \textbf{Usar la misma energía a cada altura y medirla en cada golpe.}
+  \item \textbf{Lo que corre la escala:} puente $\pm$15\,\%, hasta 2~dB; amortiguamiento de 1 a 10\,\%, entre $+$2 y $-$3,5~dB. Se suponen 3\,\%. Los dos son fijos de cada unidad y se calibran.
+\end{itemize}
+
+\subsection{Acelerómetro}\label{sensor}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{4.6cm}p{4.4cm}p{6.1cm}@{}}\toprule
+\textbf{ADXL372} & \textbf{Hoja de datos} & \textbf{Qué se necesita} \\\midrule
+Rango & $\pm$200~g, tres ejes & 60 a 85~g en la cuña más suelta de la escala; 166~g el pico mayor, a 0,10~MPa y 8,2~mJ \\
+Muestreo & hasta 6400 por segundo & 3 a 6 muestras por ciclo, entre 1 y 2~kHz \\
+Banda & hasta 3,2~kHz, filtro de 4 polos & Medir hasta 2~kHz \\
+Resonancia propia & 16~kHz & Muy por encima de la banda \\
+Resolución y ruido & 0,1~g por cuenta; 0,35~g eficaces (1,6~kHz de banda) & Señal de 9~g o más \\
+Error de sensibilidad & $\pm$10\,\% & Hasta 0,9~dB; se quita al calibrar \\
+Golpe que soporta & 10\,000~g & Caídas \\
+Alimentación y conexión & 1,6 a 3,5~V; SPI hasta 10~MHz & 3,3~V y SPI de la placa actual \\
+Medidas y temperatura & 3~$\times$~3,25~$\times$~1,06~mm; $-$40 a 105~°C & Entra entre los cuatro tornillos \\\bottomrule
+\end{tabular}
+\caption{Fuente: hoja de datos de Analog Devices, revisión B (2018), en \href{https://static.chipdip.ru/lib/011/DOC004011587.pdf}{copia de un distribuidor}.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Por qué este.} Es digital y usa el SPI que ya tiene la placa. Uno de $\pm$60~g, como el ADXL382, satura en las cuñas sueltas. Uno analógico rápido, como el ADXL1004, pide un conversor nuevo y cables sensibles junto a los solenoides.
+  \item \textbf{Es lo bastante rápido, sin que sobre.} Se simuló con su filtro, su muestreo y su ruido: la lectura queda a 1,5~dB o menos de la de un sensor ideal en las cuñas de la escala.
+  \item \textbf{La dispersión por golpe es de $\pm$0,6 a $\pm$1,8~dB,} de 4 a 12 puntos de 100. La mayor es en la cuña más ajustada a 10~mm. Promediar cuatro golpes la baja a la mitad.
+  \item \textbf{No sirve para medir arriba de 3~kHz.} Si los ensayos piden más banda, hay que cambiarlo.
+\end{itemize}
+
+\subsection{Cerca o lejos del golpe}\label{distancia}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Sin filtro, a 0,14~MPa} & \textbf{17,5~mm} & \textbf{30~mm} & \textbf{50~mm} & \textbf{70~mm} \\\midrule
+Punta rígida de 4~g con 5~N & 61\,\% & 17\,\% & 0 & 0 \\
+100~g con 5~N & 1,9\,\% & 1,0\,\% & 0 & 0 \\
+100~g con 20~N & 0,4\,\% & 0 & 0 & 0 \\\bottomrule
+\end{tabular}
+\caption{Tiempo en el aire. Cuña de 200~mm golpeada en el medio con 5,8~mJ.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Por eso un palpador pesado y alejado no necesita filtro.} Lo brusco del golpe se apaga en el camino, y a 50~mm hasta una punta rígida liviana queda apoyada. El peso también ayuda.
+  \item \textbf{Lejos también distingue:} la diferencia entre suelta y ajustada es de unos 20~dB, contra 14 cerca.
+  \item \textbf{Pero la señal es mucho más chica:} 34 a 39~dB menos a 70~mm. Queda por debajo del ruido del ADXL372, suelta o ajustada: haría falta otro sensor.
+  \item \textbf{A 40~mm no conviene:} en la cuña ajustada hay un punto que casi no se mueve, y la lectura depende del lugar.
+  \item \textbf{Lejos manda más el largo de la cuña} y lo que pasa en el otro extremo. Cerca se mide el ajuste donde se golpea.
+  \item \textbf{Iris Power} no publica peso de la sonda ni distancia al sensor. Su \href{https://irispower.com/wp-content/uploads/2020/08/SWA-Iris-Qualitrol-Brochure-V2-8-20.pdf}{folleto del SWA} da una sonda de 145~mm de largo y un mínimo de 50~mm de cuña.
 \end{itemize}
 
 \section{Por dónde pasan los cables}\label{cables}
@@ -328,7 +337,7 @@ Todo va en \textbf{un solo circuito flexible}, de 3~mm de ancho y 0,12~mm de esp
   \caption{Recorrido del circuito flexible, del sensor (abajo) a la placa del balancín (derecha). Chasis transparentes.}
 \end{figure}
 \begin{enumerate}
-  \item \textbf{Sensor a grapa:} 4,7~mm planos y libres. Agrega 1,3\,\% a la rigidez de las patas: no toca la medición.
+  \item \textbf{Sensor a grapa:} 3,4~mm planos. Los dos extremos van fijos al brazo, así que no toca la medición.
   \item \textbf{Grapa en el brazo:} aprieta el flexible con un tornillo. Si alguien tira, no llega al sensor.
   \item \textbf{Lazo de 19~mm} entre el brazo y el techo. Es el único tramo que se dobla. Radio mínimo 4,3~mm en todo el giro; pasa a más de 1,1~mm del resorte. Le hace al brazo 0,4~N\,mm, contra 50 del resorte.
   \item \textbf{Techo:} pegado, del lado de adentro, por encima del brazo. Sale por una ventana de 4,6~$\times$~1,8~mm en la pared delantera.
@@ -361,38 +370,44 @@ ST MP23DB01HP, PDM & 135~dB; 3,5~$\times$~2,65~$\times$~0,98~mm & Descartado: no
 
 \textbf{Lo que se le pide a la MC012:} un bolsillo de 73~mm$^3$ en la pared delantera (quedan 1,7~mm hacia la bola y 0,63~mm hasta el tornillo de la placa), una franja de soldadura de 4,5~$\times$~1,7~mm en la placa, la señal CS3 y, para el micrófono, 1,8~V, reloj y dato.
 
-\section{Resistencia}
+\section{Resistencia}\label{resistencia}
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}p{6.4cm}ccc@{}}\toprule
+\begin{tabular}{@{}p{7.0cm}ccc@{}}\toprule
 \textbf{Pieza y carga} & \textbf{Tensión, MPa} & \textbf{Admisible, MPa} & \textbf{Margen} \\\midrule
-Brazo, 50~N de costado en el patín & 223 & 500 & 2,2 \\
-Brazo, 50~N de frente en la nariz & 63 & 500 & 7,9 \\
-Lámina trabajando, 3,9~N & 1071 & 1590 & 1,5 \\
-Lámina hundida hasta el patín, 5,2~N & 1438 & 1590 & 1,1 \\
+Brazo, 50~N de costado en el patín & 134 & 500 & 3,7 \\
+Brazo, 50~N de frente en la nariz & 74 & 500 & 6,8 \\
+\textbf{Puente trabajando, 4~N} & \textbf{8} & \textbf{100} & \textbf{12} \\
+Puente en el tope, 43~N & 84 & 100 & 1,2 \\
 Resorte retraído & 1244 & 0,78~$S_{ut}$ = 1751 & 1,4 \\
 Resorte, fatiga a 10$^6$ ciclos & 755 a 1244 & Gerber & 1,4 \\
-Contacto del botón, pico de 7,8~N & 510 & 640 (G11) & 1,25 \\\bottomrule
+Contacto del botón, pico de 8~N & 515 & 640 (G11) & 1,2 \\\midrule
+Caída de 1~m: tapa de titanio, 540~N & 567 & 880 & 1,5 \\
+Caída de 1~m: botón & 549 & 1900 & 3,4 \\
+Caída de 1~m: PEEK aplastado bajo la pestaña & 145 & unos 120 & \textbf{0,8} \\\bottomrule
 \end{tabular}
-\caption{Brazo y lámina por elementos finitos; resorte según Shigley, 8.ª ed., sección 10-12 (ec.~10-43, 10-44 y 10-57). Las admisibles son valores usuales: pedir certificado.}
+\caption{Brazo, puente y tapa por elementos finitos; resorte según Shigley, 8.ª ed., sección 10-12 (ec.~10-43, 10-44 y 10-57). Las admisibles son valores usuales: pedir certificado.}
 \end{table}
-El margen de la lámina hundida es chico, pero es un pico en el fondo de una ranura: el 99\,\% del volumen queda por debajo de 985~MPa.
+\begin{itemize}
+  \item \textbf{La caída} supone lo peor: el brazo afuera pega de punta en algo rígido y toda su energía (18~mJ) va al tope. Falta la deformación de lo demás, que ayuda. El puente puede quedar marcado: es una barra que se cambia con cuatro tornillos.
+  \item \textbf{Con el brazo retraído} el golpe lo recibe el chasis. Conviene transportarlo así. El chasis no se calculó a caída.
+\end{itemize}
 
-\textbf{Encierro.} Nada depende solo del pegado. El perno queda encerrado por la pared del robot. El botón trabaja a compresión y tiene una pestaña más ancha que el agujero del patín: no sale aunque se despegue. El brazo es una bandeja: un tornillo flojo queda adentro.
+\textbf{Encierro.} Nada depende solo del pegado. El perno queda encerrado por la pared del robot. El botón tiene una pestaña más ancha que el agujero del patín y arriba tiene el puente: no puede salir. El brazo es una bandeja: un tornillo flojo queda adentro.
 
 \section{Qué hace RapidDirect y qué no}\label{fabricacion}
-Se leyeron las capacidades que publica: \href{https://www.rapiddirect.com/services/cnc-milling/}{fresado}, \href{https://www.rapiddirect.com/services/5-axis-cnc-machining/}{5 ejes}, \href{https://www.rapiddirect.com/services/cnc-turning/}{torneado}, \href{https://www.rapiddirect.com/services/wire-edm/}{electroerosión por hilo} y \href{https://www.rapiddirect.com/services/laser-cutting/}{láser}. El diseño anterior no se podía hacer ahí en tres puntos: lámina de 0,25~mm, roscas M1,2 y soldadura láser fina. Se quitaron las dos últimas.
+Se leyeron las capacidades que publica: \href{https://www.rapiddirect.com/services/cnc-milling/}{fresado}, \href{https://www.rapiddirect.com/services/5-axis-cnc-machining/}{5 ejes}, \href{https://www.rapiddirect.com/services/cnc-turning/}{torneado}, \href{https://www.rapiddirect.com/services/wire-edm/}{electroerosión por hilo} y \href{https://www.rapiddirect.com/services/laser-cutting/}{láser}. Con el puente macizo ya no hace falta la lámina de 0,25~mm, que no se podía hacer ahí.
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}p{1.9cm}p{5.9cm}p{7.1cm}@{}}\toprule
 \textbf{Pieza} & \textbf{Material y medida} & \textbf{Quién y cómo} \\\midrule
 Chasis & 7075, paredes de 0,8~mm o más & RapidDirect, fresado (mínimo recomendado: 0,8) \\
 Brazo & 7075, costados 0,8 y piso 1~mm & RapidDirect, 5 ejes, anodizado \\
-Brida y grapa & 7075, 0,8 y 1~mm de espesor & RapidDirect, fresado \\
-Marco & Inoxidable, pared de 0,5~mm o más & RapidDirect, hilo (mínimo publicado: 0,5) \\
-Botón & 440C templado, \o1,5~mm, R~2~mm & RapidDirect, torneado; consultar: el tetón es de \o0,56 y publica \o1 como mínimo \\
+Tapa & Titanio grado 5, 0,9~mm; rebaje de 0,06~$\pm$~0,02 & RapidDirect, fresado \\
+Puente & PEEK sin carga, 1~$\pm$~0,03~mm; 8,2~$\times$~2,8 & RapidDirect, fresado de placa. Pedir varios: es el repuesto \\
+Grapa & 7075, 1~mm & RapidDirect, fresado \\
+Botón & 440C templado, \o1,5~mm, R~2~mm & RapidDirect, torneado; el diámetro menor es \o1, el mínimo que publica \\
 Flexible y placa & Una capa de cobre de 18~\textmu m; FR4 0,8~mm & RapidDirect ofrece flexibles y montaje; o el proveedor de la placa actual \\\midrule
-Lámina & 17-7PH CH900, 0,25~mm (\texttt{lamina.dxf}) & \textbf{Fuera:} grabado químico, que RapidDirect no publica \\
 Resorte & Alambre de piano \o0,9; diámetro medio 5; 8,3 vueltas; 50~N\,mm a 64°; 45~N\,mm/rad & \textbf{Fuera:} fabricante de resortes \\
-Tornillos & Tres M1,6~$\times$~2 DIN~84 A2 & Accu, \href{https://accu-components.com/us/slotted-cheese-head-screws/6450-SFE-M1-6-2-A2}{SFE-M1.6-2-A2}, con trabarrosca \\
+Tornillos & Cuatro M1,6~$\times$~3 y uno M1,6~$\times$~2, DIN~84 A2 & Accu; el de 2 es \href{https://accu-components.com/us/slotted-cheese-head-screws/6450-SFE-M1-6-2-A2}{SFE-M1.6-2-A2}. El de 3 no se verificó. Con trabarrosca \\
 Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \end{tabular}
 \caption{Piezas y proveedores. Modelos en \texttt{cad/step}.}
@@ -401,30 +416,28 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
   \item \textbf{Roscas M1,6.} La página de 5 ejes publica M2 como mínimo; la general admite otras a pedido. Una cabeza M2 no entra. Preguntar en la cotización; si no, pedir agujero de \o1,25~mm y roscar a mano.
   \item \textbf{La MC012 usa M1,2:} tiene el mismo problema.
 \end{itemize}
-\begin{figure}[H]\centering
-  \includegraphics[width=0.6\linewidth]{lamina.pdf}
-  \caption{Lámina de 0,25~mm. La medida que manda es el saliente del botón: 0,20~$\pm$~0,03~mm con 3,5~N.}
-\end{figure}
 
 \section{Riesgos y orden de ensayo}\label{ensayos}
 \begin{enumerate}
   \item \textbf{Cuñas reales con ajuste conocido,} golpeadas con el solenoide. Ver si la cuña floja responde como en el modelo y elegir cuál es el 0 y cuál el 100. \textbf{Es lo primero.}
-  \item \textbf{Lámina sola.} Medir fuerza y hundimiento: 8,7~N/mm. Hundirla hasta el fondo 100\,000 veces.
-  \item \textbf{Lámina con sensor sobre un vibrador.} Buscar la resonancia: 1,9~kHz $\pm$10\,\%. Medir el amortiguamiento, que es un \textbf{supuesto} (0,5\,\%).
+  \item \textbf{Puente solo.} Medir fuerza y hundimiento: 713~N/mm calculados con un módulo de 4~GPa.
+  \item \textbf{Palpador armado sobre un vibrador.} Buscar la resonancia, cerca de 3~kHz, y medir el amortiguamiento, que es un \textbf{supuesto} (3\,\%). Repetir a 20 y 50~°C.
+  \item \textbf{Caída de 1~m} sobre la punta, con el brazo afuera, y repetir la medición.
   \item \textbf{Flexible.} 100\,000 giros completos con los conductores en serie, midiendo resistencia.
   \item \textbf{Escalones de 1 a 5~mm} a 3, 5, 8 y 10~mm, en los dos sentidos.
 \end{enumerate}
 
 \section{Límites de este cálculo}
 \begin{itemize}
-  \item \textbf{Nada se probó en banco.} Las presiones son las de la escala propuesta en \texttt{impacto\_wtd}, sin validar con cuñas reales.
-  \item \textbf{Sensor \href{https://www.analog.com/en/products/adxl372.html}{ADXL372}} (digital por SPI, $\pm$200~g, 3,2~kHz, 0,1~g por cuenta, 3~$\times$~3,25~$\times$~1,06~mm). No se pudo descargar la hoja de datos: se supusieron el muestreo (6,4~kHz) y el ruido. Confirmar también los pines.
-  \item \textbf{Balanceo del marco.} Tiene modos laterales de 1,5 y 1,9~kHz. Casi no llegan al eje medido, pero dependen de que el botón quede centrado.
+  \item \textbf{Nada se probó en banco.} La presión sale del resorte ondulado nuevo; uno envejecido puede dar otra. La rigidez de contacto de la cuña no está validada.
+  \item \textbf{Ruido del sensor entre 1,6 y 3,2~kHz de banda:} la hoja da un solo valor; se escaló con la raíz de la banda. Tampoco se modeló su resonancia de 16~kHz.
+  \item \textbf{Modelo del palpador.} Tiene dos masas en el eje del contacto. El brazo tiene un modo de costado a 3,2~kHz que no entra en el eje medido, y los siguientes están en 7,4 y 14,5~kHz.
+  \item \textbf{Barrido corto.} Un golpe por presión, sobre la cresta y entre crestas, sin variar energía ni rigidez de contacto de la cuña en este diseño.
   \item \textbf{RapidDirect y Accu:} datos de sus páginas, no de una cotización.
   \item \textbf{Fijación del módulo al robot.} Sigue sin definir, igual que en la MC012.
 \end{itemize}
 
 \section{Archivos}
-\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala.py}, \texttt{escala\_suelta.py}, \texttt{despegue.py}, \texttt{energia\_solenoide.py} y \texttt{escala\_fig.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}

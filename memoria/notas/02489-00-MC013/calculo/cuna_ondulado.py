@@ -2,6 +2,7 @@
 pos: 'c' golpe a 2,5 mm de una cresta; 'e' golpe entre crestas (a 12,5 mm).   Uso: cuna_ondulado.py parte de partes E_mJ[,E..] p[,p..]  -> datos/o<E>/p<p>_<pos>__base.npz"""
 import sys,time,numpy as np,ondulado as O
 from cuna_balancin import *
+DIST=np.arange(10,75.1,2.5)      # mm del golpe: el palpador está a 15-21; hasta 75 para comparar con sensores alejados
 def modelo(p,pos,e='0.8'):
     x0=.0125 if pos=='c' else .0275; xc=np.arange(x0,.2,.03); en=lambda x:(abs(np.asarray(x)[...,None]-xc)<1e-3).any(-1)
     m=ModeloCuna(cont=Contactos(kn_flanco_1MPa=2e12,ripple=True)); f=.03/(m.fo_A[en(m.fo_x)].sum()/.035/xc.size)     # concentración en la cresta
