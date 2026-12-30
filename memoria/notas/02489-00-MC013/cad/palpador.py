@@ -11,9 +11,10 @@ TOL=.004; AN=5.2; PL=.8; YI=AN-PL        # medio ancho del brazo, espesor de los
 LA=math.hypot(*F.CS); RH=3.; DP=2.                   # maza y perno
 XB,ZB=F.CT; ZF=F.CS[1]-F.RS    # punta; fondo del patín
 YB=0.                          # botón al medio
-ZP=ZF+3.45; TP=1.; LP,LG=3.6,4.1; BPU=1.4      # puente de PEEK: cara de abajo, espesor, media luz, medio largo y medio ancho
-ZTA=ZP+TP; HT=.9; GAP=.06; HPL=.8; RT=.8       # tapa: cara de abajo, espesor y luz hasta el puente (tope); placa del sensor; agujero M1,6
-SX,SY=3.,2.9; MX,MY=4.1,4.3                    # tornillos de la tapa y medias medidas de tapa y placa
+ZP=ZF+2.4; TP=1.; LP,LG=3.6,4.1; BPU=1.4       # barra de PEEK, cruzada al brazo (a lo largo de y): cara de abajo, espesor, media luz, medio largo y medio ancho
+RP=1.4; RH_=1.2                # pestaña de la punta; agujero del piso: 0,45 de luz alrededor de la punta, y la pestaña no pasa
+ZTA=ZP+TP; HT=.9; GAP=.05; HPL=.8; RT=.8       # tapa: cara de abajo, espesor y luz hasta el puente (tope); placa del sensor; agujero M1,6
+SX,SY=2.65,2.85; MX,MY=4.,4.3                    # tornillos de la tapa y medias medidas de tapa y placa
 def contorno():
     n=F.nariz(); cs=F.CS; dx,dz=-cs[0],-cs[1]; L=math.hypot(dx,dz); a=math.atan2(dz,dx)+math.asin((F.RS-RH)/L)      # tangente de abajo entre el arco y la maza
     arco=[(cs[0]+F.RS*math.sin(t),cs[1]-F.RS*math.cos(t)) for t in np.linspace(a,0,25)[:-1]]
@@ -40,7 +41,7 @@ def brazo():
     ven.append(s); b=b.cut(pris(s,-9,9))
     # zapata maciza hasta la cara de la tapa, con la ranura del puente; más atrás, el apoyo del circuito flexible
     zap=pris(O.intersection(box(XB-9,-20,XB+MX+.4,ZTA-.03)),-YI-.1,YI+.1).union(pris(O.intersection(lado(-1)),-YI,YI)); b=b.union(zap).cut(caja(XB-MX-.1,XB+MX+3.2,-YI,YI,ZTA-.03,ZTA+6))
-    b=b.cut(caja(XB-LG-.05,XB+LG+.05,-BPU-.05,BPU+.05,ZP,ZTA+1)).cut(caja(XB-LP,XB+LP,-BPU-.05,BPU+.05,ZP-.55,ZP)).cut(cz(XB,YB,.95,-20,ZP))
+    b=b.cut(caja(XB-BPU-.05,XB+BPU+.05,-LG-.05,LG+.05,ZP,ZTA+1)).cut(caja(XB-BPU-.05,XB+BPU+.05,-LP,LP,ZP-.55,ZP)).cut(cz(XB,YB,RH_,-20,ZP))
     for x in(-SX,SX):
         for y in(-SY,SY): b=b.cut(cz(XB+x,y,RT,ZTA-1.45,ZTA+1))
     b=b.cut(cz((FX0+FX1)/2,FYT,RT,ZF_-.95,ZF_+1))
@@ -51,26 +52,37 @@ ven=[]
 ZF_=ZF+5.65; FX0,FX1=XB+7.5,XB+9.9; FYC,FAN,FYT=-.6,3.,2.75; TF=.12; RG=1.5; HG=1.      # apoyo del circuito flexible en el brazo, su eje, ancho, tornillo y espesor
 EJF=[(FX0-.01,ZF_+TF/2)]+[(FX1-RG*math.sin(math.radians(45))+RG*math.sin(a),ZF_+TF/2+RG-RG*math.cos(a)) for a in np.radians(np.linspace(0,45,8))]      # eje del flexible en la grapa: sale curvado 45 grados hacia arriba
 def lado(s): return Polygon([(x,z+s*TF/2) for x,z in EJF]+[(FX1,ZF_+30*s),(FX0-.01,ZF_+30*s)]).buffer(0).intersection(box(FX0,-40,FX1,ZF_+TF+HG))      # -1: apoyo del brazo, debajo; 1: grapa, encima
-def boton():                   # 440C templado, torneado. Entra por arriba; la pestaña, más ancha que el agujero del piso, no lo deja caer. El tetón entra en el puente
-    zb=XB,YB; z0=F.CT[1]-F.R-F.HUND; e=cq.Workplane('XY',origin=(*zb,z0+F.R)).sphere(F.R).intersect(cz(*zb,.75,z0-1,z0+.6)).union(cz(*zb,.75,z0+.2,z0+1.4)).union(cz(*zb,.6,z0+.3,ZP))
-    return e.union(cz(*zb,1.2,ZP-.35,ZP)).union(cz(*zb,.5,ZP-.1,ZP+TP-.05)).clean()
-def puente(): return caja(XB-LG,XB+LG,-BPU,BPU,ZP,ZTA).cut(cz(XB,YB,.5,ZP-1,ZTA+1))      # PEEK macizo de 1 mm, cortado de placa
+def boton():                   # punta de 440C templado, remachada a la barra: pestaña abajo, cabeza cónica al ras arriba. No toca el brazo
+    zb=XB,YB; z0=F.CT[1]-F.R-F.HUND; e=cq.Workplane('XY',origin=(*zb,z0+F.R)).sphere(F.R).intersect(cz(*zb,.75,z0-1,z0+.6)).union(cz(*zb,.75,z0+.2,ZP-.3))
+    return e.union(cz(*zb,RP,ZP-.35,ZP)).union(cz(*zb,.5,ZP-.1,ZTA-.03)).union(_cono(ZTA-.03)).clean()
+def _cono(z): return cq.Workplane('XY',origin=(XB,YB,ZTA-.33)).circle(.5).workplane(offset=z-ZTA+.33).circle(.5+.3*(z-ZTA+.33)/.33).loft()      # cabeza del remache
+def puente(): return caja(XB-BPU,XB+BPU,-LG,LG,ZP,ZTA).cut(cz(XB,YB,.5,ZP-1,ZTA+1)).cut(_cono(ZTA))      # barra de PEEK macizo de 1 mm, cortada de placa
 def _agu(w):
     for x in(-SX,SX):
         for y in(-SY,SY): w=w.cut(cz(XB+x,y,.85,-30,30))
     return w
-def tapa(): return _agu(caja(XB-MX,XB+MX,-MY,MY,ZTA,ZTA+HT)).cut(caja(XB-LP,XB+LP,-BPU-.1,BPU+.1,ZTA-1,ZTA+GAP))      # titanio grado 5: aprieta las dos puntas del puente; el rebaje del medio es el tope
+YP0,YP1=.35,1.35; HPE=5.4; ZC=ZTA+HT+1.15      # pestaña de la tapa donde va parado el sensor: caras en y, alto sobre la tapa; abajo del sensor
+PX0,PX1=XB-2.75,XB+6.; ZPT=ZTA+HT+6.3          # placa parada: extremos en x y borde de arriba
+def tapa():                    # titanio grado 5, de una pieza: aprieta las puntas de la barra, el rebaje del medio es el tope, la pestaña lleva el sensor parado
+    t=_agu(caja(XB-MX,XB+MX,-MY,MY,ZTA,ZTA+HT)).cut(caja(XB-BPU-.1,XB+BPU+.1,-LP,LP,ZTA-1,ZTA+GAP))
+    p=caja(XB-2.7,XB+2.7,YP0,YP1,ZTA+HT-.1,ZTA+HT+HPE)
+    for x in(-SX,SX): p=p.cut(cz(XB+x,SY,1.6,ZTA+HT,ZTA+HT+1.1))
+    return t.union(p).clean()
 def torn(l=2.): return cz(0,0,.8,-l,0).union(cz(0,0,1.5,0,1.)).cut(caja(-2,2,-.2,.2,.6,2))      # M1,6, DIN 84
 def tornillos():
     o=None
     for x in(-SX,SX):
-        for y in(-SY,SY): w=torn(3.).translate((XB+x,y,ZTA+HT+HPL)); o=w if o is None else o.union(w)
+        for y in(-SY,SY): w=torn(2.).translate((XB+x,y,ZTA+HT)); o=w if o is None else o.union(w)
     return o.union(torn().translate(((FX0+FX1)/2,FYT,ZF_+TF+HG)))
 def grapa(): return pris(lado(1),-YI+.1,YI-.1).cut(cz((FX0+FX1)/2,FYT,.85,-20,20))      # aprieta el circuito flexible contra el brazo
-def placa(): return _agu(caja(XB-MX,XB+MX,-MY,MY,ZTA+HT,ZTA+HT+HPL))
-def chip():
-    z=ZTA+HT+HPL; w=caja(XB-1.5,XB+1.5,-1.625,1.625,z,z+1.06)
-    for s in(-1,1): w=w.union(caja(XB-.5,XB+.5,*sorted((s*1.9,s*2.4)),z,z+.5))
+HPL=.6                         # refuerzo de la placa parada
+def placa():                   # circuito flexible con refuerzo de FR4, pegado a la pestaña; atrás sigue el flexible, doblado 90 grados hacia el plano de la grapa
+    w=caja(PX0,PX1,YP0-HPL,YP0,ZTA+HT+.05,ZPT)
+    for x in(-SX,SX): w=w.cut(cz(XB+x,-SY,1.6,0,30))
+    return w.cut(caja(XB+4.05,PX1+1,-9,9,-30,ZF_+TF+.15)).edges('<X and >Z').chamfer(.6) if False else w.cut(caja(XB+4.05,PX1+1,-9,9,-30,ZF_+TF+.15))
+def chip():                    # ADXL1004 parado (5 x 5 x 1,8; eje sensible vertical), conversor de 1,5 x 1,5 y capacitores
+    y=YP0-HPL; w=caja(XB-2.5,XB+2.5,y-1.8,y,ZC,ZC+5.); z=ZF_+TF+.5
+    for a,b,c,d,e in((3.6,z,1.5,1.5,.4),(3.5,z+2.,.5,1.,.5),(4.6,z+2.,.5,1.,.5)): w=w.union(caja(XB+a,XB+a+c,y-e,y,b,b+d))
     return w
 def perno(): return cy(0,0,DP/2,-6.,6.)
 # resorte de torsión: alambre 0,90; rollo sobre el perno; pata A empuja el piso del brazo, pata B el techo del chasis
@@ -95,23 +107,34 @@ def chasis():
     hueco=caja(X0+PF,X1-PT_,-YS,YS,Z0-1,ZT).edges('|Z').fillet(1.5)
     c=caja(X0,X1,-7,7,Z0,Z1).cut(hueco).cut(cy(0,0,DP/2,-6.05,9)).cut(cy(0,0,.6,-9,9))
     for s in(-1,1): c=c.union(caja(TX-3,TX,*sorted((s*YI,s*(YS+.1))),5.1,ZT+.1))      # dos resaltos bajo el techo: tope de bajada
-    for s in(-1,1): c=c.cut(caja(3.2,X1+1,*sorted((s*(YI-.1),s*YS)),.8,6.6))      # dos ventanas atrás, para los talones con el brazo retraído
+    for s in(-1,1): c=c.cut(caja(3.2,X1+1,*sorted((s*(YI-.1),s*YS)),-.45,6.6))      # dos ventanas atrás, para los talones con el brazo retraído
+    c=c.union(caja(TXB-3,TXB,-YS-.1,YB1,ZS-1.2,ZT+.1)).cut(cy_x(YS_,ZS,.8,TXB-4,TXB+1)).cut(cy_x(YS_,ZS,.5,3,X1+1)).cut(caja(3.2,X1+1,-YS,YB1-.1,-.45,5.8))      # taco roscado del tornillo de regulación, agujero para la llave en la cara libre, ventana para el talón
     return c.cut(caja(X0-1,X0+PF+1,FYC-2.3,FYC+2.3,ZT-1.8,ZT)).clean()          # paso del circuito flexible, y del micrófono al armar
 TX=.3                          # cara de los resaltos
+TPU=1.2; TXB=TX-TPU; YS_,ZS,YB1=-3.5,6.35,-2.35; LT=6.      # taco de poliuretano pegado al talón; cara del taco roscado; eje del tornillo de regulación; prisionero M1,6 x 6
+cy_x=lambda y,z,r,x0,x1:cq.Workplane('YZ',origin=(x0,y,z)).circle(r).extrude(x1-x0)
+TR_=[(2.4,4.95),(3.05,4.),(3.1,2.5),(2.4,1.),(.32,1.)]      # espalda de los talones: lo más gruesa que deja la cara trasera del chasis con el brazo retraído
 def cuerpo():                  # brazo con dos talones: giran con él y apoyan en los resaltos del techo a la bajada máxima
-    P=[(TX+.02,6.3),(TX+1.4,5.8),(2.4,1.),(TX+.02,1.)]; Q=Polygon(F.rot(P,-F.TB)).convex_hull
-    return brazo().union(pris(Q,-AN,AN).cut(caja(-20,20,-YI,YI,-20,20))).cut(cy(0,0,DP/2+.01,-9,9)).clean()
-def partes(t,tubo=False):
+    g=lambda P:Polygon(F.rot(P,-F.TB)).convex_hull; b=brazo()
+    Q=g([(TX+.02,6.3),(TX+1.55,5.8),*TR_]); N=g([(TX+.02,4.9),(-1.3,4.6),(-2.4,1.5),(2.4,1.)])      # talón y nervio que lo refuerza
+    for s in(-1,1): b=b.union(pris(unary_union([Q,N]),*sorted((s*YI,s*AN))))
+    Q2=unary_union([g([(TX+.02,ZS+.75),(TX+.6,ZS+.75),(TX+1.2,6.35),(TX+1.55,5.8),*TR_]),N])      # el del lado del tornillo es más alto y más ancho: lleva el taco de poliuretano
+    return b.union(pris(Q2,-AN,-YI)).union(pris(Q2.difference(Point(0,0).buffer(3.2)),-YI-.1,-2.65)).cut(cy(0,0,DP/2+.01,-9,9)).clean()
+def taco(): return caja(TX+.02-TPU,TX+.02,-4.3,-2.7,ZS-.75,ZS+.75).rotate((0,0,0),(0,1,0),math.degrees(F.TB))      # poliuretano 95 Shore A
+def asoma(t):                  # cuánto asoma el tornillo del taco roscado para frenar el brazo en el giro t
+    q=F.rot([(TX+.02-TPU,z) for z in np.linspace(ZS-.75,ZS+.75,31)],t-F.TB); q=q[abs(q[:,1]-ZS)<=.8]; return float(q[:,0].min()-TXB)
+def regula(p): return cy_x(YS_,ZS,.79,TXB+p-LT,TXB+p).cut(cy_x(YS_,ZS,.38,TXB+p-.8,TXB+p+1))
+def partes(t,tubo=False,tope=10.):
     g=lambda w:w.rotate((0,0,0),(0,1,0),-math.degrees(t)); R,_=resorte3d(t,tubo); al=C(.70,.73,.76)
     o=dict(palp_chasis=(chasis(),al),palp_brazo=(g(cuerpo()),C(.85,.45,.10)),palp_puente=(g(puente()),C(.80,.70,.50)),palp_boton=(g(boton()),C(.75,.07,.12)),palp_tapa=(g(tapa()),C(.45,.5,.6)),
-      palp_grapa=(g(grapa()),C(.36,.62,.45)),palp_tornillos=(g(tornillos()),C(.2,.2,.22)),palp_flexible=(flex(t),C(.95,.62,.10)),palp_placa=(g(placa()),C(.05,.45,.2)),palp_sensor=(g(chip()),C(.1,.1,.12)),palp_perno=(perno(),C(.9,.91,.93)),palp_resorte=(R,C(.55,.1,.5)))
+      palp_grapa=(g(grapa()),C(.36,.62,.45)),palp_tornillos=(g(tornillos()),C(.2,.2,.22)),palp_flexible=(flex(t),C(.95,.62,.10)),palp_placa=(g(placa()),C(.05,.45,.2)),palp_sensor=(g(chip()),C(.1,.1,.12)),palp_perno=(perno(),C(.9,.91,.93)),palp_taco=(g(taco()),C(.35,.75,.95)),palp_regula=(regula(max(asoma(F.giro(tope)),0)-.01),C(.15,.35,.75)),palp_resorte=(R,C(.55,.1,.5)))
     return o
 def eje_rollo(t):              # puntos del eje del alambre, para dibujar
     A,B,ta,tb=resorte(t); R=DM/2; vu=resorte3d(t,True)[1]*2*math.pi; o=[(A[0],-YR,A[1])]+[(R*math.cos(ta+vu*u),-YR+2*YR*u,R*math.sin(ta+vu*u)) for u in np.linspace(0,1,400)]+[(B[0],YR,B[1])]; return o
 import flexible as FX
 def tira(P,y0=FYC-FAN/2,y1=FYC+FAN/2,e=TF): return pris(__import__('shapely.geometry',fromlist=['x']).LineString(P).buffer(e/2,cap_style=2),y0,y1)
 def flex(t):                   # circuito flexible: del sensor a la grapa (plano), lazo hasta el techo y tramo pegado al techo hasta la pared delantera
-    a=F.rot([(XB+MX-.02,ZF_+TF/2)]+EJF[1:-1],t); L=FX.lazo(t); return tira([tuple(p) for p in a]+[tuple(p) for p in L]+[(X0-.45,ZT-TF/2-.02)])
+    a=F.rot([(XB+4.3,ZF_+TF/2)]+EJF[1:-1],t); L=FX.lazo(t); return tira([tuple(p) for p in a]+[tuple(p) for p in L]+[(X0-.45,ZT-TF/2-.02)])
 def choques(ps):
     X={}
     for (i,(p,_)),(j,(k,_)) in itertools.combinations(ps.items(),2):
@@ -120,9 +143,9 @@ def choques(ps):
         v=sum(z.Volume() for u in p.solids().vals() for w in k.solids().vals() for z in u.intersect(w).Solids())
         if v>2e-3: X[f'{i[5:]} / {j[5:]}']=round(v,3)
     return X
-RHO=dict(palp_grapa=2.81e-3,palp_brazo=2.81e-3,palp_tapa=4.43e-3,palp_puente=1.3e-3,palp_boton=7.7e-3,palp_tornillos=7.9e-3,palp_placa=1.85e-3,palp_sensor=2.3e-3)
+RHO=dict(palp_taco=1.2e-3,palp_grapa=2.81e-3,palp_brazo=2.81e-3,palp_tapa=4.43e-3,palp_puente=1.3e-3,palp_boton=7.7e-3,palp_tornillos=7.9e-3,palp_placa=1.85e-3,palp_sensor=2.3e-3)
 def masas():                   # todo gira con el brazo, menos el botón y la parte del puente que se mueve con él (13/35 de la luz)
-    ps=dict(palp_brazo=cuerpo(),palp_tapa=tapa(),palp_puente=puente(),palp_grapa=grapa(),palp_tornillos=tornillos(),palp_placa=placa(),palp_sensor=chip()); m=mx=mz=J=0; rp=math.hypot(*F.CT); d={}
+    ps=dict(palp_brazo=cuerpo(),palp_taco=taco(),palp_tapa=tapa(),palp_puente=puente(),palp_grapa=grapa(),palp_tornillos=tornillos(),palp_placa=placa(),palp_sensor=chip()); m=mx=mz=J=0; rp=math.hypot(*F.CT); d={}
     for n,w in ps.items():
         for v in w.solids().vals(): r=RHO[n]; k=v.Volume()*r; c=v.Center(); J+=cq.Shape.matrixOfInertia(v)[1][1]*r+k*(c.x**2+c.z**2); m+=k; mx+=k*c.x; mz+=k*c.z; d[n[5:]]=d.get(n[5:],0)+k
     bo=sum(v.Volume() for v in boton().solids().vals())*7.7; pu=2*LP*2*BPU*TP*1.3*13/35; u=np.array(F.CT)/rp; al=-(mx*F.CT[0]+mz*F.CT[1])/m/rp      # al: distancia del centro de masa al perno, a lo largo del brazo

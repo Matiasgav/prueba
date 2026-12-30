@@ -5,12 +5,16 @@ GR=(.60,.65,.72)
 def hilos(t): return [((P.eje_rollo(t),P.DW/2),(.55,.1,.5),1)]
 NA,NE=(.95,.62,.10),(.1,.1,.12)
 mv=lambda i,v:(((([(q[0]+v[0],q[1]+v[1],q[2]+v[2]) for q in i[0][0]],i[0][1]) if isinstance(i[0],tuple) else i[0].translate(v)),i[1],i[2]))
-def corte(t,d,cab=True):
-    ps=P.partes(t,True); ps.pop('palp_resorte'); o=[(w.cut(med) if n in('palp_chasis','palp_brazo','palp_placa','palp_tapa','palp_grapa','palp_puente','palp_boton') else w,GR if n=='palp_chasis' else c.toTuple()[:3],1) for n,(w,c) in ps.items()]+hilos(t)
+def corte(t,d,cab=True,tope=10.):
+    ps=P.partes(t,True,tope); ps.pop('palp_resorte'); o=[(w.cut(med) if n in('palp_chasis','palp_brazo','palp_placa','palp_tapa','palp_grapa','palp_puente','palp_boton') else w,GR if n=='palp_chasis' else c.toTuple()[:3],1) for n,(w,c) in ps.items()]+hilos(t)
     if d is not None: o.append((P.caja(-29,5,-6,6,P.Z0-d-2.2,P.Z0-d),(.77,.64,.35),1))
     return o
 if q=='corte':
     for n,t,d in(('retraido',F.TR,None),('3mm',F.giro(3),3),('10mm',F.giro(10),10)): R.render(corte(t,d),FIG+f'corte_{n}.png',(0,-1,0),(-9.4,0,-1.6),13.6,(1500,1220))
+elif q=='regula':              # el tornillo de regulación: corte por su eje
+    m2=P.caja(-90,60,-30,P.YS_,-40,40)
+    for nom,d in(('5mm',5),('10mm',10)):
+        ps=P.partes(F.giro(d),True,d); ps.pop('palp_resorte'); R.render([(w.cut(m2) if n in('palp_chasis','palp_brazo','palp_grapa','palp_tapa','palp_regula') else w,GR if n=='palp_chasis' else c.toTuple()[:3],1) for n,(w,c) in ps.items()]+hilos(F.giro(d)),FIG+f'regula_{nom}.png',(0,-1,0),(-9.4,0,-1.6),13.6,(1500,1220))
 elif q=='conjunto':
     import conexion as X; sys.path.insert(0,X.DB); import conjunto as K
     for nom,qg,d,t in(('reposo',33.367,10,F.TR),('10mm',-30.95,10,F.giro(10))):

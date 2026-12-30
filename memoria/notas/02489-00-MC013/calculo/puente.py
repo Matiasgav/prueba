@@ -2,7 +2,7 @@
 Uso: puente.py diseno | tolerancias | distancia   -> puente_<..>.json.   Golpes: cuna_ondulado.py. Lectura: energía entre 1 y 2 kHz, en dB."""
 import os,glob,re
 from requisito import *
-MA=json.load(open(V.D+'/../cad/masas.json')); PU=json.load(open(V.D+'/../cad/puente.json')); MQ,MT=MA['Meq_g'],MA['mt_mg']/1e3; BL=(1000,2000); ETA=.03; TOPE=.06
+MA=json.load(open(V.D+'/../cad/masas.json')); PU=json.load(open(V.D+'/../cad/puente.json')); MQ,MT=MA['Meq_g'],MA['mt_mg']/1e3; BL=(1000,2000); ETA=.03; TOPE=.05
 kh=lambda H:float(np.interp(H,[3,5,6.5,8,10],[PU['k_altura'][z] for z in('3','5','6.5','8','10')]))
 def existe(E,p,s): return os.path.exists(f'{V.D}/datos/o{E:g}/p{p:.3f}_{s}__base.npz')
 def punto(d,H,E,M=1.,k=1.,eta=ETA,mt=1.,F0=None,G=200):
