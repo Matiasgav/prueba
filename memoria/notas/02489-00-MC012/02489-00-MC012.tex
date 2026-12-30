@@ -147,7 +147,7 @@
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
   \item \textbf{Módulo completo: 14~$\times$~15,4~$\times$~79,1~mm}, con carcasa. El chasis es un solo bloque de aluminio 7075, de 77,4~mm de largo. No vuelve a los 71,5 de antes: ese largo era sin el manejo del solenoide ni la fuente.
-  \item \textbf{Carcasa de plástico negro:} solo el perímetro, sin piso ni techo, de 0,8~mm. Entra desde el lado del golpe y traba con seis ganchos, más un cordón de adhesivo. Encierra el eje, el perno, los tornillos y la placa, y evita que el aluminio toque la ranura. Material: \textbf{PEEK negro sin carga}, aislante. A los costados, el metal queda 0,85~mm o más por adentro del plástico.
+  \item \textbf{Carcasa de plástico: en pausa.} El estudio queda en la sección 4.4 y el modelo la conserva. Sin ella, el eje, el perno de la tapa y los dos tornillos de la placa pueden salir por el costado de la placa, y el aluminio queda expuesto. \textbf{Falta otra traba antes de usar el módulo en una máquina.}
   \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. En una sola placa quedan el microcontrolador, el sensor del balancín, el manejo del solenoide y las entradas del acelerómetro y del micrófono.
   \item \textbf{Una sola placa, con espacio suficiente.} Todas las piezas entran sin tocarse, en las dos caras. \textbf{Las pistas no están trazadas:} se hace después, cuando la lista de componentes esté firme.
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y un chip LDC1612, sin imán ni marcas. Cancela el juego lateral.
@@ -289,14 +289,16 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \begin{itemize}
   \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo y la placa, que adelante de la bola lleva la potencia en las dos caras.
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). La prueba incluye la carcasa. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). La prueba incluye la carcasa; sin ella, el eje, el perno de la tapa y los tornillos quedan libres hacia el costado de la placa. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
   \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín y agujeros desde el costado de la placa. Arriba, abajo y del lado ciego el solenoide queda casi a ras, y ahí el chasis va abierto.
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
   \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico está en una arista de la pared calada por el sensor y crece al afinar la malla: con la malla más fina, 413~MPa, contra unos 500 de fluencia del 7075. Sacando los 0,001~mm$^3$ más cargados quedan 312. Redondear las aristas con 0,2~mm o más. El eje cede 0,05~mm. Falta la fatiga (\texttt{cad/resistencia}).
   \item \textbf{Falta definir} cómo se fija el módulo al robot. La carcasa va a necesitar un hueco para eso.
 \end{itemize}
 
-\subsection{Carcasa}
+\subsection{Carcasa (en pausa)}
+Estudio guardado: por ahora la carcasa no se fabrica.
+
 \begin{figure}[H]\centering
 \begin{minipage}{0.66\linewidth}\centering\includegraphics[width=\linewidth]{fig_carcasa.png}\end{minipage}\hfill
 \begin{minipage}{0.3\linewidth}\centering\includegraphics[width=\linewidth]{fig_gancho.png}\end{minipage}
@@ -310,7 +312,7 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
   \item \textbf{Los ganchos solos no alcanzan.} Abrirlos todos a la vez pide unos 30~N, y 10~N hacia afuera frente a la placa abren la pared 1,3 a 1,7~mm. Dentro de la ranura no puede abrirse. Para que afuera tampoco salga, \textbf{poner un cordón de adhesivo} en el labio y frente a la placa, después de probar el módulo. Los ganchos la retienen aunque el adhesivo falle.
   \item \textbf{Cables.} Las dos salidas están abiertas hacia arriba: la carcasa se pone con los cables ya soldados.
   \item \textbf{El metal no toca la ranura.} Medido en el modelo, el metal queda 0,85~mm o más por adentro del plástico a los costados, en las puntas y, salvo la bola, arriba (0,4). Solo la bola sale, para golpear la cuña.
-  \item \textbf{Punto débil: la cara del golpe.} Ahí el plástico sobresale apenas 0,1~mm: con desgaste o una rebaba, el chasis podría tocar. Se propone anodizar duro el chasis como segunda barrera aislante. Falta ver su efecto en las medidas y en la fatiga.
+  \item \textbf{Punto débil: la cara del golpe.} Ahí el plástico sobresale apenas 0,1~mm: con desgaste o una rebaba, el chasis podría tocar.
   \item \textbf{Contra.} Sin techo, el polvo entra por la ventana del balancín. A cambio, el solenoide se enfría mejor que tapado.
 \end{itemize}
 
@@ -323,7 +325,7 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \toprule
 Material & Estira hasta romper & Agua, saturado & Comentario \\
 \midrule
-\textbf{PEEK negro médico} (\href{https://www.ensingerplastics.com/en-sg/shapes/medical-peek-tecapeek-mt-black}{TECAPEEK MT black}) & 13\,\% & sin dato & \textbf{elegido} \\
+\textbf{PEEK negro médico} (\href{https://www.ensingerplastics.com/en-sg/shapes/medical-peek-tecapeek-mt-black}{TECAPEEK MT black}) & 13\,\% & sin dato & \textbf{el más adecuado} \\
 PEEK natural, beige (\href{https://www.victrex.com/en/downloads/datasheets/victrex-peek-450g}{Victrex 450G}) & 25\,\% & 0,45\,\% & alternativa; 23~kV/mm con 2~mm de espesor \\
 PEEK negro común (\href{https://www.ensingerplastics.com/en/shapes/peek-tecapeek-black}{TECAPEEK black}) & 3\,\% & sin dato & descartado: el gancho pide 2,1\,\% \\
 PAI (\href{https://docs.rs-online.com/21ce/A700000008781487.pdf}{Torlon 4203}) & 10\,\% & 4,4\,\% & descartado: crece con la humedad \\
