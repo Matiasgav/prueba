@@ -135,6 +135,7 @@
   \item \textbf{No se despega desde 0,10~MPa con 5,8~mJ.} La lectura cambia de 14 a 16~dB entre 0,14 y 0,68~MPa, siempre en el mismo sentido.
   \item \textbf{Más suelta que 0,10~MPa la punta salta, pero no confunde:} la lectura sube todavía más y se informa 0.
   \item \textbf{El palpador deforma la aceleración, y se corrige.} Resuena a 2,6~kHz: agranda 5\,\% a 570~Hz, 17\,\% a 1~kHz y 2,5 veces a 2~kHz. Dividiendo por su transferencia medida, el error de energía baja de 4,7 a 0,3~dB (sección~\ref{transfer}).
+  \item \textbf{Cortar en frecuencia sí evita el despegue:} por debajo de 5~kHz quedan 72 de los 2600~g de la cuña, y la punta aguanta 206. Se propone medir de 1 a 3~kHz y corregir (sección~\ref{opciones}).
   \item \textbf{La relación entre energía leída y entregada depende del golpe} en una cuña suelta: de 2,5 a 5,8~mJ sube 5,8~dB. En la ajustada queda igual. Hay que comparar siempre con la misma energía.
   \item \textbf{Calibrar cada unidad.} Un puente 15\,\% más blando o más duro corre la lectura hasta 2~dB, unos 14 puntos de 100. Medido una vez, se descuenta.
   \item \textbf{Conviene seguir cerca, a 15--21~mm.} Más allá de 50~mm no hace falta filtro ni con punta rígida, pero a 70~mm la señal es 50 a 90 veces más chica (sección~\ref{distancia}).
@@ -313,6 +314,31 @@ El movimiento de la cuña, golpeada por el balancín en el modelo 3D, excita un 
   \item \textbf{Sensor sobre el botón, descartado:} ahí hay más de 3000~g a unos 27~kHz, que saturan un sensor de $\pm$200~g antes de su filtro.
 \end{itemize}
 
+\subsection{Qué frecuencias medir y qué filtro}\label{opciones}
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{opciones_filtro.pdf}
+  \caption{Izquierda, aceleración máxima que queda si se corta a cada frecuencia (5,8~mJ, cuña a 3~mm). Derecha, transmisibilidad de tres filtros mecánicos y del ideal.}
+\end{figure}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Banda} & \textbf{Suelta sobre ajustada} & \textbf{Cambio por posición} & \textbf{Señal sobre ruido} & \textbf{Sirve} \\\midrule
+300 a 600~Hz & 13 a 16~dB & 4~dB & $-$9 a $-$4~dB & no \\
+600 a 1000~Hz & 14 a 16~dB & 2,3~dB & $-$2 a 3~dB & no \\
+\textbf{1 a 2~kHz} & 14 a 17~dB & 0,8 a 1,3~dB & 4 a 15~dB & sí \\
+\textbf{2 a 3,2~kHz} & 13 a 16~dB & 0,5~dB & 16 a 21~dB & la mejor \\
+3,2 a 8~kHz & 13 a 16~dB & 0,3~dB & 24 a 37~dB & pide otro sensor \\\bottomrule
+\end{tabular}
+\caption{Movimiento de la cuña, golpe de 5,8~mJ. Señal sobre ruido: cuña ajustada, con el ruido del ADXL372. Rangos entre 3 y 10~mm.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Todas las bandas distinguen casi igual.} La elección la mandan el ruido, abajo, y el sensor, arriba. Falta sumar el ruido real del robot, que no está en el modelo.
+  \item \textbf{Cortar en frecuencia sí evita el despegue.} La punta se separa cuando la masa del brazo tendría que acelerar más que $F_0/M = 206$~g. La cuña llega a 2600~g, pero por debajo de 5~kHz quedan 72.
+  \item \textbf{El corte tiene que ser mecánico y estar antes de la masa.} Un filtro electrónico limpia la señal, pero no evita que la punta salte.
+  \item \textbf{Amortiguar mucho no sirve.} Baja la resonancia, pero deja pasar fuerza de alta frecuencia: con 50\,\% o más vuelve a despegar. Conviene 20\,\% o menos.
+  \item \textbf{Con el ADXL372 conviene el filtro de hoy.} Su caída desde 3,7~kHz evita que las frecuencias altas se mezclen con las bajas al muestrear. Midiendo de 1 a 3~kHz y corrigiendo, el error es de $+$0,6 a $+$0,8~dB, $\pm$1,2 a $\pm$1,5 por golpe.
+  \item \textbf{Brazo de 1,15~g y 15\,\% de amortiguamiento:} plano ($\pm$1~dB) hasta 1,1~kHz en vez de 0,86, y pico de 5 en vez de 47. Pero con el ADXL372 la dispersión sube a $\pm$5 a $\pm$9~dB: pide un sensor más rápido.
+\end{itemize}
+
 \subsection{Unión del botón con la barra}\label{union}
 \begin{itemize}
   \item \textbf{Trabajando, nunca se separan:} el resorte los aprieta, con 1,3~N como mínimo en la cuña más suelta de la escala. Pero hoy el botón solo está apoyado, y en el aire queda flojo.
@@ -470,6 +496,6 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \end{itemize}
 
 \section{Archivos}
-\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido), \texttt{transferencia.py} (transmisibilidad y energía) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido), \texttt{transferencia.py} (transmisibilidad y energía), \texttt{opciones\_filtro.py} (bandas y opciones de filtro) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}
