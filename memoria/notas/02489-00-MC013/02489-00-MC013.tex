@@ -135,16 +135,19 @@
   \item \textbf{No se despega desde 0,10~MPa con 5,8~mJ.} La lectura cambia de 14 a 16~dB entre 0,14 y 0,68~MPa, siempre en el mismo sentido.
   \item \textbf{Más suelta que 0,10~MPa la punta salta, pero no confunde:} la lectura sube todavía más y se informa 0.
   \item \textbf{El palpador deforma la aceleración, y se corrige.} Resuena a 2,6~kHz: agranda 5\,\% a 570~Hz, 17\,\% a 1~kHz y 2,5 veces a 2~kHz. Dividiendo por su transferencia medida, el error de energía baja de 4,7 a 0,3~dB (sección~\ref{transfer}).
-  \item \textbf{Cortar en frecuencia sí evita el despegue:} por debajo de 5~kHz quedan 72 de los 2600~g de la cuña, y la punta aguanta 206. Se propone medir de 1 a 3~kHz y corregir (sección~\ref{opciones}).
+  \item \textbf{Cortar en frecuencia sí evita el despegue:} por debajo de 5~kHz quedan 72 de los 2600~g de la cuña, y la punta aguanta 206. Con el ADXL372 se mide de 1 a 3~kHz y se corrige (sección~\ref{opciones}).
   \item \textbf{La relación entre energía leída y entregada depende del golpe} en una cuña suelta: de 2,5 a 5,8~mJ sube 5,8~dB. En la ajustada queda igual. Hay que comparar siempre con la misma energía.
   \item \textbf{Calibrar cada unidad.} Un puente 15\,\% más blando o más duro corre la lectura hasta 2~dB, unos 14 puntos de 100. Medido una vez, se descuenta.
   \item \textbf{Conviene seguir cerca, a 15--21~mm.} Más allá de 50~mm no hace falta filtro ni con punta rígida, pero a 70~mm la señal es 50 a 90 veces más chica (sección~\ref{distancia}).
-  \item \textbf{Pivotante, no vertical.} En 14~mm de alto, una punta vertical que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Sirve solo si alcanza con 5~mm.
+  \item \textbf{El diseño actual es pivotante.} En 14~mm de alto, una punta vertical angosta que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Un carro vertical ancho con patín en arco llega a 0,14 (sección~\ref{variantes}).
   \item \textbf{Avanza y retrocede.} Sube escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35.
   \item \textbf{Cables: un solo circuito flexible,} con recorrido definido y sin choques en todo el giro. Une sensor, micrófono y placa (sección~\ref{cables}).
   \item \textbf{RapidDirect puede hacer casi todo.} Queda afuera el resorte. Los tornillos son de Accu (sección~\ref{fabricacion}).
   \item \textbf{Fuerza sobre la cuña: 3,5 a 3,9~N} entre 10 y 3~mm; 4,2~N al ras. El límite era 5~N.
-  \item \textbf{Sensor ADXL372,} digital, de $\pm$200~g y 3,2~kHz de banda. Alcanza para medir de 1 a 2~kHz, con un error de $\pm$0,6 a $\pm$1,8~dB por golpe (sección~\ref{sensor}). \textbf{Micrófono TDK T5838,} digital, de 133~dB (sección~\ref{microfono}).
+  \item \textbf{Cambio propuesto: sensor ADXL1004 y banda de 3 a 8~kHz} (sección~\ref{variantes}). El rozamiento de las guías, que no estaba contemplado, corre la lectura de 1 a 3~kHz hasta 10~dB con solo 0,1~N. De 3 a 8~kHz, 0,2~dB.
+  \item \textbf{La energía leída cambia si la punta rebota.} Sin barra, en cuña suelta y de 1 a 3~kHz, la lectura sale unas 150 veces más alta que sin rebote. Con barra, la relación entre lo leído y lo real es siempre la misma.
+  \item \textbf{Dos formas del brazo en estudio:} pivote y carro vertical con patín en arco. Las dos admiten limitar la bajada entre 5 y 10~mm con un tornillo cautivo.
+  \item \textbf{Sensor del diseño actual: ADXL372,} digital, de $\pm$200~g y 3,2~kHz de banda. Alcanza para medir de 1 a 2~kHz, con un error de $\pm$0,6 a $\pm$1,8~dB por golpe (sección~\ref{sensor}). \textbf{Micrófono TDK T5838,} digital, de 133~dB (sección~\ref{microfono}).
 \end{itemize}
 
 \begin{figure}[H]\centering
@@ -201,7 +204,7 @@ Vertical, asoma 10~mm, guiada 3~mm & 0,11 & 0,13 & 0,16 \\
 \caption{Rozamiento máximo con el que sube. La vertical lleva rampas de 45° a los dos lados; con punta esférica un escalón de 5~mm no sube nunca.}
 \end{table}
 \begin{itemize}
-  \item \textbf{La vertical se traba a 10~mm.} En 14~mm de alto, si asoma 10 le quedan 3~mm de guía. El empuje de costado la acuña.
+  \item \textbf{La vertical angosta se traba a 10~mm.} El carro ancho con patín en arco se estudia en la sección~\ref{variantes}. En 14~mm de alto, si asoma 10 le quedan 3~mm de guía. El empuje de costado la acuña.
   \item \textbf{La vertical sirve si alcanza con 5~mm de salida.} Es simétrica, y es su única ventaja: el lado flojo del pivotante también sube.
   \item \textbf{Obstáculo del lado del impactador:} lo sube la nariz inclinada. Es el caso crítico y es el de la tabla. Con la cuña a 8~mm o menos sube también 6~mm.
   \item \textbf{Obstáculo del lado del perno:} el brazo va arrastrado. La normal y el rozamiento lo levantan, sube siempre.
@@ -339,6 +342,25 @@ El movimiento de la cuña, golpeada por el balancín en el modelo 3D, excita un 
   \item \textbf{Brazo de 1,15~g y 15\,\% de amortiguamiento:} plano ($\pm$1~dB) hasta 1,1~kHz en vez de 0,86, y pico de 5 en vez de 47. Pero con el ADXL372 la dispersión sube a $\pm$5 a $\pm$9~dB: pide un sensor más rápido.
 \end{itemize}
 
+\subsection{Si rebota, ¿cambia la energía leída?}\label{rebote}
+Energía leída: suma de $a^2\,\Delta t$ durante los mismos 3~ms. Mismos golpes que la animación: 5,8~mJ, 3~mm de salida.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & & \multicolumn{2}{c}{\textbf{Leída / real, 1 a 3~kHz}} & \multicolumn{2}{c}{\textbf{Leída / real, 3 a 8~kHz}} \\
+\textbf{Cuña} & \textbf{En el aire, sin barra} & \textbf{con barra} & \textbf{sin barra} & \textbf{con barra} & \textbf{sin barra} \\\midrule
+Suelta, 0,14~MPa & 68\,\% & 69 & 659 & 0,12 & 21 \\
+Media, 0,355~MPa & 2\,\% & 69 & 4,2 & 0,15 & 44 \\
+Ajustada, 0,68~MPa & 0,3\,\% & 69 & 4,3 & 0,13 & 45 \\\bottomrule
+\end{tabular}
+\caption{Energía del brazo dividida por la de la cuña. El movimiento de la cuña se toma como dato: no incluye lo que el palpador la frena.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Sin rebote, la relación es constante.} Se descuenta una vez y queda la energía de la cuña. El 69 es la resonancia de la barra, que cae en esa banda.
+  \item \textbf{Con rebote, no.} De 1 a 3~kHz sube unas 150 veces: son los golpes de la punta al caer. De 3 a 8~kHz baja a la mitad.
+  \item \textbf{La fuerza media sí es constante:} 3,9~N en todos los casos, la del resorte. Si la punta pasa tiempo en el aire, lo compensa con picos más altos, y el cuadrado agranda los picos.
+  \item \textbf{La suma sin separar frecuencias no sirve para medir el ajuste.} En la cuña cambia solo 1,3 veces entre suelta y ajustada; por bandas, 25 veces.
+\end{itemize}
+
 \subsection{Unión del botón con la barra}\label{union}
 \begin{itemize}
   \item \textbf{Trabajando, nunca se separan:} el resorte los aprieta, con 1,3~N como mínimo en la cuña más suelta de la escala. Pero hoy el botón solo está apoyado, y en el aire queda flojo.
@@ -364,7 +386,7 @@ Medidas y temperatura & 3~$\times$~3,25~$\times$~1,06~mm; $-$40 a 105~°C & Entr
 \end{table}
 \begin{itemize}
   \item \textbf{Por qué este.} Es digital y usa el SPI que ya tiene la placa. Uno de $\pm$60~g, como el ADXL382, satura en las cuñas sueltas. Uno analógico rápido, como el ADXL1004, pide un conversor nuevo y cables sensibles junto a los solenoides.
-  \item \textbf{Es lo bastante rápido, sin que sobre.} Se simuló con su filtro, su muestreo y su ruido: la lectura queda a 1,5~dB o menos de la de un sensor ideal en las cuñas de la escala.
+  \item \textbf{Es lo bastante rápido para 1 a 2~kHz,} pero esa banda es sensible al rozamiento de las guías (sección~\ref{variantes}). Se simuló con su filtro, su muestreo y su ruido: la lectura queda a 1,5~dB o menos de la de un sensor ideal en las cuñas de la escala.
   \item \textbf{La dispersión por golpe es de $\pm$0,6 a $\pm$1,8~dB,} de 4 a 12 puntos de 100. La mayor es en la cuña más ajustada a 10~mm. Promediar cuatro golpes la baja a la mitad.
   \item \textbf{No sirve para medir arriba de 3~kHz.} Si los ensayos piden más banda, hay que cambiarlo.
 \end{itemize}
@@ -475,6 +497,79 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
   \item \textbf{La MC012 usa M1,2:} tiene el mismo problema.
 \end{itemize}
 
+\section{Variantes en estudio}\label{variantes}
+\subsection{Rozamiento mientras se mide}
+Con el robot quieto, las guías siguen rozando. La cuña mueve el brazo unas milésimas de milímetro, y un rozamiento chico lo puede frenar. Se simuló en el tiempo, golpe a golpe.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{\textbf{Banda 1 a 3~kHz}} & \multicolumn{2}{c}{\textbf{Banda 3 a 8~kHz}} \\
+\textbf{Rozamiento sobre el brazo} & \textbf{suelta} & \textbf{ajustada} & \textbf{suelta} & \textbf{ajustada} \\\midrule
+Pivote, 0,1~N & $-$2,2 & $-$9,6 & $-$0,1 & 0,2 \\
+Pivote, 0,2~N & $-$4,6 & $-$13,9 & $-$0,2 & 1,6 \\
+Carro vertical, 0,1~N & $-$2,5 & $-$12,8 & 0,0 & 4,1 \\
+Carro vertical, 0,5~N & $-$10,5 & $-$15,8 & 2,0 & 8,0 \\
+Carro trabado, cabezal sobre goma de 30~N/mm & $-$0,1 & $-$0,1 & 0,4 & 0,3 \\\bottomrule
+\end{tabular}
+\caption{Corrimiento de la lectura, en dB. Suelta 0,14~MPa, ajustada 0,68. Adherencia de la guía supuesta: 2000~N/mm.}
+\end{table}
+\begin{itemize}
+  \item \textbf{En el pivote se estima 0,1~N} referido a la punta: perno de \o2 con unos 10~N y rozamiento 0,15.
+  \item \textbf{En el carro puede quedar 0,5~N o más} si el robot frena arrastrando. Necesita el cabezal sobre goma: sensor, barra y punta flotan dentro del carro. Todavía no está dibujado.
+  \item \textbf{Botón que roza en su agujero:} hasta 0,2~N, cambia la lectura 0,7~dB o menos. Con 1~N, unos 4~dB.
+\end{itemize}
+
+\subsection{Sensor más rápido}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & \textbf{ADXL372 (actual)} & \textbf{ADXL1004 (propuesto)} \\\midrule
+Rango & $\pm$200~g & $\pm$500~g \\
+Banda ($-$3~dB) & 3,2~kHz & 24~kHz; 5\,\% hasta 10~kHz \\
+Ruido & 8800~\textmu g/$\sqrt{\mathrm{Hz}}$ & 125~\textmu g/$\sqrt{\mathrm{Hz}}$ \\
+Error por golpe, 1 a 3~kHz & $+$1,0 $\pm$1,1 a $\pm$1,6~dB & $+$0,3~dB, dispersión menor que 0,1 \\
+Error por golpe, 3 a 8~kHz & no llega & $+$0,4~dB, dispersión menor que 0,1 \\
+Eje y tamaño & tres ejes; 3~$\times$~3,25~$\times$~1,06 & uno, en el plano; 5~$\times$~5~$\times$~1,8 \\
+Salida & digital & analógica: conversor de 14 bits o más al lado \\\bottomrule
+\end{tabular}
+\caption{Hojas de datos de Analog Devices: ADXL372 rev.~B y \href{https://static.chipdip.ru/lib/326/DOC030326118.pdf}{ADXL1004 rev.~0}. Errores simulados con la transferencia del palpador conocida.}
+\end{table}
+El eje en el plano obliga a montarlo parado, sobre una pestaña de la tapa. El pico simulado es de 204~g con la barra actual: el ADXL372 satura en picos que duran microsegundos, el ADXL1004 no.
+
+\subsection{Cartucho: barra y punta}
+\begin{itemize}
+  \item \textbf{Punta corta remachada a la barra.} Sale 1,6~mm de la barra, en vez de 3,65. Pestaña abajo y remache arriba: no se afloja ni se sale.
+  \item \textbf{No se guía en ningún lado.} Pasa por un agujero de 3~mm con 0,75~mm de luz alrededor. La barra sola la mantiene derecha: no hay paralelismo que cuidar ni roce.
+  \item \textbf{Se cambia entero} aflojando cuatro tornillos, sin tocar el sensor. En el mismo lugar entra un cartucho todo de PEEK, para comparar.
+\end{itemize}
+
+\subsection{Brazo: pivote o carro vertical}
+\begin{figure}[H]\centering
+  \begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{carro_a.png}\\(a) retraído\end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{carro_b.png}\\(b) bajada máxima, 10~mm\end{minipage}\\[4pt]
+  \begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{carro_c.png}\\(c) limitado a 5~mm\end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{carro_3d.png}\\(d) desde abajo\end{minipage}
+  \caption{Carro vertical, concepto. Azul, tornillos de tope; violeta, resortes; rojo, punta; crema, barra; negro, ADXL1004 parado.}
+\end{figure}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{4.4cm}p{5.2cm}p{5.5cm}@{}}\toprule
+ & \textbf{Pivote} & \textbf{Carro vertical} \\\midrule
+Rozamiento con que se traba, escalón de 5~mm & 0,35, con 10~mm de bajada & 0,27 con 5~mm de bajada; 0,14 con 10 \\
+Ángulo de contacto & de $-$12° a $+$13°, entre 3 y 10~mm & siempre a 90° \\
+Fuerza, de 10 a 3~mm & 3,5 a 3,9~N & 3,0 a 4,4~N; 5,0 al ras \\
+Distancia al golpe & 15 a 21~mm & unos 25~mm \\
+Rozamiento al medir & unos 0,1~N & 0,5~N o más: pide cabezal sobre goma \\
+Tope regulable de 5 a 10~mm & tornillo en el talón, recorrido de 2~mm & dos tornillos, recorrido de 5~mm \\\bottomrule
+\end{tabular}
+\caption{Comparación. El rozamiento se supone igual en el escalón y en las guías.}
+\end{table}
+\begin{itemize}
+  \item \textbf{El patín en arco cambia lo dicho en la sección 4.} Una punta angosta se traba a 10~mm; un carro de 28~mm de ancho con flecha de 5~mm, no, si las guías rozan 0,14 o menos. Pide guías con PTFE.
+  \item \textbf{Resortes de extensión, no entran.} Tendrían que medir unos 11~mm estirados y 1 a 2~mm con el carro abajo. Se usan dos de compresión: alambre 0,35, diámetro medio 4,2, 20 espiras activas, 35~mm libres. Son esbeltos: hay que guiarlos por dentro para que no pandeen.
+  \item \textbf{Tornillos cautivos.} Van roscados en el carro. Abajo los frena una lengüeta del chasis; arriba, el techo, que solo tiene un agujero de 1~mm para la llave.
+  \item \textbf{El ángulo del pivote está contemplado.} La punta es esférica y el contacto se corre 0,45~mm como máximo, dentro de sus 0,75~mm. La lectura cambia de $-$0,6 a $+$1,2~dB según la altura, que se conoce y se descuenta.
+  \item \textbf{El pivote ya tiene traba:} dos talones apoyan en el chasis a los 11~mm. Falta dibujar el tornillo de regulación.
+  \item \textbf{Sin choques} en el modelo del carro a 0, 5 y 10~mm. Pesa 4,9~g. Falta calcular resistencia, cables y el tramo del circuito flexible.
+\end{itemize}
+
 \section{Riesgos y orden de ensayo}\label{ensayos}
 \begin{enumerate}
   \item \textbf{Cuñas reales con ajuste conocido,} golpeadas con el solenoide. Ver si la cuña floja responde como en el modelo y elegir cuál es el 0 y cuál el 100. \textbf{Es lo primero.}
@@ -496,6 +591,6 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \end{itemize}
 
 \section{Archivos}
-\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido), \texttt{transferencia.py} (transmisibilidad y energía), \texttt{opciones\_filtro.py} (bandas y opciones de filtro) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido), \texttt{transferencia.py} (transmisibilidad y energía), \texttt{opciones\_filtro.py} (bandas y opciones de filtro), \texttt{transitorio.py} (sensor y rozamiento en el tiempo), \texttt{vertical.py} (traba del carro), \texttt{energia\_rebote.py} (energía con y sin rebote) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{carro.py} (variante vertical), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}
