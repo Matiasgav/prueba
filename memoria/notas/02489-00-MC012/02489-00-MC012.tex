@@ -466,7 +466,7 @@ Resorte y chasis & sin cambio apreciable & cumple \\
  & A favor & En contra \\
 \midrule
 \textbf{IPS2550} & separa giro y juego lateral; analógico, sin límite de muestreo & placa propia; programar y calibrar \\
-LDC1101 & una sola bobina; digital; no depende del cobre & confunde juego lateral con giro \\
+LDC1101 & bobina simple; digital; casi no depende del cobre & pide una placa de cada lado; menos resolución \\
 LDC1614 & hoja y ejemplos buenos & 3 a 6 lecturas en los últimos 10° \\
 LX34070 & igual principio & hoja solo a pedido; ganancia automática \\
 \bottomrule
@@ -475,7 +475,9 @@ LX34070 & igual principio & hoja solo a pedido; ganancia automática \\
 
 \begin{itemize}
   \item \textbf{LDC1101 con juego menor que 0,05~mm.} Se simuló con la mejor de ocho formas de bobina. Correrse 0,05~mm equivale a entre 2 y 5° de giro. Si el corrimiento es fijo, se corrige en reposo. Pero si el golpe mueve el balancín 0,01~mm mientras se mide, la velocidad cambia entre 4 y 10\,\%, y por resolución se suma un 3\,\% a 10~mm de distancia. Con el IPS2550 ese mismo corrimiento casi no influye.
-  \item \textbf{Queda como plan B}, si se elimina el juego lateral con una arandela elástica.
+  \item \textbf{Dos LDC1101, una bobina de cada lado.} Al correrse, una se acerca y la otra se aleja: el promedio da el giro y la diferencia, el corrimiento. Con 0,05~mm el error baja de 2 a 5° a entre 0,1 y 0,25°. \textbf{Es el plan B.}
+  \item \textbf{Qué pide ese plan.} Bobinas de 24 vueltas en 4 capas a 8~MHz: dan 1,4~k$\Omega$ o más a 70~°C y el chip pide 1,25; con 12 vueltas no alcanza. Son 8 hilos y una segunda placa en la pared opuesta, que hoy es maciza.
+  \item \textbf{Su límite es la resolución.} A 10~mm de distancia conviene tomar unas 3 lecturas en 10°, con un error de velocidad del 2,2\,\%; en 20° baja a 0,5\,\%. El IPS2550 da unas 80 lecturas en 10°.
 \end{itemize}
 
 \subsection{Riesgos y ensayos antes de mecanizar}
