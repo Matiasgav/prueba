@@ -1,10 +1,10 @@
-"""Componentes de la placa única (LDC1612, STM32G431, potencia y CAN), en x, z del conjunto (mm). P: nombre: (valor, x, z, medio ancho, medio alto, altura, pads, capa); cada pad: (número, x, z, ancho x, alto z, red). Capa 6: cara de afuera, que se mira con x hacia la izquierda. Capa 1: cara de adentro; solo adelante de la ventana del balancín, en un bolsillo del chasis.
+"""Componentes de la placa única (LDC1612, STM32G431, potencia, CAN y micrófono), en x, z del conjunto (mm). P: nombre: (valor, x, z, medio ancho, medio alto, altura, pads, capa); cada pad: (número, x, z, ancho x, alto z, red). Capa 6: cara de afuera, que se mira con x hacia la izquierda. Capa 1: cara de adentro; solo adelante de la ventana del balancín, en un bolsillo del chasis.
 Huellas de la potencia: DRV8876 RGT0016C, TCAN3413 DDF0008A, LMR36503 RPE0009A, SN74LVC1G97 DCK (hojas de TI). LDC1612 DNT0012B (TI SNOSCY9) y UFQFPN32 (ST DS12589, fig. 41), con el pad central achicado para poder poner agujeros entre él y las patas."""
 def c(x,z,a,b,v=1): d=.45; return [('1',x,z-d,.55,.5,a),('2',x,z+d,.55,.5,b)] if v else [('1',x-d,z,.5,.55,a),('2',x+d,z,.5,.55,b)]
 def ldc(x,z):
     r=['SCL','SDA','CK','GND','INTB','GND']; q=['VDD','GND','A1','B1','A2','B2']      # 1 a 6: SCL SDA CLKIN ADDR INTB SD; 7 a 12: VDD GND IN0A IN0B IN1A IN1B
     return [(str(i+1),x+1.9,z+1.25-.5*i,.6,.25,r[i]) for i in range(6)]+[(str(i+7),x-1.9,z-1.25+.5*i,.6,.25,q[i]) for i in range(6)]+[('13',x,z,1.6,2.4,'GND')]
-MCU={1:'VDD',2:'CK',4:'NRST',5:'MICP',6:'MICN',10:'IREF',12:'IS',13:'EN',14:'GND',15:'VDD',16:'GND',17:'VDD',18:'SDA',19:'SCL',20:'INTB',21:'CRX',22:'CTX',23:'SWDIO',24:'SWCLK',26:'SCLK',27:'SDO',28:'SDI',29:'CS',31:'GND',32:'GND'}      # PF0 reloj, PA0/PA1 micrófono (ADC diferencial), PA5 DAC, PA7 ADC, PB0 temporizador, PA8/PA9 I2C2, PA11/PA12 FDCAN1, PB3 a PB5 SPI1
+MCU={1:'VDD',2:'CK',4:'NRST',5:'INTB',8:'PCK3',10:'IREF',12:'IS',13:'EN',14:'GND',15:'VDD',16:'GND',17:'VDD',18:'SDA',19:'SCL',20:'PD3',21:'CRX',22:'CTX',23:'SWDIO',24:'SWCLK',26:'SCLK',27:'SDO',28:'SDI',29:'CS',31:'GND',32:'GND'}      # PF0 reloj, PA0 aviso del LDC1612, PA3/PA10 micrófono (SAI1_CK1 y SAI1_D1, en modo PDM), PA5 DAC, PA7 ADC, PB0 temporizador, PA8/PA9 I2C2, PA11/PA12 FDCAN1, PB3 a PB5 SPI1
 def mcu(x,z):
     o=[]
     for n in range(1,33):
@@ -45,7 +45,12 @@ POT=dict(U3=('DRV8876RGTR',1.5,1.5,1.,drv()),U4=('TCAN3413DDFR',.8,1.45,1.1,can)
  L1=('33 uH 3x3',1.5,1.5,1.5,dos('SW','VDD',1.2,.9,2.7)),C10=('10 uF 50 V X7R 1210',1.6,1.25,2.5,dos('VM','GND',1.45,1.1,2.6)),D1=('SMF28A',1.4,.9,1.1,dos('GND','VM',1.55,1.2,1.5)),C11=('22 uF 6,3 V X7R 0805',1.,.65,1.4,dos('VDD','GND',.95,.95,1.4)))
 for n,v,a,b in(('C12','100 nF 50 V X7R','VM','GND'),('C13','100 nF X7R (salto)','SW','BOOT'),('C14','1 uF X7R','GND','VCC'),('R10','43,2 kohm 1%','GND','FB'),('R11','100 kohm 1%','VDD','FB'),('C15','22 nF 50 V X7R','CPH','CPL'),('C16','100 nF 16 V X7R (VCP)','VM','VCP'),('C17','100 nF 50 V X7R','VM','GND'),('R12','1,65 kohm 1%','IS','GND'),('C18','1 uF X7R','TM','GND'),('R13','62 kohm','EN','TM'),('R14','100 kohm','EN','GND'),('C19','100 nF X7R','VDD','GND')): POT[n]=(v,.5,.25,.35 if n[0]=='R' else .55,dos(a,b,.45,.5,.55))
 for n,(x,z,cara,g) in LUGAR.items(): v,hw,hh,al,L=POT[n]; pon(n,v,x,z,hw,hh,al,L,cara,g)
-for i,(n,x,a) in enumerate((('OUT1',-3.3,.6),('OUT2',-1.85,.6),('VM',-.55,.475),('GND',.65,.475),('CANH',1.85,.475),('CANL',3.05,.475))): P[('S%d'%(i+1)) if i<2 else 'K%d'%(i-1)]=('cable '+{'OUT1':'solenoide 1','OUT2':'solenoide 2','VM':'28 V'}.get(n,n),x,8.35,a,a,.6,[('1',x,8.35,2*a,2*a,n)],6)
-for i,n in enumerate(('GND','MICN','MICP','VDD','CS','SDI','SDO','SCLK')): z=round(2.9+.5*i,2); P['F%d'%(i+1)]=('cable plano '+n,26.8,z,.6,.1,.2,[('1',26.8,z,1.2,.2,n)],6)     # acelerómetro y micrófono
+for i,(n,x,z,a) in enumerate((('OUT1',-8.,9.45,.475),('OUT2',-6.45,9.45,.475),('VM',-4.9,9.45,.475),('GND',-4.9,8.2,.475),('CANH',-8.35,8.2,.475),('CANL',-9.75,8.2,.475))): P[('S%d'%(i+1)) if i<2 else 'K%d'%(i-1)]=('cable '+{'OUT1':'solenoide 1','OUT2':'solenoide 2','VM':'28 V'}.get(n,n),x,z,a,a,.6,[('1',x,z,2*a,2*a,n)],6)      # dos filas: 28 V y masa, separados
+for i,n in enumerate(('GND','MDAT','MCK','V18','VDD','CS','SDI','SDO','SCLK')): z=round(2.9+.5*i,2); P['F%d'%(i+1)]=('cable plano '+n,26.5,z,.6,.1,.2,[('1',26.5,z,1.2,.2,n)],6)     # acelerómetro y micrófono
 for i,n in enumerate(('SWDIO','SWCLK')): P['T%d'%(i+1)]=('punto de programación '+n,14.2-1.2*i,9.7,.4,.4,.05,[('1',14.2-1.2*i,9.7,.8,.8,n)],6)
 ANCHO={'OUT1':.3,'OUT2':.3,'SW':.3,'VDD':.15,'VM':.2,'GND':.2}
+
+# --- micrófono T5838, a 1,8 V: regulador y dos adaptadores de nivel, SC70 de 5 patas (hojas de TI: TLV700 p. 4, SN74LV1T34 p. 4)
+sc5=lambda a:[(str(i+1),-.95,.65-.65*i,.8,.4,r) for i,r in enumerate(a[:3])]+[(str(i+4),.95,-.65+1.3*i,.8,.4,r) for i,r in enumerate(a[3:])]
+for n,v,x,z,q in(('U7','TLV70018DCKR (1,8 V)',2.2,9.2,('VDD','GND','VDD','NC41','V18')),('U8','SN74LV1T34DCKR (reloj, 3,3 a 1,8 V)',5.5,9.2,('NC42','PCK3','GND','MCK','V18')),('U9','SN74LV1T34DCKR (dato, 1,8 a 3,3 V)',8.8,10.7,('NC43','MDAT','GND','PD3','VDD'))): pon(n,v,x,z,.65,1.,1.1,sc5(q))
+chico('C20','1 uF X7R',2.2,11.4,'VDD','GND'); chico('C21','1 uF X7R',4.1,11.4,'V18','GND'); chico('C22','100 nF X7R',6.0,11.4,'V18','GND')

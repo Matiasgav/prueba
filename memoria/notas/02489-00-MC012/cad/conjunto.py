@@ -1,5 +1,6 @@
 """Conjunto montado y con colores, ejes del balancín (pivote en el origen, golpe hacia -Z). Escribe conjunto_reposo.step conjunto_golpe_3mm.step y conjunto_golpe_10mm.step.
-El solenoide es el modelo propio de ledex_195203.py. Chasis 7075 de una pieza, con una sola placa electrónica, y carcasa plástica negra, solo el perímetro, que entra desde el lado del golpe y traba con ganchos arriba: encierra eje, perno, tornillos y placa (ver retencion.py). Cables y cuña, esquemáticos."""
+El solenoide es el modelo propio de ledex_195203.py. Chasis 7075 de una pieza, de 14 x 14, con una sola placa electrónica. Pegado al frente va el palpador de la MC013 (palpador_mc013/, leído de su STEP) y, en la ranura entre los dos, el micrófono, sobre el mismo cable plano. Cables y cuña, esquemáticos.
+La carcasa plástica está en pausa: carcasa() es la del chasis anterior, de 13,1 x 13,7 y sin palpador, y no se monta."""
 import os,sys,math,itertools,cadquery as cq
 D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D,D+'/..']; import resorte as S, ledex_195203 as L
 C=cq.Color; V=cq.Vector; caja=lambda a,b,c,d,e,f:cq.Workplane('XY').box(b-a,d-c,f-e,centered=False).translate((a,c,e))
@@ -17,17 +18,17 @@ XP=punta(33.367); XL=-1.8; LIM=-2*math.degrees(math.atan(-XL/1.5))      # XP: pa
 XE=-2.7; HP=(-3.2,.38,.8); PT2=(-43.5,.3)      # XE: frente del escalón; HP: agujero de Ø1,6 donde engancha la pata recta del resorte (x, z, radio); PT2: perno de la tapa
 YE=(-6.,6.); YT=(-6.,6.)                      # eje de 1,5 x 12 y perno de la tapa de 2 x 12 (DIN 6325), entran por +Y, el lado de la pared del robot
 cx=lambda x,r,l:cq.Workplane('YZ',origin=(x,0,EJ)).circle(r).extrude(l); cy=lambda x,z,r,y0,y1:cq.Workplane('XZ',origin=(x,y1,z)).circle(r).extrude(y1-y0)
-YA,YB,ZT=-6.7,7.,11.55            # costados y cara de arriba del chasis
+YA,YB,ZT=-7.,7.,12.5              # costados y cara de arriba del chasis: 14 x 14, como el palpador
 GA=((-41,-32),(-27,-14),(-6,6),(9,20)); GB=((-37,-27),(-22,-8))      # ganchos de la carcasa: tramos en x del costado ciego y del costado de la placa
 def chasis():                  # bloque 7075 de una pieza
     c=caja(XT,XF,YA,YB,-1.5,ZT).cut(cx(XT-1,6.65,XB-XT+1)).cut(cx(XB-1,4.8,7.4)).cut(cx(XB,1.1,9))                              # agujero del solenoide, desde atrás
     c=c.cut(caja(XT-1,XB,-3,3,5,20)).cut(caja(XT-1,XB,-3,3,-9,5)).cut(caja(XR+2,XB-1.6,-9,9,EJ-3,EJ+3)).cut(caja(XT-1,XB,-9,-5,EJ-1.6,EJ+1.6))      # ventanas donde el solenoide queda casi a ras
     c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,-5,5,-9,2.2)))                             # ventana del balancín, con el piso y el escalón
     c=c.cut(cy(*HP,.4,9)).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
-    c=c.cut(sector(2.05,6.7,.3,4,9).cut(caja(-20,-4.75,3,9,4.2,20)).cut(sector(6.4,9,.3,3,9.5).intersect(caja(-20,-3.5,3,9,0,20)))).cut(pcb(.1))      # ventana de las bobinas y asiento de la placa
+    c=c.cut(sector(2.05,6.7,.3,4,9).cut(caja(-20,-4.75,3,9,4.2,20)).cut(sector(6.4,9,.3,3,9.5).intersect(caja(-20,-3.5,3,9,0,20)))).cut(pcb(.1)).cut(caja(-10.7,27.4,YP-.1,9,11.1,20)).cut(caja(-5.75,-4.9,YP-.2,YP+.1,EJ-1.4,EJ+1.4))      # ventana de las bobinas y asiento de la placa
     c=c.cut(caja(20.5,27.45,1.9,9,.05,20).cut(caja(24.85,31,0,9,-9,2.55)))                  # bolsillo de los componentes altos, adelante de la ventana del balancín
-    c=c.cut(caja(XT-1,-6.5,5.85,9,8.3,20)).cut(caja(XR-3.6,XR,2,9,EJ+2.6,EJ+5.2)).cut(caja(27,31,5.4,9,2.6,6.7))      # canal de cables; subida de los cables del solenoide; salida del cable plano
-    c=c.cut(caja(XT-1,XF+1,YA-1,YB+1,-3,-1.05).cut(caja(XT+1.1,XF-1.1,YA+1.1,YB-1.1,-4,0)).cut(caja(XT-1,XT+2,-3.3,3.3,-4,0)).cut(caja(-6,4,-9,9,-4,0)))      # rebaje donde apoya el labio de la carcasa; se corta junto al eje, donde el chasis está más cargado
+    c=c.cut(caja(XT-1,-10.4,5.85,9,8.3,20)).cut(caja(XR-3.6,XR,2,9,EJ+2.6,EJ+5.2))      # canal de cables; subida de los cables del solenoide
+    c=c.cut(bolsillo())                                                                    # paso del cable plano y del micrófono, en el frente
     for x,z in TOR: c=c.cut(cy(x,z,.6,YP+EP-3.4,9))                                     # M1,2 roscado, para los tornillos de la placa
     return c.clean()
 EC,HC=.8,.05                   # carcasa: pared y huelgo
@@ -38,17 +39,14 @@ def carcasa():                 # solo el perímetro: entra desde el lado del gol
     for x0,x1 in GB: o=o.union(caja(x0,x1,YB-.95,YB+HC+.1,8.35,9.15))                            # sobre el piso del canal de cables
     return o.cut(caja(XT-3,XT,5.75,YB+HC,8.25,20)).cut(caja(XF,XF+3,5.4,YB+HC,2.6,20)).clean()      # salidas de los 4 cables, atrás, y del cable plano, adelante: abiertas arriba para no enhebrarlos
 YP=4.7; EP=.8                  # sensor inductivo: cara de la placa a 0,7 mm del costado del balancín; placa de 6 capas y 0,8 mm (inductivo/placa)
-TOR=((26.35,1.05),(-5.7,10.25)); BMAX=143.      # tornillos de la placa, M1,2 x 3 DIN 84, donde el chasis es macizo hasta y=2,1; BMAX: radial donde termina la bobina 2
+TOR=((26.1,1.05),(-9.4,11.05)); BMAX=143.      # tornillos de la placa, M1,2 x 3 DIN 84, donde el chasis es macizo hasta y=2,1; BMAX: radial donde termina la bobina 2
 def sector(r0,r1,m,y0,y1):     # arcos concéntricos con el eje, y rectas paralelas a las radiales de 0 y BMAX, a distancia m
     p=lambda r,t:(r*math.cos(math.radians(t)),r*math.sin(math.radians(t))); g=lambda r:math.degrees(math.asin(m/r)); a,b=-g(r1),BMAX+g(r1); c,d=-g(r0),BMAX+g(r0)
     return cq.Workplane('XZ',origin=(0,y1,0)).moveTo(*p(r1,a)).threePointArc(p(r1,70),p(r1,b)).lineTo(*p(r0,d)).threePointArc(p(r0,70),p(r0,c)).close().extrude(y1-y0)
-PV=[(None,1.25),((27.7,11.5),1.),((27.7,-.3),2.),((15.,-.3),None),(None,0),(None,.35),((-4.2,5.2),1.6)]   # vértices del contorno (x, z) y radio de cada uno; los None se calculan: el del tornillo de atrás y los de la radial de BMAX
-def pcb(h=0.):                 # placa: una sola forma de cuña redondeada, con los tornillos en las puntas y un hueco concéntrico con el eje; h: huelgo del asiento
+PV=[((-10.6,12.35),1.25),((27.3,12.35),1.),((27.3,-.3),1.5),((15.,-.3),None),(None,0),(None,.35),((-5.3,7.45),1.),((-10.6,7.45),.6)]   # vértices del contorno (x, z) y radio de cada uno; los None salen de la radial de BMAX. Atrás llega al cuerpo del solenoide, por encima de su nariz
+def pcb(h=0.):                 # placa: rectángulo redondeado con un tornillo en cada punta, rebajado atrás por la nariz del solenoide y con un hueco concéntrico con el eje; h: huelgo del asiento
     y1=YP+EP if not h else 9; t=math.radians(BMAX); u=(math.cos(t),math.sin(t)); n=(-u[1],u[0]); m=.3; k=(-.3-m*n[1])/u[1]; r=6.6
     V=[p for p,_ in PV]; V[4]=(k*u[0]+m*n[0],-.3); V[5]=(r*u[0]+m*n[0],r*u[1]+m*n[1]); N=len(V); W=[]
-    def tan(p,s_):             # dirección de la tangente desde p al círculo de radio 1,25 del tornillo de atrás
-        x,z=TOR[1]; L=math.dist(p,(x,z)); a=math.atan2(z-p[1],x-p[0])+s_*math.asin(1.25/L); return math.cos(a),math.sin(a)
-    (a1,b1),(a2,b2)=tan(V[1],-1),tan(V[6],1); (x1,z1),(x2,z2)=V[1],V[6]; k=((x2-x1)*b2-(z2-z1)*a2)/(a1*b2-b1*a2); V[0]=(x1+k*a1,z1+k*b1)
     for i in range(N):         # corre cada lado h hacia afuera
         a,b,c=V[i-1],V[i],V[(i+1)%N]; d1,d2=[((q[0]-p[0])/math.dist(p,q),(q[1]-p[1])/math.dist(p,q)) for p,q in((a,b),(b,c))]; e=h/(1+d1[0]*d2[0]+d1[1]*d2[1]); W.append((b[0]-e*(d1[1]+d2[1]),b[1]+e*(d1[0]+d2[0])))
     o=cq.Workplane('XZ',origin=(0,y1,0)).polyline(W).close().extrude(y1-YP); q=lambda p:min(o.edges('|Y').vals(),key=lambda e:math.hypot(e.Center().x-p[0],e.Center().z-p[1]))
@@ -71,22 +69,40 @@ def comp(f):                   # componentes de la placa: nombre: (valor, x, z, 
     return o
 def sensor(): return comp(lambda n:n[0] in 'UYLD')      # chips, reloj, bobina de la fuente y protección
 def placa(): return pcb().union(comp(lambda n:n[0] in 'CR')).clean()
+PM=(XF-22.5,0,0); XC=XF-.35; TF,FY0,FY1,ZR=.12,-2.1,.9,11.42; MIC=(3.5,2.65,.98); ZM=.2; ZFA,ZFB=2.6,7.2      # palpador, corrido desde donde lo ubica la MC013; cable plano: plano, espesor, ancho y altura del techo; micrófono T5838: ancho, alto, espesor y altura; franja que va a la placa
+def tira(P,plano): 
+    from shapely.geometry import LineString; return list(LineString(P).buffer(TF/2,cap_style=2).exterior.coords)[:-1]
+arco=lambda c,r,a,b:[(c[0]+r*math.cos(math.radians(a+(b-a)*i/10)),c[1]+r*math.sin(math.radians(a+(b-a)*i/10))) for i in range(11)]
+def union():                   # cable plano: del techo del palpador baja por la ranura hasta el micrófono, y un ramal dobla hacia la placa
+    r=.6; v=tira([(XF+.45,ZR)]+arco((XC+r,ZR-r),r,90,180)+[(XC,ZM)],0); r=.75; y=YP+EP+TF/2+.01; h=tira([(XC,FY1-.1)]+arco((XC-r,y-r),r,0,90)+[(25.9,y)],0); m=(FY0+FY1)/2
+    a=cq.Workplane('XZ',origin=(0,FY1,0)).polyline(v).close().extrude(FY1-FY0).union(cq.Workplane('XY',origin=(0,0,ZFA)).polyline(h).close().extrude(ZFB-ZFA))
+    return a.union(caja(XC-TF/2,XC+TF/2,m-MIC[0]/2,m+MIC[0]/2,ZM,ZM+MIC[1])).cut(cq.Workplane('YZ',origin=(XC-1,m,ZM+.45)).circle(.4).extrude(3))
+def microfono(): m=(FY0+FY1)/2; return caja(XC-TF/2-MIC[2],XC-TF/2,m-MIC[0]/2,m+MIC[0]/2,ZM,ZM+MIC[1])
+def bolsillo():                # lo que se fresa en el frente: bajada del cable, hueco del micrófono con boca hacia la cuña, y paso del ramal
+    m=(FY0+FY1)/2; j=.12; a=caja(XC-.2,XF+1,FY0-j,FY1+j,ZM,20).union(caja(XC-TF/2-MIC[2]-.12,XF+1,m-MIC[0]/2-j,m+MIC[0]/2+j,ZM-j,ZM+MIC[1]+j))
+    return a.union(caja(XC-1,XF+1,FY1,9,ZFA-j,ZFB+j)).union(caja(XC-.2,XF+1,m-.75,m+.75,-5,ZM))
+def palpador(d):               # piezas del palpador, del STEP de la MC013: retraído, a 3 mm y a 10 mm
+    A=cq.Assembly.importStep(f'{D}/palpador_mc013/palpador_{d}.step'); o={}
+    for c in A.children: o[c.name]=(cq.Workplane(obj=c.toCompound().moved(cq.Location(V(*PM)))),c.color or dict(palp_tornillos=C(.2,.2,.22),palp_sensor=C(.1,.1,.12)).get(c.name,C(.55,.1,.5)))
+    f,c=o['palp_flexible']; o['palp_flexible']=(f.cut(caja(XF-3,XF+.45,-9,9,-9,20)),c)      # sigue en union()
+    return o
 def tapa():                    # taco 7075 de 13,2: encierra solenoide y émbolo; ranura para los cables del solenoide
     return cx(XT,6.6,XR-XT-.05).cut(cx(XT+1,2.7,20)).cut(cy(*PT2,1.,-9,9)).cut(caja(XR-3.6,XR+1,2,9,EJ+2.6,EJ+5.2)).clean()
 def conjunto(qg,d):
     q=math.radians(qg); cu,em,_=(p.translate((XB,0,EJ)) for p in L.partes(13.6,max(0,punta(QF)+.5-punta(qg))))
     bal=cq.importers.importStep(D+'/02489-00-M12202_modificado.step').rotate((0,0,0),(0,1,0),-qg); ac=C(.90,.91,.93); al=C(.70,.73,.76)
-    cab=caja(XR-2.6,XR-.02,2.6,3.7,EJ+3.95,EJ+5.05).union(caja(XR-2.6,XR-1.5,2.6,6.95,EJ+3.95,EJ+5.05)).union(caja(XR-2.6,-7,5.9,6.95,EJ+3.95,EJ+5.05)); y=cy      # cables del solenoide, esquemáticos
+    cab=caja(XR-2.6,XR-.02,2.6,3.7,EJ+3.95,EJ+5.05).union(caja(XR-2.6,XR-1.5,2.6,6.95,EJ+3.95,EJ+5.05)).union(caja(XR-2.6,XR+1,5.9,6.95,EJ+3.3,EJ+5.05)).union(caja(XR-2.6,-8.2,6.12,6.95,EJ+3.3,EJ+4.35)); y=cy      # cables del solenoide, esquemáticos
     return dict(solenoide_cuerpo=(cu,C(.42,.47,.53)),solenoide_embolo=(em,C(.80,.83,.86)),solenoide_cables=(cab,C(.12,.12,.13)),balancin=(bal,C(.04,.31,.54)),resorte=(resorte(q),C(.76,.07,.12)),
-     eje=(y(0,0,.75,*YE),ac),perno_tapa=(y(*PT2,1.,*YT),ac),tapa=(tapa(),C(.36,.62,.45)),carcasa=(carcasa(),C(.06,.06,.07)),chasis=(chasis(),al),sensor=(sensor(),C(.1,.1,.12)),placa_sensor=(placa(),C(.05,.45,.2)),tornillos=(tornillos(),ac),cuna=(caja(4,30,-13,13,-1.5-d-6,-1.5-d),C(.77,.64,.35)))
+     eje=(y(0,0,.75,*YE),ac),perno_tapa=(y(*PT2,1.,*YT),ac),tapa=(tapa(),C(.55,.58,.62)),chasis=(chasis(),al),sensor=(sensor(),C(.1,.1,.12)),placa_sensor=(placa(),C(.05,.45,.2)),tornillos=(tornillos(),ac),cable_plano=(union(),C(.95,.62,.10)),microfono=(microfono(),C(.85,.85,.88)),cuna=(caja(4,64,-13,13,-1.5-d-6,-1.5-d),C(.77,.64,.35)))
 if __name__=='__main__':
-    for nom,qg,d in(('conjunto_reposo',33.367,3),('conjunto_golpe_3mm',-.819,3),('conjunto_golpe_10mm',-30.95,10)):
-        ps=conjunto(qg,d); a=cq.Assembly(name=nom)
+    for nom,qg,d,pa in(c_ for c_ in (('conjunto_reposo',33.367,3,'retraido'),('conjunto_golpe_3mm',-.819,3,'3mm'),('conjunto_golpe_10mm',-30.95,10,'10mm')) if not os.environ.get('SOLO') or c_[3]==os.environ['SOLO']):
+        ps={**conjunto(qg,d),**{k:v for k,v in palpador(pa).items()}}; a=cq.Assembly(name=nom)
         for n,(p,c) in ps.items(): a.add(p,name=n,color=c)
         a.export(f'{D}/{nom}.step'); s=cq.importers.importStep(f'{D}/{nom}.step'); t=open(f'{D}/{nom}.step').read()
         print(nom,'sólidos',len(s.solids().vals()),'válidos',all(v.isValid() for v in s.solids().vals()),'colores',t.count('COLOUR_RGB'),'MB',round(len(t)/1e6,2),'nombres',all(n in t for n in ps))
         X={}
         for (i,(p,_)),(j,(k,_)) in itertools.combinations(ps.items(),2):
+            if i[:5]==j[:5]=='palp_': continue      # las piezas del palpador entre sí se revisan en la MC013
             A,B=(cq.Compound.makeCompound(w.vals()).BoundingBox() for w in(p,k))
             if A.xmin>B.xmax or B.xmin>A.xmax or A.ymin>B.ymax or B.ymin>A.ymax or A.zmin>B.zmax or B.zmin>A.zmax: continue
             v=sum(z.Volume() for u in p.solids().vals() for w in k.solids().vals() for z in u.intersect(w).Solids())

@@ -13,4 +13,4 @@ for nom,u in (('+x',(1,0)),('-x',(-1,0)),('+z',(0,1)),('-z',(0,-1))):
     x=ps.solve(Kl,F[lib]); inf=''; U=b.zeros(); U[lib]=x; D=sym_grad(b.interpolate(U)); t=la*trace(D); S=2*mu*np.array(D)
     for a in range(3): S[a,a]+=t
     v=np.sqrt(.5*((S[0,0]-S[1,1])**2+(S[1,1]-S[2,2])**2+(S[2,2]-S[0,0])**2)+3*(S[0,1]**2+S[1,2]**2+S[0,2]**2)).mean(1); dx=b.dx.sum(1); o=np.argsort(-v); cv=np.cumsum(dx[o]); pv=[v[o][np.searchsorted(cv,z)] for z in(.001,.01,.05)]; k=o[np.searchsorted(cv,.01)]
-    print(nom,inf,*('máx %.0f MPa'%v.max(),'en',C[:,k].round(2),'eje desplaz. %.4f mm'%abs(U).max(),'superado en 0,001 0,01 0,05 mm3: %.0f %.0f %.0f'%tuple(pv),'lado +y %.0f -y %.0f'%(v[C[1]>0].max(),v[C[1]<0].max())),flush=True)
+    print(nom,inf,*('máx %.0f MPa'%v.max(),'0,01 mm3 en',C[:,k].round(2),'eje desplaz. %.4f mm'%abs(U).max(),'superado en 0,001 0,01 0,05 mm3: %.0f %.0f %.0f'%tuple(pv),'lado +y %.0f -y %.0f'%(v[C[1]>0].max(),v[C[1]<0].max()),'| más cargados',[(round(float(v[i])),round(float(dx[i]),5),C[:,i].round(2).tolist()) for i in o[:8]]),flush=True)

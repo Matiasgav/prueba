@@ -1,0 +1,1 @@
+Ensamble del palpador, copiado de la nota 02489-00-MC013 (`cad/step/`, commit c508540). `conjunto.py` lo corre 5,9 mm hacia adelante para apoyarlo en el frente de este chasis. Si la MC013 cambia el palpador, reemplazar los tres archivos y correr `conjunto.py`.

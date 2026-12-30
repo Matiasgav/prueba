@@ -2,9 +2,9 @@
 import math,random,json,sys,time,os; D=os.path.dirname(os.path.abspath(__file__)); L=D+'/placa/lugar.json'
 import placa_datos as K
 for n in K.LUGAR: K.P.pop(n,None)
-S=.22; ZA=(19.3,27.45,.0,11.25); ZB=(20.75,27.2,.3,11.2); TOR=[(26.35,1.05),(-5.7,10.25)]
+S=.3; ZA=(19.3,27.1,.0,12.1); ZB=(20.75,27.05,.3,12.1); TOR=[(26.1,1.05),(-9.4,11.05)]
 def caja(v): X=[(p[1]-p[3]/2,p[1]+p[3]/2,p[2]-p[4]/2,p[2]+p[4]/2) for p in v[6]]+[(v[1]-v[3],v[1]+v[3],v[2]-v[4],v[2]+v[4])]; return min(x[0] for x in X),max(x[1] for x in X),min(x[2] for x in X),max(x[3] for x in X)
-FIJ=[caja(v) for v in K.P.values() if v[7]==6]+[(t[0]-1.2,t[0]+1.2,t[1]-1.2,t[1]+1.2) for t in TOR]+[(25.55,26.2,2.8,6.5)]; FB=[(TOR[0][0]-1.5,TOR[0][0]+1.5,TOR[0][1]-1.5,TOR[0][1]+1.5)]
+FIJ=[caja(v) for v in K.P.values() if v[7]==6]+[(t[0]-1.2,t[0]+1.2,t[1]-1.2,t[1]+1.2) for t in TOR]+[(25.25,25.9,2.8,7.0)]; FB=[(TOR[0][0]-1.5,TOR[0][0]+1.5,TOR[0][1]-1.5,TOR[0][1]+1.5)]
 PINES={}      # patas de los componentes fijos
 for n,v in K.P.items():
     for k,x,z,w,h,r in v[6]: PINES.setdefault(r,[]).append((x,z))
@@ -20,7 +20,7 @@ def corre(s,seg):
     for n in mov: c='B' if n in alto or R.random()<.3 else 'A'; z=dom(c,n); est[n]=[R.uniform(z[0]+1,z[1]-1),R.uniform(z[2]+1,z[3]-1),c,R.randrange(4)]; V[n]=haz(n,*est[n]); BX[n]=caja(V[n])
     def sol(n):
         b=BX[n]; c=est[n][2]; z=dom(c,n); k=.6 if n in IC else 0; z=(z[0]+k,z[1]-k,z[2]+k,z[3]-k); f=sum(max(0,t) for t in(z[0]-b[0],b[1]-z[1],z[2]-b[2],b[3]-z[3]))*9
-        return f+sum(choque(b,q) for q in(FIJ if c=='A' else FB))+sum(choque(b,BX[m],.45 if (m in IC or n in IC) else S) for m in mov if m!=n and est[m][2]==c)+sum((1. if (m in IC and n in alto) or (n in IC and m in alto) else .25)*choque(b,BX[m],0) for m in mov if m!=n and est[m][2]!=c)
+        return f+sum(choque(b,q) for q in(FIJ if c=='A' else FB))+sum(choque(b,BX[m],.5 if (m in IC or n in IC) else S) for m in mov if m!=n and est[m][2]==c)+sum((1. if (m in IC and n in alto) or (n in IC and m in alto) else .25)*choque(b,BX[m],0) for m in mov if m!=n and est[m][2]!=c)
     def largo():
         t=0
         for a,i,b,k in CER: p=V[a][6][i]; q=V[b][6][int(k)-1]; t+=1.5*math.hypot(p[1]-q[1],p[2]-q[2])+(1. if est[a][2]!=est[b][2] else 0)
@@ -47,5 +47,5 @@ def corre(s,seg):
             A=tot()
             if duro()<1e-9 and (best is None or B+4*A<best[0]): best=(B+4*A,{k:list(v) for k,v in est.items()})
     return best or (999+tot(),est)
-if __name__=='__main__':
-    s=int(sys.argv[1]); b,e=corre(s,float(sys.argv[2])); e.update(U4=[5.75,9.75,'A',0],D1=[-1.15,10.4,'A',0],C19=[2.85,10.1,'A',1]); print(s,round(b,1),e if b<999 else 'no entra'); json.dump(dict(b=b,l=e),open(D+f'/placa/lugar_{s}.json','w'))
+if __name__=="__main__":
+    s=int(sys.argv[1]); b,e=corre(s,float(sys.argv[2])); e.update(U4=[-1.6,8.9,'A',0],D1=[-5.95,11.2,'A',0],C19=[-1.6,11.35,'A',0]); print(s,round(b,1),e if b<999 else 'no entra'); json.dump(dict(b=b,l=e),open(D+f'/placa/lugar_{s}.json','w'))
