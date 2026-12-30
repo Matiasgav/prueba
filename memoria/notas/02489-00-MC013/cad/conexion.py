@@ -4,7 +4,7 @@ import os,sys,math,itertools,numpy as np,cadquery as cq,palpador as P,perfil as 
 from shapely.geometry import LineString,Polygon
 DB=os.environ.get('MC012',P.D+'/../../02489-00-MC012/cad'); caja=P.caja
 XM=22.5; XC=22.0; TF=P.TF; Y0,Y1=P.FYC-P.FAN/2,P.FYC+P.FAN/2; ZR=P.ZT-TF/2-.02+F.ZP      # cara entre módulos; plano del tramo vertical; ancho; altura del tramo del techo
-MIC=(4.,3.,1.2); ZM=.1          # micrófono SUPUESTO: ancho (y), alto (z) y espesor (x) máximos; borde de abajo
+MIC=(3.5,2.65,.98); ZM=.2          # TDK T5838: ancho (y), alto (z), espesor (x); puerto de 0,375 abajo del chip, hacia el palpador
 ZA,ZB=6.5,9.5                  # franja del ramal a la placa
 def arco(c,r,a,b,n=9): return [(c[0]+r*math.cos(t),c[1]+r*math.sin(t)) for t in np.radians(np.linspace(a,b,n))]
 def flexible():

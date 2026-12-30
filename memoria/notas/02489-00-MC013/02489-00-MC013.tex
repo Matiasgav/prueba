@@ -129,15 +129,15 @@
 \section{Resultados}
 \begin{itemize}
   \item \textbf{Hay un palpador que entra en 30~$\times$~14~$\times$~14~mm y cumple lo pedido.} Es un brazo de aluminio que pivotea, con el sensor sobre la punta. Está calculado y modelado en 3D; \textbf{nada se probó en banco}.
-  \item \textbf{Escala de 0 a 100: conviene, y se puede.} 0 es suelta y 100 es ajustada. Con filtro el error es de $\pm$8 puntos o menos. Todo lo que está más flojo que el 0 se informa como «suelta» (sección~\ref{escala}).
-  \item \textbf{El filtro se puede sacar, pero la escala se vuelve un semáforo.} Sin filtro, el salto se detecta bien con el acelerómetro y separa suelta de ajustada. En el medio, una misma cuña puede leer entre 54 y 96. Se recomienda dejarlo.
-  \item \textbf{Saltar no siempre significa estar suelta.} Con una punta fija de 1~g, hasta una cuña ajustada la hace saltar (3 a 57\,\% del tiempo). Con 2~g, casi no (0 a 5\,\%).
+  \item \textbf{Escala fina de 0 a 100, con error de $\pm$5 puntos.} El 0 puede ponerse en 0,04~MPa: el 6\,\% de la presión de una cuña ajustada (0,7~MPa). Todo lo más suelto se informa como 0. Es el diseño con filtro (sección~\ref{escala}).
+  \item \textbf{Sin filtro y sin despegue, lo más suelto que entra es 0,2~MPa} (29\,\%), con golpe de 2,5~mJ y punta rígida de 4~g. Pero ahí la escala deja de ser fina: entre 0,3 y 0,7~MPa la lectura cambia lo mismo que su error. \textbf{El filtro queda.}
+  \item \textbf{Cambia el sensor:} ADXL372, de $\pm$200~g. El de $\pm$60~g se saturaba y no dejaba bajar de 0,08~MPa.
   \item \textbf{Pivotante, no vertical.} En 14~mm de alto, una punta vertical que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Sirve solo si alcanza con 5~mm.
   \item \textbf{Avanza y retrocede.} Sube escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35.
   \item \textbf{Cables: un solo circuito flexible,} con recorrido definido y sin choques en todo el giro. Une sensor, micrófono y placa (sección~\ref{cables}).
   \item \textbf{RapidDirect puede hacer casi todo.} Quedan afuera la lámina de 0,25~mm y el resorte. Los tornillos son de Accu (sección~\ref{fabricacion}).
   \item \textbf{Fuerza sobre la cuña: 3,5 a 3,9~N} entre 10 y 3~mm; 4,2~N al ras. El límite era 5~N.
-  \item \textbf{Falta definir el micrófono.} Se reservó un lugar de 4~$\times$~3~$\times$~1,2~mm.
+  \item \textbf{Micrófono elegido: TDK T5838,} digital, 3,5~$\times$~2,65~$\times$~0,98~mm. Aguanta 133~dB; se estiman 130 a 139~dB de pico junto al golpe (sección~\ref{microfono}).
 \end{itemize}
 
 \begin{figure}[H]\centering
@@ -200,85 +200,87 @@ Vertical, asoma 10~mm, guiada 3~mm & 0,11 & 0,13 & 0,16 \\
 \end{itemize}
 
 \section{Escala de ajuste y necesidad del filtro}\label{escala}
-La pregunta no es cuán suelta está una cuña suelta, sino dónde cae entre suelta y ajustada. Para verlo se golpeó la cuña del modelo con 16 presiones de asiento, de 0 a 1,2~MPa, con cinco variantes de energía y contacto en cinco de ellas.
-
-\textbf{Cómo se detecta el salto.} Mientras la punta está en el aire, lo único que la empuja es el resorte. La lectura se queda clavada en $-F_0/m$: unos $-200$~g para 3,9~N y 2~g. Es una marca conocida, que no depende de la cuña. La fracción del tiempo en ese piso es el tiempo en el aire.
-
-\begin{table}[H]\centering\small
-\begin{tabular}{@{}lccc@{}}\toprule
-\textbf{Tiempo en el aire, \%} & \textbf{Punta fija, 1~g} & \textbf{Punta fija, 2~g} & \textbf{Con filtro} \\\midrule
-Floja, 0,08~MPa & 69 a 79 & 83 a 86 & 0 \\
-0,16~MPa & 52 a 76 & 58 a 78 & 0 \\
-Moderada, 0,30~MPa & 22 a 65 & 2 a 42 & 0 \\
-Ajustada, 0,70~MPa & 3 a 57 & 0 a 5 & 0 \\
-Muy ajustada, 1,20~MPa & 1 a 26 & 0 a 3 & 0 \\\bottomrule
-\end{tabular}
-\caption{Cuña a 3 y 10~mm, punta de R~5~mm. El salto depende de la masa de la punta, no solo de la cuña.}
-\end{table}
+La escala va de suelta (0) a ajustada (100), y lo que está más suelto que el 0 se informa como 0. La pregunta es cuán suelto puede ser ese 0. Se golpeó la cuña del modelo con 16 presiones de asiento, de 0 a 1,2~MPa, con variantes de energía ($\pm$10\,\%) y contacto ($\pm$30\,\%).
 
 \begin{figure}[H]\centering
   \includegraphics[width=\linewidth]{escala.pdf}
-  \caption{Escala contra presión de asiento. 0 = floja (0,08~MPa), 100 = ajustada (0,7~MPa). Barras: dispersión al variar la energía $\pm$10\,\% y el contacto $\pm$30\,\%. Derecha: brazo flexible, con su modo de 8,4~kHz.}
+  \caption{Izquierda, escala del diseño, a 3 y 10~mm. Derecha, lectura sin filtro con tres energías, a 3~mm. Barras: dispersión de las variantes. «Sin despegue»: menos del 1\,\% del tiempo en el aire.}
 \end{figure}
 
+\subsection{Con filtro: hasta 0,04~MPa}
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lccc@{}}\toprule
-\textbf{Lectura en la escala} & \textbf{Con filtro} & \textbf{Sin filtro, 2~g rígido} & \textbf{Sin filtro, 2~g flexible} \\\midrule
-0,08~MPa & $-$2 a 3 & 0 a 6 & $-$8 a 0 \\
-0,16~MPa & 39 a 47 & 15 a 39 & $-$11 a 25 \\
-0,30~MPa & 69 a 84 & 54 a 96 & 14 a 87 \\
-0,70~MPa & 92 a 100 & 92 a 103 & 87 a 104 \\
-Más de 0,70~MPa & 94 a 103 & 99 a 103 & 96 a 107 \\\bottomrule
+\begin{tabular}{@{}lcc@{}}\toprule
+\textbf{Presión de asiento} & \textbf{Parte de la ajustada} & \textbf{Lectura en la escala} \\\midrule
+Con 0,05~mm de juego & sin presión & $-$18 a $-$6: se informa 0 \\
+0,04~MPa & 6\,\% & $-$3 a 2 \\
+0,06~MPa & 9\,\% & 9 a 14 \\
+0,08~MPa (floja) & 11\,\% & 19 a 24 \\
+0,16~MPa & 23\,\% & 52 a 60 \\
+0,30~MPa (moderada) & 43\,\% & 76 a 85 \\
+0,70~MPa (ajustada) & 100\,\% & 94 a 104 \\
+1,20~MPa & 171\,\% & 96 a 106 \\\bottomrule
 \end{tabular}
-\caption{Lectura mínima y máxima a 3 y 10~mm, sin usar el valor de la presión.}
+\caption{Diseño con filtro y ADXL372, golpe de 5~mJ. Lectura: $100\,(I-I_0)/(I_{100}-I_0)$, con $I$ la energía entre 1 y 3~kHz en dB.}
 \end{table}
 \begin{itemize}
-  \item \textbf{Con filtro} la escala sube pareja entre 0,08 y 0,55~MPa y ahí se aplana: 100 quiere decir «ajustada o más». Se calcula con dos valores de calibración: $100\,(I-I_0)/(I_{100}-I_0)$, con $I$ el índice de energía entre 1 y 3~kHz.
-  \item \textbf{Sin filtro} hay tres zonas confiables: suelta, intermedia y ajustada. El punto intermedio no se puede graduar bien, porque el rebote cambia mucho con detalles chicos del golpe.
-  \item \textbf{Dónde poner el 0 se elige con cuñas reales,} no con el modelo: una cuña que se considere rechazada fija el 0 y una recién instalada fija el 100.
-  \item \textbf{Si solo una zona de 60~mm está suelta,} y se golpea ahí, da suelta (0). Con 0,05~MPa en esa zona da 16 a 23: la lectura es local, no de toda la cuña.
+  \item \textbf{Por qué no más abajo.} Una cuña con juego real lee parecido a una de 0,02 a 0,03~MPa. Por debajo de 0,04 las dos se confunden, y las dos son sueltas.
+  \item \textbf{Por qué no más arriba de 100.} Desde 0,55~MPa la curva se aplana: 100 quiere decir «ajustada o más».
+  \item \textbf{La escala no es proporcional a la presión.} El 50 cae cerca de 0,15~MPa. Tiene más detalle en la zona floja, que es la que interesa.
+  \item \textbf{Con el sensor de $\pm$60~g} el límite era 0,08~MPa: más abajo se saturaba.
 \end{itemize}
 
-\textbf{Qué cambia al sacarlo.}
+\subsection{Sin filtro}
+Punta de R~5~mm fija al brazo, con la fuerza máxima permitida (5~N). Cada energía se calculó con el modelo completo.
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}p{3.6cm}p{5.6cm}p{5.6cm}@{}}\toprule
- & \textbf{Con filtro} & \textbf{Sin filtro} \\\midrule
-Resultado & Escala de 0 a 100, $\pm$8 puntos & Semáforo de tres zonas \\
-Piezas & Lámina, marco, botón y brida & Punta en el mismo brazo: 4 piezas menos \\
-Sensor & $\pm$60~g digital (ADXL382) & $\pm$500~g analógico (\href{https://www.analog.com/en/products/adxl1004.html}{ADXL1004}, 5~$\times$~5~$\times$~1,8~mm, 24~kHz); pide un conversor rápido en la placa \\
-Fuerza en la cuña & 7,8~N de pico, sin saltos & Rebotes de hasta 73~N; 580~MPa contra 640 del G11 \\\bottomrule
+\begin{tabular}{@{}lccc@{}}\toprule
+ & \textbf{1~mJ} & \textbf{2,5~mJ} & \textbf{5~mJ} \\\midrule
+Lo más suelto sin despegue, punta rígida de 4~g & 0,08~MPa & 0,20~MPa & 0,40~MPa \\
+Lo más suelto sin despegue, punta rígida de 2~g & 0,20~MPa & 0,30~MPa & no hay \\
+Cambio de lectura de 0,2 a 0,7~MPa (4~g) & 1,2 a 1,6~dB & 4,6 a 5,3~dB & 7 a 9~dB \\
+Cambio de lectura de 0,3 a 0,7~MPa (4~g) & 0,8 a 1,0~dB & 1,1 a 1,5~dB & 4 a 5~dB \\
+Dispersión de una lectura & \multicolumn{3}{c}{$\pm$0,7 a $\pm$1,2~dB (calculada a 5~mJ)} \\\bottomrule
 \end{tabular}
-\caption{Las dos opciones usan el mismo chasis, perno, resorte y ruta del cable.}
+\caption{Límite de despegue y lectura sin filtro. Presiones probadas a 1 y 2,5~mJ: 0,08, 0,2, 0,3 y 0,7~MPa, una sola corrida cada una. Peor caso entre 3 y 10~mm.}
 \end{table}
-\textbf{Recomendación:} dejar el filtro. Ensayar igual la punta fija en banco, porque es barata y dice si el semáforo alcanza.
+\begin{itemize}
+  \item \textbf{Lo que hace saltar la punta es lo mismo que delata la cuña suelta.} Un golpe suave no despega la punta, pero tampoco vence la presión de asiento: a 1~mJ una cuña de 0,2~MPa lee casi igual que una de 0,7.
+  \item \textbf{El mejor punto medio es 2,5~mJ con 4~g:} sin despegue desde 0,2~MPa. Sirve para decir si está por encima o por debajo de unos 0,25~MPa, no para graduar.
+  \item \textbf{Una punta más pesada salta menos,} no más: el contacto la aísla de lo agudo. Con 1~g salta hasta en cuñas ajustadas (3 a 57\,\% del tiempo a 5~mJ).
+  \item \textbf{Si se acepta que salte,} el despegue se detecta: en el aire la lectura queda clavada en $-F_0/m$. Pero en el medio de la escala una misma cuña puede dar entre 54 y 96 con 2~g.
+  \item \textbf{Con el brazo flexible real es peor:} con 2~g, a 2,5~mJ, todavía salta 1,4\,\% del tiempo a 0,30~MPa.
+  \item \textbf{Pide otro sensor:} $\pm$500~g analógico (\href{https://www.analog.com/en/products/adxl1004.html}{ADXL1004}, 5~$\times$~5~$\times$~1,8~mm) y un conversor rápido en la placa.
+\end{itemize}
+
+\subsection{Conclusión}
+\textbf{Dejar el filtro.} Mantiene el contacto con 5~mJ, que es el golpe que hace falta para ver la presión de asiento. Lleva el 0 de 0,2 a 0,04~MPa: cinco veces más suelto. Los valores en MPa son del modelo; el 0 y el 100 definitivos se fijan con cuñas reales.
 \begin{figure}[H]\centering
   \includegraphics[width=\linewidth]{filtro.pdf}
-  \caption{Los cinco niveles, con punta de R~2~mm. «Apoyo liviano»: punta y sensor de 0,3~g sobre patas blandas, sin la araña. Peor caso entre 3 y 10~mm.}
+  \caption{Los cinco niveles a 5~mJ, con punta de R~2~mm. «Apoyo liviano»: punta y sensor de 0,3~g sobre patas blandas, sin la araña. Peor caso entre 3 y 10~mm.}
 \end{figure}
 
 \section{Verificación dinámica del diseño}
 Se golpeó la cuña en el modelo 3D de \texttt{impacto\_wtd/cuna3d} con la bola y la masa del balancín. Ese movimiento excita un modelo del palpador con contacto de Hertz, que puede despegarse. Cinco niveles, con la energía cambiada $\pm$10\,\% y la rigidez de contacto $\pm$30\,\%, más golpes de 10~mJ y defectos locales.
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lcccc@{}}\toprule
-\textbf{Nivel} & \textbf{Fuerza mínima, N} & \textbf{Señal máxima, g} & \textbf{Índice a 3~mm} & \textbf{Índice a 10~mm} \\\midrule
-Muy ajustada & 1,77 & 13 & $-$1,61 a $-$1,49 & $-$2,12 a $-$1,94 \\
-Ajustada & 1,72 & 13 & $-$1,56 a $-$1,41 & $-$2,08 a $-$1,87 \\
-Moderada & 1,92 & 21 & $-$1,19 a $-$0,93 & $-$1,68 a $-$1,34 \\
-Floja & 0,48 & 70 & 0,42 a 0,52 & 0,26 a 0,39 \\
-Muy floja & 1,24 & 205 (satura) & 0,73 a 0,83 & 0,74 a 0,85 \\\bottomrule
+\begin{tabular}{@{}lcc@{}}\toprule
+\textbf{Nivel} & \textbf{Fuerza mínima, N} & \textbf{Señal máxima, g} \\\midrule
+Muy ajustada & 1,77 & 12 \\
+Ajustada & 1,72 & 13 \\
+Moderada & 1,92 & 20 \\
+Floja & 0,48 & 69 \\
+Muy floja, con juego & 1,20 & 201 \\\bottomrule
 \end{tabular}
-\caption{Peor caso entre 3, 5, 8 y 10~mm para fuerza y señal. Golpe de 5~mJ. Índice: log$_{10}$ de la energía entre 1 y 3~kHz.}
+\caption{Peor caso entre 3, 5, 8 y 10~mm. Golpe de 5~mJ.}
 \end{table}
 \begin{itemize}
   \item \textbf{No se despega con 5~mJ.} Con 10~mJ y defectos locales, el peor caso se separa 0,3\,\% del tiempo.
   \item \textbf{La escala depende de la altura de la cuña.} Hace falta una tabla por altura. La altura la da el ángulo del balancín en el golpe.
-  \item \textbf{Usar 5~mJ.} Con 10~mJ el sensor recorta tanto que floja y muy floja se confunden.
+  \item \textbf{Usar siempre 5~mJ y medir la energía de cada golpe.} Con menos se pierde escala; con 10~mJ la señal de las flojas satura.
   \item \textbf{Muy ajustada y ajustada se confunden} siempre. Para eso, el rebote del balancín.
   \item \textbf{Vibración del chasis.} Atornillar el módulo firme al robot: con 20~mm/s que llegaran enteros al marco, ajustada y moderada se empiezan a juntar.
 \end{itemize}
 
 \section{Por dónde pasan los cables}\label{cables}
-Todo va en \textbf{un solo circuito flexible}, de 3~mm de ancho y 0,12~mm de espesor, con ocho o nueve conductores: 3,3~V, GND, SCLK, SDI, SDO, CS3 y los dos o tres del micrófono. No hay cables sueltos.
+Todo va en \textbf{un solo circuito flexible}, de 3~mm de ancho y 0,12~mm de espesor, con nueve conductores: 3,3~V, GND, SCLK, SDI, SDO, CS3 y, para el micrófono, 1,8~V, reloj y dato. No hay cables sueltos.
 \begin{figure}[H]\centering
   \includegraphics[width=0.88\linewidth]{ruta.png}
   \caption{Recorrido del circuito flexible, del sensor (abajo) a la placa del balancín (derecha). Chasis transparentes.}
@@ -297,9 +299,25 @@ Todo va en \textbf{un solo circuito flexible}, de 3~mm de ancho y 0,12~mm de esp
 \end{figure}
 Ningún tramo queda por debajo ni al costado del brazo, y no hay choques en 16 posiciones entre retraído y tope. En el lazo, el cobre se deforma 0,21\,\% por ciclo: con una sola capa de 18~\textmu m al medio del espesor es un valor usual, pero la vida se ensaya.
 
-\textbf{Micrófono: supuesto.} No hay modelo elegido. Se reservó un lugar de 4~$\times$~3~$\times$~1,2~mm, parado en la pared de 3,4~mm del balancín, con el sonido entrando por la cara. No alarga el conjunto.
+\subsection{Micrófono}\label{microfono}
+Tiene que aguantar el golpe a un centímetro, llegar a 20~kHz y entrar parado en la pared de 3,4~mm del balancín.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{4.1cm}p{4.4cm}p{6.2cm}@{}}\toprule
+\textbf{Modelo} & \textbf{Máximo y medidas} & \textbf{Decisión} \\\midrule
+\textbf{TDK T5838}, digital PDM & 133~dB; 3,5~$\times$~2,65~$\times$~0,98~mm & \textbf{Elegido.} Plano hasta 10~kHz, unos +5~dB a 20~kHz; $-$40 a 85~°C; aguanta 160~dB y 10\,000~g \\
+Infineon IM66D132H, PDM & 132~dB; mismas medidas & Alternativa: va directo a 3,3~V, pero un distribuidor lo da hasta 15~kHz. Falta leer la hoja \\
+Infineon IM73A135, analógico & 135~dB; 4~$\times$~3~$\times$~1,2~mm & Más grande; señal analógica junto a los solenoides \\
+ST MP23DB01HP, PDM & 135~dB; 3,5~$\times$~2,65~$\times$~0,98~mm & Descartado: no recomendado para diseños nuevos \\\bottomrule
+\end{tabular}
+\caption{Candidatos. Datos del T5838: \href{https://www.farnell.com/datasheets/4761948.pdf}{hoja DS-000383}.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Nivel sonoro.} Calculado con el movimiento de la cuña del modelo, hasta 20~kHz: 130 a 133~dB de pico en cuñas ajustadas y moderadas; 135 a 139 en flojas. El T5838 llega a unos 136 de pico: las muy flojas pueden recortar, y ya son 0.
+  \item \textbf{Trabaja a 1,8~V, no a 3,3.} La placa del balancín necesita un regulador de 1,8~V y un adaptador de nivel para el reloj y el dato. A 3,3~V se quema.
+  \item \textbf{Montaje.} Soldado al flexible, con el agujero de sonido (\o0,8~mm en el flexible) hacia la ranura entre módulos, que se abre en la cara de la cuña.
+\end{itemize}
 
-\textbf{Lo que se le pide a la MC012:} un bolsillo de 81~mm$^3$ en la pared delantera (quedan 1,5~mm hacia la bola y 0,63~mm hasta el tornillo de la placa), una franja de soldadura de 4,5~$\times$~1,7~mm en la placa y la señal CS3.
+\textbf{Lo que se le pide a la MC012:} un bolsillo de 73~mm$^3$ en la pared delantera (quedan 1,7~mm hacia la bola y 0,63~mm hasta el tornillo de la placa), una franja de soldadura de 4,5~$\times$~1,7~mm en la placa, la señal CS3 y, para el micrófono, 1,8~V, reloj y dato.
 
 \section{Resistencia}
 \begin{table}[H]\centering\small
@@ -348,23 +366,23 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 
 \section{Riesgos y orden de ensayo}\label{ensayos}
 \begin{enumerate}
-  \item \textbf{Cuñas reales con ajuste conocido y punta fija de 2~g,} con un acelerómetro de laboratorio de $\pm$500~g. No necesita lámina. Dice dónde empieza el salto y dónde poner el 0 y el 100. \textbf{Es lo primero.}
+  \item \textbf{Cuñas reales con ajuste conocido,} golpeadas a 5~mJ. Ver si la cuña floja responde como en el modelo y elegir cuál es el 0 y cuál el 100. \textbf{Es lo primero.}
   \item \textbf{Lámina sola.} Medir fuerza y hundimiento: 8,7~N/mm. Hundirla hasta el fondo 100\,000 veces.
-  \item \textbf{Lámina con sensor sobre un vibrador.} Buscar la resonancia: 2,0~kHz $\pm$10\,\%. Medir el amortiguamiento, que es un \textbf{supuesto} (0,5\,\%).
+  \item \textbf{Lámina con sensor sobre un vibrador.} Buscar la resonancia: 1,9~kHz $\pm$10\,\%. Medir el amortiguamiento, que es un \textbf{supuesto} (0,5\,\%).
   \item \textbf{Flexible.} 100\,000 giros completos con los conductores en serie, midiendo resistencia.
   \item \textbf{Escalones de 1 a 5~mm} a 3, 5, 8 y 10~mm, en los dos sentidos.
 \end{enumerate}
 
 \section{Límites de este cálculo}
 \begin{itemize}
-  \item \textbf{Nada se probó en banco.} Los niveles de ajuste son los de la escala propuesta en \texttt{impacto\_wtd}, sin validar con cuñas reales.
-  \item \textbf{Sensor ADXL382} (digital, 3 ejes, $\pm$60~g, 8~kHz). La hoja de datos no se pudo descargar completa: confirmar pines, reloj del SPI y muestreo (se supuso 16~kHz).
+  \item \textbf{Nada se probó en banco.} Las presiones son las de la escala propuesta en \texttt{impacto\_wtd}, sin validar con cuñas reales.
+  \item \textbf{Sensor \href{https://www.analog.com/en/products/adxl372.html}{ADXL372}} (digital por SPI, $\pm$200~g, 3,2~kHz, 0,1~g por cuenta, 3~$\times$~3,25~$\times$~1,06~mm). No se pudo descargar la hoja de datos: se supusieron el muestreo (6,4~kHz) y el ruido. Confirmar también los pines.
   \item \textbf{Balanceo del marco.} Tiene modos laterales de 1,5 y 1,9~kHz. Casi no llegan al eje medido, pero dependen de que el botón quede centrado.
   \item \textbf{RapidDirect y Accu:} datos de sus páginas, no de una cotización.
   \item \textbf{Fijación del módulo al robot.} Sigue sin definir, igual que en la MC012.
 \end{itemize}
 
 \section{Archivos}
-\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala.py} y \texttt{escala\_fig.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala.py}, \texttt{escala\_suelta.py}, \texttt{despegue.py} y \texttt{escala\_fig.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}

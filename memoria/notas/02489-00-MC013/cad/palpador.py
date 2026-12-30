@@ -83,7 +83,7 @@ def tornillos():
 def grapa(): return pris(lado(1),-YI+.1,YI-.1).cut(cz((FX0+FX1)/2,FYT,.85,-20,20))      # aprieta el circuito flexible contra el brazo
 def placa(): return caja(XB-MX,XB+MX,-MY,MY,ZL+TL+HM,ZL+TL+HM+HPL)
 def chip():
-    z=ZL+TL+HM+HPL; w=caja(XB-1.4,XB+1.4,-1.45,1.45,z,z+.87)
+    z=ZL+TL+HM+HPL; w=caja(XB-1.5,XB+1.5,-1.625,1.625,z,z+1.06)
     for s in(-1,1): w=w.union(caja(XB-.5,XB+.5,*sorted((s*1.9,s*2.4)),z,z+.5))
     return w
 def perno(): return cy(0,0,DP/2,-6.,6.)
