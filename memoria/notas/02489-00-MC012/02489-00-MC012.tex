@@ -146,15 +146,15 @@
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Módulo completo: 14~$\times$~15,4~$\times$~79,1~mm}, con caparazón. El chasis es un solo bloque de aluminio 7075, de 77,4~mm de largo. No vuelve a los 71,5 de antes: ese largo era sin el manejo del solenoide ni la fuente.
-  \item \textbf{Caparazón de plástico negro,} de 0,8~mm a los costados, trabado con ocho ganchos rectos. Encierra el eje, el perno, los tornillos y la placa, y evita que el aluminio toque la ranura. Falta elegir el material.
+  \item \textbf{Módulo completo: 14~$\times$~15,4~$\times$~79,1~mm}, con carcasa. El chasis es un solo bloque de aluminio 7075, de 77,4~mm de largo. No vuelve a los 71,5 de antes: ese largo era sin el manejo del solenoide ni la fuente.
+  \item \textbf{Carcasa de plástico negro:} solo el perímetro, sin piso ni techo, de 0,8~mm. Entra desde el lado del golpe y traba con seis ganchos, más un cordón de adhesivo. Encierra el eje, el perno, los tornillos y la placa, y evita que el aluminio toque la ranura. Falta elegir el material.
   \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. En una sola placa quedan el microcontrolador, el sensor del balancín, el manejo del solenoide y las entradas del acelerómetro y del micrófono.
   \item \textbf{Una sola placa, con espacio suficiente.} Todas las piezas entran sin tocarse, en las dos caras. \textbf{Las pistas no están trazadas:} se hace después, cuando la lista de componentes esté firme.
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y un chip LDC1612, sin imán ni marcas. Cancela el juego lateral.
   \item \textbf{Su precisión, simulada:} menos de 1\,\% en la velocidad al golpear y en $e$ con el ruido que publica TI, y 0,02° en la posición de la cuña. Con el triple de ruido, 1 a 1,5\,\%. Se suma 1,7\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
   \item \textbf{El solenoide se corta solo.} Un circuito aparte del programa limita cada disparo a 41 a 60~ms; el golpe más largo dura 27.
   \item \textbf{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C.} El sensor cumple en todo el rango. El solenoide necesita corriente regulada de 2~A y hasta un golpe por segundo a 70~°C, estimado. En frío falta confirmar sus cables y ensayar el arranque.
-  \item \textbf{El chasis aguanta un tiro errado} a 40~W: hasta 408~MPa en una arista junto al eje, contra unos 500 de fluencia (margen 1,2). Descontando esa arista son unos 310, margen 1,6.
+  \item \textbf{El chasis aguanta un tiro errado} a 40~W: hasta 413~MPa en una arista junto al eje, contra unos 500 de fluencia (margen 1,2). Descontando esa arista son unos 310, margen 1,6.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -219,7 +219,7 @@ Enganche en el chasis: tras el eje / de la cara & \o1,6~mm, a 3,2 / 1,9~mm & def
 Giro hasta 3~mm / hasta 10~mm & 34° / 64° & calculado \\
 Giro máximo, forzado & 100° bajo la horizontal & calculado \\
 Chasis: alto / ancho / largo & 13,1 / 13,7 / 77,4~mm & definido \\
-Con caparazón: alto / ancho / largo & 14 / 15,4 / 79,1~mm & definido \\
+Con carcasa: alto / ancho / largo & 14 / 15,4 / 79,1~mm & definido \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -283,43 +283,46 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \subsection{Chasis}
 \begin{figure}[H]\centering
 \includegraphics[width=0.8\linewidth]{fig_chasis.png}
-\caption{Chasis visto del lado de la placa, sin caparazón, y cortado por el plano medio con el caparazón puesto.}
+\caption{Chasis visto del lado de la placa, sin carcasa, y cortado por el plano medio con la carcasa puesta.}
 \end{figure}
 
 \begin{itemize}
   \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo y la placa, que adelante de la bola lleva la potencia en las dos caras.
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). La prueba incluye el caparazón. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
-  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín y agujeros desde el costado de la placa. Arriba, abajo y del lado ciego el solenoide queda casi a ras, y ahí el chasis va abierto. Los rebajes para los ganchos piden una fresa en T.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). La prueba incluye la carcasa. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín y agujeros desde el costado de la placa. Arriba, abajo y del lado ciego el solenoide queda casi a ras, y ahí el chasis va abierto.
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
-  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico está en una arista de la pared calada por el sensor y crece al afinar la malla: con la malla más fina, 408~MPa, contra unos 500 de fluencia del 7075. Sacando los 0,001~mm$^3$ más cargados quedan 311. Redondear las aristas con 0,2~mm o más. El eje cede 0,05~mm. Falta la fatiga (\texttt{cad/resistencia}).
-  \item \textbf{Falta definir} cómo se fija el módulo al robot. El caparazón va a necesitar un hueco para eso.
+  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico está en una arista de la pared calada por el sensor y crece al afinar la malla: con la malla más fina, 413~MPa, contra unos 500 de fluencia del 7075. Sacando los 0,001~mm$^3$ más cargados quedan 312. Redondear las aristas con 0,2~mm o más. El eje cede 0,05~mm. Falta la fatiga (\texttt{cad/resistencia}).
+  \item \textbf{Falta definir} cómo se fija el módulo al robot. La carcasa va a necesitar un hueco para eso.
 \end{itemize}
 
-\subsection{Caparazón}
+\subsection{Carcasa}
 \begin{figure}[H]\centering
-\begin{minipage}{0.66\linewidth}\centering\includegraphics[width=\linewidth]{fig_caparazon.png}\end{minipage}\hfill
+\begin{minipage}{0.66\linewidth}\centering\includegraphics[width=\linewidth]{fig_carcasa.png}\end{minipage}\hfill
 \begin{minipage}{0.3\linewidth}\centering\includegraphics[width=\linewidth]{fig_gancho.png}\end{minipage}
-\caption{Izquierda: módulo cerrado y con el caparazón levantado. Derecha: corte por el solenoide, con el caparazón en naranja y los ganchos abajo.}
+\caption{Izquierda: módulo cerrado, y carcasa por entrar desde el lado del golpe. Derecha: corte por el solenoide, con la carcasa en naranja: labio abajo, ganchos arriba.}
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{Forma.} Una U cerrada en las dos puntas, que entra desde arriba. Deja abierta la cara de la cuña y una ventana arriba para la bola en reposo. Pared de 0,8~mm a los costados, y 0,45 sobre el solenoide para no pasar de 14~mm de alto.
-  \item \textbf{Traba.} Cuatro tramos de gancho por lado, rectos, de 1~mm de fondo. Para sacarlo hay que abrir los dos costados 1~mm en todos los ganchos a la vez. Al entrar, el plástico se estira 0,8\,\% (viga en voladizo de 12,4~mm). Son unos 2,6~N cada 10~mm de gancho.
-  \item \textbf{Para que no salga nunca,} agregar dos cordones de adhesivo o resina blanda después de probar el módulo. Los ganchos retienen; el adhesivo solo suma.
-  \item \textbf{Qué reemplaza.} Antes la pared del robot encerraba el eje, el perno y los tornillos. Ahora lo hace el caparazón, y el módulo no se desarma fuera del robot.
-  \item \textbf{Los ganchos asoman 0,1~mm} por debajo del aluminio: apoya el plástico, no el metal.
-  \item \textbf{Contra.} El plástico aísla: el solenoide se enfría peor. No se calculó, y puede bajar el golpe por segundo admitido a 70~°C.
+  \item \textbf{Forma.} Un marco de cuatro paredes de 0,8~mm, abierto arriba y abajo. No le hace falta piso: lo que retiene sale todo de costado, y el solenoide y el balancín ya quedan encerrados por el chasis.
+  \item \textbf{Tope.} Abajo, un labio de 0,5~mm apoya en un rebaje del chasis. Los golpes y el roce contra la ranura la empujan hacia ese tope. Se interrumpe frente al eje para no debilitar el chasis.
+  \item \textbf{Traba.} Seis ganchos rectos de 1~mm: cuatro sobre la cara de arriba y dos sobre el piso del canal de cables. Al entrar, el plástico se estira hasta 2,1\,\%, calculado por elementos finitos (\texttt{cad/resistencia/carcasa.py}).
+  \item \textbf{Los ganchos solos no alcanzan.} Abrirlos todos a la vez pide unos 30~N, y 10~N hacia afuera frente a la placa abren la pared 1,3 a 1,7~mm. Dentro de la ranura no puede abrirse. Para que afuera tampoco salga, \textbf{poner un cordón de adhesivo} en el labio y frente a la placa, después de probar el módulo. Los ganchos la retienen aunque el adhesivo falle.
+  \item \textbf{Cables.} Las dos salidas están abiertas hacia arriba: la carcasa se pone con los cables ya soldados.
+  \item \textbf{Contacto.} La carcasa sobresale 0,1~mm del lado del golpe y 0,85 del otro: apoya el plástico, no el metal.
+  \item \textbf{Contra.} Sin techo, el polvo entra por la ventana del balancín. A cambio, el solenoide se enfría mejor que tapado.
 \end{itemize}
 
+\textbf{Clips de Accu, evaluados y descartados.} Los \emph{snap rivets} para agujero de 2,1~mm (\href{https://www.accu.co.uk/snap-rivets/588739-HSR-4-2-2-4-2-V3-N}{HSR-4.2-2.4-2-V3-N}, nylon negro) tienen la cabeza de \o4,2~$\times$~1,2~mm: no queda embutida en una pared de 0,8. Se sacan con 3~kgf cada uno, son piezas sueltas y la ficha los marca discontinuados.
+
 \begin{table}[H]\centering\small
-\caption{Materiales posibles para el caparazón, todos negros.}
+\caption{Materiales posibles para la carcasa, todos negros.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{l l l}
 \toprule
 Material & Estiramiento a la rotura & Comentario \\
 \midrule
-PEEK negro (\href{https://www.ensingerplastics.com/en/shapes/peek-tecapeek-black}{TECAPEEK black}) & 3\,\% & cumple, pero es el menos tolerante \\
+PEEK negro (\href{https://www.ensingerplastics.com/en/shapes/peek-tecapeek-black}{TECAPEEK black}) & 3\,\% & justo: el gancho pide 2,1\,\% \\
 PEEK negro médico (\href{https://www.ensingerplastics.com/en-sg/shapes/medical-peek-tecapeek-mt-black}{TECAPEEK MT black}) & 13\,\% & \textbf{recomendado si va en PEEK} \\
 POM-C negro (\href{https://ensingerplastics.com/en/shapes/acetal-tecaform-ah-black}{TECAFORM AH black}) & sin confirmar & más barato, para el primer prototipo \\
 \bottomrule
@@ -328,7 +331,7 @@ POM-C negro (\href{https://ensingerplastics.com/en/shapes/acetal-tecaform-ah-bla
 
 \begin{itemize}
   \item \textbf{Sin fibra de carbono ni de vidrio.} Con carga es más quebradizo, y la de carbono conduce y perturbaría las bobinas.
-  \item \textbf{Fabricación.} RapidDirect mecaniza \href{https://www.rapiddirect.com/materials/peek-cnc-machining/}{PEEK negro} con pared mínima de 0,8~mm. Su \href{https://www.rapiddirect.com/blog/cnc-thin-wall-machining-guide/}{guía de paredes finas} pide 1,0 como mínimo en plásticos y recomienda 1,5. \textbf{Consultarles los 0,8 y, sobre todo, los 0,45~mm} antes de cotizar.
+  \item \textbf{Fabricación.} RapidDirect mecaniza \href{https://www.rapiddirect.com/materials/peek-cnc-machining/}{PEEK negro} con pared mínima de 0,8~mm. Su \href{https://www.rapiddirect.com/blog/cnc-thin-wall-machining-guide/}{guía de paredes finas} pide 1,0 como mínimo en plásticos y recomienda 1,5. \textbf{Consultarles los 0,8~mm} antes de cotizar. El labio y los ganchos piden una fresa en T; si es más barato, sirve inyectada o impresa para el prototipo.
   \item \textbf{No se ensayó} la traba ni el golpe contra el plástico.
 \end{itemize}
 
@@ -337,7 +340,7 @@ Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero d
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.5\linewidth]{fig_sensor.png}
-\caption{Placa única (verde) frente al costado del balancín. Sin el chasis ni el caparazón.}
+\caption{Placa única (verde) frente al costado del balancín. Sin el chasis ni la carcasa.}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -349,8 +352,8 @@ Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero d
 \begin{itemize}
   \item \textbf{Por qué dos bobinas.} Con una sola, acercarse 0,05~mm de costado y girar dan el mismo cambio. Con dos hay dos datos y se despejan los dos.
   \item \textbf{Robustez.} Sin imán, sin contacto y sin luz. El polvo no metálico no lo afecta. El chip es de Texas Instruments, de $-$40 a 125~°C.
-  \item \textbf{Encierro.} La placa entra de costado y no pasa hacia el balancín, porque la ventana es más chica. El caparazón la tapa por afuera. Rellenar con resina blanda, apta para $-$40~°C, el hueco detrás de los chips para que no vibre. La resina no es la que la retiene.
-  \item \textbf{Sujeción.} Dos tornillos M1,2~$\times$~3 de cabeza cilíndrica ranurada (DIN 84) la aprietan contra el chasis, donde es macizo. El caparazón les tapa la cabeza: aunque se aflojen, no salen. Ponerles trabarrosca para que no vibren. Accu lista el de 2,4~mm, que también sirve; falta confirmar el de 3.
+  \item \textbf{Encierro.} La placa entra de costado y no pasa hacia el balancín, porque la ventana es más chica. La carcasa la tapa por afuera. Rellenar con resina blanda, apta para $-$40~°C, el hueco detrás de los chips para que no vibre. La resina no es la que la retiene.
+  \item \textbf{Sujeción.} Dos tornillos M1,2~$\times$~3 de cabeza cilíndrica ranurada (DIN 84) la aprietan contra el chasis, donde es macizo. La carcasa les tapa la cabeza: aunque se aflojen, no salen. Ponerles trabarrosca para que no vibren. Accu lista el de 2,4~mm, que también sirve; falta confirmar el de 3.
   \item \textbf{Contorno.} Una sola cuña redondeada, sin orejas ni puntas. Las bobinas son arcos concéntricos con el eje y rectas paralelas a la radial que las separa. Mide 34,7~$\times$~11,8~mm.
   \item \textbf{Se repitieron en el modelo 3D} las pruebas de choque, montaje y encierro, y la resistencia alrededor del eje.
 \end{itemize}
@@ -573,7 +576,7 @@ Posición de la cuña & 0,02° & 0,02° & \textbf{0,01°} & 0,01° \\
 
 \subsection{Calibración y coeficiente de la cuña}
 \begin{enumerate}[topsep=2pt,itemsep=2pt,leftmargin=1.6em]
-  \item Montar el módulo con el caparazón puesto y contra una placa del mismo metal que la pared del robot, que también cambia la señal.
+  \item Montar el módulo con la carcasa puesta y contra una placa del mismo metal que la pared del robot, que también cambia la señal.
   \item Girar el balancín de 33° a $-$31° contra un ángulo de referencia, cada 3°, con tres separaciones, y guardar las dos frecuencias. Repetir a $-$20 y a 70~°C en el primer módulo.
   \item En cada golpe: leer el reposo, cortar la corriente antes de tocar la cuña y grabar 10~ms.
   \item Pasar cada par de frecuencias a ángulo con la tabla. Descartar la lectura del contacto y ajustar la ecuación de movimiento, antes y después a la vez.
