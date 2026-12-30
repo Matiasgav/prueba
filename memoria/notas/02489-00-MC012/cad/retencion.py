@@ -1,4 +1,4 @@
-"""Prueba de encierro: corre cada pieza 1,5 mm en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. El chasis apoya en la pared del robot. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
+"""Prueba de encierro: corre cada pieza 1,5 mm (o 4 y 7, si no toca) en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. El chasis apoya en la pared del robot. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
 import conjunto as K
 from concurrent.futures import ProcessPoolExecutor as P; import multiprocessing as M
 DIR={'+X':(1,0,0),'-X':(-1,0,0),'+Y':(0,1,0),'-Y':(0,-1,0),'+Z':(0,0,1),'-Z':(0,0,-1)}
@@ -7,14 +7,16 @@ def f(a):
     for n in mio:
         o={}
         for d,u in DIR.items():
-            m=k[n].translate(tuple(1.5*c for c in u)); B=lambda w:K.cq.Compound.makeCompound(w.vals()).BoundingBox(); b=B(m); h={}
-            for j,w in k.items():
-                if j==n: continue
-                c=B(w)
-                if b.xmin>c.xmax or c.xmin>b.xmax or b.ymin>c.ymax or c.ymin>b.ymax or b.zmin>c.zmax or c.zmin>b.zmax: continue
-                v=sum(z.Volume() for s in m.solids().vals() for t in w.solids().vals() for z in s.intersect(t).Solids())
-                if v>.01: h[j]=v
-            o[d]=max(h,key=h.get) if h else 'LIBRE'
+            for L in(1.5,4.,7.):      # si a 1,5 mm no toca nada, lo corre más: puede haber lugar, pero no salida
+                m=k[n].translate(tuple(L*c for c in u)); B=lambda w:K.cq.Compound.makeCompound(w.vals()).BoundingBox(); b=B(m); h={}
+                for j,w in k.items():
+                    if j==n: continue
+                    c=B(w)
+                    if b.xmin>c.xmax or c.xmin>b.xmax or b.ymin>c.ymax or c.ymin>b.ymax or b.zmin>c.zmax or c.zmin>b.zmax: continue
+                    v=sum(z.Volume() for s in m.solids().vals() for t in w.solids().vals() for z in s.intersect(t).Solids())
+                    if v>.01: h[j]=v
+                if h: break
+            o[d]=(max(h,key=h.get)+('' if L==1.5 else f' (a menos de {L:g} mm)')) if h else 'LIBRE'
         r.append((q,n,o))
     return r
 if __name__=='__main__':

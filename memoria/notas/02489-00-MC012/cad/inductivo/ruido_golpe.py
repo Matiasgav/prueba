@@ -1,4 +1,4 @@
-"""Cuánto amplifica el ruido de cada lectura (0,17 grados) el ajuste de una recta o de una parábola, según el tramo de giro."""
+"""Cuánto amplifica el ruido de cada lectura (0,12 grados a 3 mm y 0,17 a 10 mm) el ajuste de una recta o de una parábola, según el tramo de giro."""
 import numpy as np
 c=259.4e-6
 for nm,base10,w,vs in(('3 mm',None,124,(20,30)),('10 mm',None,212,(20,30,40,60))):

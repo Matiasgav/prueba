@@ -3,7 +3,7 @@ Un escalón que empuja en el punto c con normal inclinada fi (respecto de la ver
 import math,numpy as np
 HP=3.3                         # altura del perno sobre la cara del chasis
 XP=46.6; ZP=-1.5+HP            # perno en los ejes del conjunto de la MC012
-R=2.; CT=(-19.14,-7.8)         # punta: esfera de R 2 y su centro, con la cuña a 6,5 mm
+R=2.; CT=(-18.2,-7.8)         # punta: esfera de R 2 y su centro, con la cuña a 6,5 mm
 RC=math.hypot(*CT); AC=math.atan2(-CT[1],-CT[0])
 giro=lambda d:math.asin((HP+d-R)/RC)-AC        # giro del brazo con la cuña a d mm de la cara (positivo: baja)
 def rot(p,t): c,s=math.cos(t),math.sin(t); p=np.asarray(p,float); return np.stack([p[...,0]*c-p[...,1]*s,p[...,0]*s+p[...,1]*c],-1)
