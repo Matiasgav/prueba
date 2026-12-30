@@ -1,0 +1,28 @@
+## acero costo 0.67 Rx1 [2, 2, 0, -1, -2, -2, 0, 2, 2, 2, -1, -2, -2, -1] Rx2 [2, -1, -2, -1, -1, 2, 2, 2, -1, -2, -2, 0, -1, 1]
+  señal/emisora -7.6..3.5 % / -4.8..3.1 % ruido por lectura ° 0.018..0.045
+  m+    error ángulo máx 0.15°; velocidad en 10°: mediana 0.4 %, máx 1.3 %
+  m-    error ángulo máx 0.10°; velocidad en 10°: mediana 0.2 %, máx 0.9 %
+  x     error ángulo máx 0.41°; velocidad en 10°: mediana 0.4 %, máx 1.3 %
+  z     error ángulo máx 0.14°; velocidad en 10°: mediana 0.3 %, máx 1.3 %
+  tilt  error ángulo máx 0.08°; velocidad en 10°: mediana 0.6 %, máx 0.8 %
+## acero costo 0.66 Rx1 [-2, -2, 2, 1, 1, 0, -1, -2, -2, -1, 1, 2, 2, 1] Rx2 [2, -2, -2, -1, 1, 2, 2, 1, -1, -2, -2, -1, 0, 1]
+  señal/emisora -5.3..4.6 % / -5.8..2.3 % ruido por lectura ° 0.016..0.047
+  m+    error ángulo máx 0.14°; velocidad en 10°: mediana 0.4 %, máx 0.7 %
+  m-    error ángulo máx 0.12°; velocidad en 10°: mediana 0.3 %, máx 0.7 %
+  x     error ángulo máx 0.37°; velocidad en 10°: mediana 0.2 %, máx 1.2 %
+  z     error ángulo máx 0.15°; velocidad en 10°: mediana 0.3 %, máx 0.6 %
+  tilt  error ángulo máx 0.05°; velocidad en 10°: mediana 0.4 %, máx 0.7 %
+## cobre costo 0.55 Rx1 [0, 2, 2, 0, -2, -2, -2, 2, 2, 2, 1, -1, -1, -1] Rx2 [-2, 0, 2, 1, 2, 0, -2, -2, 0, 1, 1, 1, 1, 0]
+  señal/emisora -19.6..20.7 % / -18.9..21.0 % ruido por lectura ° 0.011..0.028
+  m+    error ángulo máx 0.37°; velocidad en 10°: mediana 1.9 %, máx 3.6 %
+  m-    error ángulo máx 0.17°; velocidad en 10°: mediana 0.8 %, máx 1.6 %
+  x     error ángulo máx 0.35°; velocidad en 10°: mediana 0.6 %, máx 0.8 %
+  z     error ángulo máx 0.13°; velocidad en 10°: mediana 0.4 %, máx 1.0 %
+  tilt  error ángulo máx 0.09°; velocidad en 10°: mediana 0.5 %, máx 0.6 %
+## cobre costo 0.55 Rx1 [2, 1, -2, 1, -1, -2, -2, 2, 2, 0, 0, -2, 0, -1] Rx2 [2, -2, 0, -1, -1, 0, 2, 2, -2, -2, -2, 0, 1, 0]
+  señal/emisora -18.4..18.2 % / -18.8..19.8 % ruido por lectura ° 0.016..0.028
+  m+    error ángulo máx 0.50°; velocidad en 10°: mediana 2.9 %, máx 5.2 %
+  m-    error ángulo máx 0.19°; velocidad en 10°: mediana 1.1 %, máx 2.0 %
+  x     error ángulo máx 0.31°; velocidad en 10°: mediana 0.4 %, máx 0.9 %
+  z     error ángulo máx 0.09°; velocidad en 10°: mediana 0.4 %, máx 0.9 %
+  tilt  error ángulo máx 0.13°; velocidad en 10°: mediana 0.5 %, máx 0.9 %
