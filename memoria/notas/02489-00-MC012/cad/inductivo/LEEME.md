@@ -4,7 +4,7 @@
 2. `borde.py`: contorno y tornillos, tomados de `../conjunto.py`. `rutear.py 0..3 [segundos]` en paralelo, y después `armar.py`: une todo y escribe `placa/rutas.json`.
 3. `/usr/bin/python3 kicad.py -f`: arma `placa/sensor.kicad_pcb`, corre el control de reglas (`placa/control.txt`) y exporta `placa/gerber`. Los 25 avisos son huellas sin biblioteca.
 4. `figuras.py` y, después de `reales.py 0`, `senal.py`: figuras de la nota.
-5. `reales.py 0..4` en paralelo y `reales_errores.py`: errores de ángulo y velocidad, ruido y temperatura. `reales.py 5 9.46`, `reales.py 6 7.26` y `reales.py 6 7.7` (sin R2, que va en paralelo): resistencia equivalente de cada bobina, de -20 a 70 °C. `ruido_golpe.py`: ruido según el tramo de giro.
+5. `reales.py 0..4` en paralelo y `reales_errores.py`: errores de ángulo y velocidad, ruido y temperatura. `reales.py 5 9.46`, `reales.py 6 7.26` y `reales.py 6 7.7` (sin R2, que va en paralelo): resistencia equivalente de cada bobina, de -20 a 70 °C. `golpe.py`: golpe completo simulado con cada chip (usa rea_0.npz y rea_1.npz; por ejemplo `golpe.py 20 5 corte=2 ruido=3`).
 
 ## Alternativa: IPS2550
 Orden (python con numpy, scipy, shapely, ezdxf, matplotlib):

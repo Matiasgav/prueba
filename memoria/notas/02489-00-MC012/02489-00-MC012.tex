@@ -148,7 +148,8 @@
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
   \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~71,5~mm, de aluminio 7075, entero. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor con sus dos tornillos M1,2. La pared del robot también les tapa la cabeza.
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y dos chips LDC1101, sin imán ni marcas. Cancela el juego lateral. La placa está terminada: circuito, pistas y archivos para fabricarla.
-  \item \textbf{Su precisión, simulada:} hasta 1,7\,\% por ruido en la velocidad justo al golpear, midiendo en 30° a 40° de giro, más 1,7\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
+  \item \textbf{Su precisión, simulada:} menos de 1\,\% en la velocidad al golpear y en $e$ con el ruido que publica TI, y 0,02° en la posición de la cuña. Con el triple de ruido, 1 a 1,5\,\%. Se suma 1,7\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
+  \item \textbf{Mejor chip encontrado: un solo LDC1612} en lugar de los dos LDC1101. Lee las dos bobinas y tolera más ruido. Propuesto; la placa todavía lleva los dos LDC1101.
   \item \textbf{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C.} El sensor cumple en todo el rango. El solenoide necesita corriente regulada de 2~A y hasta un golpe por segundo a 70~°C, estimado. En frío falta confirmar sus cables y ensayar el arranque.
   \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen de 1,6: unos 310~MPa junto al eje.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
@@ -473,22 +474,37 @@ $-$20~°C sin corregir & 0,5° & 1,5\,\% & 1,5\,\% \\
 \end{tabular}
 \end{table}
 
+\subsection{¿Mide lo suficientemente rápido? Golpe completo simulado}
+Se simuló el golpe entero (\texttt{cad/inductivo/golpe.py}): acelera, se corta la corriente, pega y rebota. Cada chip promedia el ángulo durante su lectura, con el ruido que TI midió en este tipo de chip según el tiempo de lectura (SNOA944, fig.~7). Después se ajusta la ecuación de movimiento del balancín. La fuerza real se tomó distinta de la que supone el ajuste: 20\,\% de cambio de forma y un par ajeno de 1~N\,mm.
+
 \begin{table}[H]\centering\small
-\caption{Error de velocidad por el ruido de lectura, según el tramo de giro que se usa.}
-\begin{tabular}{l c c c}
+\caption{Error que no se supera en el 95\,\% de los golpes, el peor entre 3 y 10~mm (12 a 20 golpes por caso). $e=0{,}5$ y corte 2~ms antes, salvo indicación.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l c c c c}
 \toprule
-Cuña y tramo & Lecturas & Velocidad media & Velocidad justo al golpear \\
+ & Dos LDC1101 & LDC1312 & \textbf{LDC1612} & Contador ideal \\
+ & 0,26~ms & 0,24~ms & \textbf{0,48 a 0,6~ms} & 0,1~ms \\
 \midrule
-A 3~mm, 20° & 10 & 0,7\,\% & 2,6\,\% \\
-\textbf{A 3~mm, 30°} & 16 & 0,4\,\% & \textbf{1,3\,\%} \\
-A 10~mm, 20° & 6 & 1,3\,\% & 4,6\,\% \\
-\textbf{A 10~mm, 40°} & 12 & 0,5\,\% & \textbf{1,7\,\%} \\
+Velocidad al golpear & 0,5\,\% & 0,7\,\% & \textbf{0,4\,\%} & 0,3\,\% \\
+$e$ & 0,8\,\% & 2,1\,\% & \textbf{0,6\,\%} & 0,5\,\% \\
+Velocidad, triple de ruido & 0,9\,\% & 2,0\,\% & \textbf{0,8\,\%} & -- \\
+$e$, triple de ruido & 1,5\,\% & 2,7\,\% & \textbf{1,1 a 1,7\,\%} & -- \\
+$e$, golpe 40\,\% más rápido & 0,4\,\% & 0,5\,\% & \textbf{0,3\,\%} & -- \\
+$e$ cuando $e=0{,}2$ & 1,9\,\% & 2,1\,\% & \textbf{0,9\,\%} & -- \\
+$e$, corte 1~ms antes & 1,3\,\% & -- & \textbf{1,2\,\%} & -- \\
+$e$, corte casi al golpear & 2,2 a 2,9\,\% & -- & \textbf{2,3 a 2,8\,\%} & -- \\
+\midrule
+Lecturas por golpe, ida y vuelta & 37 a 40 & 39 a 43 & 15 a 21 & 96 a 105 \\
+Posición de la cuña & 0,02° & 0,02° & \textbf{0,01°} & 0,01° \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Qué tramo usar:} 30° a 3~mm (hay 34° libres) y 40° a 10~mm (hay 64°). El balancín acelera hasta el golpe, así que se ajusta una parábola y se toma su pendiente final. Eso amplifica el ruido unas 4 veces respecto de la media.
+  \item \textbf{Alcanza.} Una lectura larga tiene mucho menos ruido, así que pocas lecturas buenas valen más que muchas malas. Leer el LDC1101 cada 0,13~ms no mejora.
+  \item \textbf{El ajuste importa más que el chip.} Una parábola, como decía esta nota, da la velocidad 6 a 8\,\% baja, porque la aceleración crece durante la carrera. Un polinomio que ignora el corte de corriente se equivoca 3 a 8\,\%. Hay que ajustar la ecuación de movimiento, con el instante del corte.
+  \item \textbf{Cortar antes cuesta energía.} A 3~mm el golpe baja de 5,8~mJ a 4,8 cortando 1~ms antes y a 3,4 cortando 2~ms antes, si la fuerza cae en 0,5~ms. Esa caída está supuesta: hay que medirla.
+  \item \textbf{No incluido:} duración del contacto, vibración del balancín y de la cuña, movimiento del eje ni campo del solenoide. Tampoco el ruido de estas bobinas, que hay que medir.
   \item \textbf{La temperatura se corrige en reposo.} El balancín apoya siempre en la misma pared, a 33,4°. Leer las dos bobinas antes de cada golpe corrige buena parte. Las filas de la tabla son sin corregir e incluyen capacitores C0G de $\pm$30~ppm/°C.
 \end{itemize}
 
@@ -497,13 +513,13 @@ A 10~mm, 20° & 6 & 1,3\,\% & 4,6\,\% \\
   \item Montar el módulo contra una placa del mismo metal que la pared del robot, que también cambia la señal.
   \item Girar el balancín de 33° a $-$31° contra un ángulo de referencia, cada 3°, con tres separaciones, y guardar las dos frecuencias. Repetir a $-$20 y a 70~°C en el primer módulo.
   \item En cada golpe: leer el reposo, cortar la corriente antes de tocar la cuña y grabar 10~ms.
-  \item Pasar cada par de frecuencias a ángulo con la tabla. Descartar la lectura del contacto y ajustar una parábola antes y otra después.
+  \item Pasar cada par de frecuencias a ángulo con la tabla. Descartar la lectura del contacto y ajustar la ecuación de movimiento, antes y después a la vez.
 \end{enumerate}
 \begin{equation}
   e=-\frac{\omega_{\text{después}}}{\omega_{\text{antes}}}
 \end{equation}
 \begin{itemize}
-  \item \textbf{Error esperado en $e$: cerca de 3\,\%,} estimado. Los dos tramos pasan por los mismos ángulos, así que los errores fijos casi se cancelan; quedan el ruido y el movimiento del eje. Repetir el golpe y promediar baja el ruido.
+  \item \textbf{Error esperado en $e$: 2 a 3\,\%,} estimado sumando el movimiento del eje. Los dos tramos pasan por los mismos ángulos, así que los errores fijos casi se cancelan; quedan el ruido y el movimiento del eje. Repetir el golpe y promediar baja el ruido.
   \item \textbf{Alcance.} Vale si la cuña no se mueve; si está floja, $e$ mezcla cuña y apoyo, que es justo lo que se quiere distinguir. Si el rebote es corto, hay menos lecturas y más error.
 \end{itemize}
 
@@ -534,9 +550,37 @@ Resorte & sin cambio apreciable & sin cambio apreciable \\
   \item \textbf{Hielo.} Si el módulo húmedo baja de 0~°C, se puede pegar el eje o el vástago. No se calculó: ensayar un arranque en frío.
 \end{itemize}
 
-\subsection{Por qué dos LDC1101 y no otra opción}
+\subsection{Todos los chips revisados}
 \begin{table}[H]\centering\small
-\caption{Comparación, todo simulado. Errores de velocidad; ruido con la cuña a 10~mm.}
+\caption{Chips inductivos con hoja de datos o página del fabricante consultada.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l l}
+\toprule
+Chip & Dato que decide & Resultado \\
+\midrule
+\textbf{TI LDC1612} & 2 bobinas, 28 bits, 4,1 mil lecturas/s, I2C & \textbf{el mejor} \\
+TI LDC1312 & 2 bobinas, 12 a 16 bits, 13,3 mil lecturas/s, I2C & sirve, más ruido; mismas patas que el LDC1612 \\
+TI LDC1101 & 1 bobina, 24 bits, hasta 184 mil lecturas/s, SPI & sirve de a dos; es lo dibujado \\
+TI LDC2112/2114, LDC3114 & 80 y 160 lecturas/s & lentos \\
+TI LDC0851 & salida de interruptor & no mide posición \\
+TI LDC1000/1041/1051 & 1 bobina, hasta 5~MHz & anteriores al LDC1101 \\
+TI LDC5072, Microchip LX34070 & seno y coseno analógicos, retardo de unos 5~µs & rápidos; piden bobinas cruzadas y conversor \\
+Renesas IPS2550 & seno y coseno analógicos & rápido; 17\,\% a 70~°C sin corregir y se graba con equipo propio \\
+onsemi NCS32100 & encoder rotativo, retardo de 7~µs & rápido; pensado para giro completo \\
+Renesas IPS2200 & discontinuado & no \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{itemize}
+  \item \textbf{El LDC1612 puede con estas bobinas.} Admite hasta 10~MHz y 1~a~100~k$\Omega$. La oscilación tiene que quedar entre 0,6 y 1,8~V: la bobina 1 da 1,1 a 1,8~V con 0,63~mA. La 2 daría 0,62~V, muy justo; bajando R2 de 20 a 6,8~k$\Omega$ da 0,8 a 1,8~V.
+  \item \textbf{Mide una bobina por vez,} con media lectura de desfase. Es conocido, está en la simulación y se corrige en el ajuste.
+  \item \textbf{Lo que lo limita es el I2C de 400~kHz:} leer las dos bobinas ocupa unos 0,48~ms. Conviene pedir una lectura cada 0,6~ms, que da lo mismo. Necesita el microcontrolador al lado y un reloj externo de 40~MHz.
+  \item \textbf{Seguro:} si hiciera falta más velocidad, el LDC1312 entra en el mismo lugar.
+\end{itemize}
+
+\subsection{Por qué inductivo con dos bobinas simples}
+\begin{table}[H]\centering\small
+\caption{Comparación, todo simulado. Errores de velocidad. El ruido es el de una cuenta simple entre dos lecturas, conservadora; con el ajuste completo baja a menos de 1\,\%.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{l l l l l}
 \toprule
@@ -559,7 +603,7 @@ Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\
 \end{tabular}}
 \end{table}
 \begin{itemize}
-  \item \textbf{Se eligió la más fácil que alcanza la precisión:} se programa por SPI, no se graba y la lectura es digital. La contra es que es lenta: hay que medir en 30° a 40° de giro.
+  \item \textbf{Se eligió la más fácil que alcanza la precisión:} se programa por SPI, no se graba y la lectura es digital. Usa 25° a 40° de giro antes del golpe.
   \item \textbf{El IPS2550 queda como alternativa} si hace falta medir más cerca del golpe. Su placa y sus cuentas están en \texttt{cad/inductivo}.
   \item \textbf{Por qué no el imán.} A 40~W escapan del solenoide 1 a 3~mT hasta el sensor, según una cuenta con medidas internas supuestas (\texttt{cad/iman}), y el émbolo sigue empujando hasta el golpe.
   \item \textbf{Por qué no uno por lado.} Mide un poco mejor, pero pide dos placas y debilita la pared maciza.
@@ -577,16 +621,16 @@ Estrategia & Cables & Qué lleva \\
 \midrule
 Como está, sumando los otros sensores & 12 & 7 de hoy, 1 del acelerómetro, 2 del micrófono y 2 del solenoide \\
 Sensores analógicos y un conversor en el módulo & 8 & alimentación (2), SPI (4) y solenoide (2) \\
-Microcontrolador en el módulo, solenoide manejado desde afuera & 6 & alimentación (2), par RS-485 (2) y solenoide (2) \\
-\textbf{Microcontrolador y manejo del solenoide en el módulo} & \textbf{4} & 28~V, masa y par RS-485 \\
+\textbf{Microcontrolador en el módulo, solenoide manejado desde afuera} & \textbf{6} & alimentación (2), par RS-485 (2) y solenoide (2) \\
+Microcontrolador y manejo del solenoide en el módulo & 4 & 28~V, masa y par RS-485 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 \begin{itemize}
-  \item \textbf{Recomendada: la de 4.} Las señales chicas no salen del módulo, y el par diferencial tolera mejor el pulso de 2~A.
+  \item \textbf{Recomendada para el primer prototipo: la de 6.} El manejo del solenoide queda junto a la Kria, a 200~mm, fuera del módulo. Las señales chicas no salen del módulo, y el par diferencial tolera mejor el pulso de 2~A.
   \item \textbf{El micrófono, el golpe y el ángulo quedan con el mismo reloj,} porque los lee el mismo chip.
   \item \textbf{No hace falta un enlace rápido.} Se graba el golpe y se manda después: 100~ms son unos 17~kB (ángulo 24~kB/s, un eje de aceleración 53 y sonido 96).
-  \item \textbf{Falta comprobar} el lugar: esta placa no alcanza para el manejo del solenoide y probablemente haga falta una segunda.
+  \item \textbf{Falta comprobar} el lugar: entrar el microcontrolador y el RS-485 junto al sensor.
 \end{itemize}
 
 \subsection{Riesgos y ensayos antes de mecanizar}

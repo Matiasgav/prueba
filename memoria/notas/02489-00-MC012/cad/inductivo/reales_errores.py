@@ -1,5 +1,5 @@
 import numpy as np
-# Ruido de la velocidad justo al golpear (parábola) y media (recta): ruido_golpe.py
+# Error de la velocidad al golpear y de e, con cada chip: golpe.py
 z=[np.log(np.load(f'rea_{p}.npz')['L']+np.load('rea_0.npz')['La']) for p in range(5)]; d=np.load('rea_0.npz'); Q=d['Q']; L=d['L']+d['La']; N=['-3..43','47..143']
 print('vueltas',d['n'],'L uH',(L.mean(0)*1e6).round(2))
 for i,j in((0,1),):
