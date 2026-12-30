@@ -134,6 +134,8 @@
   \item \textbf{Presión mínima a detectar: 0,14~MPa,} el resorte ondulado de 0,8~mm comprimido al 20\,\%. Ajustada son 0,68~MPa, al 80\,\%.
   \item \textbf{No se despega desde 0,10~MPa con 5,8~mJ.} La lectura cambia de 14 a 16~dB entre 0,14 y 0,68~MPa, siempre en el mismo sentido.
   \item \textbf{Más suelta que 0,10~MPa la punta salta, pero no confunde:} la lectura sube todavía más y se informa 0.
+  \item \textbf{El palpador deforma la aceleración, y se corrige.} Resuena a 2,6~kHz: agranda 5\,\% a 570~Hz, 17\,\% a 1~kHz y 2,5 veces a 2~kHz. Dividiendo por su transferencia medida, el error de energía baja de 4,7 a 0,3~dB (sección~\ref{transfer}).
+  \item \textbf{La relación entre energía leída y entregada depende del golpe} en una cuña suelta: de 2,5 a 5,8~mJ sube 5,8~dB. En la ajustada queda igual. Hay que comparar siempre con la misma energía.
   \item \textbf{Calibrar cada unidad.} Un puente 15\,\% más blando o más duro corre la lectura hasta 2~dB, unos 14 puntos de 100. Medido una vez, se descuenta.
   \item \textbf{Conviene seguir cerca, a 15--21~mm.} Más allá de 50~mm no hace falta filtro ni con punta rígida, pero a 70~mm la señal es 50 a 90 veces más chica (sección~\ref{distancia}).
   \item \textbf{Pivotante, no vertical.} En 14~mm de alto, una punta vertical que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Sirve solo si alcanza con 5~mm.
@@ -239,7 +241,7 @@ Rigidez, punta a sensor & 350 a 1000~N/mm & Más rígido, la punta salta a 0,14~
 Masa que se mueve con la punta & 0,08~g o menos & Con 0,10~g el margen baja a la mitad; con 0,15 ya salta \\
 Masa unida al sensor & 1,3 a 2~g & Con 0,3~g, como tenía la lámina, la resonancia queda alta solo con resortes muy blandos \\
 Fuerza sobre la cuña & 3~N o más & Con 3~N la mínima queda en 0,5~N \\
-Banda de medición & 1 a 2~kHz & Por debajo de la resonancia, que está en 3~kHz \\\bottomrule
+Banda de medición & 1 a 2~kHz & Por debajo de la resonancia del palpador, 2,6~kHz \\\bottomrule
 \end{tabular}
 \caption{Condiciones para no despegarse a 0,14~MPa con 5,8~mJ.}
 \end{table}
@@ -286,6 +288,36 @@ El movimiento de la cuña, golpeada por el balancín en el modelo 3D, excita un 
   \item \textbf{Hace falta una tabla por altura.} Entre 3 y 10~mm la lectura cambia hasta 6~dB. La altura la da el ángulo del balancín.
   \item \textbf{Usar la misma energía a cada altura y medirla en cada golpe.}
   \item \textbf{Lo que corre la escala:} puente $\pm$15\,\%, hasta 2~dB; amortiguamiento de 1 a 10\,\%, entre $+$2 y $-$3,5~dB. Se suponen 3\,\%. Los dos son fijos de cada unidad y se calibran.
+\end{itemize}
+
+\subsection{Transferencia y energía}\label{transfer}
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{transferencia.pdf}
+  \caption{Izquierda, aceleración del sensor sobre la de la cuña. Derecha, energía leída entre 1 y 2~kHz dividida por la entregada.}
+\end{figure}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+\textbf{Frecuencia, Hz} & 500 & 1000 & 1500 & 2000 & 2600 & 4000 & 6000 \\\midrule
+\textbf{Sensor / cuña} & 1,04 & 1,17 & 1,5 & 2,5 & resonancia & 0,74 & 0,24 \\\bottomrule
+\end{tabular}
+\caption{Transmisibilidad con la cuña a 3~mm. A 10~mm la resonancia baja apenas, a 2565~Hz.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Sin corregir, es fiel hasta 570~Hz} ($+$5\,\%) o 785~Hz ($+$10\,\%). Recién por encima de 3,7~kHz atenúa.
+  \item \textbf{En la banda de 1 a 2~kHz la energía sale 4,7~dB de más,} unas tres veces. Es casi igual en todas las cuñas: corre la escala, no la mezcla.
+  \item \textbf{Corregida, queda a 0,3~dB o menos} de la real hasta 8,2~mJ. Si la resonancia está mal medida en 5\,\%, a menos de 1~dB. Con 16,9~mJ y cuña suelta la punta salta y el error sube a 1,1~dB.
+  \item \textbf{No es toda la energía.} En el modelo, más del 95\,\% de la vibración rápida de ese punto está por encima de 3,2~kHz. Lo medido es una parte fija de la banda, no los joules que recibió la cuña.
+  \item \textbf{La energía que se queda la cuña la da el martillo:} $E\,(1-e^2)$, con $e$ la velocidad de rebote sobre la de llegada. A 5,8~mJ queda el 56\,\% en la suelta y el 30\,\% en la ajustada.
+  \item \textbf{La relación no es constante en una cuña suelta.} De 2,5 a 5,8~mJ sube 5,8~dB, porque el golpe vence la presión de asiento. En la ajustada cambia 0,1~dB. Golpear con dos energías daría otra señal de ajuste, pero solo con golpes suaves: a 10~mm, de 5,8 a 16,9~mJ, las dos suben unos 6~dB.
+  \item \textbf{Función de transferencia.} Conviene dividir el espectro corregido por el impulso del martillo, $m\,v\,(1+e)$. Falta verificar que el espectro de la fuerza sea plano hasta 2~kHz.
+  \item \textbf{Sensor sobre el botón, descartado:} ahí hay más de 3000~g a unos 27~kHz, que saturan un sensor de $\pm$200~g antes de su filtro.
+\end{itemize}
+
+\subsection{Unión del botón con la barra}\label{union}
+\begin{itemize}
+  \item \textbf{Trabajando, nunca se separan:} el resorte los aprieta, con 1,3~N como mínimo en la cuña más suelta de la escala. Pero hoy el botón solo está apoyado, y en el aire queda flojo.
+  \item \textbf{Cambio recomendado:} tetón a presión en la barra, con 0,01 a 0,02~mm de apriete, y cara de la pestaña bien plana.
+  \item \textbf{Botón y barra de PEEK en una pieza:} no hay unión y la fuerza mínima sube a 2,1~N. Pero la resonancia baja a 2,2~kHz con R~2, o 2,35 con R~5, y la punta se gasta contra la fibra de vidrio: al aplanarse cambia la calibración.
 \end{itemize}
 
 \subsection{Acelerómetro}\label{sensor}
@@ -421,7 +453,7 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \begin{enumerate}
   \item \textbf{Cuñas reales con ajuste conocido,} golpeadas con el solenoide. Ver si la cuña floja responde como en el modelo y elegir cuál es el 0 y cuál el 100. \textbf{Es lo primero.}
   \item \textbf{Puente solo.} Medir fuerza y hundimiento: 713~N/mm calculados con un módulo de 4~GPa.
-  \item \textbf{Palpador armado sobre un vibrador.} Buscar la resonancia, cerca de 3~kHz, y medir el amortiguamiento, que es un \textbf{supuesto} (3\,\%). Repetir a 20 y 50~°C.
+  \item \textbf{Palpador armado sobre un vibrador.} Medir la transferencia completa de 200 a 3000~Hz: resonancia calculada de 2,6~kHz, y medir el amortiguamiento, que es un \textbf{supuesto} (3\,\%). Repetir a 20 y 50~°C.
   \item \textbf{Caída de 1~m} sobre la punta, con el brazo afuera, y repetir la medición.
   \item \textbf{Flexible.} 100\,000 giros completos con los conductores en serie, midiendo resistencia.
   \item \textbf{Escalones de 1 a 5~mm} a 3, 5, 8 y 10~mm, en los dos sentidos.
@@ -438,6 +470,6 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \end{itemize}
 
 \section{Archivos}
-\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{ondulado.py} (resorte ondulado), \texttt{cuna\_ondulado.py} (golpes con ese resorte), \texttt{requisito.py} (qué tiene que cumplir el filtro), \texttt{puente.py} (verificación, tolerancias y distancia), \texttt{sensor.py} (muestreo y ruido), \texttt{transferencia.py} (transmisibilidad y energía) y las figuras \texttt{*\_fig.py}. Son de la versión anterior, con lámina: \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala*.py}, \texttt{despegue.py}, \texttt{minimo.py} y \texttt{energia\_solenoide.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}
