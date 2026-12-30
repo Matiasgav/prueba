@@ -198,7 +198,7 @@ Señal máxima, cuña floja & 4,6~g & 74~g \\\bottomrule
 \end{table}
 
 \section{Verificación dinámica}
-Se golpeó la cuña en el modelo 3D de \texttt{impacto\_wtd/cuna3d} con la bola y la masa del balancín. Ese movimiento excita un modelo del palpador con contacto de Hertz, que puede despegarse, y con las rigideces calculadas por elementos finitos. Son 34 golpes: cinco niveles, con la energía cambiada $\pm$10\,\% y la rigidez de contacto $\pm$30\,\%, más golpes de 10~mJ y defectos locales.
+Se golpeó la cuña en el modelo 3D de \texttt{impacto\_wtd/cuna3d} con la bola y la masa del balancín. Ese movimiento excita un modelo del palpador con contacto de Hertz, que puede despegarse, y con las rigideces calculadas por elementos finitos. Son 40 golpes: cinco niveles, con la energía cambiada $\pm$10\,\% y la rigidez de contacto $\pm$30\,\%, más golpes de 10~mJ y defectos locales.
 
 \begin{figure}[H]\centering
   \includegraphics[width=\linewidth]{senal.pdf}
@@ -219,7 +219,7 @@ Muy floja & 1,18 & 210 (satura) & 0,78 a 0,83 & 0,80 a 0,82 \\\bottomrule
 \begin{itemize}
   \item \textbf{Los umbrales dependen de la altura de la cuña.} Hay que usar una tabla por altura. La altura ya la da el ángulo del balancín en el golpe.
   \item \textbf{Cada unidad se calibra.} Si la lámina sale 15\,\% más blanda o más dura, el índice corre hasta 0,2. Entre ajustada y moderada, a 10~mm, hay 0,2 de separación: sin calibrar se confunden.
-  \item \textbf{Saturar no molesta.} Recorta en floja y muy floja, y eso mismo las identifica.
+  \item \textbf{Medir con golpes de 5~mJ.} El sensor recorta en floja y muy floja, pero se siguen separando (0,2 o más). Con 10~mJ recorta tanto que se confunden: 0,53 contra 0,61. El balancín a plena potencia pasa los 5~mJ, así que hay que bajarle la corriente.
   \item \textbf{Rozamiento.} Entre 0,05 y 0,35 el índice no cambia más de 0,05.
   \item \textbf{Vibración del chasis.} El golpe le daría unos 8~mm/s a un chasis suelto; corre el índice 0,1. Con 20~mm/s que llegaran enteros al marco, ajustada y moderada se empiezan a juntar. El módulo tiene que ir atornillado firme al robot.
 \end{itemize}
