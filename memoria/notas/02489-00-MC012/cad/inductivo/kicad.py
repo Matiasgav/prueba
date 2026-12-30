@@ -32,7 +32,7 @@ def comp(ref,val,x,z,pads,mw=0,mh=0,nt=None):
     if mw:
         g=K.FP_SHAPE(F,K.SHAPE_T_RECT); g.SetLayer(K.F_Fab); g.SetWidth(mm(.05)); g.SetStart(V(x-mw,z-mh)); g.SetEnd(V(x+mw,z+mh)); g.SetLocalCoord(); F.Add(g)
     if ref[0] in 'UY':            # marca de la pata 1
-        x1,z1={'U':(x+1.4,z+1.42),'Y':(x-.7,z+1.18)}[ref[0]]; g=K.FP_SHAPE(F,K.SHAPE_T_CIRCLE); g.SetLayer(K.F_SilkS); g.SetWidth(mm(.12)); g.SetStart(V(x1,z1)); g.SetEnd(V(x1+.06,z1)); g.SetLocalCoord(); F.Add(g)
+        x1,z1={'U1':(x+1.9,z+1.62),'U2':(x+2.35,z+2.2),'Y1':(x-.7,z+1.18)}[ref]; g=K.FP_SHAPE(F,K.SHAPE_T_CIRCLE); g.SetLayer(K.F_SilkS); g.SetWidth(mm(.12)); g.SetStart(V(x1,z1)); g.SetEnd(V(x1+.06,z1)); g.SetLocalCoord(); F.Add(g)
     if nt is not None: F.AddNetTiePadGroup('1,2')
     b.Add(F)
 for n,(v,x,z,a,h,_,pads) in P.items(): comp(n,v,x,z,pads,a,h)
@@ -52,7 +52,7 @@ for k,(t,u,m,v) in enumerate(J['borde']):
 for k,(x,z_) in enumerate(J['tornillos']):          # agujeros de los tornillos M1,2: 1,3 mm sin metalizar
     F=K.FOOTPRINT(b); F.SetReference('H%d'%(k+1)); F.SetValue('M1,2'); F.SetPosition(V(x,z_)); F.SetAttributes(K.FP_EXCLUDE_FROM_BOM|K.FP_EXCLUDE_FROM_POS_FILES); F.Reference().SetVisible(False); F.Value().SetVisible(False)
     q=K.PAD(F); q.SetAttribute(K.PAD_ATTRIB_NPTH); q.SetShape(K.PAD_SHAPE_CIRCLE); q.SetSize(K.VECTOR2I(mm(1.3),mm(1.3))); q.SetDrillSize(K.VECTOR2I(mm(1.3),mm(1.3))); q.SetLayerSet(q.UnplatedHoleMask()); q.SetPosition(V(x,z_)); F.Add(q); q.SetLocalCoord(); b.Add(F)
-z=K.ZONE(b); z.SetLayer(K.In1_Cu); z.SetNet(red('GND')); z.SetLocalClearance(mm(.1)); z.SetMinThickness(mm(.1)); z.SetPadConnection(K.ZONE_CONNECTION_FULL); z.SetIslandRemovalMode(K.ISLAND_REMOVAL_MODE_ALWAYS); ol=z.Outline(); ol.NewOutline(); [ol.Append(V(x,y)) for x,y in((7.1,1.6),(16.3,1.6),(16.3,9.4),(7.1,9.4))]; b.Add(z)
+z=K.ZONE(b); z.SetLayer(K.In1_Cu); z.SetNet(red('GND')); z.SetLocalClearance(mm(.1)); z.SetMinThickness(mm(.1)); z.SetPadConnection(K.ZONE_CONNECTION_FULL); z.SetIslandRemovalMode(K.ISLAND_REMOVAL_MODE_ALWAYS); ol=z.Outline(); ol.NewOutline(); [ol.Append(V(x,y)) for x,y in((7.1,1.6),(7.7,1.6),(7.7,-.1),(21.5,-.1),(21.5,10.2),(7.1,10.7))]; b.Add(z)
 K.SaveBoard(f,b); b=K.LoadBoard(f); K.ZONE_FILLER(b).Fill(b.Zones()); K.SaveBoard(f,b); K.WriteDRCReport(b,D+'/placa/control.txt',K.EDA_UNITS_MILLIMETRES,True)
 import re,collections; t=open(D+'/placa/control.txt').read(); print(collections.Counter(re.findall(r'^\[(\w+)\]',t,re.M)),re.findall(r'\*\* Found.*',t))
 if '-f' in sys.argv:

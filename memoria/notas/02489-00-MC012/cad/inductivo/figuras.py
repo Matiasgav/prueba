@@ -1,4 +1,4 @@
-"""Figuras de la placa (fig_inductivo.png) y del circuito (fig_circuito.png), desde placa/rutas.json y placa_datos.py."""
+"""Figuras de las dos placas (fig_inductivo.png, fig_potencia.png) y del esquema de bloques (fig_circuito.png), desde los ruteos y los datos de cada placa."""
 import json,os,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as p; from matplotlib.patches import Rectangle as Re,Circle as Ci; from placa_datos import P; from rutear import tramo
 D=os.path.dirname(os.path.abspath(__file__)); d=json.load(open(D+'/placa/rutas.json')); F=D+'/../../figuras/'; p.rcParams['font.size']=11
 C={6:'#b03a2e',5:'#d68910',4:'#7d8a2e',3:'#2e86c1',2:'#7d3c98',1:'#148f77'}
@@ -14,23 +14,32 @@ for a,cs,t in((A[0],(6,),'Cara de atrás: componentes'),(A[1],(1,2,3,4,5),'Las o
     a.set_aspect('equal'); a.set_title(t); a.invert_xaxis(); a.set_xlabel('mm'); a.add_patch(Ci((0,0),.75,fc='#ccc',ec='k'))
 for n,(v,x,z,w,h,_,pads) in P.items():
     for _,px,pz,pw,ph,_ in pads: A[0].add_patch(Re((px-pw/2,pz-ph/2),pw,ph,fc='#e8b04a',ec='none',zorder=3))
-    if n[0]!='J': A[0].add_patch(Re((x-w,z-h),2*w,2*h,fc='white',alpha=.75,ec='k',zorder=5,lw=.8)); A[0].text(x,z,n,ha='center',va='center',zorder=6,fontsize=11 if n[0] in 'UY' else 7,rotation=0 if w>=h else 90)
-A[0].annotate('7 cables',(5.75,9.2),(1.2,9.6),arrowprops=dict(arrowstyle='-')); A[0].text(7.8,-1.1,'bobina 1',ha='right'); A[0].text(21.2,3.5,'tornillo',ha='left'); A[0].text(-7.7,10.4,'tornillo',ha='left'); A[0].text(1.6,7.3,'bobina 2',ha='left'); A[0].text(-1,-.3,'eje',ha='left')
+    if n[0] not in 'JF': A[0].add_patch(Re((x-w,z-h),2*w,2*h,fc='white',alpha=.75,ec='k',zorder=5,lw=.8)); A[0].text(x,z,n,ha='center',va='center',zorder=6,fontsize=11 if n[0] in 'UY' else 7,rotation=0 if w>=h else 90)
+A[0].annotate('7 cables a la\nplaca de potencia',(5.3,9.2),(1.6,8.0),arrowprops=dict(arrowstyle='-')); A[0].text(6.6,-1.1,'bobina 1',ha='right'); A[0].text(1.6,6.4,'bobina 2',ha='left'); A[0].annotate('cable plano: acelerómetro y micrófono',(20.8,9.5),(22.4,11.8),ha='left',fontsize=10,arrowprops=dict(arrowstyle='-'))
 f.tight_layout(); f.savefig(F+'fig_inductivo.png',dpi=130,bbox_inches='tight'); p.close()
-f,a=p.subplots(figsize=(13,6.4)); a.set_xlim(0,26); a.set_ylim(-.4,12.8); a.axis('off'); L=lambda x,y,**k:a.plot(x,y,c='k',lw=1.2,**k); T=lambda x,y,s,**k:a.text(x,y,s,va='center',**{'ha':'center',**k})
-def cap(x,y,s): L([x,x],[y,y-.45]); L([x-.35,x+.35],[y-.45]*2); L([x-.35,x+.35],[y-.65]*2); L([x,x],[y-.65,y-1.05]); L([x-.25,x+.25],[y-1.05]*2); L([x-.12,x+.12],[y-1.17]*2); T(x+.5,y-.55,s,ha='left',fontsize=9.5)
-for i,y in((1,7),(2,.6)):
-    a.add_patch(Re((9,y),5,5,fc='#f4f4f2',ec='k')); T(11.5,y+4.5,f'U{i}  LDC1101',weight='bold')
-    s,b,k={1:('130 pF','bobina 1','CS1'),2:('82 pF','bobina 2','CS2')}[i]
-    for yy,n in((y+3.4,'7 INA'),(y+1.9,'6 INB')): T(9.15,yy,n,ha='left',fontsize=9.5); L([3,9],[yy]*2)
-    L([5.6]*2,[y+3.4,y+2.8]); L([5.2,6],[y+2.8]*2); L([5.2,6],[y+2.55]*2); L([5.6]*2,[y+2.55,y+1.9]); T(6.2,y+2.67,f'C{i}1  {s}',ha='left',fontsize=9.5)
-    import numpy as np; t=np.linspace(0,1,200); L(3-.35*np.abs(np.sin(4*np.pi*t)),y+3.4-1.5*t); T(2.3,y+2.65,b,ha='right')
-    if i==2: L([4.2]*2,[y+3.4,y+3.]); a.add_patch(Re((4.05,y+2.3),.3,.7,fc='w',ec='k')); L([4.2]*2,[y+2.3,y+1.9]); T(4.2,y+1.5,'R2  20 kΩ',fontsize=9.5)
-    T(9.15,y+.7,'10 CLDO',ha='left',fontsize=9.5); L([7.4,9],[y+.7]*2); cap(7.4,y+.7,f''); T(6.9,y+.15,f'C{i}3  15 nF',ha='right',fontsize=9.5); T(11.5,y+.3,'8, 11 GND a masa',fontsize=9.5)
-    for j,(n,r) in enumerate((('9 VDD','VDD'),('2 CLKIN','CLK'),('3 SCLK','SCLK'),('4 SDI','SDI'),('1 SDO','SDO'),('5 CSB',k))): yy=y+4.1-.62*j; T(13.85,yy,n,ha='right',fontsize=9.5); L([14,15.2],[yy]*2); T(15.4,yy,r,ha='left',color='#1f4e79',weight='bold')
-T(20.2,12.2,'Alimentación, 3,3 V',ha='left',weight='bold'); L([19.6,25],[11.4]*2); T(19.4,11.4,'VDD',ha='right',color='#1f4e79',weight='bold')
-for x,s in((20,'C12, C22\n100 nF'),(22,'C14, C24\n1 µF'),(24,'C5\n100 nF')): cap(x,11.4,''); T(x,9.55,s,fontsize=9.5)
-a.add_patch(Re((19.6,6),3,2,fc='#f4f4f2',ec='k')); T(21.1,7.3,'Y1',weight='bold'); T(21.1,6.6,'16 MHz'); L([22.6,23.2],[7]*2); a.add_patch(Re((23.2,6.8),.9,.4,fc='w',ec='k')); L([24.1,24.8],[7]*2); T(23.65,7.7,'R1  33 Ω',fontsize=9.5); T(24.9,7,'CLK',ha='left',color='#1f4e79',weight='bold')
-T(20.2,4.9,'Cable, 7 hilos',ha='left',weight='bold')
-for j,n in enumerate(('GND','VDD','SCLK','SDI','SDO','CS1','CS2')): yy=4.2-.6*j; a.add_patch(Ci((20.3,yy),.13,fc='#e8b04a',ec='k')); L([20.45,21.4],[yy]*2); T(21.6,yy,n,ha='left',color='#1f4e79',weight='bold')
+from potencia_datos import P as Q,RB,ANCHO
+r=json.load(open(D+'/potencia/rutas.json')); f,A=p.subplots(1,2,figsize=(13,6.4))
+for a,l,t in((A[0],6,'Cara de atrás'),(A[1],1,'Cara del solenoide')):
+    a.add_patch(Ci((0,0),RB,fc='w',ec='k',lw=1.4))
+    for n,c,q in r['pistas']:
+        if c==l: a.plot(*zip(*q),c=C[c],lw=14*ANCHO.get(n,.1))
+    for n,v in r['agujeros']: a.add_patch(Ci(v,.225,fc='#999',ec='k',lw=.4,zorder=4))
+    for n,(v,x,z,w,h,_,pads,c) in Q.items():
+        if c!=l: continue
+        for _,px,pz,pw,ph,_ in pads: a.add_patch(Re((px-pw/2,pz-ph/2),pw,ph,fc='#e8b04a',ec='none',zorder=3))
+        if n[0] in 'JKS': a.text(x,z,v.replace('cable ','').replace('solenoide ',''),ha='center',va='center',fontsize=7,zorder=6,rotation=90 if n[0]=='J' else 0)
+        else: a.add_patch(Re((x-w,z-h),2*w,2*h,fc='white',alpha=.75,ec='k',zorder=5,lw=.8)); a.text(x,z,n,ha='center',va='center',zorder=6,fontsize=11 if n[0] in 'UL' else 8,rotation=0 if w>=h else 90)
+    a.set_xlim((-6.3,6.3) if l==6 else (6.3,-6.3)); a.set_ylim(-6.3,6.3); a.set_aspect('equal'); a.set_title(t); a.set_xlabel('mm')
+f.tight_layout(); f.savefig(F+'fig_potencia.png',dpi=130,bbox_inches='tight'); p.close()
+f,a=p.subplots(figsize=(14,6.6)); a.set_xlim(0,28); a.set_ylim(0,13); a.axis('off')
+def caja(x,y,w,h,t,s='',c='#f4f4f2'): a.add_patch(Re((x,y),w,h,fc=c,ec='k',lw=1.1)); a.text(x+w/2,y+h/2+(.32 if s else 0),t,ha='center',va='center',weight='bold',fontsize=11); s and a.text(x+w/2,y+h/2-.42,s,ha='center',va='center',fontsize=9)
+def flecha(u,v,t='',dy=.25,e='<->'): a.annotate('',v,u,arrowprops=dict(arrowstyle=e,lw=1.2)); t and a.text((u[0]+v[0])/2,(u[1]+v[1])/2+dy,t,ha='center',fontsize=9,color='#1f4e79')
+a.add_patch(Re((5.4,.5),7.9,12,fc='none',ec='#148f77',lw=1.6,ls='--')); a.text(9.35,12.65,'Placa delantera',ha='center',color='#148f77',weight='bold')
+a.add_patch(Re((16.2,.5),7.2,12,fc='none',ec='#b03a2e',lw=1.6,ls='--')); a.text(19.8,12.65,'Placa de potencia',ha='center',color='#b03a2e',weight='bold')
+caja(.2,8.8,3.6,1.6,'2 bobinas','ángulo del balancín','#e9f3ef'); caja(.2,5.4,3.6,1.6,'ADXL382','acelerómetro','#e9f3ef'); caja(.2,2.,3.6,1.6,'Micrófono','analógico, a elegir','#e9f3ef')
+caja(6.,8.8,2.9,1.6,'LDC1612'); caja(10.,2.,2.8,8.4,'STM32\nG431'); caja(6.,11.,2.9,1.1,'Reloj 40 MHz'); flecha((3.8,9.6),(6.,9.6)); flecha((8.9,9.6),(10.,9.6),'I2C'); flecha((7.45,11.),(7.45,10.4),e='->'); a.plot([8.9,11.4,11.4],[11.55,11.55,10.4],c='k',lw=1.2)
+flecha((3.8,6.2),(10.,6.2),'SPI, por cable plano'); flecha((3.8,2.8),(10.,2.8),'analógico diferencial, por cable plano',e='->')
+caja(17.,9.6,5.6,1.6,'TCAN3413','CAN'); caja(17.,6.8,5.6,1.8,'Límite de tiempo','41 a 60 ms, sin programa'); caja(17.,4.,5.6,1.8,'DRV8876','2 A regulados'); caja(17.,1.2,5.6,1.8,'LMR36503','28 V a 3,3 V')
+flecha((12.8,10.),(17.,10.),'CAN (2)'); flecha((12.8,7.7),(17.,7.7),'disparo',e='->'); flecha((19.8,6.8),(19.8,5.8),e='->'); flecha((12.8,5.3),(17.,5.3),'corriente pedida',e='->'); flecha((17.,4.4),(12.8,4.4),'corriente medida',dy=-.6,e='->'); flecha((17.,2.1),(13.3,2.1),'3,3 V y masa',dy=-.6,e='->')
+caja(24.4,9.6,3.4,1.6,'Kria','CAN, 2 cables','#fff'); flecha((22.6,10.4),(24.4,10.4)); caja(24.4,4.,3.4,1.8,'Solenoide','','#e9f3ef'); flecha((22.6,4.9),(24.4,4.9),e='->'); caja(24.4,1.2,3.4,1.8,'28 V','2 cables','#fff'); flecha((24.4,2.1),(22.6,2.1),e='->')
 f.tight_layout(); f.savefig(F+'fig_circuito.png',dpi=130)

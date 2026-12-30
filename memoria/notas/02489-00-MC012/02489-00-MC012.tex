@@ -146,12 +146,14 @@
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~71,5~mm, de aluminio 7075, entero. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor con sus dos tornillos M1,2. La pared del robot también les tapa la cabeza.
-  \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y dos chips LDC1101, sin imán ni marcas. Cancela el juego lateral. La placa está terminada: circuito, pistas y archivos para fabricarla.
+  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~77,1~mm, de aluminio 7075, entero. Creció 5,6~mm para alojar la electrónica de potencia detrás del émbolo. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más dos placas y los dos tornillos M1,2 de la delantera. La pared del robot encierra el eje, el perno y los tornillos.
+  \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. Adentro quedan el microcontrolador, el sensor del balancín, el manejo del solenoide y las entradas del acelerómetro y del micrófono.
+  \item \textbf{Dos placas terminadas:} pistas y archivos de fabricación, con 0 errores en el control de reglas. \textbf{No fabricarlas sin que las revise alguien de electrónica} y sin medir antes la inductancia del solenoide.
+  \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y un chip LDC1612, sin imán ni marcas. Cancela el juego lateral.
   \item \textbf{Su precisión, simulada:} menos de 1\,\% en la velocidad al golpear y en $e$ con el ruido que publica TI, y 0,02° en la posición de la cuña. Con el triple de ruido, 1 a 1,5\,\%. Se suma 1,7\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
-  \item \textbf{Mejor chip encontrado: un solo LDC1612} en lugar de los dos LDC1101. Lee las dos bobinas y tolera más ruido. Propuesto; la placa todavía lleva los dos LDC1101.
+  \item \textbf{El solenoide se corta solo.} Un circuito aparte del programa limita cada disparo a 41 a 60~ms; el golpe más largo dura 27.
   \item \textbf{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C.} El sensor cumple en todo el rango. El solenoide necesita corriente regulada de 2~A y hasta un golpe por segundo a 70~°C, estimado. En frío falta confirmar sus cables y ensayar el arranque.
-  \item \textbf{El chasis aguanta un tiro errado} a 40~W con margen de 1,6: unos 310~MPa junto al eje.
+  \item \textbf{El chasis aguanta un tiro errado} a 40~W: hasta 399~MPa en una arista junto al eje, contra unos 500 de fluencia (margen 1,25). Descontando esa arista son unos 310, margen 1,6.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -215,7 +217,7 @@ Agujero del resorte en el brazo, desde el eje & \o0,5~mm, a 3,2~mm & definido \\
 Enganche en el chasis: tras el eje / de la cara & \o1,6~mm, a 3,2 / 1,9~mm & definido \\
 Giro hasta 3~mm / hasta 10~mm & 34° / 64° & calculado \\
 Giro máximo, forzado & 100° bajo la horizontal & calculado \\
-Chasis: alto / ancho / largo & 14 / 14 / 71,5~mm & definido \\
+Chasis: alto / ancho / largo & 14 / 14 / 77,1~mm & definido \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -283,22 +285,22 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo (47~mm) y el barrido de la bola (18~mm).
+  \item \textbf{Qué fija el tamaño.} El alto y el ancho, el solenoide de \o13,2~mm. El largo, el solenoide con su émbolo, la placa de potencia detrás y el barrido de la bola.
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 7 (\texttt{cad/retencion.py}). La prueba incluye la pared del robot. El émbolo retrocede hasta la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
-  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm y 38~mm de fondo desde atrás, una ventana pasante para el balancín y agujeros desde el costado del robot. Abajo el solenoide queda a 0,15~mm de la cara, por eso esa ventana llega hasta atrás.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 7 (\texttt{cad/retencion.py}). La prueba incluye la pared del robot. El émbolo retrocede hasta un tope macizo de la tapa, no contra la electrónica. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín y agujeros desde el costado del robot. Abajo el solenoide queda a 0,15~mm de la cara, por eso esa ventana llega hasta atrás.
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
   \item \textbf{Pared del robot.} Es la barrera que los encierra: tiene que ser maciza, tapar los dos agujeros y la placa del sensor, y quedar apoyada. Con más de 0,5~mm de separación el eje pierde apoyo del lado ciego. Fuera del robot, el eje y la tapa se pueden salir.
-  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) la pared calada por el sensor llega a unos 310~MPa, contra unos 500 de fluencia del 7075, y el eje cede 0,04~mm. Con dos mallas da 286 y 313~MPa. En las aristas vivas hay picos puntuales mayores: redondearlas con 0,2~mm o más. Falta la fatiga (\texttt{cad/resistencia}).
+  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico está en una arista de la pared calada por el sensor y crece al afinar la malla: 344 y 399~MPa, contra unos 500 de fluencia del 7075. Sacando los 0,001~mm$^3$ más cargados quedan 312. El bolsillo nuevo, más grande, sube el pico un 6\,\% con la misma malla (antes 376). Redondear las aristas con 0,2~mm o más. El eje cede 0,04~mm. Falta la fatiga (\texttt{cad/resistencia}).
   \item \textbf{Falta definir} cómo se fija el módulo al robot. 
 \end{itemize}
 
-\subsection{Medición de la velocidad angular: dos LDC1101}
-Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero del balancín. Cada una forma un circuito resonante con un capacitor. Al girar el balancín cambia la inductancia y con ella la frecuencia, que es lo que mide cada chip. Se mide el ángulo muchas veces y la velocidad sale de cómo cambia en el tiempo.
+\subsection{Medición de la velocidad angular: LDC1612}
+Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero del balancín. Cada una forma un circuito resonante con un capacitor. Al girar el balancín cambia la inductancia y con ella la frecuencia, que es lo que mide el chip. Se mide el ángulo muchas veces y la velocidad sale de cómo cambia en el tiempo.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.5\linewidth]{fig_sensor.png}
-\caption{Placa del sensor (verde) frente al costado del balancín, con los dos chips y el reloj atrás. Sin el chasis.}
+\caption{Placa del sensor (verde) frente al costado del balancín, con el microcontrolador, el LDC1612 y el reloj atrás. Sin el chasis.}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -312,7 +314,7 @@ Dos bobinas planas, hechas con las pistas de una placa, miran el codo de acero d
   \item \textbf{Robustez.} Sin imán, sin contacto y sin luz. El polvo no metálico no lo afecta. El chip es de Texas Instruments, de $-$40 a 125~°C.
   \item \textbf{Encierro.} La placa entra desde el lado del robot y no pasa hacia el balancín, porque la ventana es más chica. La pared del robot la tapa por atrás. Rellenar con resina blanda, apta para $-$40~°C, el hueco detrás de los chips para que no vibre. La resina no es la que la retiene.
   \item \textbf{Sujeción.} Dos tornillos M1,2~$\times$~3 de cabeza cilíndrica ranurada (DIN 84) la aprietan contra el chasis, donde es macizo. Entre la cabeza y la pared del robot quedan 0,7~mm: aunque se aflojen, no salen. Ponerles trabarrosca para que no vibren. Accu lista el de 2,4~mm, que también sirve; falta confirmar el de 3.
-  \item \textbf{Contorno.} Una sola cuña redondeada, sin orejas ni puntas. Las bobinas son arcos concéntricos con el eje y rectas paralelas a la radial que las separa. El chasis se alargó 1,5~mm para el tornillo de adelante.
+  \item \textbf{Contorno.} Una sola cuña redondeada, sin orejas ni puntas. Las bobinas son arcos concéntricos con el eje y rectas paralelas a la radial que las separa. Adelante la placa creció hasta 10,5~mm de alto para que entre el microcontrolador.
   \item \textbf{Se repitieron en el modelo 3D} las pruebas de choque, montaje y encierro, y la resistencia alrededor del eje.
 \end{itemize}
 
@@ -342,77 +344,102 @@ Lo mismo, con el borde a 92° & 1,6\,\% & 3,4\,\% \\
   \item \textbf{El golpe no cambia:} la inercia sube 0,8\,\%.
 \end{itemize}
 
-\subsection{Verificación contra la hoja del LDC1101}
-Hoja de Texas Instruments SNOSD01D. Los valores propios salen de simular las pistas reales, con el balancín en todo su giro y de $-$20 a 70~°C (\texttt{cad/inductivo/reales.py}).
+\subsection{Verificación contra la hoja del LDC1612}
+Hoja de Texas Instruments SNOSCY9A. Los valores propios salen de simular las pistas reales, con el balancín en todo su giro y de $-$20 a 70~°C (\texttt{cad/inductivo/reales.py}).
 
 \begin{table}[H]\centering\small
 \caption{Lo que pide el chip y lo que da el diseño.}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l l l c}
+\begin{tabular}{l l l}
 \toprule
- & Hoja del LDC1101 & Diseño & Página \\
+ & Hoja del LDC1612 & Diseño \\
 \midrule
-Alimentación & 1,71 a 3,46~V & 3,3~V & 5 \\
-Temperatura de la juntura & $-$40 a 125~°C & $-$20 a 70~°C de ambiente & 5 \\
-Frecuencia de la bobina & 0,5 a 10~MHz & 9,5 a 9,7 y 7,3 a 7,7~MHz & 6 \\
-Resistencia equivalente, bobina 1 & 1,1 a 3,3~k$\Omega$ con 300~µA & 1,36 a 2,25~k$\Omega$ & 37 \\
-Resistencia equivalente, bobina 2 & 2,1 a 6,5~k$\Omega$ con 150~µA & 2,16 a 6,24~k$\Omega$, con R2 & 37 \\
-Reloj & 1 a 16~MHz, 40 a 60\,\%, flanco menor que 5~ns & 16~MHz & 6 \\
-Reloj contra frecuencia medida & más de 4 veces & 6,6, dividiendo por 4 & 37, 38 \\
-Tiempo por lectura & $(55+16\cdot256)/f$ & 0,26~ms & 37 \\
-Un solo bus para los dos & una pata CSB por chip & CS1 y CS2 & 4 \\
-Capacitor en CLDO & 15~nF & 15~nF & 4 \\
-Capacitores en VDD & 1~µF y 0,1~µF & uno de cada uno por chip & 47 \\
-Capacitor de la bobina & pegado al chip & a 1~mm de las patas & 47 \\
-Alto máximo & 1,0~mm & entra con 0,5~mm de sobra & -- \\
+Alimentación & 2,7 a 3,6~V & 3,3~V \\
+Temperatura & $-$40 a 125~°C & $-$20 a 70~°C de ambiente \\
+Frecuencia de la bobina & hasta 10~MHz & 9,5 a 9,7 y 7,3 a 7,7~MHz \\
+Oscilación, bobina 1 & 0,6 a 1,8~V & 0,95 a 1,58~V con 551~µA \\
+Oscilación, bobina 2 & 0,6 a 1,8~V & 0,78 a 1,69~V con 342~µA y R2 de 6,8~k$\Omega$ \\
+Reloj externo & 40~MHz & 40~MHz, el mismo del microcontrolador \\
+Dirección I2C y apagado & no dejar sueltos & a masa: dirección 0x2A, siempre encendido \\
+SDA y SCL & con resistencia a 3,3~V & 2,2~k$\Omega$ \\
+Alto máximo & 0,8~mm & entra con 0,7~mm de sobra \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Resistencia equivalente.} No es la del cable, que es de pocos ohm. Es $(\omega L)^2/R$: en resonancia, una bobina chica vista desde el chip parece de miles de ohm.
-  \item \textbf{R2, de 20~k$\Omega$, va en paralelo con la bobina 2.} Sola variaba de 2,4 a 9,1~k$\Omega$ y se salía del rango. Quedan 3\,\% de margen abajo y 4\,\% arriba, con el acero supuesto: \textbf{medirlo en banco}. Si se pasa, se cambia la corriente por programa.
-  \item \textbf{La bobina 1 queda a 3\,\% del límite de 10~MHz.} Las pistas y las patas suman capacidad y la bajan. Si en banco se acerca, subir C11.
-  \item \textbf{Frecuencias distintas.} Las bobinas comparten parte del campo. Separadas 2~MHz no deberían engancharse. \textbf{Es lo primero a ensayar.}
-  \item \textbf{Es SPI, no I2C.} El chip no tiene dirección. Los dos comparten reloj, entrada y salida, y cada uno tiene su cable de selección (CS1 y CS2). Con 3,3~V y masa son 7 cables.
+  \item \textbf{R2, de 6,8~k$\Omega$, va en paralelo con la bobina 2} para mantener la oscilación en rango. Se calculó con el acero supuesto: \textbf{medirlo en banco}. Si se pasa, se cambia la corriente por programa.
+  \item \textbf{La bobina 1 queda a 3\,\% del límite de 10~MHz.} Las pistas y las patas suman capacidad y la bajan. Si en banco se acerca, subir C1.
+  \item \textbf{El reloj de 40~MHz dividido por 5 da 8~MHz,} cerca de la bobina 2. TI avisa que cerca de esas fracciones el chip se puede enganchar: controlarlo en banco.
 \end{itemize}
 
-\subsection{Circuito, placa y programación}
+\subsection{Electrónica del módulo}
 \begin{figure}[H]\centering
-\includegraphics[width=0.86\linewidth]{fig_circuito.png}
-\caption{Circuito completo.}
+\includegraphics[width=\linewidth]{fig_circuito.png}
+\caption{Qué hay en cada placa y cómo se conectan. De la placa delantera a la de potencia van 7 cables, por el canal del chasis. Del módulo salen 4.}
 \end{figure}
+
+\begin{itemize}
+  \item \textbf{Todo con el mismo reloj.} El microcontrolador lee el balancín, la aceleración y el sonido, dispara el solenoide y lo corta. Graba el golpe y después lo manda: unos 20~kB.
+  \item \textbf{CAN, el mismo de los EPOS4.} 20~kB tardan unos 0,6~s a 500~kbit/s y 3~s a 100~kbit/s. Mandando solo los resultados, pocos milisegundos. Usar mensajes de baja prioridad y CAN clásico. \textbf{Falta saber a qué velocidad está el bus.}
+  \item \textbf{Corriente regulable.} El DRV8876 regula la corriente que le pide el microcontrolador, hasta 2~A. Así se baja la energía donde la nota MC013 pide golpes de unos 5~mJ. Si el microcontrolador se reinicia, el disparo queda en cero.
+  \item \textbf{Límite de tiempo sin programa.} R5 y C12 cargan una compuerta que corta el disparo. Da 41 a 60~ms con valores nominales y no menos de 33 si el capacitor pierde un 20\,\%.
+  \item \textbf{Al cortar, la bobina devuelve energía a los 28~V.} El DRV8876 admite 37~V y se rompe a 40. El capacitor del módulo (10~µF) no alcanza solo: \textbf{poner 330~µF o más, de 50~V, en la entrada de 28~V del lado de la Kria}, a 200~mm. Falta medir la inductancia del solenoide para confirmarlo. D1 protege contra picos cortos.
+  \item \textbf{Acelerómetro y micrófono} entran por un cable plano de 8 pistas. El ADXL382 lo eligió la nota MC013; el micrófono falta elegirlo. Se previó uno analógico diferencial.
+  \item \textbf{Terminación del CAN.} El módulo no lleva la resistencia de 120~$\Omega$: va solo en las dos puntas del bus.
+\end{itemize}
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{fig_inductivo.png}
-\caption{Placa terminada, vista del lado del robot, en mm. Los círculos grises son agujeros que unen capas. No se dibuja el plano de masa de la capa 5, debajo de los chips.}
+\caption{Placa delantera, vista del lado del robot, en mm. Los círculos grises son agujeros que unen capas. No se dibuja el plano de masa de la capa 5.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\linewidth]{fig_potencia.png}
+\caption{Placa de potencia, de \o11,8~mm, sus dos caras. Las capas internas llevan masa y 28~V.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{fig_tapa.png}
+\caption{Tapa cortada al medio. Adelante, maciza, con el tope del émbolo y el perno. Atrás, el bolsillo con la placa de potencia. La placa entra desde abajo antes de montar la tapa; dentro del chasis no puede salir.}
 \end{figure}
 
 \begin{table}[H]\centering\small
-\caption{Componentes de cada módulo.}
+\caption{Componentes de cada módulo. Los pasivos son 0402 salvo que se indique.}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{l l l}
 \toprule
-U1, U2 & LDC1101DRCR & VSON de 10 patas, 3~$\times$~3~mm \\
-Y1 & oscilador de 16~MHz, 3,3~V, $-$40 a 85~°C & 2,0~$\times$~1,6~mm, frecuencia fija \\
-C11 / C21 & 130 / 82~pF & 0402, C0G, 1\,\% \\
-C13, C23 & 15~nF & 0402, X7R \\
-C12, C22, C5 & 100~nF & 0402, X7R \\
-C14, C24 & 1~µF & 0402, X7R \\
-R1 & 33~$\Omega$ & 0402 \\
-R2 & 20~k$\Omega$ & 0402, 1\,\% \\
-Tornillos & 2, M1,2~$\times$~3, DIN 84 & acero inoxidable \\
-Cable & 7 hilos de hasta 0,3~mm con la aislación, PTFE & \\
+\multicolumn{3}{l}{\textbf{Placa delantera}} \\
+U1 & LDC1612DNTR & sensor de las dos bobinas, 4~$\times$~4~mm \\
+U2 & STM32G431KBU6 & microcontrolador, 5~$\times$~5~mm; pedir el grado de temperatura al comprar \\
+Y1 & oscilador de 40~MHz, 3,3~V, $-$40 a 85~°C & 2,0~$\times$~1,6~mm \\
+C1 / C2 & 130 / 82~pF, C0G, 1\,\% & de las bobinas \\
+R1 / R2 / R3, R4 & 33~$\Omega$ / 6,8~k$\Omega$ 1\,\% / 2,2~k$\Omega$ & reloj, bobina 2, I2C \\
+C3, C5, C7, C8, C9 / C4, C6 & 100~nF / 1~µF, X7R & alimentación \\
 \midrule
-Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más & pista 0,1~mm, separación 0,1~mm \\
-Agujeros & 0,2~mm, corona de 0,45~mm & pasantes \\
-Bobina 1 & 30 vueltas, 5 por capa, de 0 a 43° & 2,1 a 2,2~µH \\
-Bobina 2 & 36 vueltas, 6 por capa, de 48 a 143° & 5,2 a 5,9~µH \\
+\multicolumn{3}{l}{\textbf{Placa de potencia}} \\
+U3 & DRV8876RGTR & manejo del solenoide, 3~$\times$~3~mm \\
+U4 & TCAN3413DDFR & CAN, 3,3~V \\
+U5 / L1 & LMR36503RFRPER / 33~µH, 3~$\times$~3~mm & fuente de 28 a 3,3~V, 1~MHz \\
+U6 & SN74LVC1G97DCKR & compuerta del límite de tiempo \\
+D1 & SMF28A & protección de la entrada \\
+C7 / C8 & 10~µF, 50~V, 1210 / 22~µF, 6,3~V, 0805 & entrada y salida; C7 de hasta 2,5~mm de alto \\
+C1, C4 / C10 / C2, C9, C11 / C3, C12 & 100~nF, 50~V / 22~nF, 50~V / 100~nF / 1~µF & \\
+R1 / R2 / R3 / R5 / R6 & 43,2 / 100 / 1,65 / 62 / 100~k$\Omega$ & R1 a R3, 1\,\% \\
+\midrule
+\multicolumn{3}{l}{\textbf{Las dos}} \\
+Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más & pista y separación 0,1~mm; agujeros de 0,2 \\
+Bobina 1 / 2 & 30 vueltas, de 0 a 43° / 36 vueltas, de 48 a 143° & 2,1 a 2,2 / 5,2 a 5,9~µH \\
+Tornillos & 2, M1,2~$\times$~3, DIN 84 & acero inoxidable, en la delantera \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Archivos listos para cotizar} en \texttt{cad/inductivo/placa}: proyecto de KiCad, gerbers, taladrado y posiciones. El control de reglas de KiCad da 0 errores y 0 conexiones faltantes; quedan 25 avisos porque las huellas no vienen de una biblioteca. Las patas se compararon con la página 4 de la hoja.
+  \item \textbf{Archivos para cotizar} en \texttt{cad/inductivo/placa} y \texttt{cad/inductivo/potencia}: proyecto de KiCad, gerbers, taladrado y posiciones. El control de reglas da 0 errores y 0 conexiones faltantes en las dos; quedan avisos porque las huellas no vienen de una biblioteca. La conexión de cada pata se comparó con las hojas de datos.
+  \item \textbf{Falta la revisión de un electrónico.} No se simuló la fuente, el calor del DRV8876 ni la compatibilidad electromagnética.
+  \item \textbf{Fijar las dos placas con resina blanda,} apta para $-$40~°C. La resina no las retiene: solo evita que vibren.
+  \item \textbf{Cable de 4 hilos:} falta definir cómo se lo sujeta para que un tirón no llegue a las soldaduras.
   \item \textbf{El fabricante} tiene que confirmar las 6 capas en 0,8~mm de espesor: una página de JLCPCB da 1,0~mm como mínimo.
 \end{itemize}
 
@@ -438,22 +465,23 @@ Cobre al borde & 0,2 & 0,2 & fabricante \\
 \end{itemize}
 
 \begin{table}[H]\centering\small
-\caption{Programación, por SPI, cada vez que se enciende. Los dos chips iguales, salvo 0x01.}
+\caption{Programación del LDC1612, por I2C, cada vez que se enciende (hoja SNOSCY9A, registros y tabla 42).}
 \begin{tabular}{l l l}
 \toprule
 Registro & Valor & Qué hace \\
 \midrule
-0x01 & 06h en U1, 05h en U2 & corriente de la bobina: 300 y 150~µA \\
-0x04 & E3h & frecuencia mínima esperada: 4~MHz \\
-0x05, 0x0C & 01h & medir solo inductancia \\
-0x30, 0x31 & 00h, 01h & 256 cuentas: 0,26~ms por lectura \\
-0x34 & 02h & divide por 4 la frecuencia de la bobina \\
-0x0B & 00h & arranca; va al final \\
+0x08, 0x09 & 02E4h & 740 cuentas: 0,296~ms por bobina \\
+0x10, 0x11 & 000Ah & 4~µs de arranque de cada bobina \\
+0x14 / 0x15 & 2001h / 1001h & divide por 2 la bobina 1, que pasa de 8,75~MHz; la 2 directa \\
+0x19 & 0001h & avisa por INTB que hay lectura \\
+0x1E / 0x1F & C000h / A800h & corriente: 551 y 342~µA \\
+0x1B & 820Dh & alterna las dos bobinas; filtro de 10~MHz \\
+0x1A & 1601h & corriente fija, reloj externo y arranque; va al final \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Comprobar primero que 0x3F devuelva D4h. En cada lectura se leen 0x38, 0x39 y 0x3A, en ese orden. Si da FFFFFFh, la bobina no oscila. Los dos chips usan el mismo reloj: miden siempre con el mismo desfase, de pocos µs.
+Comprobar primero que 0x7F devuelva 3055h. En cada lectura se leen 0x00 a 0x03, en ese orden. Los cuatro bits altos de 0x00 y 0x02 avisan errores. Un par completo sale cada 0,60~ms.
 
 \subsection{Error de velocidad y temperatura}
 \begin{table}[H]\centering\small
@@ -558,9 +586,9 @@ Resorte & sin cambio apreciable & sin cambio apreciable \\
 \toprule
 Chip & Dato que decide & Resultado \\
 \midrule
-\textbf{TI LDC1612} & 2 bobinas, 28 bits, 4,1 mil lecturas/s, I2C & \textbf{el mejor} \\
+\textbf{TI LDC1612} & 2 bobinas, 28 bits, 4,1 mil lecturas/s, I2C & \textbf{adoptado} \\
 TI LDC1312 & 2 bobinas, 12 a 16 bits, 13,3 mil lecturas/s, I2C & sirve, más ruido; mismas patas que el LDC1612 \\
-TI LDC1101 & 1 bobina, 24 bits, hasta 184 mil lecturas/s, SPI & sirve de a dos; es lo dibujado \\
+TI LDC1101 & 1 bobina, 24 bits, hasta 184 mil lecturas/s, SPI & sirve de a dos; fue el diseño anterior \\
 TI LDC2112/2114, LDC3114 & 80 y 160 lecturas/s & lentos \\
 TI LDC0851 & salida de interruptor & no mide posición \\
 TI LDC1000/1041/1051 & 1 bobina, hasta 5~MHz & anteriores al LDC1101 \\
@@ -572,15 +600,15 @@ Renesas IPS2200 & discontinuado & no \\
 \end{tabular}}
 \end{table}
 \begin{itemize}
-  \item \textbf{El LDC1612 puede con estas bobinas.} Admite hasta 10~MHz y 1~a~100~k$\Omega$. La oscilación tiene que quedar entre 0,6 y 1,8~V: la bobina 1 da 1,1 a 1,8~V con 0,63~mA. La 2 daría 0,62~V, muy justo; bajando R2 de 20 a 6,8~k$\Omega$ da 0,8 a 1,8~V.
+  \item \textbf{El LDC1612 puede con estas bobinas.} Admite hasta 10~MHz y 1~a~100~k$\Omega$. La oscilación tiene que quedar entre 0,6 y 1,8~V, y queda con las corrientes de la tabla de programación y R2 de 6,8~k$\Omega$.
   \item \textbf{Mide una bobina por vez,} con media lectura de desfase. Es conocido, está en la simulación y se corrige en el ajuste.
-  \item \textbf{Lo que lo limita es el I2C de 400~kHz:} leer las dos bobinas ocupa unos 0,48~ms. Conviene pedir una lectura cada 0,6~ms, que da lo mismo. Necesita el microcontrolador al lado y un reloj externo de 40~MHz.
+  \item \textbf{Lo que lo limita es el I2C de 400~kHz:} leer las dos bobinas ocupa unos 0,48~ms. Conviene pedir una lectura cada 0,6~ms, que da lo mismo. Por eso el microcontrolador va al lado.
   \item \textbf{Seguro:} si hiciera falta más velocidad, el LDC1312 entra en el mismo lugar.
 \end{itemize}
 
 \subsection{Por qué inductivo con dos bobinas simples}
 \begin{table}[H]\centering\small
-\caption{Comparación, todo simulado. Errores de velocidad. El ruido es el de una cuenta simple entre dos lecturas, conservadora; con el ajuste completo baja a menos de 1\,\%.}
+\caption{Comparación hecha con el diseño anterior, de dos LDC1101, todo simulado. Errores de velocidad. El ruido es el de una cuenta simple entre dos lecturas, conservadora; con el ajuste completo baja a menos de 1\,\%.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{l l l l l}
 \toprule
@@ -603,34 +631,30 @@ Campo del solenoide & no simulado & no simulado & no simulado & \textbf{10 a 20\
 \end{tabular}}
 \end{table}
 \begin{itemize}
-  \item \textbf{Se eligió la más fácil que alcanza la precisión:} se programa por SPI, no se graba y la lectura es digital. Usa 25° a 40° de giro antes del golpe.
+  \item \textbf{Se eligió la más fácil que alcanza la precisión:} se programa al encender, no se graba y la lectura es digital. Usa 25° a 40° de giro antes del golpe.
   \item \textbf{El IPS2550 queda como alternativa} si hace falta medir más cerca del golpe. Su placa y sus cuentas están en \texttt{cad/inductivo}.
   \item \textbf{Por qué no el imán.} A 40~W escapan del solenoide 1 a 3~mT hasta el sensor, según una cuenta con medidas internas supuestas (\texttt{cad/iman}), y el émbolo sigue empujando hasta el golpe.
   \item \textbf{Por qué no uno por lado.} Mide un poco mejor, pero pide dos placas y debilita la pared maciza.
 \end{itemize}
 
-\subsection{Cables que salen del módulo: propuesta}
-El módulo va a llevar además un acelerómetro en el palpador, un micrófono y el disparo del solenoide.
-
+\subsection{Por qué 4 cables y un microcontrolador}
 \begin{table}[H]\centering\small
-\caption{Cables con todo incluido. Todavía sin diseñar.}
+\caption{Cables con todo incluido.}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{l c l}
 \toprule
 Estrategia & Cables & Qué lleva \\
 \midrule
-Como está, sumando los otros sensores & 12 & 7 de hoy, 1 del acelerómetro, 2 del micrófono y 2 del solenoide \\
-Sensores analógicos y un conversor en el módulo & 8 & alimentación (2), SPI (4) y solenoide (2) \\
-\textbf{Microcontrolador en el módulo, solenoide manejado desde afuera} & \textbf{6} & alimentación (2), par RS-485 (2) y solenoide (2) \\
-Microcontrolador y manejo del solenoide en el módulo & 4 & 28~V, masa y par RS-485 \\
+Sin microcontrolador, solenoide manejado desde afuera & unos 12 & alimentación, un bus por cada sensor y solenoide \\
+Sin microcontrolador, lo mínimo & 8 & alimentación (2), I2C (2), audio digital (3) y disparo (1) \\
+Con microcontrolador, solenoide manejado desde afuera & 6 & alimentación (2), datos (2) y solenoide (2) \\
+\textbf{Con microcontrolador y todo adentro} & \textbf{4} & 28~V, masa y par CAN \\
 \bottomrule
 \end{tabular}}
 \end{table}
 \begin{itemize}
-  \item \textbf{Recomendada para el primer prototipo: la de 6.} El manejo del solenoide queda junto a la Kria, a 200~mm, fuera del módulo. Las señales chicas no salen del módulo, y el par diferencial tolera mejor el pulso de 2~A.
-  \item \textbf{El micrófono, el golpe y el ángulo quedan con el mismo reloj,} porque los lee el mismo chip.
-  \item \textbf{No hace falta un enlace rápido.} Se graba el golpe y se manda después: 100~ms son unos 17~kB (ángulo 24~kB/s, un eje de aceleración 53 y sonido 96).
-  \item \textbf{Falta comprobar} el lugar: entrar el microcontrolador y el RS-485 junto al sensor.
+  \item \textbf{Un solo bus con direcciones no alcanza.} El LDC1612 habla solo I2C y lo ocupa casi entero; el acelerómetro a plena velocidad no entra ahí, y los micrófonos MEMS vistos son analógicos o de audio digital.
+  \item \textbf{CAN en vez de RS-485.} La Kria ya lo tiene en uso, detecta errores y reenvía solo.
 \end{itemize}
 
 \subsection{Riesgos y ensayos antes de mecanizar}
@@ -641,12 +665,13 @@ Microcontrolador y manejo del solenoide en el módulo & 4 & 28~V, masa y par RS-
 \toprule
  & Ensayo & Sigue si \\
 \midrule
-1 & Kit LDC1101EVM: leer y programar los registros de la tabla & una lectura cada 0,26~ms \\
-2 & Placa propia: leer una bobina con la otra apagada y encendida & cambia menos de 0,01\,\% \\
+1 & Kit LDC1612EVM: leer las dos bobinas & un par cada 0,6~ms \\
+2 & Placa propia: medir la oscilación de cada bobina en todo el giro & entre 0,6 y 1,8~V \\
 3 & Con el balancín a mano, de 33° a $-$31° & ruido menor que 0,2° \\
-4 & Solenoide disparando al lado & no cambia la lectura \\
-5 & Lo mismo a $-$20 y a 70~°C, con arranque en frío & error de velocidad menor que 2\,\% \\
-6 & Golpes contra una pieza de $e$ conocido & $e$ con 5\,\% de error o menos \\
+4 & Solenoide disparando, con la corriente regulada & no cambia la lectura \\
+5 & Corte a plena corriente, con los 330~µF puestos & los 28~V no pasan de 35~V \\
+6 & Lo mismo a $-$20 y a 70~°C, con arranque en frío & error de velocidad menor que 2\,\% \\
+7 & Golpes contra una pieza de $e$ conocido & $e$ con 5\,\% de error o menos \\
 \bottomrule
 \end{tabular}}
 \end{table}

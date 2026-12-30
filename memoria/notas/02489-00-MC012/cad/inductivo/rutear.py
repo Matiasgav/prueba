@@ -2,13 +2,14 @@
 import os,heapq,json,math,numpy as np,itertools,sys
 from dos_bobinas import B,pol,LineString,SAL,RV,RL; from placa_datos import P
 from shapely.geometry import box,Point,Polygon; from shapely.ops import unary_union; import shapely
-H=.1; X0,Z0=4.,-1.; NX,NZ=128,109; SEP=.1; ZC=box(7.0,1.5,16.4,9.5)
+H=.1; X0,Z0=4.,-1.; NX,NZ=177,118; SEP=.1
 gx,gz=np.meshgrid(X0+H*np.arange(NX),Z0+H*np.arange(NZ),indexing='ij'); PT=shapely.points(gx,gz)
 def tramo(t,a,m,b,n=24):       # recta, o arco por tres puntos
     if t=='LINE': return [a,b]
     (x1,y1),(x2,y2),(x3,y3)=a,m,b; g=2*(x1*(y2-y3)+x2*(y3-y1)+x3*(y1-y2)); s1,s2,s3=x1*x1+y1*y1,x2*x2+y2*y2,x3*x3+y3*y3; cx=(s1*(y2-y3)+s2*(y3-y1)+s3*(y1-y2))/g; cy=(s1*(x3-x2)+s2*(x1-x3)+s3*(x2-x1))/g; r=math.hypot(x1-cx,y1-cy)
     A=[math.atan2(y-cy,x-cx) for x,y in(a,m,b)]; u=np.unwrap(A); return [(cx+r*math.cos(k),cy+r*math.sin(k)) for k in np.linspace(u[0],u[2],n)]
 J=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/placa/borde.json')); BORDE=Polygon([p for e in J['borde'] for p in tramo(*e)[:-1]]).buffer(0)
+TORN=unary_union([Point(p).buffer(.65) for p in J['tornillos']]); BORDE=BORDE.difference(TORN); ZC=box(7.0,-.1,21.5,10.7).intersection(BORDE.buffer(-.25))      # zona del plano de masa
 cobre=[]              # (capas, red, forma)
 for i in B:
     pis,vs=B[i]
@@ -30,7 +31,7 @@ def dist0():           # distancia de cada punto al cobre de cada red, por capa
     return d
 FIJOS=[(0,v) for i in B for v in B[i][1]]; ACT=[]
 D0=dist0(); PAD=unary_union([f for c,r,f in cobre if len(c)==1 and c[0]==6 and .05<f.area<3 and r not in()]); DPAD=shapely.distance(PAD,PT)
-zc5=shapely.contains(ZC.buffer(.15),PT); BASE=dentro&lejos
+zc5=shapely.contains(ZC.buffer(.15),PT); BASE=dentro&lejos; CAB=shapely.distance(TORN,PT)>=.65      # la cabeza del tornillo no pisa pistas
 def suma(d,capas,red,f):
     x0,z0,x1,z1=f.bounds; m=1.2; i0,i1=max(0,int((x0-m-X0)/H)),int((x1+m-X0)/H)+2; j0,j1=max(0,int((z0-m-Z0)/H)),int((z1+m-Z0)/H)+2; q=shapely.distance(f,PT[i0:i1,j0:j1])
     for l in capas:
@@ -40,7 +41,7 @@ def mapas(red,d):
     AG=[*FIJOS,*ACT]
     L=np.zeros((7,NX,NZ),bool); V=BASE&dvia&(DPAD>=.25)
     for l in range(1,7):
-        o=[v for (c,r),v in d.items() if c==l and r!=red]; m=np.min(o,0) if o else np.full(PT.shape,9.); L[l]=BASE&(m>=.05+SEP-1e-6); V&=m>=.225+SEP-1e-6
+        o=[v for (c,r),v in d.items() if c==l and r!=red]; m=np.min(o,0) if o else np.full(PT.shape,9.); L[l]=BASE&(m>=.05+SEP-1e-6)&(CAB if l==6 else True); V&=m>=.225+SEP-1e-6
         if l==5 and red!='GND': L[l]&=~zc5
     for r_,v in AG: e=np.hypot(gx-v[0],gz-v[1]); V&=(e>=.56)|(e<1e-6)
     return L,V
@@ -61,9 +62,6 @@ def buscar(red,ori,des,L,V):
 cel=lambda f,l,L:[(m,int(x),int(z)) for m in(range(1,7) if l==0 else(l,)) for x,z in np.argwhere(shapely.contains(f.buffer(.02),PT)&L[m])]
 def correr(orden):
     d=dict(D0); pistas=[]; ag=[]; mal=[]; ACT[:]=[]; TT={r:list(t) for r,t in term.items()}
-    for u in('U1','U2'):       # salida de las patas digitales: pista corta y agujero, escalonados
-        for i,(k,px,pz,_,_,r) in enumerate(P[u][6][:5]):
-            v=((12.9,13.4)[i%2],pz); f=Point(v).buffer(.225); pistas.append((r,6,[(px,pz),v])); ag.append((r,v)); ACT.append((r,v)); suma(d,range(1,7),r,f); suma(d,(6,),r,LineString([(px,pz),v]).buffer(.05)); q=next(t for t in TT[r] if t[1].contains(Point(px,pz))); TT[r][TT[r].index(q)]=(0,Point(v).buffer(.06))
     for red in orden:
         T=list(TT[red]); L,V=mapas(red,d)
         for l,f in T: L[l if l else slice(1,7)]|=shapely.contains(f.buffer(.02),PT)
@@ -89,8 +87,8 @@ def correr(orden):
     return mal,pistas,ag
 if __name__=='__main__':
     import random; semilla=int(sys.argv[1]) if len(sys.argv)>1 else 0; R=random.Random(semilla); best=None
-    import time; t0=time.time(); orden=['B1','A1','B2','A2','LDO1','LDO2','CLK','CKO','SCLK','SDI','SDO','CS1','CS2','VDD','GND']; k=0
-    if semilla: x=orden[6:]; R.shuffle(x); orden=orden[:6]+x
+    import time; t0=time.time(); orden=['B1','A1','B2','A2','CKO','CK','INTB','SCL','SDA','MICP','MICN','IS','CS','SCLK','SDI','SDO','CTX','CRX','EN','IREF','NRST','SWDIO','SWCLK','VDD','GND']; k=0
+    if semilla: x=orden[4:]; R.shuffle(x); orden=orden[:4]+x
     while time.time()-t0<float(sys.argv[2] if len(sys.argv)>2 else 80):
         r=correr(orden); k+=1
         if best is None or (len(r[0]),len(r[2]))<(len(best[0]),len(best[2])): best=r; print(semilla,k,round(time.time()-t0),'sin unir',[(n,float(a),float(b)) for n,(a,b) in r[0]],'agujeros',len(r[2]),flush=True)

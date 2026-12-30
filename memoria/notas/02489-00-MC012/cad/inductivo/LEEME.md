@@ -1,10 +1,13 @@
 # Sensor inductivo
-## Diseño adoptado: dos LDC1101 en una placa (numpy, scipy, shapely, matplotlib y KiCad 7)
-1. `dos_bobinas.py`: pistas de las dos bobinas y control de separaciones. `placa_datos.py`: componentes, patas y posiciones.
-2. `borde.py`: contorno y tornillos, tomados de `../conjunto.py`. `rutear.py 0..3 [segundos]` en paralelo, y después `armar.py`: une todo y escribe `placa/rutas.json`.
-3. `/usr/bin/python3 kicad.py -f`: arma `placa/sensor.kicad_pcb`, corre el control de reglas (`placa/control.txt`) y exporta `placa/gerber`. Los 25 avisos son huellas sin biblioteca.
+## Diseño adoptado: LDC1612 y microcontrolador adelante, potencia y CAN atrás (numpy, scipy, shapely, matplotlib y KiCad 7)
+1. `dos_bobinas.py`: pistas de las dos bobinas y control de separaciones. `placa_datos.py`: componentes, patas y posiciones de la placa delantera.
+2. `borde.py`: contorno y tornillos, tomados de `../conjunto.py`. `rutear.py 0..3 50` en paralelo, y después `armar.py`: une todo y escribe `placa/rutas.json`.
+3. `/usr/bin/python3 kicad.py -f`: arma `placa/sensor.kicad_pcb`, corre el control de reglas (`placa/control.txt`) y exporta `placa/gerber`. Los avisos son huellas sin biblioteca.
+   Placa de potencia: `potencia_datos.py` (componentes y pistas fijas), `rutear_potencia.py 0..3 54` y `/usr/bin/python3 kicad_potencia.py -f`; todo queda en `potencia/`.
 4. `figuras.py` y, después de `reales.py 0`, `senal.py`: figuras de la nota.
 5. `reales.py 0..4` en paralelo y `reales_errores.py`: errores de ángulo y velocidad, ruido y temperatura. `reales.py 5 9.46`, `reales.py 6 7.26` y `reales.py 6 7.7` (sin R2, que va en paralelo): resistencia equivalente de cada bobina, de -20 a 70 °C. `golpe.py`: golpe completo simulado con cada chip (usa rea_0.npz y rea_1.npz; por ejemplo `golpe.py 20 5 corte=2 ruido=3`).
+
+   Las bobinas y su simulación son las del diseño anterior, con dos LDC1101: no cambiaron de forma.
 
 ## Alternativa: IPS2550
 Orden (python con numpy, scipy, shapely, ezdxf, matplotlib):
@@ -19,4 +22,4 @@ Orden (python con numpy, scipy, shapely, ezdxf, matplotlib):
 Modelo (`sim.py`): metales como chapas con flujo normal nulo; acero con impedancia de superficie a 4,5 MHz (permeabilidad relativa 100, resistividad 2,5e-7 ohm m, supuestas). Validado al 3 % con la fórmula de una espira frente a una chapa.
 Tensión de la emisora: 4/pi por corriente por resistencia equivalente; supuesto, coincide con los límites de la hoja. Factor 10 entre la corriente de referencia (registro 0x07) y la de la emisora: deducido de 2016 uA y 20 mA máximos.
 
-Fuentes: hoja del IPS2550 https://www.renesas.com/us/en/document/dst/ips2550-datasheet ; manual de programación https://www.renesas.com/document/man/ips2550-programming-guide ; guía de bobinas con blindaje R36AN0026EE0100 (Renesas); LDC1101 https://www.ti.com/lit/ds/symlink/ldc1101.pdf ; TMAG6180-Q1 https://www.ti.com/lit/ds/symlink/tmag6180-q1.pdf ; solenoide, 130 °C máximo en la bobina https://www.farnell.com/datasheets/3208119.pdf
+Fuentes: LDC1612 https://www.ti.com/lit/ds/symlink/ldc1612.pdf ; hoja del IPS2550 https://www.renesas.com/us/en/document/dst/ips2550-datasheet ; manual de programación https://www.renesas.com/document/man/ips2550-programming-guide ; guía de bobinas con blindaje R36AN0026EE0100 (Renesas); LDC1101 https://www.ti.com/lit/ds/symlink/ldc1101.pdf ; TMAG6180-Q1 https://www.ti.com/lit/ds/symlink/tmag6180-q1.pdf ; solenoide, 130 °C máximo en la bobina https://www.farnell.com/datasheets/3208119.pdf
