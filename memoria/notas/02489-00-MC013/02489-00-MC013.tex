@@ -129,8 +129,11 @@
 \section{Resultados}
 \begin{itemize}
   \item \textbf{Hay un palpador que entra en 30~$\times$~14~$\times$~14~mm y cumple lo pedido.} Es un brazo de aluminio que pivotea, con el sensor sobre la punta. Está calculado y modelado en 3D; \textbf{nada se probó en banco}.
-  \item \textbf{Escala fina de 0 a 100, con error de $\pm$5 puntos.} El 0 puede ponerse en 0,04~MPa: el 6\,\% de la presión de una cuña ajustada (0,7~MPa). Todo lo más suelto se informa como 0. Es el diseño con filtro (sección~\ref{escala}).
-  \item \textbf{Sin filtro y sin despegue, lo más suelto que entra es 0,2~MPa} (29\,\%), con golpe de 2,5~mJ y punta rígida de 4~g. Pero ahí la escala deja de ser fina: entre 0,3 y 0,7~MPa la lectura cambia lo mismo que su error. \textbf{El filtro queda.}
+  \item \textbf{Escala fina de 0 a 100, con error de $\pm$5 puntos a 5~mJ.} El 0 puede bajar hasta 0,04~MPa: el 6\,\% de la presión de una cuña ajustada (0,7~MPa). Todo lo más suelto se informa como 0. Es el diseño con filtro (sección~\ref{escala}).
+  \item \textbf{Ajustada: unos 0,7~MPa. Suelta: menos de 0,15~MPa.} Es el resorte ondulado de 0,8~mm comprimido al 80 y al 20\,\%. Con el de 0,9~mm son unos 1,0 y 0,3~MPa: falta saber cuál lleva este generador (sección~\ref{niveles}).
+  \item \textbf{Con el 0 en 0,15~MPa el error es de unos $\pm$10 puntos,} porque el mismo error se reparte en menos recorrido.
+  \item \textbf{La energía del solenoide decide hasta dónde se gradúa.} A 40~W da 5,8~mJ a 3~mm, 8,2 a 5 y 16,9 a 10: con filtro se distingue hasta unos 0,55, 0,7 y 1~MPa.
+  \item \textbf{Sin filtro, a 40~W, la punta salta casi siempre:} solo se queda apoyada desde 0,4~MPa a 3~mm y 0,7~MPa a 5~mm; a 10~mm, nunca. Bajando a 2,5~mJ llega a 0,2~MPa, pero ya no gradúa. \textbf{El filtro queda.}
   \item \textbf{Cambia el sensor:} ADXL372, de $\pm$200~g. El de $\pm$60~g se saturaba y no dejaba bajar de 0,08~MPa.
   \item \textbf{Pivotante, no vertical.} En 14~mm de alto, una punta vertical que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Sirve solo si alcanza con 5~mm.
   \item \textbf{Avanza y retrocede.} Sube escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35.
@@ -182,7 +185,7 @@ Usar la placa existente & Un circuito flexible, soldado a la placa; un solo hilo
 \section{Retracción: vertical o pivotante}
 Se comparó hasta qué rozamiento sube cada opción un escalón, con el mismo rozamiento en la punta y en la guía. El metal sobre G11 seco o sucio puede llegar a 0,3.
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lccc@{}}\toprule
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}\toprule
 \textbf{Opción} & \textbf{Escalón 1~mm} & \textbf{3~mm} & \textbf{5~mm} \\\midrule
 Vertical, asoma 5~mm, guiada 8~mm & 0,28 & 0,33 & 0,41 \\
 Vertical, asoma 7~mm, guiada 6~mm & 0,21 & 0,25 & 0,31 \\
@@ -207,7 +210,46 @@ La escala va de suelta (0) a ajustada (100), y lo que está más suelto que el 0
   \caption{Izquierda, escala del diseño, a 3 y 10~mm. Derecha, lectura sin filtro con tres energías, a 3~mm. Barras: dispersión de las variantes. «Sin despegue»: menos del 1\,\% del tiempo en el aire.}
 \end{figure}
 
-\subsection{Con filtro: hasta 0,04~MPa}
+\subsection{Qué es suelta y qué es ajustada}\label{niveles}
+La presión de asiento es la que el resorte ondulado hace sobre la cuña. En servicio se controla por cuánto está comprimido, sobre 1,8~mm. La presión sale de la curva típica de Krempel que publica \href{https://irispower.com/wp-content/uploads/2023/07/Stator-Winding-Wedge-Tightness-Evaluation-on-Large-Hydro-Generators-Chichkin-IRMC-2022.pdf}{Chichkin (BC Hydro, IRMC 2022)}. Los demás datos son de \href{https://irispower.com/wp-content/uploads/2023/07/Ripple-Spring-Ageing-in-Hydro-Units-Drommi-IRMC-2023.pdf}{Drommi (EDF, IRMC 2023)}.
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{5.6cm}cccl@{}}\toprule
+\textbf{Estado} & \textbf{Compresión} & \textbf{Resorte 0,8~mm} & \textbf{Resorte 0,9~mm} & \textbf{Fuente} \\\midrule
+Ajustada, recién instalada & 75 a 80\,\% & 0,6 a 0,7~MPa & 0,9 a 1,2~MPa & Drommi \\
+«Suelta» según BC Hydro & menos de 70\,\% & 0,5~MPa & 0,95~MPa & Chichkin \\
+Después de 30 años, medido & 5 a 50\,\% & 0,04 a 0,35~MPa & 0,07 a 0,65~MPa & Drommi \\
+Mínimo a potencia nominal & 20\,\% & 0,15~MPa & 0,3~MPa & Drommi \\
+Sin presión o con juego & 0 & 0 & 0 & --- \\\bottomrule
+\end{tabular}
+\caption{Niveles de ajuste. Presiones leídas a ojo de la curva, $\pm$10\,\%; al 80\,\% Drommi da 0,6 y 0,9~MPa. El de 0,8~mm es el usual en hidro.}
+\end{table}
+\begin{itemize}
+  \item \textbf{Propuesta para el de 0,8~mm: 100 = 0,7~MPa y 0 = 0,15~MPa.} El 0 puede bajarse hasta 0,04 y así cubrir todo lo medido a los 30 años.
+  \item \textbf{Para el de 0,9~mm} el 100 iría en 1~MPa. Eso solo se gradúa con unos 17~mJ, es decir, con la cuña a 10~mm.
+  \item \textbf{El criterio de BC Hydro queda al límite:} entre 0,55 y 0,7~MPa la lectura cambia 0,4~dB a 5~mJ y 1,6~dB a 16,9~mJ, contra una dispersión de $\pm$1~dB.
+  \item \textbf{En cortocircuito} la barra empuja la cuña con 0,16~MPa según Chichkin y 0,5 según Drommi, en máquinas distintas.
+\end{itemize}
+
+\subsection{Energía del solenoide}
+La energía la pone el solenoide de la MC012. A 40~W y limpio da 5,8, 8,2 y 16,9~mJ con la cuña a 3, 5 y 10~mm; con polvo, 2,7~mJ a 3~mm.
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Golpe} & \textbf{Calculado con} & \textbf{Con filtro: gradúa hasta} & \textbf{Sin filtro: apoyada desde} \\\midrule
+3~mm, con polvo (2,7~mJ) & 2,5~mJ & unos 0,3~MPa & 0,2~MPa \\
+3~mm, 40~W (5,8~mJ) & 5~mJ & unos 0,55~MPa & 0,4~MPa \\
+5~mm, 40~W (8,2~mJ) & 8,2~mJ & unos 0,7~MPa & 0,7~MPa \\
+10~mm, 40~W (16,9~mJ) & 16,9~mJ & unos 1~MPa & nunca, hasta 1,2~MPa \\\bottomrule
+\end{tabular}
+\caption{Sin filtro: punta rígida de 4~g y 5~N, menos del 1\,\% del tiempo en el aire. Una corrida por presión.}
+\end{table}
+\begin{itemize}
+  \item \textbf{El golpe tiene que vencer la presión de asiento.} Hasta donde la vence, la lectura cambia; más arriba, todas las cuñas se leen iguales. El límite crece con la raíz de la energía.
+  \item \textbf{Sin filtro las dos cosas se pisan:} donde la lectura empieza a cambiar, la punta empieza a saltar.
+  \item \textbf{A 3~mm manda el solenoide:} con 5,8~mJ no se pasa de 0,55~MPa. Con polvo se cae a 0,3 y no llega a ver una cuña ajustada: hay que medir la energía y descartar los golpes débiles.
+  \item \textbf{A 10~mm y 16,9~mJ} las cuñas de 0,04~MPa pasan los 200~g: el 0 más bajo posible sube a 0,08~MPa.
+\end{itemize}
+
+\subsection{Con filtro: hasta 0,04~MPa, con 5~mJ}
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}lcc@{}}\toprule
 \textbf{Presión de asiento} & \textbf{Parte de la ajustada} & \textbf{Lectura en la escala} \\\midrule
@@ -232,7 +274,7 @@ Con 0,05~mm de juego & sin presión & $-$18 a $-$6: se informa 0 \\
 \subsection{Sin filtro}
 Punta de R~5~mm fija al brazo, con la fuerza máxima permitida (5~N). Cada energía se calculó con el modelo completo.
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lccc@{}}\toprule
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}\toprule
  & \textbf{1~mJ} & \textbf{2,5~mJ} & \textbf{5~mJ} \\\midrule
 Lo más suelto sin despegue, punta rígida de 4~g & 0,08~MPa & 0,20~MPa & 0,40~MPa \\
 Lo más suelto sin despegue, punta rígida de 2~g & 0,20~MPa & 0,30~MPa & no hay \\
@@ -252,7 +294,7 @@ Dispersión de una lectura & \multicolumn{3}{c}{$\pm$0,7 a $\pm$1,2~dB (calculad
 \end{itemize}
 
 \subsection{Conclusión}
-\textbf{Dejar el filtro.} Mantiene el contacto con 5~mJ, que es el golpe que hace falta para ver la presión de asiento. Lleva el 0 de 0,2 a 0,04~MPa: cinco veces más suelto. Los valores en MPa son del modelo; el 0 y el 100 definitivos se fijan con cuñas reales.
+\textbf{Dejar el filtro.} Mantiene el contacto con toda la energía del solenoide (hasta 2,5\,\% del tiempo en el aire a 16,9~mJ), que es la que hace falta para ver la presión de asiento. Lleva el 0 de 0,2 a 0,04~MPa: cinco veces más suelto. Los valores en MPa son del modelo; el 0 y el 100 definitivos se fijan con cuñas reales.
 \begin{figure}[H]\centering
   \includegraphics[width=\linewidth]{filtro.pdf}
   \caption{Los cinco niveles a 5~mJ, con punta de R~2~mm. «Apoyo liviano»: punta y sensor de 0,3~g sobre patas blandas, sin la araña. Peor caso entre 3 y 10~mm.}
@@ -274,7 +316,7 @@ Muy floja, con juego & 1,20 & 201 \\\bottomrule
 \begin{itemize}
   \item \textbf{No se despega con 5~mJ.} Con 10~mJ y defectos locales, el peor caso se separa 0,3\,\% del tiempo.
   \item \textbf{La escala depende de la altura de la cuña.} Hace falta una tabla por altura. La altura la da el ángulo del balancín en el golpe.
-  \item \textbf{Usar siempre 5~mJ y medir la energía de cada golpe.} Con menos se pierde escala; con 10~mJ la señal de las flojas satura.
+  \item \textbf{Usar la misma energía a cada altura y medirla en cada golpe.} El índice cambia con la energía aunque se lo divida por ella. La energía sale de la velocidad del balancín.
   \item \textbf{Muy ajustada y ajustada se confunden} siempre. Para eso, el rebote del balancín.
   \item \textbf{Vibración del chasis.} Atornillar el módulo firme al robot: con 20~mm/s que llegaran enteros al marco, ajustada y moderada se empiezan a juntar.
 \end{itemize}
@@ -366,7 +408,7 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 
 \section{Riesgos y orden de ensayo}\label{ensayos}
 \begin{enumerate}
-  \item \textbf{Cuñas reales con ajuste conocido,} golpeadas a 5~mJ. Ver si la cuña floja responde como en el modelo y elegir cuál es el 0 y cuál el 100. \textbf{Es lo primero.}
+  \item \textbf{Cuñas reales con ajuste conocido,} golpeadas con el solenoide. Ver si la cuña floja responde como en el modelo y elegir cuál es el 0 y cuál el 100. \textbf{Es lo primero.}
   \item \textbf{Lámina sola.} Medir fuerza y hundimiento: 8,7~N/mm. Hundirla hasta el fondo 100\,000 veces.
   \item \textbf{Lámina con sensor sobre un vibrador.} Buscar la resonancia: 1,9~kHz $\pm$10\,\%. Medir el amortiguamiento, que es un \textbf{supuesto} (0,5\,\%).
   \item \textbf{Flexible.} 100\,000 giros completos con los conductores en serie, midiendo resistencia.
@@ -383,6 +425,6 @@ Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \end{itemize}
 
 \section{Archivos}
-\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala.py}, \texttt{escala\_suelta.py}, \texttt{despegue.py} y \texttt{escala\_fig.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala.py}, \texttt{escala\_suelta.py}, \texttt{despegue.py}, \texttt{energia\_solenoide.py} y \texttt{escala\_fig.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}
