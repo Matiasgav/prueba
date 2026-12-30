@@ -66,7 +66,7 @@ if __name__=='__main__':
         sets=dict(O0=o1,O1=o2)
         if q=='brazo':
             
-            ce=lambda p,r:np.argsort(((X-np.array(p))**2).sum(1))[:r]; sets.update(CHIP=ce((P.XB+P.CD+1.25,0,P.ZL),20),PUN=ce((P.XB,P.YB,P.ZL),20)); d,o=ccx(X,e,(71.7e3,.33,rho),sets,'*STEP\n*FREQUENCY\n6,1.\n*NODE PRINT,NSET=N\nU\n*END STEP\n',ex)
+            ce=lambda p,r:np.argsort(((X-np.array(p))**2).sum(1))[:r]; sets.update(CHIP=ce((P.XB+P.CD+P.CX,0,P.ZL),20),PUN=ce((P.XB,P.YB,P.ZL),20)); d,o=ccx(X,e,(71.7e3,.33,rho),sets,'*STEP\n*FREQUENCY\n6,1.\n*NODE PRINT,NSET=N\nU\n*END STEP\n',ex)
             bl=[];b=None
             for l in dat(d).split('\n'):
                 if 'displacements' in l: b=[]; bl.append(b)

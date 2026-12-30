@@ -1,6 +1,6 @@
 """Resorte de torsión del palpador: fuerza en la punta según la altura de la cuña y tensión del alambre (Shigley 8.ª ed., sección 10-12: ec. 10-43, 10-44, 10-48 y 10-51; tablas 10-4 y 10-5)."""
 import math,json,os,sys,numpy as np,perfil as F
-d=.90; D=5.0; E=196.5e3; T10=55.; NV=8.3      # alambre de piano, diámetro medio, par con la cuña a 10 mm, vueltas con la cuña a 10 mm
+d=.90; D=5.0; E=196.5e3; T10=50.; NV=8.3      # alambre de piano, diámetro medio, par con la cuña a 10 mm, vueltas con la cuña a 10 mm
 def datos(d=d,D=D,T10=T10,lA=5.,lB=5.5):
     Na=NV+(lA+lB)/(3*math.pi*D); k=E*d**4/(10.8*D*Na)/(2*math.pi); C=D/d; Ki=(4*C*C-C-1)/(4*C*(C-1)); Sut=2211/d**.145
     par=lambda t:T10+k*(F.giro(10)-t); sig=lambda T:Ki*32*T/(math.pi*d**3); return dict(k=k,Na=Na,Ki=Ki,Sut=Sut,par=par,sig=sig)

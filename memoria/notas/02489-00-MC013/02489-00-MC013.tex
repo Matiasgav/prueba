@@ -128,36 +128,34 @@
 
 \section{Resultados}
 \begin{itemize}
-  \item \textbf{Hay un mecanismo que entra en 30~$\times$~14~$\times$~14~mm y cumple lo pedido, con un punto justo: los escalones de 5~mm.} Con la cuña a 8--10~mm solo los sube si el rozamiento es menor que 0,20; los de 4~mm, sin problema. Es un brazo basculante de aluminio con patín curvo. Va a continuación del balancín (MC012), sin tocar su mecanismo. Está calculado y modelado en 3D; \textbf{nada se probó en banco}.
-  \item \textbf{Recorrido: 11~mm desde el ras de la cara.} Trabaja con la cuña a 3--10~mm. Se retrae entero en el chasis.
-  \item \textbf{Fuerza sobre la cuña: 3,4~N a 10~mm y 3,7~N a 3~mm.} El máximo es 4,0~N, al ras. El límite pedido era 5~N.
-  \item \textbf{No se despega.} Con el golpe de 5~mJ la fuerza de contacto nunca baja de 0,5~N en los cinco niveles de ajuste. Con 10~mJ y con defectos locales extremos, el peor caso se separa 0,2\,\% del tiempo.
-  \item \textbf{El acelerómetro no va en el brazo, sino sobre la punta,} en un marco de 0,26~g sostenido por una lámina de acero. En el brazo la señal daba 1~g y la vibración del chasis la tapaba. En el marco da 10 a 24~g en las cuñas ajustadas y moderadas.
-  \item \textbf{El filtro es metálico, sin elastómeros:} la misma lámina, con resonancia en 2,0~kHz. Era lo que faltaba resolver en los estudios anteriores.
-  \item \textbf{Separa cuatro niveles:} ajustada, moderada, floja y muy floja. \textbf{No separa muy ajustada de ajustada.} Para eso hay que usar el rebote del balancín.
-  \item \textbf{Manipulación:} con 50~N de costado o de frente, el brazo llega a 223~MPa, contra unos 500 de fluencia. La lámina no recibe ese golpe: antes apoya el patín.
-  \item \textbf{Se conecta a la placa existente} con seis hilos. Comparte el bus SPI y agrega un solo hilo de selección.
-  \item \textbf{Siguiente paso:} fabricar dos láminas y ensayarlas solas antes de mecanizar el resto (sección~\ref{ensayos}).
+  \item \textbf{Hay un palpador que entra en 30~$\times$~14~$\times$~14~mm y cumple lo pedido.} Es un brazo de aluminio que pivotea, con el sensor sobre la punta. Está calculado y modelado en 3D; \textbf{nada se probó en banco}.
+  \item \textbf{Escala de 0 a 100: conviene, y se puede.} 0 es suelta y 100 es ajustada. Con filtro el error es de $\pm$8 puntos o menos. Todo lo que está más flojo que el 0 se informa como «suelta» (sección~\ref{escala}).
+  \item \textbf{El filtro se puede sacar, pero la escala se vuelve un semáforo.} Sin filtro, el salto se detecta bien con el acelerómetro y separa suelta de ajustada. En el medio, una misma cuña puede leer entre 54 y 96. Se recomienda dejarlo.
+  \item \textbf{Saltar no siempre significa estar suelta.} Con una punta fija de 1~g, hasta una cuña ajustada la hace saltar (3 a 57\,\% del tiempo). Con 2~g, casi no (0 a 5\,\%).
+  \item \textbf{Pivotante, no vertical.} En 14~mm de alto, una punta vertical que asome 10~mm queda guiada en 3 y se traba con rozamiento mayor que 0,11. Sirve solo si alcanza con 5~mm.
+  \item \textbf{Avanza y retrocede.} Sube escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35.
+  \item \textbf{Cables: un solo circuito flexible,} con recorrido definido y sin choques en todo el giro. Une sensor, micrófono y placa (sección~\ref{cables}).
+  \item \textbf{RapidDirect puede hacer casi todo.} Quedan afuera la lámina de 0,25~mm y el resorte. Los tornillos son de Accu (sección~\ref{fabricacion}).
+  \item \textbf{Fuerza sobre la cuña: 3,5 a 3,9~N} entre 10 y 3~mm; 4,2~N al ras. El límite era 5~N.
+  \item \textbf{Falta definir el micrófono.} Se reservó un lugar de 4~$\times$~3~$\times$~1,2~mm.
 \end{itemize}
 
 \begin{figure}[H]\centering
-  \includegraphics[width=\linewidth]{conjunto_reposo.png}\\[2pt]
   \includegraphics[width=\linewidth]{conjunto_10mm.png}
-  \caption{Módulo del balancín (izquierda) y palpador (derecha), cortados por el plano medio. Arriba, en reposo y retraído. Abajo, con la cuña a 10~mm. Naranja, brazo; rojo, botón; gris, lámina y marco; verde, placa; violeta, resorte; amarillo, hilos (esquemáticos).}
+  \caption{Balancín de la MC012 (izquierda) y palpador (derecha), cortados por el plano medio, con la cuña a 10~mm. Naranja, brazo; rojo, botón; gris, lámina y marco; violeta, resorte; amarillo, circuito flexible.}
 \end{figure}
 
 \section{Qué se pidió y qué da}
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}p{5.2cm}p{9.8cm}@{}}\toprule
 \textbf{Requisito} & \textbf{Diseño} \\\midrule
-Extensión de 5~mm; mejor 10 & 11~mm desde el ras; trabaja hasta 10 \\
-Hasta 5~N, casi constante & 3,4 a 3,7~N entre 10 y 3~mm \\
-Liviano & 1,5~g el brazo, pero solo 0,31~g entre punta, lámina y sensor siguen la vibración \\
+Extensión de 5~mm; mejor 10 & 11~mm desde el ras; trabaja con la cuña a 3--10~mm \\
+Hasta 5~N, casi constante & 3,5~N a 10~mm y 3,9~N a 3~mm; 4,2~N al ras \\
 30~$\times$~14~$\times$~14~mm & Cumple, con todo adentro al retraerse \\
-Punta curva que suba imperfecciones & Arco de R~4,5~mm. Sube escalones de 4~mm con rozamiento de hasta 0,35, y de 5~mm con hasta 0,20 \\
+Subir obstáculos avanzando y retrocediendo & Escalones de 5~mm en los dos sentidos, con rozamiento de hasta 0,35 \\
 Cargas en todas las direcciones & 50~N de costado y de frente, con margen de 2,2 o más \\
-Medir bien la aceleración & Sensor justo encima del contacto, unido por metal \\
-Usar la placa existente & Seis hilos, un solo hilo nuevo de selección \\\bottomrule
+Medir bien la aceleración & Sensor encima del contacto, unido por metal \\
+Usar la placa existente & Un circuito flexible, soldado a la placa; un solo hilo nuevo \\\bottomrule
 \end{tabular}
 \caption{Requisitos y resultado.}
 \end{table}
@@ -169,128 +167,204 @@ Usar la placa existente & Seis hilos, un solo hilo nuevo de selección \\\bottom
   \caption{Corte del palpador. El impactador queda a la izquierda.}
 \end{figure}
 \begin{itemize}
-  \item \textbf{Brazo.} De 7075, en una pieza, con forma de bandeja. Gira sobre un perno de \o2~mm en el extremo opuesto al impactador. Gira 32° entre el ras y 10~mm. Se eligió un giro y no una corredera porque no se traba con cargas laterales.
-  \item \textbf{Patín.} La punta del brazo es un arco seguido de una nariz inclinada. Si aparece un escalón, la nariz lo sube y el brazo se retrae solo. Moviéndose en el otro sentido, el brazo va arrastrado y siempre sube.
-  \item \textbf{Botón.} De acero templado, \o1,9~mm y punta de R~2~mm. Asoma 0,24~mm del patín y es lo único que toca la cuña. Mide a 14--19~mm del golpe.
-  \item \textbf{Lámina.} De 17-7PH, 0,25~mm, una sola pieza con dos resortes. En el centro, una araña une el botón con el marco: es el filtro. Por afuera, dos patas unen el marco con el brazo: lo guían derecho y lo aíslan del chasis.
-  \item \textbf{Tope.} Si algo empuja fuerte, el botón se hunde 0,24~mm y apoya el patín. De ahí en más la carga va al brazo y al perno.
-  \item \textbf{Resorte.} De torsión, enrollado en el perno. Siempre queda cargado, así que el perno no tiene juego.
+  \item \textbf{Brazo.} De 7075, en una pieza, con forma de bandeja. Gira sobre un perno de \o2~mm en el extremo opuesto al impactador: 35° entre retraído y 10~mm.
+  \item \textbf{Botón.} De acero templado, \o1,5~mm y punta de R~2~mm. Es lo único que toca la cuña. Mide a 15,5--21~mm del golpe.
+  \item \textbf{Lámina.} De 0,25~mm, con dos resortes en una pieza. La araña del centro une el botón con el marco: es el filtro. Las dos patas de afuera unen el marco con el brazo y lo guían derecho.
+  \item \textbf{Tope.} Si algo empuja fuerte, el botón se hunde 0,20~mm y apoya el patín. De ahí en más la carga va al brazo y al perno.
+  \item \textbf{Resorte.} De torsión, sobre el perno. Siempre queda cargado, así que el perno no tiene juego.
 \end{itemize}
-
 \begin{figure}[H]\centering
   \begin{minipage}{0.53\linewidth}\centering\includegraphics[width=\linewidth]{brazo.png}\\(a) brazo armado\end{minipage}\hfill
-  \begin{minipage}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{plataforma.png}\\(b) lámina, marco, placa, brida y botón\end{minipage}
+  \begin{minipage}{0.42\linewidth}\centering\includegraphics[width=\linewidth]{plataforma.png}\\(b) sensor, placa, marco, lámina, brida, grapa y botón\end{minipage}
   \caption{Partes móviles, sin el chasis.}
 \end{figure}
 
-\section{Por qué el sensor va sobre la punta}
-La cuña vibra a cientos de g entre 8 y 20~kHz. La información del ajuste está por debajo de 8~kHz. Hacen falta tres cosas a la vez: poca masa para no despegarse, un filtro para no saturar el sensor y aislación del chasis.
+\section{Retracción: vertical o pivotante}
+Se comparó hasta qué rozamiento sube cada opción un escalón, con el mismo rozamiento en la punta y en la guía. El metal sobre G11 seco o sucio puede llegar a 0,3.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Opción} & \textbf{Escalón 1~mm} & \textbf{3~mm} & \textbf{5~mm} \\\midrule
+Vertical, asoma 5~mm, guiada 8~mm & 0,28 & 0,33 & 0,41 \\
+Vertical, asoma 7~mm, guiada 6~mm & 0,21 & 0,25 & 0,31 \\
+Vertical, asoma 10~mm, guiada 3~mm & 0,11 & 0,13 & 0,16 \\
+\textbf{Pivotante, cuña a 10~mm} & \textbf{0,35} & \textbf{0,35} & \textbf{0,35} \\\bottomrule
+\end{tabular}
+\caption{Rozamiento máximo con el que sube. La vertical lleva rampas de 45° a los dos lados; con punta esférica un escalón de 5~mm no sube nunca.}
+\end{table}
+\begin{itemize}
+  \item \textbf{La vertical se traba a 10~mm.} En 14~mm de alto, si asoma 10 le quedan 3~mm de guía. El empuje de costado la acuña.
+  \item \textbf{La vertical sirve si alcanza con 5~mm de salida.} Es simétrica, y es su única ventaja: el lado flojo del pivotante también sube.
+  \item \textbf{Obstáculo del lado del impactador:} lo sube la nariz inclinada. Es el caso crítico y es el de la tabla. Con la cuña a 8~mm o menos sube también 6~mm.
+  \item \textbf{Obstáculo del lado del perno:} el brazo va arrastrado. La normal y el rozamiento lo levantan, sube siempre.
+  \item \textbf{Más de 5~mm:} el robot tiene que retraer o frenar. La nariz choca de frente contra una pared alta.
+\end{itemize}
+
+\section{Escala de ajuste y necesidad del filtro}\label{escala}
+La pregunta no es cuán suelta está una cuña suelta, sino dónde cae entre suelta y ajustada. Para verlo se golpeó la cuña del modelo con 16 presiones de asiento, de 0 a 1,2~MPa, con cinco variantes de energía y contacto en cinco de ellas.
+
+\textbf{Cómo se detecta el salto.} Mientras la punta está en el aire, lo único que la empuja es el resorte. La lectura se queda clavada en $-F_0/m$: unos $-200$~g para 3,9~N y 2~g. Es una marca conocida, que no depende de la cuña. La fracción del tiempo en ese piso es el tiempo en el aire.
 
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lcc@{}}\toprule
- & \textbf{Sensor en el brazo} & \textbf{Sensor en el marco} \\\midrule
-Masa que sigue la vibración & 1,0~g & 0,31~g \\
-Señal máxima, cuña muy ajustada & 0,8~g & 14~g \\
-Señal máxima, cuña moderada & 1,4~g & 23~g \\
-Señal máxima, cuña floja & 4,6~g & 74~g \\\bottomrule
+\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Tiempo en el aire, \%} & \textbf{Punta fija, 1~g} & \textbf{Punta fija, 2~g} & \textbf{Con filtro} \\\midrule
+Floja, 0,08~MPa & 69 a 79 & 83 a 86 & 0 \\
+0,16~MPa & 52 a 76 & 58 a 78 & 0 \\
+Moderada, 0,30~MPa & 22 a 65 & 2 a 42 & 0 \\
+Ajustada, 0,70~MPa & 3 a 57 & 0 a 5 & 0 \\
+Muy ajustada, 1,20~MPa & 1 a 26 & 0 a 3 & 0 \\\bottomrule
 \end{tabular}
-\caption{Cuña a 5~mm de la cara, golpe de 5~mJ. La primera opción se descartó.}
+\caption{Cuña a 3 y 10~mm, punta de R~5~mm. El salto depende de la masa de la punta, no solo de la cuña.}
 \end{table}
 
-\section{Verificación dinámica}
-Se golpeó la cuña en el modelo 3D de \texttt{impacto\_wtd/cuna3d} con la bola y la masa del balancín. Ese movimiento excita un modelo del palpador con contacto de Hertz, que puede despegarse, y con las rigideces calculadas por elementos finitos. Son 40 golpes: cinco niveles, con la energía cambiada $\pm$10\,\% y la rigidez de contacto $\pm$30\,\%, más golpes de 10~mJ y defectos locales.
-
 \begin{figure}[H]\centering
-  \includegraphics[width=\linewidth]{senal.pdf}
-  \caption{Izquierda, señal con la cuña a 5~mm. Derecha, índice de energía entre 1 y 3~kHz; las barras cubren las variantes de energía y contacto.}
+  \includegraphics[width=\linewidth]{escala.pdf}
+  \caption{Escala contra presión de asiento. 0 = floja (0,08~MPa), 100 = ajustada (0,7~MPa). Barras: dispersión al variar la energía $\pm$10\,\% y el contacto $\pm$30\,\%. Derecha: brazo flexible, con su modo de 8,4~kHz.}
 \end{figure}
 
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lcccc@{}}\toprule
-\textbf{Nivel} & \textbf{Fuerza mínima, N} & \textbf{Señal máxima, g} & \textbf{Índice a 3~mm} & \textbf{Índice a 10~mm} \\\midrule
-Muy ajustada & 1,91 & 15 & $-$1,41 a $-$1,30 & $-$1,88 a $-$1,73 \\
-Ajustada & 1,84 & 16 & $-$1,38 a $-$1,22 & $-$1,86 a $-$1,64 \\
-Moderada & 1,66 & 24 & $-$1,00 a $-$0,78 & $-$1,42 a $-$1,14 \\
-Floja & 0,49 & 74 & 0,49 a 0,58 & 0,35 a 0,47 \\
-Muy floja & 1,18 & 210 (satura) & 0,78 a 0,83 & 0,80 a 0,82 \\\bottomrule
+\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{Lectura en la escala} & \textbf{Con filtro} & \textbf{Sin filtro, 2~g rígido} & \textbf{Sin filtro, 2~g flexible} \\\midrule
+0,08~MPa & $-$2 a 3 & 0 a 6 & $-$8 a 0 \\
+0,16~MPa & 39 a 47 & 15 a 39 & $-$11 a 25 \\
+0,30~MPa & 69 a 84 & 54 a 96 & 14 a 87 \\
+0,70~MPa & 92 a 100 & 92 a 103 & 87 a 104 \\
+Más de 0,70~MPa & 94 a 103 & 99 a 103 & 96 a 107 \\\bottomrule
 \end{tabular}
-\caption{Peor caso entre 3, 5, 8 y 10~mm para fuerza y señal. Golpe de 5~mJ.}
+\caption{Lectura mínima y máxima a 3 y 10~mm, sin usar el valor de la presión.}
 \end{table}
 \begin{itemize}
-  \item \textbf{Los umbrales dependen de la altura de la cuña.} Hay que usar una tabla por altura. La altura ya la da el ángulo del balancín en el golpe.
-  \item \textbf{Cada unidad se calibra.} Si la lámina sale 15\,\% más blanda o más dura, el índice corre hasta 0,2. Entre ajustada y moderada, a 10~mm, hay 0,2 de separación: sin calibrar se confunden.
-  \item \textbf{Medir con golpes de 5~mJ.} El sensor recorta en floja y muy floja, pero se siguen separando (0,2 o más). Con 10~mJ recorta tanto que se confunden: 0,53 contra 0,61. El balancín a plena potencia pasa los 5~mJ, así que hay que bajarle la corriente.
-  \item \textbf{Rozamiento.} Entre 0,05 y 0,35 el índice no cambia más de 0,05.
-  \item \textbf{Vibración del chasis.} El golpe le daría unos 8~mm/s a un chasis suelto; corre el índice 0,1. Con 20~mm/s que llegaran enteros al marco, ajustada y moderada se empiezan a juntar. El módulo tiene que ir atornillado firme al robot.
+  \item \textbf{Con filtro} la escala sube pareja entre 0,08 y 0,55~MPa y ahí se aplana: 100 quiere decir «ajustada o más». Se calcula con dos valores de calibración: $100\,(I-I_0)/(I_{100}-I_0)$, con $I$ el índice de energía entre 1 y 3~kHz.
+  \item \textbf{Sin filtro} hay tres zonas confiables: suelta, intermedia y ajustada. El punto intermedio no se puede graduar bien, porque el rebote cambia mucho con detalles chicos del golpe.
+  \item \textbf{Dónde poner el 0 se elige con cuñas reales,} no con el modelo: una cuña que se considere rechazada fija el 0 y una recién instalada fija el 100.
+  \item \textbf{Si solo una zona de 60~mm está suelta,} y se golpea ahí, da suelta (0). Con 0,05~MPa en esa zona da 16 a 23: la lectura es local, no de toda la cuña.
 \end{itemize}
+
+\textbf{Qué cambia al sacarlo.}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.6cm}p{5.6cm}p{5.6cm}@{}}\toprule
+ & \textbf{Con filtro} & \textbf{Sin filtro} \\\midrule
+Resultado & Escala de 0 a 100, $\pm$8 puntos & Semáforo de tres zonas \\
+Piezas & Lámina, marco, botón y brida & Punta en el mismo brazo: 4 piezas menos \\
+Sensor & $\pm$60~g digital (ADXL382) & $\pm$500~g analógico (\href{https://www.analog.com/en/products/adxl1004.html}{ADXL1004}, 5~$\times$~5~$\times$~1,8~mm, 24~kHz); pide un conversor rápido en la placa \\
+Fuerza en la cuña & 7,8~N de pico, sin saltos & Rebotes de hasta 73~N; 580~MPa contra 640 del G11 \\\bottomrule
+\end{tabular}
+\caption{Las dos opciones usan el mismo chasis, perno, resorte y ruta del cable.}
+\end{table}
+\textbf{Recomendación:} dejar el filtro. Ensayar igual la punta fija en banco, porque es barata y dice si el semáforo alcanza.
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{filtro.pdf}
+  \caption{Los cinco niveles, con punta de R~2~mm. «Apoyo liviano»: punta y sensor de 0,3~g sobre patas blandas, sin la araña. Peor caso entre 3 y 10~mm.}
+\end{figure}
+
+\section{Verificación dinámica del diseño}
+Se golpeó la cuña en el modelo 3D de \texttt{impacto\_wtd/cuna3d} con la bola y la masa del balancín. Ese movimiento excita un modelo del palpador con contacto de Hertz, que puede despegarse. Cinco niveles, con la energía cambiada $\pm$10\,\% y la rigidez de contacto $\pm$30\,\%, más golpes de 10~mJ y defectos locales.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Nivel} & \textbf{Fuerza mínima, N} & \textbf{Señal máxima, g} & \textbf{Índice a 3~mm} & \textbf{Índice a 10~mm} \\\midrule
+Muy ajustada & 1,77 & 13 & $-$1,61 a $-$1,49 & $-$2,12 a $-$1,94 \\
+Ajustada & 1,72 & 13 & $-$1,56 a $-$1,41 & $-$2,08 a $-$1,87 \\
+Moderada & 1,92 & 21 & $-$1,19 a $-$0,93 & $-$1,68 a $-$1,34 \\
+Floja & 0,48 & 70 & 0,42 a 0,52 & 0,26 a 0,39 \\
+Muy floja & 1,24 & 205 (satura) & 0,73 a 0,83 & 0,74 a 0,85 \\\bottomrule
+\end{tabular}
+\caption{Peor caso entre 3, 5, 8 y 10~mm para fuerza y señal. Golpe de 5~mJ. Índice: log$_{10}$ de la energía entre 1 y 3~kHz.}
+\end{table}
+\begin{itemize}
+  \item \textbf{No se despega con 5~mJ.} Con 10~mJ y defectos locales, el peor caso se separa 0,3\,\% del tiempo.
+  \item \textbf{La escala depende de la altura de la cuña.} Hace falta una tabla por altura. La altura la da el ángulo del balancín en el golpe.
+  \item \textbf{Usar 5~mJ.} Con 10~mJ el sensor recorta tanto que floja y muy floja se confunden.
+  \item \textbf{Muy ajustada y ajustada se confunden} siempre. Para eso, el rebote del balancín.
+  \item \textbf{Vibración del chasis.} Atornillar el módulo firme al robot: con 20~mm/s que llegaran enteros al marco, ajustada y moderada se empiezan a juntar.
+\end{itemize}
+
+\section{Por dónde pasan los cables}\label{cables}
+Todo va en \textbf{un solo circuito flexible}, de 3~mm de ancho y 0,12~mm de espesor, con ocho o nueve conductores: 3,3~V, GND, SCLK, SDI, SDO, CS3 y los dos o tres del micrófono. No hay cables sueltos.
+\begin{figure}[H]\centering
+  \includegraphics[width=0.88\linewidth]{ruta.png}
+  \caption{Recorrido del circuito flexible, del sensor (abajo) a la placa del balancín (derecha). Chasis transparentes.}
+\end{figure}
+\begin{enumerate}
+  \item \textbf{Sensor a grapa:} 4,7~mm planos y libres. Agrega 1,3\,\% a la rigidez de las patas: no toca la medición.
+  \item \textbf{Grapa en el brazo:} aprieta el flexible con un tornillo. Si alguien tira, no llega al sensor.
+  \item \textbf{Lazo de 19~mm} entre el brazo y el techo. Es el único tramo que se dobla. Radio mínimo 4,3~mm en todo el giro; pasa a más de 1,1~mm del resorte. Le hace al brazo 0,4~N\,mm, contra 50 del resorte.
+  \item \textbf{Techo:} pegado, del lado de adentro, por encima del brazo. Sale por una ventana de 4,6~$\times$~1,8~mm en la pared delantera.
+  \item \textbf{Unión de los módulos:} baja por una ranura entre las dos paredes. Ahí se suelda el micrófono, entre el impactador y el palpador.
+  \item \textbf{Placa del balancín:} un ramal dobla hacia el lado del robot y se suelda en la esquina delantera de arriba de la placa, donde hoy no hay componentes.
+\end{enumerate}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.72\linewidth]{conexion.png}
+  \caption{Unión entre módulos: ranura, micrófono y ramal a la placa.}
+\end{figure}
+Ningún tramo queda por debajo ni al costado del brazo, y no hay choques en 16 posiciones entre retraído y tope. En el lazo, el cobre se deforma 0,21\,\% por ciclo: con una sola capa de 18~\textmu m al medio del espesor es un valor usual, pero la vida se ensaya.
+
+\textbf{Micrófono: supuesto.} No hay modelo elegido. Se reservó un lugar de 4~$\times$~3~$\times$~1,2~mm, parado en la pared de 3,4~mm del balancín, con el sonido entrando por la cara. No alarga el conjunto.
+
+\textbf{Lo que se le pide a la MC012:} un bolsillo de 81~mm$^3$ en la pared delantera (quedan 1,5~mm hacia la bola y 0,63~mm hasta el tornillo de la placa), una franja de soldadura de 4,5~$\times$~1,7~mm en la placa y la señal CS3.
 
 \section{Resistencia}
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}p{6.4cm}ccc@{}}\toprule
 \textbf{Pieza y carga} & \textbf{Tensión, MPa} & \textbf{Admisible, MPa} & \textbf{Margen} \\\midrule
 Brazo, 50~N de costado en el patín & 223 & 500 & 2,2 \\
-Brazo, 50~N de frente en la nariz & 202 & 500 & 2,5 \\
-Lámina trabajando, 3,7~N & 992 & 1590 & 1,6 \\
-Lámina hundida hasta el patín, 5,6~N & 1488 & 1590 & 1,07 \\
-Resorte retraído & 1288 & 0,78~$S_{ut}$ = 1751 & 1,36 \\
-Resorte, fatiga a 10$^6$ ciclos & 842 a 1288 & Gerber & 1,4 \\
-Contacto del botón, pico de 6,4~N & 480 & 640 (G11) & 1,3 \\\bottomrule
+Brazo, 50~N de frente en la nariz & 63 & 500 & 7,9 \\
+Lámina trabajando, 3,9~N & 1071 & 1590 & 1,5 \\
+Lámina hundida hasta el patín, 5,2~N & 1438 & 1590 & 1,1 \\
+Resorte retraído & 1244 & 0,78~$S_{ut}$ = 1751 & 1,4 \\
+Resorte, fatiga a 10$^6$ ciclos & 755 a 1244 & Gerber & 1,4 \\
+Contacto del botón, pico de 7,8~N & 510 & 640 (G11) & 1,25 \\\bottomrule
 \end{tabular}
-\caption{Brazo y lámina por elementos finitos; resorte según Shigley, 8.ª ed., sección 10-12 (ec.~10-43, 10-44 y 10-57). Las admisibles del 7075 y del 17-7PH son valores mínimos usuales: pedir certificado.}
+\caption{Brazo y lámina por elementos finitos; resorte según Shigley, 8.ª ed., sección 10-12 (ec.~10-43, 10-44 y 10-57). Las admisibles son valores usuales: pedir certificado.}
 \end{table}
-El margen de la lámina hundida es chico, pero es un pico en el fondo de una ranura. El 99\,\% del volumen queda por debajo de 1113~MPa, y el patín impide hundirla más.
+El margen de la lámina hundida es chico, pero es un pico en el fondo de una ranura: el 99\,\% del volumen queda por debajo de 985~MPa.
 
-\textbf{Encierro.} Sigue el criterio de la MC012: nada depende solo del pegado. El perno queda encerrado por la pared del robot. El botón tiene una pestaña más larga que el agujero del patín: no sale aunque falle la soldadura. El brazo es una bandeja: un tornillo flojo queda adentro. No hubo choques en 16 posiciones, y el brazo armado entra por abajo sin tocar.
+\textbf{Encierro.} Nada depende solo del pegado. El perno queda encerrado por la pared del robot. El botón trabaja a compresión y tiene una pestaña más ancha que el agujero del patín: no sale aunque se despegue. El brazo es una bandeja: un tornillo flojo queda adentro.
 
-\section{Fabricación}
+\section{Qué hace RapidDirect y qué no}\label{fabricacion}
+Se leyeron las capacidades que publica: \href{https://www.rapiddirect.com/services/cnc-milling/}{fresado}, \href{https://www.rapiddirect.com/services/5-axis-cnc-machining/}{5 ejes}, \href{https://www.rapiddirect.com/services/cnc-turning/}{torneado}, \href{https://www.rapiddirect.com/services/wire-edm/}{electroerosión por hilo} y \href{https://www.rapiddirect.com/services/laser-cutting/}{láser}. El diseño anterior no se podía hacer ahí en tres puntos: lámina de 0,25~mm, roscas M1,2 y soldadura láser fina. Se quitaron las dos últimas.
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}p{2.3cm}p{6.6cm}p{5.8cm}@{}}\toprule
-\textbf{Pieza} & \textbf{Material y medida} & \textbf{Proceso} \\\midrule
-Chasis & 7075, 30~$\times$~14~$\times$~14~mm & Fresado \\
-Brazo & 7075, costados de 0,8 y piso de 1~mm & Fresado de 5 ejes, anodizado duro \\
-Lámina & 17-7PH CH900, 0,25~mm & Grabado químico (\texttt{lamina.dxf}) \\
-Marco & Inoxidable, 5,6~$\times$~5,7~$\times$~2~mm & Láser; soldado con láser a la lámina \\
-Botón & 1.4125 templado, \o1,9~mm, R~2~mm & Torneado; soldado con láser a la araña \\
-Brida & 7075, 2,4~$\times$~8,6~$\times$~0,8~mm & Dos tornillos M1,2~$\times$~2 con trabarrosca \\
-Resorte & Alambre de piano \o0,9~mm, diámetro medio 5~mm, 8,3 vueltas & A pedido: 55~N\,mm armado 71°; 45~N\,mm/rad \\
-Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\
-Placa & FR4, 5,6~$\times$~6,2~$\times$~0,8~mm & Estañada al marco en todo el contorno \\\bottomrule
+\begin{tabular}{@{}p{1.9cm}p{5.9cm}p{7.1cm}@{}}\toprule
+\textbf{Pieza} & \textbf{Material y medida} & \textbf{Quién y cómo} \\\midrule
+Chasis & 7075, paredes de 0,8~mm o más & RapidDirect, fresado (mínimo recomendado: 0,8) \\
+Brazo & 7075, costados 0,8 y piso 1~mm & RapidDirect, 5 ejes, anodizado \\
+Brida y grapa & 7075, 0,8 y 1~mm de espesor & RapidDirect, fresado \\
+Marco & Inoxidable, pared de 0,5~mm o más & RapidDirect, hilo (mínimo publicado: 0,5) \\
+Botón & 440C templado, \o1,5~mm, R~2~mm & RapidDirect, torneado; consultar: el tetón es de \o0,56 y publica \o1 como mínimo \\
+Flexible y placa & Una capa de cobre de 18~\textmu m; FR4 0,8~mm & RapidDirect ofrece flexibles y montaje; o el proveedor de la placa actual \\\midrule
+Lámina & 17-7PH CH900, 0,25~mm (\texttt{lamina.dxf}) & \textbf{Fuera:} grabado químico, que RapidDirect no publica \\
+Resorte & Alambre de piano \o0,9; diámetro medio 5; 8,3 vueltas; 50~N\,mm a 64°; 45~N\,mm/rad & \textbf{Fuera:} fabricante de resortes \\
+Tornillos & Tres M1,6~$\times$~2 DIN~84 A2 & Accu, \href{https://accu-components.com/us/slotted-cheese-head-screws/6450-SFE-M1-6-2-A2}{SFE-M1.6-2-A2}, con trabarrosca \\
+Perno & DIN~6325, \o2~$\times$~12~mm & Comercial \\\bottomrule
 \end{tabular}
-\caption{Piezas. Modelos en \texttt{cad/step}.}
+\caption{Piezas y proveedores. Modelos en \texttt{cad/step}.}
 \end{table}
-
-\begin{figure}[H]\centering
-  \includegraphics[width=0.62\linewidth]{lamina.pdf}
-  \caption{Lámina de 0,25~mm. La medida que manda es el saliente del botón: 0,24~$\pm$~0,03~mm con 3,5~N, ajustado al rectificar el botón.}
-\end{figure}
-
-\section{Conexión a la placa existente}
 \begin{itemize}
-  \item \textbf{Sensor: ADXL382} (Analog Devices), digital, 3 ejes, $\pm$60~g, 2,9~$\times$~2,8~$\times$~0,87~mm, banda de 8~kHz, $-$40 a 125~°C. Va plano: al ser de tres ejes, no hace falta montarlo de costado.
-  \item \textbf{Seis hilos:} 3,3~V, GND, SCLK, SDI, SDO y CS3. Los cinco primeros van en paralelo con los dos LDC1101. Solo CS3 es nuevo.
-  \item \textbf{En la placa del sensor,} además del chip, dos capacitores de desacople.
-  \item \textbf{Hilos finos y flexibles,} apretados bajo la brida y con un lazo junto al perno, donde el brazo casi no se desplaza.
-  \item \textbf{Lo que se le pide a la MC012:} un paso para los hilos en la pared delantera, del lado del robot, y un pad para CS3. Nada más.
+  \item \textbf{Roscas M1,6.} La página de 5 ejes publica M2 como mínimo; la general admite otras a pedido. Una cabeza M2 no entra. Preguntar en la cotización; si no, pedir agujero de \o1,25~mm y roscar a mano.
+  \item \textbf{La MC012 usa M1,2:} tiene el mismo problema.
 \end{itemize}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.6\linewidth]{lamina.pdf}
+  \caption{Lámina de 0,25~mm. La medida que manda es el saliente del botón: 0,20~$\pm$~0,03~mm con 3,5~N.}
+\end{figure}
 
 \section{Riesgos y orden de ensayo}\label{ensayos}
 \begin{enumerate}
-  \item \textbf{Lámina sola.} Medir fuerza y hundimiento: 8,6~N/mm. Hundirla hasta el fondo 100\,000 veces. Es la pieza nueva y la más barata de probar.
-  \item \textbf{Lámina con sensor sobre un vibrador.} Buscar la resonancia: 2,0~kHz $\pm$10\,\%. Medir el amortiguamiento, que en el cálculo es un \textbf{supuesto} (0,5\,\%).
-  \item \textbf{Palpador completo sobre un bloque de G11.} Golpear con el balancín y comparar con un acelerómetro de referencia pegado al bloque y otro al chasis.
-  \item \textbf{Escalones de 1 a 5~mm} a 3, 5, 8 y 10~mm, en los dos sentidos. Con 5~mm y la cuña a 8--10~mm el margen es justo: solo sube si el rozamiento es menor que 0,20.
-  \item \textbf{Cuñas reales con ajuste conocido,} para fijar los umbrales por altura.
+  \item \textbf{Cuñas reales con ajuste conocido y punta fija de 2~g,} con un acelerómetro de laboratorio de $\pm$500~g. No necesita lámina. Dice dónde empieza el salto y dónde poner el 0 y el 100. \textbf{Es lo primero.}
+  \item \textbf{Lámina sola.} Medir fuerza y hundimiento: 8,7~N/mm. Hundirla hasta el fondo 100\,000 veces.
+  \item \textbf{Lámina con sensor sobre un vibrador.} Buscar la resonancia: 2,0~kHz $\pm$10\,\%. Medir el amortiguamiento, que es un \textbf{supuesto} (0,5\,\%).
+  \item \textbf{Flexible.} 100\,000 giros completos con los conductores en serie, midiendo resistencia.
+  \item \textbf{Escalones de 1 a 5~mm} a 3, 5, 8 y 10~mm, en los dos sentidos.
 \end{enumerate}
 
 \section{Límites de este cálculo}
 \begin{itemize}
-  \item \textbf{Hoja de datos del ADXL382.} No se pudo descargar completa. Los datos salen de la página del fabricante y de distribuidores. Antes de rutear, confirmar pines, reloj máximo del SPI, muestreo (se supuso 16~kHz) y que SDO quede libre con CS alto.
-  \item \textbf{Modelo de la cuña.} Los niveles son los de la escala propuesta en \texttt{impacto\_wtd}, sin validar con cuñas reales.
-  \item \textbf{Balanceo del marco.} Tiene modos laterales de 1,5 y 2,0~kHz. Por simetría casi no llegan al eje medido (hasta 5\,\%), pero dependen de que el botón quede centrado.
+  \item \textbf{Nada se probó en banco.} Los niveles de ajuste son los de la escala propuesta en \texttt{impacto\_wtd}, sin validar con cuñas reales.
+  \item \textbf{Sensor ADXL382} (digital, 3 ejes, $\pm$60~g, 8~kHz). La hoja de datos no se pudo descargar completa: confirmar pines, reloj del SPI y muestreo (se supuso 16~kHz).
+  \item \textbf{Balanceo del marco.} Tiene modos laterales de 1,5 y 1,9~kHz. Casi no llegan al eje medido, pero dependen de que el botón quede centrado.
+  \item \textbf{RapidDirect y Accu:} datos de sus páginas, no de una cotización.
   \item \textbf{Fijación del módulo al robot.} Sigue sin definir, igual que en la MC012.
 \end{itemize}
 
 \section{Archivos}
-\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, no se versionan los datos), \texttt{dinamica.py} y \texttt{verificacion.py}, \texttt{figuras.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{fe.py} (elementos finitos), \texttt{verificar.py} y \texttt{montaje.py}, \texttt{exportar.py}, y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
+\sloppy\texttt{calculo/}: \texttt{perfil.py} (geometría y escalones), \texttt{opciones.py} (vertical contra pivotante), \texttt{resorte.py}, \texttt{cuna\_balancin.py} (golpes; tarda, los datos no se versionan), \texttt{dinamica.py}, \texttt{verificacion.py}, \texttt{filtro.py}, \texttt{escala.py} y \texttt{escala\_fig.py}. \texttt{cad/}: \texttt{palpador.py} (modelo), \texttt{flexible.py} y \texttt{conexion.py} (cableado), \texttt{fe.py}, \texttt{verificar.py}, \texttt{montaje.py}, \texttt{exportar.py} y \texttt{step/}, en los mismos ejes que el conjunto de la MC012.
 
 \end{document}
