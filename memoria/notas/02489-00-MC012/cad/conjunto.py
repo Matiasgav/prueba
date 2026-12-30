@@ -22,12 +22,16 @@ def chasis():                  # prisma 7075 entero de 14 x 14
     c=c.cut(caja(XR+2,XB-1.6,-3,3,5,20)).cut(caja(XT-1,XB,-3,3,-9,5)).cut(caja(XR+2,XB-1.6,-9,9,EJ-3,EJ+3))                    # ventanas; la de abajo llega hasta atrás
     c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,-5,5,-9,2.2)))                             # ventana del balancín, con el piso y el escalón
     c=c.cut(cy(*HP,.4,9)).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
-    c=c.cut(enc(1.9,5.4,1.,4,6)).cut(enc(1.4,5.7,2.15,YS,9)).cut(enc(1.3,5.8,2.25,YS+1.05,9)).cut(caja(3,10.2,YS+1.05,9,2.6,6.)).cut(caja(6.3,10.2,YS+.05,9,2.6,6.)).cut(caja(XT-1,1,6.1,9,1.25,2.25))   # ventana, asiento del encoder, placa, capacitores y canal de cables
+    c=c.cut(aba(2.05,6.6,-5,149,4,9)).cut(pcb(.1).translate((0,0,0))).cut(caja(6,16.7,YP+.7,9,1.2,9.8)).cut(aba(2.05,7.2,-5,152,YP+.7,9)).cut(caja(XT-1,-1.6,6.1,9,1.25,2.25))   # ventana de las bobinas, asiento de la placa, lugar del chip y canal de cables
     return c.clean()
-AS=45.; YS=5.                  # encoder Broadcom AEDR-9820 (4 x 4 x 1,05): centro óptico a 4,6 mm del eje, a AS grados de la horizontal; cara a 1 mm del costado del balancín
-def enc(r0,r1,w,y0,y1): return caja(r0,r1,y0,y1,-w,w).rotate((0,0,0),(0,1,0),-AS)      # caja en ejes radial/tangencial del encoder
-def sensor(): return enc(1.55,5.55,2.,YS,YS+1.05).cut(enc(1.95,5.3,.95,YS-1,YS+.4))
-def placa(): return enc(1.45,5.65,2.1,YS+1.05,YS+1.65).union(caja(3.2,10,YS+1.05,YS+1.65,2.8,5.8)).union(caja(6.6,8.2,YS+.2,YS+1.05,3.,3.8)).union(caja(6.6,8.2,YS+.2,YS+1.05,4.6,5.4)).clean()   # placa de 0,6 y dos capacitores
+YP=4.7; EP=.8                  # sensor inductivo: cara de la placa a 0,7 mm del costado del balancín; placa de 6 capas y 0,8 mm
+def aba(r0,r1,a,b,y0,y1):      # abanico alrededor del eje del balancín, ángulos desde la horizontal, sin pasar la cara de abajo
+    L=[(r*math.cos(math.radians(t)),r*math.sin(math.radians(t))) for r,T in((r1,range(a,b+1,2)),(r0,range(b,a-1,-2))) for t in T]
+    return cq.Workplane('XZ',origin=(0,y1,0)).polyline(L).close().extrude(y1-y0)
+def pcb(h=0.):                 # placa: abanico con las bobinas y, al costado, el lugar del chip; h: huelgo del asiento
+    return aba(2.15-h,7.1+h,-4 if not h else -5,150 if not h else 152,YP,YP+EP if not h else 9).union(caja(5.,16.6+h,YP,YP+EP if not h else 9,1.3-h,9.7+h)).clean()
+def sensor(): return caja(8.6,13.6,YP+EP,YP+EP+1.1,3.3,7.7).union(caja(8.8,13.4,YP+EP,YP+EP+.3,2.3,8.7)).clean()      # Renesas IPS2550, TSSOP de 16
+def placa(): return pcb().union(caja(14.4,15.4,YP+EP,YP+EP+.6,3,5)).union(caja(14.4,15.4,YP+EP,YP+EP+.6,6,8)).clean()   # con capacitores
 def tapa():                    # taco 7075 de 13,2: encierra solenoide y émbolo, con salida de cables
     return cx(XT,6.6,XR-XT-.05).cut(cx(XT+1,2.7,20)).cut(cy(*PT2,1.,-9,9)).cut(caja(XT-1,XR+1,-1.6,1.6,-9,EJ-4.2)).clean()
 def pared(): return caja(XT-3,XF+3,7,10,-4,15)      # pared del robot, para las pruebas de encierro

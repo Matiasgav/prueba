@@ -137,7 +137,7 @@
   \item \textbf{El pivote abajo es correcto.} El golpe llega con unos 18° de resbale a
     3~mm y 44° a 10~mm. Con el pivote arriba es peor.
   \item \textbf{Balancín de una sola pieza de acero}, con la forma del M12202 original: brazo recto, brazo de empuje a 87° y
-    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 6~g, con una ranura central para el resorte y el codo relleno para la escala del encoder.
+    cabeza de bola, de \o8,6~mm. Chapa de 8~mm, 6~g, con una ranura central para el resorte y el codo relleno, que es lo que mira el sensor.
   \item \textbf{Sin vuelo libre:} el vástago empuja directo al balancín hasta la cuña, sin disco ni perno.
   \item \textbf{Solenoide propuesto: Ledex 195203-231, de empuje}, \o13,2~$\times$~26,7~mm. Necesita \textbf{14~mm} de
     alto libre, en lugar de 11. Vida declarada: 25~millones de golpes. Se vende por DigiKey y Mouser.
@@ -146,8 +146,8 @@
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, entero y sin tornillos. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más el encoder.
-    \item \textbf{Velocidad angular medida adentro del módulo,} con un encoder óptico de 4~$\times$~4~$\times$~1~mm que cuenta rayas grabadas en el balancín, en pasos de 0,022°. Error estimado: hasta 2,5\,\% si el eje se corre 10~µm. Falta probar el grabado y ensayarlo.
+  \item \textbf{Chasis compacto:} prisma de 14~$\times$~14~$\times$~70~mm, de aluminio 7075, entero y sin tornillos. El eje y el perno de la tapa entran de costado y los encierra la pared del robot. Son siete piezas: chasis, tapa, perno, solenoide, balancín, eje y resorte, más la placa del sensor.
+    \item \textbf{Velocidad angular medida adentro del módulo,} con un sensor inductivo: bobinas en una placa de 0,8~mm que miran el codo de acero, sin imán ni marcas. Error simulado en 10° de giro: 1\,\%, o 2\,\% si el eje se corre 0,01~mm mientras se mide. Falta trazar la placa y ensayarla.
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -283,58 +283,63 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
   \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza (\texttt{cad/retencion.py}). La prueba incluye la pared del robot. El émbolo solo retrocede hasta la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
   \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm y 38~mm de fondo desde atrás, una ventana pasante para el balancín y agujeros desde el costado del robot. Abajo el solenoide queda a 0,15~mm de la cara, por eso esa ventana llega hasta atrás.
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
-  \item \textbf{Pared del robot.} Es la barrera que los encierra: tiene que ser maciza, tapar los dos agujeros y la placa del encoder, y quedar apoyada. Con más de 0,5~mm de separación el eje pierde apoyo del lado ciego. Fuera del robot, el eje y la tapa se pueden salir.
-  \item \textbf{Falta definir} cómo se fija el módulo al robot. No se calculó la rigidez del chasis ni la temperatura del solenoide.
+  \item \textbf{Pared del robot.} Es la barrera que los encierra: tiene que ser maciza, tapar los dos agujeros y la placa del sensor, y quedar apoyada. Con más de 0,5~mm de separación el eje pierde apoyo del lado ciego. Fuera del robot, el eje y la tapa se pueden salir.
+  \item \textbf{Falta definir} cómo se fija el módulo al robot. No se calculó la rigidez del chasis ni la temperatura del solenoide. La pared alrededor del eje quedó más calada por el sensor: es lo primero a verificar.
 \end{itemize}
 
-\subsection{Medición de la velocidad angular: encoder}
-Un encoder óptico reflectivo cuenta rayas grabadas en el costado del balancín. No depende de la intensidad de la luz mientras las rayas se distingan. Datos de la hoja Broadcom AEDR-9820-DS108.
+\subsection{Medición de la velocidad angular: sensor inductivo}
+Una bobina emite un campo de unos 5~MHz y dos bobinas receptoras lo captan. El acero del codo del balancín cambia lo que recibe cada una según el ángulo. Con las dos señales se calculan el ángulo y la separación, así que el juego lateral se corrige.
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.5\linewidth]{fig_encoder.png}
-\caption{Placa del encoder (verde) frente al costado del balancín, sin el chasis.}
+\includegraphics[width=0.42\linewidth]{fig_sensor.png}
+\caption{Placa del sensor (verde), con el chip atrás, frente al costado del balancín. Sin el chasis.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_inductivo.png}
+\caption{Zona de las bobinas y vueltas de cada receptora por sector de 10°. El signo es el sentido.}
 \end{figure}
 
 \begin{table}[H]\centering\small
-\caption{Especificación del medidor.}
+\caption{Especificación del medidor. Lo eléctrico está estimado con la hoja del IPS2200, de la misma familia.}
 \begin{tabular}{l l}
 \toprule
-Encoder & Broadcom AEDR-9820-102, 4~$\times$~4~$\times$~1,05~mm, $-$40 a 115~°C \\
-Centro óptico & a 4,6~mm del eje, a 45° de la horizontal; tolerancia $\pm$0,2~mm y $\pm$2° \\
-Distancia a la escala & 1,1~mm; con el juego lateral, 0,8 a 1,4 (admite 0,5 a 1,5) \\
-Escala & 256~rayas/vuelta, paso 1,406°, raya de 0,703°, de radio 4,324 a 4,950~mm \\
-Arco grabado & de $-$14° a 97° desde la línea eje--centro de la bola \\
-Reflexión & rayas brillantes $\geq$ 60\,\%, fondo oscuro $\leq$ 5\,\% \\
-Alimentación & 3,3 o 5~V, 30~mA típico, 65~mA máximo \\
-Salida & A y B digitales en cuadratura, interpolación 16$\times$: 0,022° por flanco \\
-Selección 16$\times$ & SEL1 a positivo, SEL2 a masa, INDEX\_SEL a masa; índice sin usar \\
-Conexión del LED & pin 5 unido al 6; ánodo, pines 3 y 4, a la alimentación \\
-Capacitores & 22~µF y 0,1~µF en VDD y en VDDA \\
-Cables & 4 (positivo, masa, A y B) o 6 con salidas diferenciales \\
-Frecuencia a 212~rad/s & 8,6~mil rayas/s; 138~kHz por canal a 16$\times$ (máximo 2~MHz) \\
+Chip & Renesas IPS2550, TSSOP de 16 patas, 5~$\times$~4,4~mm (6,4 con las patas) \\
+Ganancia & fija: hay que apagar el ajuste automático, porque la amplitud da la separación \\
+Placa & 6 capas, 0,8~mm; cara a 0,7~mm del balancín, hundida 0,4~mm en la pared \\
+Bobinas & abanico alrededor del eje: emisora de $-$3° a 143°, radio 2,3 a 6,2~mm \\
+Emisora & 10 vueltas, unos 0,95~µH; con 1,1~nF resuena cerca de 5~MHz \\
+Receptoras & hasta 2 vueltas por sector; señal de unos 30~mV pico a pico (mínimo 5) \\
+Salida & seno y coseno analógicos, a dos entradas de 100~mil muestras/s o más \\
+Cables & 6: alimentación, masa y dos pares; se programa antes de montar \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{Error estimado de velocidad, con la velocidad constante en el tramo (\texttt{cad/encoder.py}).}
+\caption{Error máximo estimado, sobre acero sin recubrir (\texttt{cad/inductivo}).}
 \begin{tabular}{l c c}
 \toprule
- & Tramo de 5° & Tramo de 10° \\
+ & Ángulo & Velocidad en 10° \\
 \midrule
-Conteo y error de paso del grabado, 2~µm (supuesto), desvío & 0,7\,\% & 0,3\,\% \\
-El eje se corre 10~µm en su agujero durante el tramo, máximo & 2,5\,\% & 1,2\,\% \\
+Balancín 0,15~mm hacia un costado & 0,09° & 0,8\,\% \\
+Eje corrido 0,02~mm, fijo & 0,40° & 0,9\,\% \\
+Balancín inclinado 0,2° & 0,13° & 0,9\,\% \\
+Eje que se corre 0,01~mm durante la medición & 0,20° & 2\,\% (4\,\% en 5°) \\
+Ruido del chip, por lectura & 0,03° & menos de 0,5\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Balancín.} El codo va relleno hasta 5,6~mm de radio para llevar la escala: sale en el mismo corte de perfil. Suma 0,5~g y 1,4\,\% de inercia; la energía del golpe no cambia. La pista va hundida 0,1~mm para que no roce la pared.
-  \item \textbf{Alcance.} La pista cubre la zona que mira el encoder desde el reposo hasta 38° bajo la horizontal.
-  \item \textbf{Escala.} El dibujo para grabar está en \texttt{cad/escala\_encoder.dxf}. Las rayas son de unos 0,057~mm: hay que probar en una muestra que el láser sobre acero templado y pulido llegue a esos valores de reflexión.
-  \item \textbf{Encierro.} La ventana es más chica que el encoder, y la pared del robot tapa la placa por atrás. Los cables corren por un canal hasta la salida trasera.
-  \item \textbf{Coeficiente de la cuña.} El cociente entre la velocidad justo después y justo antes del golpe. Las mismas rayas se leen de ida y de vuelta, así que el error de paso casi se cancela. Hay que cortar la corriente antes, para que el vástago no siga empujando.
-  \item \textbf{Límites.} El polvo que tape rayas hace perder pasos. No se calculó cuánto se corre el eje con el golpe ni la vibración del brazo. Falta el dibujo de la placa y probarlo en banco.
+  \item \textbf{Balancín.} El codo va relleno hasta 5,6~mm de radio: es el metal que miran las bobinas. Sale en el mismo corte de perfil y no lleva marcas, imán ni recubrimiento. Suma 0,5~g y 1,4\,\% de inercia; la energía del golpe no cambia.
+  \item \textbf{Encierro.} La placa entra desde el lado del robot. No pasa hacia el balancín porque la ventana es más chica, y la pared del robot la tapa por atrás.
+  \item \textbf{Calibración.} Cada módulo se mide en varios ángulos y con tres separaciones, montado contra la pared del robot: el metal de atrás también cambia la señal.
+  \item \textbf{Coeficiente de la cuña.} El cociente entre la velocidad justo después y justo antes del golpe. Se mide en los mismos ángulos, así que los errores fijos casi se cancelan. Hay que cortar la corriente antes, para que el vástago no siga empujando.
+  \item \textbf{Polvo.} No lo afecta, salvo que sea metálico.
+  \item \textbf{Alcance del cálculo.} Metales como chapas y bobinas en un solo plano, a 1,0~mm del balancín; coincide al 3\,\% con la fórmula de una espira frente a una chapa. Se supuso permeabilidad 100 para el acero. No incluye el campo del solenoide ni la vibración del brazo.
+  \item \textbf{Falta} el trazado de la placa, con la hoja del IPS2550, y probarla en banco con un balancín antes de mecanizar el chasis.
+  \item \textbf{Alternativa.} Un encoder óptico (Broadcom AEDR-9820) también entra, pero pide rayas de 0,057~mm en el balancín y el polvo le hace perder pasos.
 \end{itemize}
 
 \section{Comparación de solenoides}

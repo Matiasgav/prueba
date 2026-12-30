@@ -1,7 +1,7 @@
-"""Dibuja las bobinas elegidas (caso acero sin recubrir) sobre el balancín en reposo y en el golpe a 10 mm. Lee resultados.txt."""
+"""Dibuja las bobinas elegidas (primer caso de la lista) sobre el balancín en reposo y en el golpe a 10 mm. Lee resultados.txt."""
 import re,os,ast,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from sim import perfil,sector
-H=os.path.dirname(os.path.abspath(__file__)); m=re.search(r'## acero.*?Rx1 (\[.*?\]) Rx2 (\[.*?\])',open(H+'/resultados.txt').read()); W=[ast.literal_eval(m[i]) for i in(1,2)]
+H=os.path.dirname(os.path.abspath(__file__)); m=re.search(r'## final.*?Rx1 (\[.*?\]) Rx2 (\[.*?\])',open(H+'/resultados.txt').read()); W=[ast.literal_eval(m[i]) for i in(1,2)]
 f,ax=plt.subplots(1,3,figsize=(13,5.2)); X,Z=np.meshgrid(np.linspace(-8,20,900),np.linspace(-14,13,870))
 def bal(a,q,**k):
     c,s=np.cos(np.radians(q)),np.sin(np.radians(q)); a.contourf(X,Z,perfil(5.6)(c*X+s*Z,-s*X+c*Z).astype(float),[.5,1.5],colors=['#0a4f8a'],**k)

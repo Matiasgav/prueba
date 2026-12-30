@@ -2,7 +2,7 @@ import sys,numpy as np,time
 from scipy.interpolate import CubicSpline
 from scipy.optimize import least_squares
 tag,seed=sys.argv[1],int(sys.argv[2]); d0=np.load('A.npz'); D=abs(d0['D']); L0=d0['L0']; z={}
-for p in(0,1):
+for p in range(len(__import__('glob').glob(tag+'_?.npz'))):
     f=np.load(f'{tag}_{p}.npz'); z.update({k:f[k] for k in f.files})
 Q=z['Q']; S={k:np.real((D+v[:,1:])/(L0+v[:,:1])) for k,v in z.items() if k!='Q'}; NM=.0014    # ruido relativo a plena salida: 2 mV sobre ~1,4 V
 dq=np.gradient(S['nom'],Q,axis=0); dg=(S['g+']-S['g-'])/.6
