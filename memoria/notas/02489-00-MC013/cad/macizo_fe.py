@@ -1,8 +1,8 @@
 """Brazo macizo por elementos finitos (PEEK 4000 MPa; la resina y la placa se toman como PEEK).  macizo_fe.py lengueta | modos | cargas | tope  tamaño"""
 import sys,math,json,numpy as np,macizo as M,perfil as F,palpador as P,fe
 from fe import malla,ccx,bloques,tens,modos,dat
-q,h=sys.argv[1],float(sys.argv[2]); P.TOL=.02; E_=float(sys.argv[3]) if len(sys.argv)>3 else 4000.; w=M.cuerpo().union(M.resina().union(M.placa()).union(M.chip())).union(M.bolita()); ZT=M.F.CT[1]-1.5
-X,e=malla(w,h); c=X[e].mean(1); esf=np.where(((c-np.array([M.XB,M.YB,F.CT[1]]))**2).sum(1)<1.5**2)[0]; pk=np.setdiff1d(np.arange(len(e)),esf)
+q,h=sys.argv[1],float(sys.argv[2]); P.TOL=.02; E_=float(sys.argv[3]) if len(sys.argv)>3 else 4000.; w=M.cuerpo().union(M.resina().union(M.placa()).union(M.chip())).union(M.punta()); ZT=M.F.CT[1]-1.5
+X,e=malla(w,h); c=X[e].mean(1); esf=np.where((np.hypot(c[:,0]-M.XB,c[:,2]-F.CT[1])<F.R)&(c[:,1]>M.YP0)&(c[:,1]<M.YP1))[0]; pk=np.setdiff1d(np.arange(len(e)),esf)
 v=X[e[:,:4]]; vol=abs(np.einsum('ij,ij->i',np.cross(v[:,1]-v[:,0],v[:,2]-v[:,0]),v[:,3]-v[:,0]))/6; m_=M.masas()['gira_g']*1e-6; rho=(m_-vol[esf].sum()*3.2e-9)/vol[pk].sum(); mats=[(esf,3e5,.27,3.2e-9),(pk,E_,.38,rho)]
 R=np.hypot(X[:,0],X[:,2]); N=len(X); o=[np.where((R<M.DP/2+.05)&(s*X[:,1]>0))[0] for s in(1,-1)]
 hub=lambda gira:''.join(f'*NODE\n{N+1+2*k},0,{y},0\n{N+2+2*k},0,{y},0\n*RIGID BODY,NSET=O{k},REF NODE={N+1+2*k},ROT NODE={N+2+2*k}\n*BOUNDARY\n{N+1+2*k},1,3\n{N+2+2*k},1,{1 if gira else 3}\n'+(f'{N+2+2*k},3,3\n' if gira else '') for k,y in((0,4.8),(1,-4.8)))

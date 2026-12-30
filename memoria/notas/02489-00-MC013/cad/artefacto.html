@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cómo funciona el palpador</title>
-<meta name="claude:search" content="Página interactiva del palpador macizo de cuñas. Un corte del mecanismo se mueve con dos controles: el tornillo de tope, de 0 a 10 mm, y la distancia a la cuña. Abajo, la punta ampliada muestra la bolita, la lengüeta y el sensor, y dos vistas 3D.">
+<meta name="claude:search" content="Página interactiva del palpador macizo de cuñas. Un corte del mecanismo se mueve con dos controles: el tornillo de tope, de 0 a 10 mm, y la distancia a la cuña. Abajo, la punta ampliada muestra la punta, un perno cruzado, la lengüeta y el sensor, y dos vistas 3D.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f25);--ink:light-dark(#10262c,#e9f1f0);--soft:light-dark(#4b6067,#a9bfc2);--line:light-dark(#cfd8d9,#2c4a52)}
@@ -30,21 +30,22 @@ button{font:600 16px Barlow,Arial,sans-serif;min-height:44px;padding:0 18px;bord
 <div class="ctl"><label for="s"><span id="st"></span><input id="s" type="range" min="0" max="10" step=".1" value="3"></label><label for="d"><span id="dt"></span><input id="d" type="range" min="0" max="12" step=".1" value="2.5"></label></div>
 <button id="ap" aria-pressed="false">Apretar el brazo hacia adentro</button>
 <p class="nota" style="margin-top:12px">Para regular se aprieta el brazo: el perno queda libre y el destornillador entra derecho por el agujero de abajo. El tornillo no avanza, solo gira. Su cabeza queda del otro lado del techo, así que no puede caer hacia la cuña. Una vuelta cambia el tope unos 0,7 mm.</p></section>
-<section class="esc"><h2>Qué es la bolita</h2>
-<div class="dos"><div><svg id="z" viewBox="-23.6 -.6 15.2 12.8" role="img" aria-label="Corte ampliado de la punta: bolita, lengüeta, ranura y sensor"></svg><button id="pl" style="margin-top:12px">Pausa</button></div>
-<div><p>La bolita roja es <b>lo único que toca la cuña</b>. Es de cerámica, de 3 mm, de las que llevan los rodamientos. Asoma apenas 0,2 mm.</p>
-<p><b>Por qué redonda:</b> el brazo gira al salir y una esfera apoya igual en cualquier ángulo. <b>Por qué cerámica:</b> casi no se gasta contra la fibra de vidrio.</p>
-<p><b>Cómo queda sujeta:</b> entra a presión por arriba. El agujero de abajo tiene 1,9 mm y ella 3: no puede salirse.</p>
-<p><b>La “barra” ya no es una pieza.</b> Es una lengüeta del mismo brazo, separada por la ranura. Se dobla unas milésimas para que la punta siga a la cuña sin despegarse.</p></div></div>
+<section class="esc"><h2>La punta: un perno cruzado en lugar de la bolita</h2>
+<div class="dos"><div><svg id="z" viewBox="-23.6 -.6 15.2 12.8" role="img" aria-label="Corte ampliado de la punta: perno cruzado, lengüeta, ranura y sensor"></svg><button id="pl" style="margin-top:12px">Pausa</button></div>
+<div><p>La punta roja es un <b>perno de cerámica de 2 × 4 mm, acostado</b> dentro de la lengüeta del brazo. Es lo único que toca la cuña.</p>
+<p><b>Apoya en una línea,</b> no en un punto. Es paralelo al perno de giro, así que apoya igual en cualquier ángulo.</p>
+<p><b>Queda abrazado por el brazo:</b> asoma 0,2 mm y la boca de abajo es más angosta que él. Entra a presión de costado; para cambiarlo se empuja desde el otro lado.</p>
+<p><b>El brazo quedó más macizo:</b> ya no hace falta el pozo que lo atravesaba para meter la bolita.</p>
+<p><b>La lengüeta</b> es parte del mismo brazo. Se dobla unas milésimas para que la punta siga a la cuña.</p></div></div>
 <p class="nota" style="margin-top:12px">Movimiento muy exagerado, es un esquema. La pieza es la del modelo 3D.</p></section>
-<section><h2>¿Conviene la bolita?</h2><div class="tab"><table><thead><tr><th>Punta</th><th>A favor</th><th>En contra</th></tr></thead><tbody>
-<tr><td><b>Bolita de cerámica</b> (elegida)</td><td>Pieza comprada, dura, no se cae, casi no se gasta</td><td>Pide un agujero preciso en el brazo</td></tr>
-<tr><td>Punta del mismo PEEK, sin bolita</td><td>Una pieza menos</td><td>Se aplana con el uso y cambia la medición</td></tr>
-<tr><td>Botón de acero remachado (anterior)</td><td>Duro</td><td>Torneado especial y remache difícil de controlar</td></tr></tbody></table></div></section>
-<section style="border-top:1px solid var(--line)"><h2>El brazo, sin el chasis</h2><div class="fot"><figure><img src="data:image/webp;base64,@A@" alt="Brazo visto desde arriba" width="1100"><figcaption>Desde arriba. Verde azulado: tornillo de tope. Azul: perno. Gris oscuro: resina con el sensor adentro.</figcaption></figure><figure><img src="data:image/webp;base64,@B@" alt="Brazo visto desde abajo" width="1100"><figcaption>Desde abajo. Rojo: bolita. El agujero de la derecha es por donde entra el destornillador.</figcaption></figure></div></section>
+<section><h2>Las puntas que se compararon</h2><div class="tab"><table><thead><tr><th>Punta</th><th>A favor</th><th>En contra</th></tr></thead><tbody>
+<tr><td><b>Perno cruzado</b> (nuevo)</td><td>Bien agarrado, simple de armar y cambiar, brazo macizo</td><td>Si la cuña está torcida apoya en una punta del perno: la lectura cambia hasta unos 2 dB</td></tr>
+<tr><td>Bolita (descartada)</td><td>No le importa si la cuña está torcida</td><td>Apoya en un punto y pide un pozo en el brazo</td></tr>
+<tr><td>Punta del mismo PEEK</td><td>Una pieza menos</td><td>Se aplana con el uso y cambia la medición</td></tr></tbody></table></div></section>
+<section style="border-top:1px solid var(--line)"><h2>El brazo, sin el chasis</h2><div class="fot"><figure><img src="data:image/webp;base64,@A@" alt="Brazo visto desde arriba" width="1100"><figcaption>Desde arriba. Verde azulado: tornillo de tope. Azul: perno. Gris oscuro: resina con el sensor adentro.</figcaption></figure><figure><img src="data:image/webp;base64,@B@" alt="Brazo visto desde abajo" width="1100"><figcaption>Desde abajo. Rojo: punta. El agujero de la derecha es por donde entra el destornillador.</figcaption></figure></div></section>
 <section style="border-top:1px solid var(--line)"><h2>Qué aguanta según el tope</h2><p><span>El peor golpe es pasarse del borde de la cuña: el brazo sale de golpe y choca contra el tope.</span></p><div class="tab"><table><thead><tr><th>Tope</th><th>Fuerza del choque</th><th>Tensión en el brazo</th><th>Límite del PEEK</th><th>Resultado</th></tr></thead><tbody>
-<tr><td>3 mm</td><td>179 N</td><td>74 MPa</td><td>115 MPa</td><td>Bien, margen 1,5</td></tr><tr><td>5 mm</td><td>228 N</td><td>92 MPa</td><td>115 MPa</td><td>Bien, margen 1,2</td></tr><tr><td>10 mm</td><td>309 N</td><td>127 MPa</td><td>115 MPa</td><td><b>No alcanza</b>, margen 0,9</td></tr></tbody></table></div>
-<p style="margin-top:14px"><span>Con PEEK conviene no pasar de unos 8 mm si puede haber salidas de golpe. Son cálculos: todavía no se probó nada en banco.</span></p></section>
+<tr><td>3 mm</td><td>182 N</td><td>75 MPa</td><td>115 MPa</td><td>Bien, margen 1,5</td></tr><tr><td>5 mm</td><td>229 N</td><td>95 MPa</td><td>115 MPa</td><td>Bien, margen 1,2</td></tr><tr><td>10 mm</td><td>310 N</td><td>131 MPa</td><td>115 MPa</td><td><b>No alcanza</b>, margen 0,9</td></tr></tbody></table></div>
+<p style="margin-top:14px"><span>Con PEEK conviene no pasar de unos 7 mm si puede haber salidas de golpe. Son cálculos: todavía no se probó nada en banco.</span></p></section>
 <script>{
 const D=@D@,$=i=>document.getElementById(i),f1=v=>v.toFixed(1).replace('.',','),RG=180/Math.PI,HP=3.3;
 const it=(a,d)=>{const i=Math.min(Math.max(Math.floor(d),0),9);return a[i]+(a[i+1]-a[i])*(d-i)};
@@ -54,7 +55,7 @@ const X0=D.X0,X1=D.X1,XT=D.XT;
 $('m').innerHTML=`<defs><pattern id="ro" width="2.2" height=".8" patternUnits="userSpaceOnUse"><path d="M0 .6L2.2 .2" stroke="#075f63" stroke-width=".16"/></pattern></defs>
 <path d="M${X0} 3.3V-10.7H${X1}V3.3H${X1-.8}V-9.7H${X0+.8}V3.3Z" fill="#7f96a3"/>
 <g id="w"><rect x="-31" y="0" width="44" height="2.2" fill="#d8b34f"/>${tx(12.4,1.5,'cuña','end')}</g>
-<g id="b"><path d="${ruta(D.lado)}" fill="#f0cb7d" stroke="#a47a2a" stroke-width=".1" fill-rule="evenodd"/><rect x="${D.PX0}" y="${-D.ZC-5.6}" width="6.2" height="5.6" fill="#3f464e"/>${tx(D.PX0+3.1,-D.ZC-2.4,'sensor','middle','#fff',1.1)}<circle cx="${D.XB}" cy="${-D.ZBOL}" r="1.5" fill="#e0242e"/></g>
+<g id="b"><path d="${ruta(D.lado)}" fill="#f0cb7d" stroke="#a47a2a" stroke-width=".1" fill-rule="evenodd"/><rect x="${D.PX0}" y="${-D.ZC-5.6}" width="6.2" height="5.6" fill="#3f464e"/>${tx(D.PX0+3.1,-D.ZC-2.4,'sensor','middle','#fff',1.1)}<circle cx="${D.XB}" cy="${-D.ZBOL}" r="1" fill="#e0242e" stroke="#8d1017" stroke-width=".1"/></g>
 <path id="r" fill="none" stroke="#a02bb4" stroke-width=".9"/><circle r="1.5" fill="#fff" stroke="#10262c" stroke-width=".15"/>
 <path d="M${XT-1.9} -10.65H${XT+1.9}L${XT+1} -9.75V3.15H${XT-1}V-9.75Z" fill="#23b5b5" stroke="#075f63" stroke-width=".12"/><clipPath id="cv"><rect x="${XT-1}" y="-9.7" width="2" height="12"/></clipPath><g clip-path="url(#cv)"><rect id="hi" x="${XT-1.1}" y="-14" width="2.2" height="20" fill="url(#ro)"/></g>
 <g id="p"><circle cx="${XT}" cy="0" r="1.5" fill="#2f6fe4" stroke="#123d8f" stroke-width=".15"/></g>
@@ -71,16 +72,16 @@ function dib(){const g=dist(ang),zp=it(D.zp,sa),q=Math.max(0,Math.min(10,g)),k=[
  $('dr').style.display=ap&&Math.abs(ang-D.TR)<.01?'':'none';
  const pt=ap?0:Math.max(0,g),yy=HP+pt;$('cp').setAttribute('d',`M-28.5 ${HP}H-25.4M-28.5 ${yy}H-17M-27 ${HP}V${yy}`);$('ct').textContent='sale '+f1(Math.max(0,g))+' mm';$('ct').setAttribute('y',Math.max(yy+1.3,HP+1.3));if(d-pt<1.6)$('ct').setAttribute('y',HP-.5)}
 function txt(){$('st').textContent=`Tope: sale ${f1(s)} mm como máximo`;$('dt').textContent=`La cuña está a ${f1(d)} mm`;
- $('e').textContent=ap?'Brazo apretado: el tornillo gira libre. Probá mover el tope ahora.':d>s+.04?`La cuña está más lejos que el tope. El brazo frena en el perno azul y la punta queda a ${f1(d-s)} mm de la cuña.`:d<.05?'Brazo todo adentro.':'La bolita apoya en la cuña. El perno azul no toca el brazo, así que no molesta la medición.'}
+ $('e').textContent=ap?'Brazo apretado: el tornillo gira libre. Probá mover el tope ahora.':d>s+.04?`La cuña está más lejos que el tope. El brazo frena en el perno azul y la punta queda a ${f1(d-s)} mm de la cuña.`:d<.05?'Brazo todo adentro.':'La punta apoya en la cuña. El perno azul no toca el brazo, así que no molesta la medición.'}
 $('s').oninput=e=>{s=+e.target.value;txt()};$('d').oninput=e=>{d=+e.target.value;txt()};$('ap').onclick=()=>{ap=!ap;$('ap').setAttribute('aria-pressed',ap);$('ap').textContent=ap?'Soltar el brazo':'Apretar el brazo hacia adentro';txt()};
 // punta ampliada, en los ejes del brazo
 const XB=D.XB,xr=XB+3.2,x0=XB-2.3,zs=x=>-9.6+2.7+.4+Math.max(0,x-XB)*.32;
 const den=q=>{const o=[];q.forEach((p,i)=>{const n=q[(i+1)%q.length],m=Math.max(1,Math.ceil(Math.hypot(n[0]-p[0],n[1]-p[1])/.2));for(let k=0;k<m;k++)o.push([p[0]+(n[0]-p[0])*k/m,p[1]+(n[1]-p[1])*k/m])});return o},PT=D.punta.map(den);
 const mv=(x,z)=>{if(x<x0||x>xr||z>zs(x))return 0;const u=Math.min(1,(xr-x)/3.2);return u*u*(3-u)/2};
-$('z').innerHTML=`<rect x="-24" y="-1" width="17" height="14" fill="#0f3b46"/><path id="zp" fill="#f0cb7d" stroke="#a47a2a" stroke-width=".04" fill-rule="evenodd"/><rect x="${D.PX0}" y="${-D.ZC-5.6}" width="6.2" height="5.6" fill="#3f464e"/><rect x="${D.PX0+.35}" y="${-D.ZC-5.3}" width="5" height="5" fill="#15191c"/>${tx(D.PX0+2.85,-D.ZC-2.6,'sensor','middle','#fff',.6)}<circle id="zb" cx="${XB}" r="1.5" fill="#e0242e"/><g id="zw"><rect x="-24" y="0" width="17" height="3" fill="#d8b34f"/>${tx(-23.2,.85,'cuña','start','#10262c',.6)}</g>
-${tx(-12.3,5.1,'ranura','start','#10262c',.55)}${ln('M-12.4 5.0L-14 6.05')}${tx(-14.3,7.8,'lengüeta','start','#10262c',.55)}<g id="zt">${tx(XB,.2,'bolita','middle','#fff',.55)}</g>${tx(-20.9,4.2,'brazo','middle','#10262c',.55)}`;
+$('z').innerHTML=`<rect x="-24" y="-1" width="17" height="14" fill="#0f3b46"/><path id="zp" fill="#f0cb7d" stroke="#a47a2a" stroke-width=".04" fill-rule="evenodd"/><rect x="${D.PX0}" y="${-D.ZC-5.6}" width="6.2" height="5.6" fill="#3f464e"/><rect x="${D.PX0+.35}" y="${-D.ZC-5.3}" width="5" height="5" fill="#15191c"/>${tx(D.PX0+2.85,-D.ZC-2.6,'sensor','middle','#fff',.6)}<circle id="zb" cx="${XB}" r="1" fill="#e0242e"/><g id="zw"><rect x="-24" y="0" width="17" height="3" fill="#d8b34f"/>${tx(-23.2,.85,'cuña','start','#10262c',.6)}</g>
+${tx(-12.3,5.1,'ranura','start','#10262c',.55)}${ln('M-12.4 5.0L-14 6.05')}${tx(-14.3,7.8,'lengüeta','start','#10262c',.55)}<g id="zt">${tx(XB,.18,'punta','middle','#fff',.5)}</g>${tx(-20.9,4.2,'brazo','middle','#10262c',.55)}`;
 let run=!matchMedia('(prefers-reduced-motion:reduce)').matches,T=0,last=0;const lb=()=>$('pl').textContent=run?'Pausa':'Mover la cuña';lb();$('pl').onclick=()=>{run=!run;lb()};
-function zoom(){const f=T%4000,w=.32*Math.sin(f/210)*Math.exp(-f/1500);$('zp').setAttribute('d',PT.map(q=>'M'+q.map(p=>p[0].toFixed(2)+' '+(-p[1]-w*mv(p[0],p[1])).toFixed(3)).join('L')+'Z').join(''));$('zb').setAttribute('cy',-D.ZBOL-w);$('zw').setAttribute('transform',`translate(0 ${-D.ZBOL+1.5-w})`);$('zt').setAttribute('transform',`translate(0 ${-D.ZBOL-w})`)}
+function zoom(){const f=T%4000,w=.32*Math.sin(f/210)*Math.exp(-f/1500);$('zp').setAttribute('d',PT.map(q=>'M'+q.map(p=>p[0].toFixed(2)+' '+(-p[1]-w*mv(p[0],p[1])).toFixed(3)).join('L')+'Z').join(''));$('zb').setAttribute('cy',-D.ZBOL-w);$('zw').setAttribute('transform',`translate(0 ${-D.ZBOL+1-w})`);$('zt').setAttribute('transform',`translate(0 ${-D.ZBOL-w})`)}
 function paso(n){const dt=Math.min(n-last,60);last=n;const o=ap?D.TR:it(D.giros,Math.min(s,d));ang+=(o-ang)*Math.min(1,dt/110);sa+=(s-sa)*Math.min(1,dt/80);dib();if(run){T+=dt;zoom()}requestAnimationFrame(paso)}
 ang=it(D.giros,2.5);txt();dib();zoom();requestAnimationFrame(paso)
 }</script></body></html>
