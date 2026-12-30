@@ -1,13 +1,13 @@
-"""Prueba de encierro: corre cada pieza 1,5 mm (o 4 y 7, si no toca) en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. El chasis apoya en la pared del robot. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
+"""Prueba de encierro: corre cada pieza 1,5 mm (o 4, 7 y 11, si no toca) en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. Encierra el caparazón, sin pared del robot. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
 import conjunto as K
 from concurrent.futures import ProcessPoolExecutor as P; import multiprocessing as M
 DIR={'+X':(1,0,0),'-X':(-1,0,0),'+Y':(0,1,0),'-Y':(0,-1,0),'+Z':(0,0,1),'-Z':(0,0,-1)}
 def f(a):
-    q,parte=a; k={n:v[0] for n,v in K.conjunto(q,60).items() if n not in('cuna','solenoide_cables')}; k['pared_robot']=K.pared(); mio=[n for i,n in enumerate(m for m in k if m not in('chasis','pared_robot')) if i%3==parte]; r=[]
+    q,parte=a; k={n:v[0] for n,v in K.conjunto(q,60).items() if n not in('cuna','solenoide_cables')}; mio=[n for i,n in enumerate(m for m in k if m!='chasis') if i%3==parte]; r=[]
     for n in mio:
         o={}
         for d,u in DIR.items():
-            for L in(1.5,4.,7.):      # si a 1,5 mm no toca nada, lo corre más: puede haber lugar, pero no salida
+            for L in(1.5,4.,7.,11.):      # si a 1,5 mm no toca nada, lo corre más: puede haber lugar, pero no salida
                 m=k[n].translate(tuple(L*c for c in u)); B=lambda w:K.cq.Compound.makeCompound(w.vals()).BoundingBox(); b=B(m); h={}
                 for j,w in k.items():
                     if j==n: continue

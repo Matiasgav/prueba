@@ -1,4 +1,4 @@
-"""Vistas 3D: fig_sensor.png (placa delantera sin el chasis), fig_chasis.png (lado del robot y corte) y fig_tapa.png (tapa trasera con la placa de potencia)."""
+"""Vistas 3D: fig_sensor.png (placa sin el chasis), fig_chasis.png (sin caparazón y en corte), fig_caparazon.png (puesto y levantado) y fig_gancho.png (corte por el solenoide)."""
 import conjunto as K,vtk,sys; from vtk.util.numpy_support import numpy_to_vtk; import numpy as np
 def actor(w,c):
     v,t=K.cq.Compound.makeCompound(w.vals()).tessellate(.02,.15); P=vtk.vtkPoints(); [P.InsertNextPoint(*p.toTuple()) for p in v]; A=vtk.vtkCellArray()
@@ -14,7 +14,8 @@ def foto(nombre,vistas,tam,arriba=(0,0,1)):
     for x in I: q.paste(x,((q.width-x.width)//2,y)); y+=x.height+30
     q.save(K.D+'/../figuras/'+nombre)
 c=K.conjunto(33.367,3); rgb=lambda q:q.toTuple()[:3]; p=lambda *n:[(c[k][0],rgb(c[k][1])) for k in n]
-med=lambda w:w.intersect(K.caja(-70,30,0,9,-9,20)); todo=[k for k in c if k!='cuna']
+sin=[k for k in c if k not in('cuna','caparazon')]; corte=lambda w:w.intersect(K.caja(-70,40,0,12,-9,40)); sec=lambda w:w.intersect(K.caja(-70,-20,-20,20,-9,40))
 foto('fig_sensor.png',[(p('balancin','resorte','eje','placa_sensor','sensor','tornillos'),(.5,1,.35),1.5)],(1100,800))
-foto('fig_chasis.png',[(p(*todo),(.25,1,.45),1.9),([(med(c[k][0]) if k in('chasis','tapa') else c[k][0],rgb(c[k][1])) for k in todo],(0,-1,.12),1.9)],(1800,1100))
-foto('fig_tapa.png',[([(med(c['tapa'][0]),rgb(c['tapa'][1]))]+p('placa_potencia','perno_tapa','solenoide_embolo'),(.35,-1,.35),1.5)],(1200,800))
+foto('fig_chasis.png',[(p(*sin),(.25,1,.45),1.9),([(corte(c[k][0]) if k in('chasis','tapa','caparazon') else c[k][0],rgb(c[k][1])) for k in sin+['caparazon']],(0,-1,.12),1.9)],(1800,1100))
+gris=(.23,.24,.27); foto('fig_caparazon.png',[(p(*sin)+[(c['caparazon'][0],gris)],(.35,1,.5),1.9),(p(*sin)+[(c['caparazon'][0].translate((0,0,19)),gris)],(.35,1,.28),1.7)],(1800,1300))
+foto('fig_gancho.png',[([(sec(c[k][0]),rgb(c[k][1])) for k in('chasis','solenoide_cuerpo')]+[(sec(c['caparazon'][0]),(.85,.45,.2))],(1,0,.0),1.3)],(900,900))

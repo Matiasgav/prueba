@@ -1,9 +1,10 @@
 # Sensor inductivo
-## Diseño adoptado: LDC1612 y microcontrolador adelante, potencia y CAN atrás (numpy, scipy, shapely, matplotlib y KiCad 7)
-1. `dos_bobinas.py`: pistas de las dos bobinas y control de separaciones. `placa_datos.py`: componentes, patas y posiciones de la placa delantera.
-2. `borde.py`: contorno y tornillos, tomados de `../conjunto.py`. `rutear.py 0..3 50` en paralelo, y después `armar.py`: une todo y escribe `placa/rutas.json`.
-3. `/usr/bin/python3 kicad.py -f`: arma `placa/sensor.kicad_pcb`, corre el control de reglas (`placa/control.txt`) y exporta `placa/gerber`. Los avisos son huellas sin biblioteca.
-   Placa de potencia: `potencia_datos.py` (componentes y pistas fijas), `rutear_potencia.py 0..3 54` y `/usr/bin/python3 kicad_potencia.py -f`; todo queda en `potencia/`.
+## Diseño adoptado: una sola placa con LDC1612, microcontrolador, potencia y CAN (numpy, scipy, shapely, matplotlib y KiCad 7)
+Estado: componentes ubicados, pistas sin trazar.
+1. `dos_bobinas.py`: pistas de las dos bobinas y control de separaciones. `placa_datos.py`: componentes y patas.
+2. `borde.py`: contorno y tornillos, tomados de `../conjunto.py`. `ubicar.py SEMILLA SEGUNDOS`: ubica la potencia y escribe `placa/lugar_N.json`; el elegido es `placa/lugar.json`.
+3. `armar.py` y `/usr/bin/python3 kicad.py`: arma `placa/sensor.kicad_pcb` y corre el control de reglas (`placa/control.txt`). Hoy solo marca las conexiones sin trazar y avisos de huellas sin biblioteca.
+   Para más adelante: `rutear.py SEMILLA SEGUNDOS` traza las pistas (`placa/rutas_N.json`), `armar.py` toma el mejor y `kicad.py -f` exporta la fabricación. Las pruebas quedaron con un cruce sin resolver.
 4. `figuras.py` y, después de `reales.py 0`, `senal.py`: figuras de la nota.
 5. `reales.py 0..4` en paralelo y `reales_errores.py`: errores de ángulo y velocidad, ruido y temperatura. `reales.py 5 9.46`, `reales.py 6 7.26` y `reales.py 6 7.7` (sin R2, que va en paralelo): resistencia equivalente de cada bobina, de -20 a 70 °C. `golpe.py`: golpe completo simulado con cada chip (usa rea_0.npz y rea_1.npz; por ejemplo `golpe.py 20 5 corte=2 ruido=3`).
 
