@@ -146,10 +146,11 @@
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
   \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. \textbf{Las dos patas terminan en L hacia afuera:} una entra en un agujero del balancín y la otra queda detrás de una pared del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Un solo bloque de aluminio 7075 de 14~$\times$~14~$\times$~106,7~mm} aloja el impactador, el palpador de la nota MC013 y, en la pared entre los dos, el micrófono.
+  \item \textbf{Un solo bloque de aluminio 7075 de 14~$\times$~14~$\times$~106,7~mm} aloja el impactador y el palpador de la nota MC013.
+  \item \textbf{El micrófono va soldado a la placa} y escucha por una boca ancha, abierta hacia la cuña en el centro del bloque, a unos 10~mm del golpe. La placa lo protege. En el lugar anterior, dentro del hueco del palpador, la respuesta simulada variaba 16 a 24~dB entre 1 y 8~kHz; ahora, 5 a 7.
   \item \textbf{La punta que golpea es una esfera} de 4,3~mm de radio. Es lo único que toca la cuña entre 3 y 10~mm.
-  \item \textbf{Una sola placa, casi rectangular,} de 37,9~$\times$~12,7~mm: 421~mm$^2$, un 12\,\% más que antes. Las piezas ocupan el 37\,\% del lugar útil de afuera y el 38\,\% del de adentro. \textbf{Las pistas no están trazadas:} se hace cuando la lista de componentes esté firme.
-  \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. La placa administra el balancín, el solenoide, el acelerómetro del palpador y el micrófono. Con estos dos últimos se une por un solo cable plano de 9 pistas.
+  \item \textbf{Una sola placa, casi rectangular,} de 37,9~$\times$~12,7~mm: 421~mm$^2$, un 12\,\% más que antes. Las piezas ocupan el 40\,\% del lugar útil de afuera y el 44\,\% del de adentro. \textbf{Las pistas no están trazadas:} se hace cuando la lista de componentes esté firme.
+  \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. La placa administra el balancín, el solenoide, el micrófono y el acelerómetro del palpador, al que se une por un cable plano de 6 pistas.
   \item \textbf{El palpador queda a 21--26~mm del golpe,} medidos al botón. La MC013 recomienda 15 a 21: \textbf{hay que recalcularlo ahí}.
   \item \textbf{Sin carcasa ni anodizado, por ahora.} El eje, el perno del palpador, el de la tapa y los dos tornillos de la placa pueden salir por el costado de la placa, y el aluminio queda expuesto. \textbf{Falta una traba antes de usar el módulo en una máquina.}
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y un chip LDC1612, sin imán ni marcas. Cancela el juego lateral.
@@ -303,31 +304,51 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \begin{itemize}
   \item \textbf{Qué fija el tamaño.} El solenoide de \o13,2~mm pide casi 14 de alto y de ancho, que es también la medida del palpador. El largo, el solenoide con su émbolo, la placa y el palpador.
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). \textbf{Las excepciones son el eje, el perno del palpador, el de la tapa y los tornillos,} libres hacia el costado de la placa, y el micrófono, que si se desoldara podría subir por su ranura: falta trabarlos. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). \textbf{Las excepciones son el eje, el perno del palpador, el de la tapa y los tornillos,} libres hacia el costado de la placa: falta trabarlos. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
   \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín, el alojamiento del palpador desde abajo y agujeros desde los dos costados. Arriba, abajo y del lado ciego el solenoide queda casi a ras, y ahí el chasis va abierto.
   \item \textbf{Enganche del resorte.} La ranura en J se fresa desde el costado de la placa, con fresa de 0,8~mm y 5 de profundidad. La ventana del balancín baja hasta el piso al lado de ese taco; su esquina interna, con radio de 0,75~mm o menos. \textbf{Consultar las dos cosas con RapidDirect.}
-  \item \textbf{La unión con el palpador} se fresa sin herramientas especiales: la ranura del micrófono, desde arriba, con fresa de 2~mm y unos 12,5 de profundidad; la ventana del cable, desde el costado de la placa.
+  \item \textbf{La unión con el palpador} se fresa sin herramientas especiales: la ranura del cable plano, desde arriba, con fresa de 2~mm y unos 9,7 de profundidad; la ventana, desde el costado de la placa.
+  \item \textbf{La boca del micrófono} es un hueco de 4,5~$\times$~9,1~mm y 3,75 de profundidad, que se fresa desde abajo con fresa de 2~mm.
   \item \textbf{Un solo bloque.} No hay unión que se afloje ni que alinear, y se ahorra una pared: son 0,7~mm menos. A cambio, si se rompe un alojamiento se cambia todo, y la vibración del golpe llega más directa al palpador. \textbf{Hay que medirla.}
   \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado. El del palpador es igual al de la tapa.
   \item \textbf{Tapa trasera.} Es una pieza de aluminio que cierra el alojamiento por atrás: retiene el solenoide y encierra el émbolo.
   \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico es de 299~MPa con la malla gruesa y 340 con la fina, contra unos 500 de fluencia del 7075. Antes daba 400: junto al eje había un agujero de \o1,6 para la pata del resorte, que ya no existe. Redondear las aristas con 0,2~mm o más. El eje cede 0,05~mm. Falta la fatiga (\texttt{cad/resistencia}).
-  \item \textbf{Cuello entre los dos alojamientos.} Trabajando, con 10~N en el perno del palpador, da menos de 40~MPa. Con un manotazo de 100~N de costado, 374~MPa en una esquina y 0,2~mm de flexión: no se deforma, pero es el punto más débil del bloque (\texttt{bloque.py}).
+  \item \textbf{Cuello entre los dos alojamientos.} Trabajando, con 10~N en el perno del palpador, da menos de 40~MPa. Con un manotazo de 100~N de costado, unos 350~MPa en una esquina y 0,2~mm de flexión: no se deforma, pero es el punto más débil del bloque (\texttt{bloque.py}).
   \item \textbf{Paredes finas corregidas.} El cálculo mostró una pared de 0,06~mm entre la placa y el solenoide, y una lámina sobre su nariz. Se quitaron: la pared quedó en 0,66~mm.
   \item \textbf{Falta definir} cómo se fija el módulo al robot.
 \end{itemize}
 
-\subsection{Palpador, micrófono y cable plano}
+\subsection{Micrófono}
 \begin{figure}[H]\centering
-\includegraphics[width=0.72\linewidth]{fig_union.png}
-\caption{Pared entre los dos alojamientos, con el bloque transparente. El micrófono está del otro lado del cable plano.}
+\includegraphics[width=0.56\linewidth]{fig_microfono.png}
+\caption{Arriba, corte por el micrófono, con la cuña a 3~mm. Abajo, el bloque visto desde la cuña.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{fig_acustica.png}
+\caption{Sonido que llega al micrófono en cada montaje, simulado (\texttt{cad/acustica.py}). En verde claro, la banda de 3 a 8~kHz que propone la MC013.}
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{El micrófono se conecta a la placa principal,} no a la del acelerómetro. Va soldado al cable plano, cerca de la placa, y comparte con el acelerómetro solo la masa.
-  \item \textbf{Escucha perpendicular a la lámina donde está soldado.} El T5838 toma el sonido por la cara que se suelda, a través de un agujero de \o0,8~mm (\href{https://www.farnell.com/datasheets/4761948.pdf}{hoja de TDK}, que pide 0,5 a 1). Queda parado en la pared del alojamiento del palpador, que es abierto abajo: el sonido sube desde la cuña y entra de costado.
-  \item \textbf{La orientación influye poco.} A 3~kHz la onda mide unos 110~mm, contra 3,5 del micrófono. Falta medir cuánto cambia la respuesta dentro del alojamiento.
-  \item \textbf{Lugar en el bloque.} El micrófono apoya en un piso macizo, contra la pared y entre dos costados. El palpador no cambió: en todo su giro pasa a 0,8~mm o más del cable (\texttt{cad/barrido\_palpador.py}).
-  \item \textbf{Armado.} El brazo entra por abajo con el cable ya soldado. El micrófono se acomoda en su ranura, y el ramal sale por la ventana y se suelda a la placa. No se simuló doblar el cable durante el armado.
+  \item \textbf{El lugar anterior era malo.} El hueco del palpador, de 13~mm de hondo y abierto abajo, resuena cerca de 4~kHz y apaga el sonido cerca de 5. Entre 1 y 8~kHz la respuesta variaba 16~dB con la cuña a 3~mm y 24 a 10~mm, y llegaban 6 a 10~dB menos a 1~kHz.
+  \item \textbf{Ahora varía 5 a 7~dB en esa banda.} Un micrófono centrado mirando a la cuña daría 4 a 5, pero pide otra lámina flexible y una pieza más para retener.
+  \item \textbf{Escucha a través de la placa, hacia el centro.} El T5838 es omnidireccional: importa por dónde entra el sonido, no hacia dónde mira. Tiene la entrada en la cara que se suelda, y la placa lleva ahí un agujero de \o0,8~mm (\href{https://www.farnell.com/datasheets/4761948.pdf}{hoja de TDK}, p.~39: 0,5 a 1).
+  \item \textbf{La boca va separada de la ventana del impactador} por una pared de 1,3~mm. Comunicarlas da casi la misma respuesta (5 a 7~dB), pero dejaría entrar el aire que mueve el balancín, su polvo y el ruido del solenoide.
+  \item \textbf{Por qué ancha.} Con un conducto de \o3~mm en codo la banda queda igual, pero cerca de 18~kHz suma 13 a 24~dB. La boca ancha baja ese máximo a 13 con la cuña a 3~mm (10~kHz) y 15 a 10~mm (14~kHz). Un conducto angosto hasta el centro es peor: 18 a 26.
+  \item \textbf{Protección.} Desde abajo solo se ve la placa: nada toca el micrófono, y el polvo no le cae derecho. Conviene además una malla acústica adhesiva sobre el agujero. \textbf{Falta elegirla;} TDK remite a su nota AN-1124.
+  \item \textbf{Puede saturar.} La MC013 estimó hasta 139~dB de pico en cuñas flojas, sobre los 136 que admite, y la boca suma. Medirlo en banco; si satura, bajar la potencia del golpe.
+  \item \textbf{Alcance.} Módulo rígido, sin balancín ni brazo en sus huecos, aire sin rozamiento y cuña que vibra como un disco. Refinar la malla cambió 0,5~dB o menos. No incluye el ruido del solenoide ni la vibración que llega por la placa. No usar por encima de 8~kHz sin calibrar. \textbf{Falta medirlo.}
+\end{itemize}
+
+\subsection{Palpador y cable plano}
+\begin{figure}[H]\centering
+\includegraphics[width=0.66\linewidth]{fig_union.png}
+\caption{Pared entre los dos alojamientos, con el bloque transparente. El cable plano une el acelerómetro con la placa.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{El palpador no cambió.} En todo su giro pasa a 0,8~mm o más del cable.\\ (\texttt{cad/barrido\_palpador.py})
+  \item \textbf{Armado.} El brazo entra por abajo con el cable ya soldado; el ramal sale por la ventana y se suelda a la placa. No se simuló doblar el cable durante el armado.
   \item \textbf{Si cambia el acelerómetro.} La MC013 estudia pasar al ADXL1004, analógico. La placa tiene libre una entrada para eso, la pata 6 del microcontrolador. Habría que cambiar las señales del cable plano y revisar la alimentación.
 \end{itemize}
 
@@ -467,7 +488,7 @@ Alto máximo & 0,8~mm & entra con 0,7~mm de sobra \\
   \item \textbf{Corriente regulable.} El DRV8876 regula la corriente que le pide el microcontrolador, hasta 2~A. Así se baja la energía donde la nota MC013 pide golpes de unos 5~mJ. Si el microcontrolador se reinicia, el disparo queda en cero.
   \item \textbf{Límite de tiempo sin programa.} R13 y C18 cargan una compuerta que corta el disparo. Da 41 a 60~ms con valores nominales y no menos de 33 si el capacitor pierde un 20\,\%.
   \item \textbf{Al cortar, la bobina devuelve energía a los 28~V.} El DRV8876 admite 37~V y se rompe a 40. El capacitor del módulo (C10, 10~µF) no alcanza solo: \textbf{poner 330~µF o más, de 50~V, en la entrada de 28~V del lado de la Kria}, a 200~mm. Falta medir la inductancia del solenoide para confirmarlo. D1 protege contra picos cortos.
-  \item \textbf{Acelerómetro y micrófono} entran por un cable plano de 9 pistas: 3,3~V, masa, cuatro de SPI para el ADXL372 y, para el T5838, 1,8~V, reloj y dato. Los eligió la nota MC013.
+  \item \textbf{El acelerómetro} entra por un cable plano de 6 pistas: 3,3~V, masa y cuatro de SPI para el ADXL372. \textbf{El micrófono} T5838 está en la placa. Los eligió la nota MC013.
   \item \textbf{El micrófono trabaja a 1,8~V} y se daña con 3,3. Lo alimenta un regulador aparte (\href{https://www.ti.com/lit/ds/symlink/tlv700.pdf}{TLV70018}) y dos adaptadores (\href{https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf}{SN74LV1T34}) pasan el reloj y el dato entre los dos niveles. El microcontrolador lo lee con su entrada de audio (SAI1, \href{https://www.st.com/resource/en/datasheet/stm32g431kb.pdf}{patas 8 y 20}).
   \item \textbf{Terminación del CAN.} El módulo no lleva la resistencia de 120~$\Omega$: va solo en las dos puntas del bus.
 \end{itemize}
@@ -483,7 +504,7 @@ Alto máximo & 0,8~mm & entra con 0,7~mm de sobra \\
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{Hay espacio.} Afuera los componentes ocupan 134 de 360~mm$^2$ útiles (37\,\%); adentro, 28 de 75 (38\,\%), en el bolsillo del chasis. Ya están descontados las bobinas y los tornillos. Entre piezas quedan 0,27~mm o más. Con la altura real de cada una, nada choca en el modelo 3D.
+  \item \textbf{Hay espacio.} Afuera los componentes ocupan 144 de 360~mm$^2$ útiles (40\,\%); adentro, 27 de 62 (44\,\%), en el bolsillo del chasis. Ya están descontados las bobinas y los tornillos. Entre piezas quedan 0,25~mm o más. Con la altura real de cada una, nada choca en el modelo 3D.
   \item \textbf{También debería haber lugar para las pistas.} En una prueba previa con la placa anterior, más chica y sin el micrófono, todas las conexiones encontraron camino en 6 capas y quedó un solo cruce por resolver, junto a la fuente. No es un ruteo válido.
   \item \textbf{Las piezas altas van adentro,} en un bolsillo del chasis adelante de la bola: L1 y C10, de hasta 2,5~mm.
   \item \textbf{Cambiar componentes es posible} si no superan el tamaño y el alto de los de la tabla. Después de cada cambio, correr otra vez \texttt{conjunto.py}.
@@ -515,7 +536,8 @@ R10 / R11 / R12 / R13 / R14 & 43,2 / 100 / 1,65 / 62 / 100~k$\Omega$ & R10 a R12
 \multicolumn{3}{l}{\textbf{Micrófono}} \\
 U7 & TLV70018DCKR & 1,8~V \\
 U8 / U9 & SN74LV1T34DCKR & adaptan reloj y dato \\
-C20, C21 / C22 & 1~µF / 100~nF, X7R & \\
+C20, C21 / C22, C23 & 1~µF / 100~nF, X7R & C23, pegado al micrófono \\
+M1 & TDK T5838 & 3,5 $\times$ 2,65 $\times$ 0,98~mm \\
 \midrule
 \multicolumn{3}{l}{\textbf{Placa}} \\
 Placa & 6 capas, 0,8~mm, FR4 de Tg 150~°C o más & pista y separación 0,1~mm; agujeros de 0,2 \\

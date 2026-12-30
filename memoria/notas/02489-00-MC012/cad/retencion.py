@@ -1,9 +1,9 @@
-"""Prueba de encierro: corre cada pieza 1,5 mm (o 4, 7 y 11, si no toca) en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. Sin carcasa ni pared del robot. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
+"""Prueba de encierro: corre cada pieza 1,5 mm (o 4, 7 y 11, si no toca) en las seis direcciones, con las demás quietas, y anota cuál se lo impide. Vacío = se puede salir. Sin carcasa ni pared del robot. El micrófono va soldado a la placa, como los demás componentes, y no se prueba aparte. En reposo, con el golpe a 10 mm y forzado hasta el tope."""
 import conjunto as K
 from concurrent.futures import ProcessPoolExecutor as P; import multiprocessing as M
 DIR={'+X':(1,0,0),'-X':(-1,0,0),'+Y':(0,1,0),'-Y':(0,-1,0),'+Z':(0,0,1),'-Z':(0,0,-1)}
 def f(a):
-    q,parte=a; k={n:v[0] for n,v in {**K.conjunto(q,60),**{n:v for n,v in K.palpador('10mm' if q<0 else 'retraido').items() if n in('palp_brazo','palp_perno')}}.items() if n not in('cuna','solenoide_cables')}; mio=[n for i,n in enumerate(m for m in k if m!='chasis') if i%3==parte]; r=[]
+    q,parte=a; k={n:v[0] for n,v in {**K.conjunto(q,60),**{n:v for n,v in K.palpador('10mm' if q<0 else 'retraido').items() if n in('palp_brazo','palp_perno')}}.items() if n not in('cuna','solenoide_cables','microfono')}; mio=[n for i,n in enumerate(m for m in k if m!='chasis') if i%3==parte]; r=[]
     for n in mio:
         o={}
         for d,u in DIR.items():

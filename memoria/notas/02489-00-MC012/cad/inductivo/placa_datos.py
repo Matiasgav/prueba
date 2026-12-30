@@ -14,7 +14,7 @@ osc=lambda x,z:[('1',x-.7,z+.55,.8,.65,'VDD'),('2',x+.7,z+.55,.8,.65,'GND'),('3'
 P={}                          # nombre: (valor, x, z, medio ancho, medio alto del cuerpo, altura, pads)
 def pone(n,v,x,z,a,b,vert=1,alto=.55): P[n]=(v,x,z,*((.25,.5) if vert else (.5,.25)),alto,c(x,z,a,b,vert),6)
 P['U1']=('LDC1612DNTR',10.75,5.6,2.,2.,.8,ldc(10.75,5.6),6); P['U2']=('STM32G431KBU6',16.2,5.9,2.5,2.5,.6,mcu(16.2,5.9),6)
-P['Y1']=('Oscilador 40 MHz 3,3 V 2,0x1,6',18.9,1.45,1.,.8,.8,osc(18.9,1.45),6)
+P['Y1']=('Oscilador 40 MHz 3,3 V 2,0x1,6',18.35,1.45,1.,.8,.8,osc(18.35,1.45),6)
 pone('C1','130 pF C0G 1%',7.9,4.9,'A1','B1'); pone('C2','82 pF C0G 1%',7.9,6.9,'A2','B2'); pone('R2','6,8 kohm 1%',8.5,8.5,'B2','A2',0,.35)
 pone('C3','100 nF X7R',9.0,2.7,'GND','VDD',0); pone('C4','1 uF X7R',9.0,1.5,'GND','VDD',0)
 pone('R3','2,2 kohm',11.2,8.6,'VDD','SCL',0,.35); pone('R4','2,2 kohm',11.2,9.7,'VDD','SDA',0,.35)
@@ -46,7 +46,7 @@ POT=dict(U3=('DRV8876RGTR',1.5,1.5,1.,drv()),U4=('TCAN3413DDFR',.8,1.45,1.1,can)
 for n,v,a,b in(('C12','100 nF 50 V X7R','VM','GND'),('C13','100 nF X7R (salto)','SW','BOOT'),('C14','1 uF X7R','GND','VCC'),('R10','43,2 kohm 1%','GND','FB'),('R11','100 kohm 1%','VDD','FB'),('C15','22 nF 50 V X7R','CPH','CPL'),('C16','100 nF 16 V X7R (VCP)','VM','VCP'),('C17','100 nF 50 V X7R','VM','GND'),('R12','1,65 kohm 1%','IS','GND'),('C18','1 uF X7R','TM','GND'),('R13','62 kohm','EN','TM'),('R14','100 kohm','EN','GND'),('C19','100 nF X7R','VDD','GND')): POT[n]=(v,.5,.25,.35 if n[0]=='R' else .55,dos(a,b,.45,.5,.55))
 for n,(x,z,cara,g) in LUGAR.items(): v,hw,hh,al,L=POT[n]; pon(n,v,x,z,hw,hh,al,L,cara,g)
 for i,(n,x,z,a) in enumerate((('OUT1',-8.,9.45,.475),('OUT2',-6.45,9.45,.475),('VM',-4.9,9.45,.475),('GND',-4.9,8.2,.475),('CANH',-8.35,8.2,.475),('CANL',-9.75,8.2,.475))): P[('S%d'%(i+1)) if i<2 else 'K%d'%(i-1)]=('cable '+{'OUT1':'solenoide 1','OUT2':'solenoide 2','VM':'28 V'}.get(n,n),x,z,a,a,.6,[('1',x,z,2*a,2*a,n)],6)      # dos filas: 28 V y masa, separados
-for i,n in enumerate(('GND','MDAT','MCK','V18','VDD','CS','SDI','SDO','SCLK')): z=round(2.9+.5*i,2); P['F%d'%(i+1)]=('cable plano '+n,26.5,z,.6,.1,.2,[('1',26.5,z,1.2,.2,n)],6)     # acelerómetro y micrófono
+for i,n in enumerate(('GND','VDD','CS','SDI','SDO','SCLK')): z=round(3.5+.5*i,2); P['F%d'%(i+1)]=('cable plano '+n,26.5,z,.6,.1,.2,[('1',26.5,z,1.2,.2,n)],6)     # acelerómetro
 for i,n in enumerate(('SWDIO','SWCLK')): P['T%d'%(i+1)]=('punto de programación '+n,14.2-1.2*i,9.7,.4,.4,.05,[('1',14.2-1.2*i,9.7,.8,.8,n)],6)
 ANCHO={'OUT1':.3,'OUT2':.3,'SW':.3,'VDD':.15,'VM':.2,'GND':.2}
 
@@ -54,3 +54,5 @@ ANCHO={'OUT1':.3,'OUT2':.3,'SW':.3,'VDD':.15,'VM':.2,'GND':.2}
 sc5=lambda a:[(str(i+1),-.95,.65-.65*i,.8,.4,r) for i,r in enumerate(a[:3])]+[(str(i+4),.95,-.65+1.3*i,.8,.4,r) for i,r in enumerate(a[3:])]
 for n,v,x,z,q in(('U7','TLV70018DCKR (1,8 V)',2.2,9.2,('VDD','GND','VDD','NC41','V18')),('U8','SN74LV1T34DCKR (reloj, 3,3 a 1,8 V)',5.5,9.2,('NC42','PCK3','GND','MCK','V18')),('U9','SN74LV1T34DCKR (dato, 1,8 a 3,3 V)',8.8,10.7,('NC43','MDAT','GND','PD3','VDD'))): pon(n,v,x,z,.65,1.,1.1,sc5(q))
 chico('C20','1 uF X7R',2.2,11.4,'VDD','GND'); chico('C21','1 uF X7R',4.1,11.4,'V18','GND'); chico('C22','100 nF X7R',6.0,11.4,'V18','GND')
+# T5838 en la cara de afuera; escucha a través de un agujero de 0,8 mm de la placa (OIDO). Huella 1:1, hoja DS-000383 p. 39 y 41: 1 DATA, 2 SELECT, 3 GND (anillo), 4 WAKE, 5 THSEL, 6 CLK, 7 VDD
+MX,MZ=22.4,1.25; OIDO=(MX+.71,MZ); pon('M1','T5838 micrófono, 1,8 V',MX,MZ,1.75,1.325,.98,[('1',1.364,.8375,.522,.725,'MDAT'),('2',.542,.8375,.522,.725,'GND'),('3',-.71,0,1.625,1.625,'GND'),('4',-1.475,1.05,.3,.3,'GND'),('5',-1.475,-1.05,.3,.3,'GND'),('6',.542,-.8375,.522,.725,'MCK'),('7',1.364,-.8375,.522,.725,'V18')]); chico('C23','100 nF X7R (al lado de la pata 7)',20.05,1.1,'V18','GND',g=1)

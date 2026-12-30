@@ -9,6 +9,6 @@ print('placa: %.1f x %.1f mm, %.0f mm2'%(B.bounds[2]-B.bounds[0],B.bounds[3]-B.b
 S=sorted((a[0].distance(b[0]),n,m) for n,a in G.items() for m,b in G.items() if n<m and a[1]==b[1] and not(n[0]==m[0]=='F')); print('separaciones menores:',[(round(d,2),n,m) for d,n,m in S[:8]])
 print('fuera del borde a menos de 0,2:',[n for n,(g,_) in G.items() if not B.buffer(-.199).contains(g)],'| sobre tornillos:',[n for n,(g,_) in G.items() if any(g.intersects(t) for t in T)],'| sobre bobinas:',[n for n,(g,_) in G.items() if g.intersects(BOB)])
 fu=[c for c in B.difference(unary_union([BOB,Point(0,0).buffer(2.3)]+T)).geoms] if B.difference(unary_union([BOB]+T)).geom_type!='Polygon' else [B.difference(unary_union([BOB,Point(0,0).buffer(2.3)]+T))]
-for l,n,u in((6,'afuera',unary_union(fu)),(1,'adentro',box(20.6,.15,27.35,12.2).intersection(B).difference(unary_union([Point(J['tornillos'][0]).buffer(1.5)])))):
+for l,n,u in((6,'afuera',unary_union(fu)),(1,'adentro',box(20.6,2.9,27.35,12.2).intersection(B).difference(unary_union([Point(J['tornillos'][0]).buffer(1.5)])))):
     o=unary_union([g for g,c in G.values() if c==l]).intersection(u).area; print('%s: útil %.0f mm2, ocupado %.0f (%.0f %%)'%(n,u.area,o,100*o/u.area)); r[n]=[round(u.area),round(o),round(100*o/u.area)]
 json.dump(r,open(D+'/placa/espacio.json','w'))

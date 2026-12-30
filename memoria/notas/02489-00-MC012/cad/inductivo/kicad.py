@@ -28,11 +28,13 @@ def comp(ref,val,x,z,pads,mw=0,mh=0,nt=None,l=6):
     F.Reference().SetVisible(False); F.Value().SetVisible(False)
     for k,px,pz,w,h,n in pads:
         q=K.PAD(F); q.SetNumber(k); q.SetAttribute(K.PAD_ATTRIB_SMD); q.SetShape(K.PAD_SHAPE_RECT); q.SetSize(K.VECTOR2I(mm(w),mm(h))); L=K.LSET(); L.AddLayer(K.F_Cu if A else K.B_Cu)
+        if ref=='M1' and k=='3':           # anillo de masa del micrófono, con el agujero por donde escucha
+            q.SetAttribute(K.PAD_ATTRIB_PTH); q.SetShape(K.PAD_SHAPE_CIRCLE); q.SetDrillSize(K.VECTOR2I(mm(.8),mm(.8))); L=q.PTHMask()
         if nt is None: L.AddLayer(K.F_Mask if A else K.B_Mask); ref[0] in 'KSFT' or L.AddLayer(K.F_Paste if A else K.B_Paste)
         q.SetLayerSet(L); q.SetPosition(V(px,pz)); q.SetNet(red(n)); F.Add(q); nt is None or q.SetOrientation(K.EDA_ANGLE(nt,K.DEGREES_T)); q.SetLocalCoord()
     if mw:
         g=K.FP_SHAPE(F,K.SHAPE_T_RECT); g.SetLayer(K.F_Fab if A else K.B_Fab); g.SetWidth(mm(.05)); g.SetStart(V(x-mw,z-mh)); g.SetEnd(V(x+mw,z+mh)); g.SetLocalCoord(); F.Add(g)
-    if ref[0] in 'UYD':           # marca de la pata 1 (en D1, cátodo): afuera del cuerpo, del lado de esa pata
+    if ref[0] in 'UYDM':           # marca de la pata 1 (en D1, cátodo): afuera del cuerpo, del lado de esa pata
         _,px,pz,w,h,_=pads[1 if ref[0]=='D' else 0]; e=[(abs(px-x)+w/2-mw,(math.copysign(w/2+.17,px-x),0)),(abs(pz-z)+h/2-mh,(0,math.copysign(h/2+.17,pz-z)))]
         dx,dz=max(e)[1]; g=K.FP_SHAPE(F,K.SHAPE_T_CIRCLE); g.SetLayer(K.F_SilkS if A else K.B_SilkS); g.SetWidth(mm(.12)); q=V(px+dx,pz+dz); g.SetStart(q); g.SetEnd(K.VECTOR2I(q.x+mm(.06),q.y)); g.SetLocalCoord(); F.Add(g)
     if nt is not None: F.AddNetTiePadGroup('1,2')

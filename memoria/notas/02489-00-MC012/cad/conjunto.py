@@ -28,7 +28,7 @@ def chasis():                  # bloque 7075 de una pieza
     c=c.cut(caja(XP,19.1,-4.3,4.3,-9,20).cut(caja(-9,XL,-5,5,-9,-.7)).cut(caja(-9,XE,YG,5,-9,2.2)))                             # ventana del balancín, con el piso y el taco del resorte
     c=c.cut(cy(*GP,YG-.5,9)).cut(cy(GP[0],GZ,GP[2],YG-.5,9)).cut(caja(GP[0]-GP[2],GP[0]+GP[2],YG-.5,9,GZ,GP[1])).cut(caja(GP[0],XE+.1,YG-.5,9,GZ-GP[2],GZ+GP[2])).cut(cy(0,0,.75,YE[0]-.1,9)).cut(cy(0,0,.5,-9,0)).cut(cy(*PT2,1.,YT[0]-.1,9)).cut(cy(*PT2,.6,-9,0))   # atrás de cada perno, un agujero más chico para sacarlo
     c=c.cut(sector(2.05,6.7,.3,4,9).cut(caja(-20,-4.75,3,9,4.2,20)).cut(sector(6.4,9,.3,3,9.5).intersect(caja(-20,-3.5,3,9,0,20)))).cut(pcb(.1)).cut(caja(-10.7,27.4,YP-.1,9,11.1,20)).cut(caja(-5.75,-4.9,YP-.2,YP+.1,EJ-1.4,EJ+1.4))      # ventana de las bobinas y asiento de la placa
-    c=c.cut(caja(20.5,27.45,1.9,9,.05,20).cut(caja(24.85,31,0,9,-9,2.55)))                  # bolsillo de los componentes altos, adelante de la ventana del balancín
+    c=c.cut(caja(20.5,27.45,1.9,9,2.8,20)).cut(caja(20.4,24.9,-4.2,4.9,-9,2.25).edges('|Z and <Y').fillet(1.))                  # bolsillo de los componentes altos, adelante de la ventana del balancín; boca del micrófono: hueco ancho y poco profundo, abierto hacia la cuña, que se fresa desde abajo; la placa le hace de pared y el micrófono escucha del otro lado
     c=c.cut(caja(XT-1,-10.4,5.85,9,8.3,20)).cut(caja(XR-3.6,XR,2,9,EJ+2.6,EJ+5.2))      # canal de cables; subida de los cables del solenoide
     q=palpador('retraido',True).intersect(caja(XF,99,-9,9,-9,20)); c=c.union(q).cut(caja(XF,XF+6,-YS,YS,-9,ZT-1).edges('|Z and <X').fillet(1.5)).cut(bolsillo())      # el alojamiento del palpador sigue en el mismo bloque; sin su pared delantera
     for x,z in TOR: c=c.cut(cy(x,z,.6,YP+EP-3.4,9))                                     # M1,2 roscado, para los tornillos de la placa
@@ -58,12 +58,13 @@ def pcb(h=0.):                 # placa: rectángulo redondeado con un tornillo e
     if not h:
         for p in((2.08,-.3),(2.08*u[0]+m*n[0],2.08*u[1]+m*n[1])): o=o.newObject([q(p)]).fillet(.3)
         for x,z in TOR: o=o.cut(cy(x,z,.65,0,9))
+        o=o.cut(cy(*OIDO,.4,0,9))
     return o.clean()
 def tornillos():               # M1,2 x 3, cabeza cilíndrica ranurada DIN 84: 2,3 x 0,8
     o=None
     for x,z in TOR: w=cy(x,z,.6,YP+EP-3,YP+EP).union(cy(x,z,1.15,YP+EP,YP+EP+.8)).cut(caja(x-2,x+2,YP+EP+.5,9,z-.15,z+.15)); o=w if o is None else o.union(w)
     return o
-sys.path.insert(1,D+'/inductivo'); from placa_datos import P as COMP
+sys.path.insert(1,D+'/inductivo'); from placa_datos import P as COMP,OIDO
 def comp(f):                   # componentes de la placa: nombre: (valor, x, z, medio ancho, medio alto, altura, patas, capa)
     o=None
     for n,(_,x,z,a,b,h,_,l) in COMP.items():
@@ -71,19 +72,18 @@ def comp(f):                   # componentes de la placa: nombre: (valor, x, z, 
     return o
 def sensor(): return comp(lambda n:n[0] in 'UYLD')      # chips, reloj, bobina de la fuente y protección
 def placa(): return pcb().union(comp(lambda n:n[0] in 'CR')).clean()
-DX=.7; PM=(XF-22.5-DX,0,0); XC=XF-.35; TF,FY0,FY1,ZR=.12,-2.1,.9,11.42; MIC=(3.5,2.65,.98); ZM=.2; ZFA,ZFB=2.6,7.2; YM=-1.1      # palpador, corrido desde donde lo ubica la MC013, y DX más cerca porque comparte el bloque y no lleva pared delantera propia; cable plano: plano, espesor, ancho y altura del techo; micrófono T5838: ancho, alto, espesor y altura; franja que va a la placa; centro del micrófono, corrido para dejar pared contra el bolsillo de la placa
+DX=.7; PM=(XF-22.5-DX,0,0); XC=XF-.35; TF,FY0,FY1,ZR=.12,-2.1,.9,11.42; ZFA,ZFB=3.2,6.3      # palpador, corrido desde donde lo ubica la MC013, y DX más cerca porque comparte el bloque y no lleva pared delantera propia; cable plano: plano, espesor, ancho y altura del techo; franja que va a la placa
 def tira(P,plano): 
     from shapely.geometry import LineString; return list(LineString(P).buffer(TF/2,cap_style=2).exterior.coords)[:-1]
 arco=lambda c,r,a,b:[(c[0]+r*math.cos(math.radians(a+(b-a)*i/10)),c[1]+r*math.sin(math.radians(a+(b-a)*i/10))) for i in range(11)]
-def union():                   # cable plano: del techo del palpador baja por la ranura hasta el micrófono, y un ramal dobla hacia la placa
-    r=.6; v=tira([(XF+.45,ZR)]+arco((XC+r,ZR-r),r,90,180)+[(XC,ZM)],0); r=.75; y=YP+EP+TF/2+.01; h=tira([(XC,FY1-.1)]+arco((XC-r,y-r),r,0,90)+[(25.9,y)],0); m=YM
+def union():                   # cable plano del acelerómetro: del techo del palpador baja por la ranura y dobla hacia la placa
+    r=.6; v=tira([(XF+.45,ZR)]+arco((XC+r,ZR-r),r,90,180)+[(XC,ZFA)],0); r=.75; y=YP+EP+TF/2+.01; h=tira([(XC,FY1-.1)]+arco((XC-r,y-r),r,0,90)+[(25.9,y)],0)
     a=cq.Workplane('XZ',origin=(0,FY1,0)).polyline(v).close().extrude(FY1-FY0).union(cq.Workplane('XY',origin=(0,0,ZFA)).polyline(h).close().extrude(ZFB-ZFA))
-    return a.union(caja(XC-TF/2,XC+TF/2,m-MIC[0]/2,m+MIC[0]/2,ZM,ZM+MIC[1])).cut(cq.Workplane('YZ',origin=(XC-1,m,ZM+.45)).circle(.4).extrude(3))
-def microfono(): m=YM; return caja(XC-TF/2-MIC[2],XC-TF/2,m-MIC[0]/2,m+MIC[0]/2,ZM,ZM+MIC[1])
+    return a
+def microfono(): return comp(lambda n:n=='M1')      # T5838 soldado a la placa
 YS=5.32                        # medio ancho del alojamiento del palpador (MC013)
-def bolsillo():                # ranura del micrófono y del cable plano, en la pared entre los dos alojamientos. Se fresa desde arriba con fresa de 2 (piso debajo del micrófono) y, desde el costado de la placa, la ventana del ramal
-    m=YM; x=XC-TF/2-MIC[2]-.2; y=MIC[0]/2+.45
-    a=caja(x,XF+1.6,m-y,m+y,ZM-.1,20).edges('|Z').fillet(1.)
+def bolsillo():                # ranura del cable plano, en la pared entre los dos alojamientos. Se fresa desde arriba con fresa de 2 y, desde el costado de la placa, la ventana del ramal
+    a=caja(XC-.4,XF+1.6,FY0-.3,FY1+.3,ZFA-.36,20).edges('|Z').fillet(1.)
     return a.union(caja(XC-1,XF+1.2,FY1,9,ZFA-.36,ZFB+.36).edges('|Y').fillet(1.))
 def palpador(d,solo_chasis=False):      # piezas del palpador, del STEP de la MC013: retraído, a 3 mm y a 10 mm. Su chasis ya es parte de chasis()
     A=cq.Assembly.importStep(f'{D}/palpador_mc013/palpador_{d}.step'); o={}
