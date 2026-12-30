@@ -1,4 +1,4 @@
-"""Vistas 3D rotuladas, desde conjunto.py: fig_conjunto.png (entero, y en corte a 10 mm), fig_placa3d.png (la placa en su lugar), fig_punta.png (balancín de abajo), fig_union.png (ranura entre los dos módulos, chasis transparentes) y fig_sensor.png.
+"""Vistas 3D rotuladas, desde conjunto.py: fig_conjunto.png (entero, y en corte a 10 mm), fig_placa3d.png (la placa en su lugar), fig_punta.png (balancín de abajo), fig_resorte.png (las dos puntas en L), fig_union.png (pared entre los dos alojamientos, bloque transparente) y fig_sensor.png.
 Uso: xvfb-run -a python figuras3d.py [nombre ...]. fig_carcasa.png y fig_gancho.png son del chasis anterior, con la carcasa que quedó en pausa."""
 import conjunto as K,vtk,sys,glob; from PIL import Image,ImageDraw,ImageFont
 FU=(glob.glob('/usr/share/**/Roboto-Medium.*tf',recursive=True)+glob.glob('/usr/share/**/DejaVuSans.ttf',recursive=True))[0]; TIN=(30,35,40)
@@ -28,8 +28,8 @@ quiero=lambda n:len(sys.argv)<2 or n in sys.argv[1:]
 if __name__=='__main__':
     c={**K.conjunto(33.367,10),**K.palpador('retraido')}; g={**K.conjunto(-30.95,10),**K.palpador('10mm')}; todo=[k for k in c if k!='cuna']
     if quiero('conjunto'):
-        a=vista(pz(c,todo),(.22,1,.42),(4.5,0,5.5),46,(2200,900),[('4 cables a la robot',( -48.9,6.4,9.2),(.97,.36),'a')][:0]+[('placa única',(12,5.5,11.3),(.40,.10),'a'),('solenoide',(-26,6.6,5.3),(.72,.93),'b'),('tapa trasera',(-47.5,3,12.5) if 0 else (-48.95,0,1.2),(.955,.80),'b'),('canal de los 4 cables',(-40,6.4,8.4),(.86,.12),'a'),('micrófono, dentro de la ranura',(28.4,7,1.),(.27,.93),'b'),('palpador',(45,7,8),(.10,.93),'b')])
-        X=lambda w:w.intersect(K.caja(-70,80,0,12,-20,40)); q=[(X(g[n][0]) if n in('cuna','chasis','tapa','palp_chasis','palp_brazo') else g[n][0],rgb(g[n][1])) for n in g if n not in('sensor','placa_sensor','tornillos')]+pz(g,('placa_sensor',))
+        a=vista(pz(c,todo),(.22,1,.42),(4.5,0,5.5),46,(2200,900),[('4 cables a la robot',( -48.9,6.4,9.2),(.97,.36),'a')][:0]+[('placa única',(12,5.5,11.3),(.40,.10),'a'),('solenoide',(-26,6.6,5.3),(.72,.93),'b'),('tapa trasera',(-47.5,3,12.5) if 0 else (-48.95,0,1.2),(.955,.80),'b'),('canal de los 4 cables',(-40,6.4,8.4),(.86,.12),'a'),('micrófono, adentro',(27.9,7,1.),(.27,.93),'b'),('palpador',(45,7,8),(.10,.93),'b')])
+        X=lambda w:w.intersect(K.caja(-70,80,0,12,-20,40)); q=[(X(g[n][0]) if n in('cuna','chasis','tapa','palp_brazo') else g[n][0],rgb(g[n][1])) for n in g if n not in('sensor','placa_sensor','tornillos')]+pz(g,('placa_sensor',))
         b=vista(q,(0,-1,.03),(4.5,0,.8),40,(2200,800),[('émbolo',(-42,0,5.3),(.075,.12),'a'),('solenoide',(-24,-6,5.3),(.27,.12),'a'),('balancín',(5,-4,-1.6),(.36,.60),'i'),('punta esférica',(9.6,-1,-7.4),(.44,.74),'i'),('micrófono',(27.4,-2,1.5),(.655,.90),'b'),('cable plano',(28.6,-1,11.4),(.70,.10),'a'),('palpador',(38,-4,0),(.80,.10),'a'),('cuña, a 10 mm',(58,0,-13),(.95,.70),'a')])
         junta('fig_conjunto.png',[a,b])
     if quiero('punta'):
@@ -37,6 +37,9 @@ if __name__=='__main__':
     if quiero('placa3d'):
         junta('fig_placa3d.png',[vista(pz(c,todo),(0,1,.0),(8.2,0,5.6),23,(2200,1140),[('cable plano al palpador\ny al micrófono',(26.6,6,5),(.10,.93),'b'),('manejo del solenoide',(P_['U3'][1],7,P_['U3'][2]),(.17,.09),'a'),('microcontrolador',(16.2,7,5.9),(.36,.93),'b'),('velocidad del balancín',(10.75,7,5.6),(.53,.93),'b'),('micrófono a 1,8 V',(5.5,7,9.2),(.52,.09),'a'),('CAN',(-1.6,7,8.9),(.64,.09),'a'),('protección de 28 V',(-5.95,7,11.2),(.775,.09),'a'),('4 cables y solenoide',(-9.4,6.2,8.8),(.90,.93),'b')],30)])
     if quiero('union'):
-        q=pz(c,('cable_plano','microfono','placa_sensor','sensor','tornillos','balancin','palp_flexible'))+pz(c,('chasis','palp_chasis'),.13)
-        junta('fig_union.png',[vista(q,(1.3,1,.35),(27,0,5.),19,(1700,1000),[('cable plano,\n9 pistas',(28.1,-.5,10.4),(.42,.13),'a'),('micrófono, detrás\nde este agujero',(28.2,-.6,.65),(.40,.86),'b'),('soldado a la placa',(26.6,5.7,5),(.80,.88),'b'),('viene del palpador',(34,-.5,11.4),(.10,.12),'a')],34)])
+        q=pz(c,('cable_plano','microfono','placa_sensor','sensor','tornillos','balancin','palp_flexible'))+pz(c,('chasis',),.13)
+        junta('fig_union.png',[vista(q,(1.3,1,.35),(27,0,5.),19,(1700,1000),[('cable plano,\n9 pistas',(28.1,-.5,10.4),(.42,.13),'a'),('micrófono, detrás\nde este agujero',(28.2,-1.1,.65),(.40,.86),'b'),('soldado a la placa',(26.6,5.7,5),(.80,.88),'b'),('viene del palpador',(34,-.5,11.4),(.10,.12),'a')],34)])
+    if quiero('resorte'):
+        X=lambda w:w.intersect(K.caja(-7,1.6,-9,9,-3,2.6)); k=[(X(c['chasis'][0]),rgb(c['chasis'][1]),.22)]+pz(c,('resorte','eje'))
+        junta('fig_resorte.png',[vista(k,(-.55,-.75,.75),(-1.3,0,.7),10.5,(1700,1050),[('L del chasis: queda detrás\nde una pared',(-3.86,2.9,.7),(.17,.80),'b'),('L del balancín: entra\nen un agujero del costado',(2.68,-3.0,1.76),(.80,.80),'b'),('eje',(0,5.5,.75),(.16,.10),'a')],34)])
     if quiero('sensor'): junta('fig_sensor.png',[vista(pz(c,('balancin','resorte','eje','placa_sensor','sensor','tornillos')),(.5,1,.35),(8,2,5.5),26,(1700,900))])

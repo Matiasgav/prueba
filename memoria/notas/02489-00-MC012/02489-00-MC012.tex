@@ -144,19 +144,19 @@
   \item \textbf{No hay que regularlo según la cuña.} Fijo, con 40~W da 5,8~mJ a 3~mm, 8,2 a 5~mm y 16,9 a 10~mm.
     El golpe se ajusta con la potencia: 5~mJ salen con unos 35~W a 3~mm, 25~W a 5~mm y 10~W a 10~mm (este último, extrapolado). Llegar a 10~mm en vez de 8 cuesta un 20\,\% del golpe a 3~mm.
   \item \textbf{La bola usa todo el alto disponible.} En reposo queda 0,5~mm adentro del perfil del chasis.
-  \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. Una pata termina en una punta doblada que entra en el balancín; la otra es recta y apoya bajo un escalón del chasis.
+  \item \textbf{Resorte de retorno de torsión, de fabricación propia,} en alambre estándar de 0,30~mm. \textbf{Las dos patas terminan en L hacia afuera:} una entra en un agujero del balancín y la otra queda detrás de una pared del chasis.
   \item \textbf{Forzado, no se rompe.} El balancín cede hasta apoyar en el piso del chasis, a 100° bajo la horizontal, y vuelve solo. Ahí el resorte de cuerda de piano está al 65\,\% de la rotura y no se deforma.
-  \item \textbf{Módulo de 14~$\times$~14~mm,} igual que el palpador de la nota MC013, que va pegado adelante. El del balancín mide 77,4~mm de largo; los dos juntos, 107,4. En la ranura entre ambos entra el micrófono.
+  \item \textbf{Un solo bloque de aluminio 7075 de 14~$\times$~14~$\times$~106,7~mm} aloja el impactador, el palpador de la nota MC013 y, en la pared entre los dos, el micrófono.
   \item \textbf{La punta que golpea es una esfera} de 4,3~mm de radio. Es lo único que toca la cuña entre 3 y 10~mm.
   \item \textbf{Una sola placa, casi rectangular,} de 37,9~$\times$~12,7~mm: 421~mm$^2$, un 12\,\% más que antes. Las piezas ocupan el 37\,\% del lugar útil de afuera y el 38\,\% del de adentro. \textbf{Las pistas no están trazadas:} se hace cuando la lista de componentes esté firme.
   \item \textbf{Salen 4 cables del módulo:} 28~V, masa y el par CAN, que se comparte con los EPOS4. La placa administra el balancín, el solenoide, el acelerómetro del palpador y el micrófono. Con estos dos últimos se une por un solo cable plano de 9 pistas.
-  \item \textbf{El palpador queda a 21--27~mm del golpe,} medidos al botón. La MC013 recomienda 15 a 21: \textbf{hay que recalcularlo ahí}.
-  \item \textbf{Sin carcasa ni anodizado, por ahora.} El eje, el perno de la tapa y los dos tornillos de la placa pueden salir por el costado de la placa, y el aluminio queda expuesto. \textbf{Falta una traba antes de usar el módulo en una máquina.}
+  \item \textbf{El palpador queda a 21--26~mm del golpe,} medidos al botón. La MC013 recomienda 15 a 21: \textbf{hay que recalcularlo ahí}.
+  \item \textbf{Sin carcasa ni anodizado, por ahora.} El eje, el perno del palpador, el de la tapa y los dos tornillos de la placa pueden salir por el costado de la placa, y el aluminio queda expuesto. \textbf{Falta una traba antes de usar el módulo en una máquina.}
   \item \textbf{Velocidad angular medida adentro del módulo,} con dos bobinas en una sola placa y un chip LDC1612, sin imán ni marcas. Cancela el juego lateral.
   \item \textbf{Su precisión, simulada:} menos de 1\,\% en la velocidad al golpear y en $e$ con el ruido que publica TI, y 0,02° en la posición de la cuña. Con el triple de ruido, 1 a 1,5\,\%. Se suma 1,7\,\% cada 10° si el eje se corre 0,01~mm mientras se mide. Falta probarla.
   \item \textbf{El solenoide se corta solo.} Un circuito aparte del programa limita cada disparo a 41 a 60~ms; el golpe más largo dura 27.
   \item \textbf{Temperatura: normal de 20 a 50~°C, dimensionado de $-$20 a 70~°C.} El sensor cumple en todo el rango. El solenoide necesita corriente regulada de 2~A y hasta un golpe por segundo a 70~°C, estimado. En frío falta confirmar sus cables y ensayar el arranque.
-  \item \textbf{El chasis aguanta un tiro errado} a 40~W: hasta 400~MPa en una arista junto al eje, contra unos 500 de fluencia (margen 1,25).
+  \item \textbf{El chasis aguanta un tiro errado} a 40~W: hasta 340~MPa junto al eje, contra unos 500 de fluencia (margen 1,45).
   \item \textbf{Seco y con polvo no se traba.} Con roce 0,5 en la punta, el eje y la guía del vástago, a 40~W da 2,7~mJ a 3~mm y 8,5 a 10~mm. Deja de moverse recién con roce 0,7.
   \item \textbf{Arranca con margen:} 5,4~veces el par del resorte a 40~W y 2,4~veces a 16~W. Con todo mal a la vez
     (25\,\% menos de fuerza, roce 0,5 y 0,5~mm de desajuste) da 1,5~mJ a 3~mm a 40~W, con margen 1,5. A 24~W ya no arranca: con suciedad, usar 40~W.
@@ -217,11 +217,10 @@ Eje del solenoide a la cara del chasis & 6,8~mm & definido \\
 Entrehierro al golpear, a 3~mm / a 10~mm & 3,4 / 0,5~mm & calculado \\
 Ranura del resorte: ancho / largo desde el eje & 4 / 5,8~mm & definido \\
 Agujero del resorte en el brazo, desde el eje & \o0,5~mm, a 3,2~mm & definido \\
-Enganche en el chasis: tras el eje / de la cara & \o1,6~mm, a 3,2 / 1,9~mm & definido \\
+Punta en el chasis: tras el eje / de la cara & \o1,2~mm, a 3,85 / 2,2~mm & definido \\
 Giro hasta 3~mm / hasta 10~mm & 34° / 64° & calculado \\
 Giro máximo, forzado & 100° bajo la horizontal & calculado \\
-Chasis: alto / ancho / largo & 14 / 14 / 77,4~mm & definido \\
-Con el palpador: largo & 107,4~mm & definido \\
+Bloque: alto / ancho / largo & 14 / 14 / 106,7~mm & definido \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -250,14 +249,21 @@ De torsión, enrollado sobre el eje de \o1,5~mm y adentro de la ranura de 4~mm, 
 \caption{Resorte para fabricar.}
 \end{figure}
 
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{fig_resorte.png}
+\caption{Las dos puntas en L, con el chasis transparente y sin el balancín.}
+\end{figure}
+
 \begin{itemize}
   \item \textbf{Alambre.} \o0,30~mm, medida de catálogo. Cuerda de piano; hay que aceitarla para que no se oxide. En inoxidable 302 funciona igual, pero si se lo fuerza hasta el fondo queda deformado.
   \item \textbf{Bobinado.} El rollo se abre al soltarlo. Para llegar a 2,62~mm se estima un mandril de unos 1,55~mm y 12,3~vueltas en cuerda de piano, o 1,6~mm y 12~vueltas en inoxidable. Ajustar con una prueba.
-  \item \textbf{Sujeción.} La punta doblada entra 1,2~mm en un costado del balancín. La pata recta entra en un agujero de \o1,6~mm abierto hacia adelante, y su propia carga la aprieta contra el borde de arriba. El rollo queda enhebrado en el eje y solo se puede correr unos 0,3~mm: la punta no llega a salir.
-  \item \textbf{Montaje.} Se pone el resorte en la ranura y se lo carga girando la pata recta; la propia ranura la retiene cuando faltan unos 20°. El balancín entra por arriba, corrido 2~mm hacia adelante. Se empuja la pata bajo el escalón con una aguja, por el agujero del costado, y al llevar el balancín hacia atrás queda enganchada. Entonces se mete el eje. En el modelo 3D no choca (\texttt{cad/montaje.py}); falta probarlo a mano. El rollo tiene que cerrarse al cargarlo.
+  \item \textbf{Sujeción.} La punta A entra 1,2~mm en un costado del balancín. La punta B queda en un agujero del chasis, detrás de una pared que la frena si se tira de la pata: a los 0,5~mm hace tope, y el rollo solo puede correrse 0,26 sobre el eje.
+  \item \textbf{La punta B no puede salir sola.} Tendría que avanzar 1,3~mm y además bajar 9° contra su propia carga, y con el eje puesto el rollo no puede avanzar tanto. Una L contra el escalón anterior, abierto adelante, no alcanzaba: salía por donde entraba.
+  \item \textbf{Mano del rollo.} Con dos puntas en L ya no es indistinta: va \textbf{arrollado a izquierda}. Al revés, cada punta queda del lado equivocado.
+  \item \textbf{Montaje.} Se pone el resorte en la ranura y se lo carga girando la pata B, que queda apoyada en el balancín cuando faltan unos 20°. El balancín entra por arriba, corrido 2~mm hacia adelante. Con una aguja, por la ranura del costado, se baja la pata unos 12°; al llevar el balancín hacia atrás la punta entra por la ranura baja y, al soltarla, sube sola a su agujero. Entonces se mete el eje. En el modelo 3D no choca (\texttt{cad/montaje.py}); falta probarlo a mano. El rollo tiene que cerrarse al cargarlo.
   \item \textbf{Par.} 1,2~N·mm en reposo, contra 0,7 del peso del balancín y el émbolo: los devuelve en cualquier orientación. A 10~mm sube a 2,6. Un error de 5° entre patas mueve 0,1~N·mm.
   \item \textbf{Espacio.} En el modelo 3D nada choca en todo el giro (\texttt{cad/choque\_tope.py}).
-  \item \textbf{Reemplazo comercial.} El rollo es como el del Accu HSPRT-270R-9.52-1.57-5.31-SS y el Century TO-5000RSCS, pero con otro ángulo entre patas y sin la punta doblada.
+  \item \textbf{Reemplazo comercial.} El rollo es como el del Accu HSPRT-270R-9.52-1.57-5.31-SS y el Century TO-5000RSCS, pero con otro ángulo entre patas y sin las puntas dobladas.
 \end{itemize}
 
 \subsection{Topes, sin piezas agregadas}
@@ -277,7 +283,7 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \end{table}
 
 \begin{itemize}
-  \item \textbf{Punta doblada.} Es corta y trabaja al 13\,\% de la rotura, sin contar la concentración en el codo.
+  \item \textbf{Puntas dobladas.} La del balancín, que es la que carga, es corta y trabaja al 13\,\% de la rotura, sin contar la concentración en el codo.
   \item \textbf{Eje.} Perno templado de \o1,5~mm (DIN 6325). Ya contra el piso aguanta unos 64~N en la bola.
   \item \textbf{Tiro sin cuña a 40~W.} Llegan al piso unos 13~mJ: se estiman 420~N y 1260~MPa en el eje. El borde de aluminio se puede marcar. Es para un tiro errado, no para repetirlo.
 \end{itemize}
@@ -285,7 +291,7 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \subsection{Chasis}
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\linewidth]{fig_conjunto.png}
-\caption{Módulo completo. Arriba, del lado de la placa. Abajo, cortado por el plano medio, con la cuña a 10~mm. El palpador es el modelo de la MC013.}
+\caption{Módulo completo, en un solo bloque. Arriba, del lado de la placa. Abajo, cortado por el plano medio, con la cuña a 10~mm. El palpador es el modelo de la MC013.}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -294,28 +300,32 @@ Inoxidable 302 & 48 & 75 & 0,81 \\
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{Qué fija el tamaño.} El solenoide de \o13,2~mm pide casi 14 de alto y de ancho, que es también la medida del palpador. El largo, el solenoide con su émbolo y la placa, que adelante de la bola lleva la potencia en las dos caras.
+  \item \textbf{Qué fija el tamaño.} El solenoide de \o13,2~mm pide casi 14 de alto y de ancho, que es también la medida del palpador. El largo, el solenoide con su émbolo, la placa y el palpador.
   \item \textbf{Distancia a la cuña.} Los 3 y 10~mm se miden desde la cara exterior. El modelo anterior tenía una chapa de 0,9~mm por debajo de esa cara.
-  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). \textbf{Las excepciones son el eje, el perno de la tapa y los tornillos,} libres hacia el costado de la placa: falta trabarlos. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
-  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín y agujeros desde el costado de la placa. Arriba, abajo y del lado ciego el solenoide queda casi a ras, y ahí el chasis va abierto.
-  \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado.
+  \item \textbf{Encierro.} En el modelo 3D se corrió cada pieza 1,5~mm en las seis direcciones, en reposo, a 10~mm y forzada: siempre la frena otra pieza maciza. Donde a 1,5~mm no toca, se corrió hasta 11 (\texttt{cad/retencion.py}). \textbf{Las excepciones son el eje, el perno del palpador, el de la tapa y los tornillos,} libres hacia el costado de la placa, y el micrófono, que si se desoldara podría subir por su ranura: falta trabarlos. El émbolo retrocede hasta un tope macizo de la tapa. Si el alambre se cortara en un codo, un pedazo podría salir: hay que ensayar la fatiga.
+  \item \textbf{Mecanizado.} Un bloque con un agujero de \o13,3~mm desde atrás, una ventana pasante para el balancín, el alojamiento del palpador desde abajo y agujeros desde los dos costados. Arriba, abajo y del lado ciego el solenoide queda casi a ras, y ahí el chasis va abierto.
+  \item \textbf{La unión con el palpador} se fresa sin herramientas especiales: la ranura del micrófono, desde arriba, con fresa de 2~mm y unos 12,5 de profundidad; la ventana del cable, desde el costado de la placa.
+  \item \textbf{Un solo bloque.} No hay unión que se afloje ni que alinear, y se ahorra una pared: son 0,7~mm menos. A cambio, si se rompe un alojamiento se cambia todo, y la vibración del golpe llega más directa al palpador. \textbf{Hay que medirla.}
+  \item \textbf{Eje y perno de la tapa.} Pernos lisos templados de \o1,5~$\times$~12 y \o2~$\times$~12~mm (DIN 6325). Los agujeros tienen fondo, con un paso más chico para sacarlos empujando desde el otro lado. El del palpador es igual al de la tapa.
   \item \textbf{Tapa trasera.} Es una pieza de aluminio que cierra el alojamiento por atrás: retiene el solenoide y encierra el émbolo.
-  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico está en una arista junto al eje: 365~MPa con la malla gruesa y 400 con la fina, contra unos 500 de fluencia del 7075. El chasis anterior, con la malla gruesa, daba 378. Redondear las aristas con 0,2~mm o más. El eje cede 0,05~mm. Falta la fatiga (\texttt{cad/resistencia}).
+  \item \textbf{Resistencia alrededor del eje.} Con 209~N por lado (tiro errado a 40~W) el pico es de 299~MPa con la malla gruesa y 340 con la fina, contra unos 500 de fluencia del 7075. Bajó respecto de los 400 anteriores porque el agujero grande del resorte pasó al otro costado. Redondear las aristas con 0,2~mm o más. El eje cede 0,05~mm. Falta la fatiga (\texttt{cad/resistencia}).
+  \item \textbf{Cuello entre los dos alojamientos.} Trabajando, con 10~N en el perno del palpador, da menos de 40~MPa. Con un manotazo de 100~N de costado, 374~MPa en una esquina y 0,2~mm de flexión: no se deforma, pero es el punto más débil del bloque (\texttt{bloque.py}).
   \item \textbf{Paredes finas corregidas.} El cálculo mostró una pared de 0,06~mm entre la placa y el solenoide, y una lámina sobre su nariz. Se quitaron: la pared quedó en 0,66~mm.
-  \item \textbf{Falta definir} cómo se fija el módulo al robot, y cómo se unen los dos chasis entre sí.
+  \item \textbf{Falta definir} cómo se fija el módulo al robot.
 \end{itemize}
 
 \subsection{Palpador, micrófono y cable plano}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{fig_union.png}
-\caption{Ranura entre los dos módulos, con los chasis transparentes. El micrófono está del otro lado del cable plano.}
+\caption{Pared entre los dos alojamientos, con el bloque transparente. El micrófono está del otro lado del cable plano.}
 \end{figure}
 
 \begin{itemize}
   \item \textbf{El micrófono se conecta a la placa principal,} no a la del acelerómetro. Va soldado al cable plano, cerca de la placa, y comparte con el acelerómetro solo la masa.
-  \item \textbf{Escucha perpendicular a la lámina donde está soldado.} El T5838 toma el sonido por la cara que se suelda, a través de un agujero de \o0,8~mm (\href{https://www.farnell.com/datasheets/4761948.pdf}{hoja de TDK}, que pide 0,5 a 1). Queda parado en la ranura: el sonido sube desde la cuña y entra de costado.
-  \item \textbf{La orientación influye poco.} A 3~kHz la onda mide unos 110~mm, contra 3,5 del micrófono. Falta medir cuánto cambia la respuesta por la ranura.
-  \item \textbf{Hueco en el chasis.} El micrófono y el cable entran en un rebaje del frente. El palpador se apoya sin cambios, 5,9~mm más adelante que en la MC013.
+  \item \textbf{Escucha perpendicular a la lámina donde está soldado.} El T5838 toma el sonido por la cara que se suelda, a través de un agujero de \o0,8~mm (\href{https://www.farnell.com/datasheets/4761948.pdf}{hoja de TDK}, que pide 0,5 a 1). Queda parado en la pared del alojamiento del palpador, que es abierto abajo: el sonido sube desde la cuña y entra de costado.
+  \item \textbf{La orientación influye poco.} A 3~kHz la onda mide unos 110~mm, contra 3,5 del micrófono. Falta medir cuánto cambia la respuesta dentro del alojamiento.
+  \item \textbf{Lugar en el bloque.} El micrófono apoya en un piso macizo, contra la pared y entre dos costados. El palpador no cambió: en todo su giro pasa a 0,8~mm o más del cable (\texttt{cad/barrido\_palpador.py}).
+  \item \textbf{Armado.} El brazo entra por abajo con el cable ya soldado. El micrófono se acomoda en su ranura, y el ramal sale por la ventana y se suelda a la placa. No se simuló doblar el cable durante el armado.
   \item \textbf{Si cambia el acelerómetro.} La MC013 estudia pasar al ADXL1004, analógico. La placa tiene libre una entrada para eso, la pata 6 del microcontrolador. Habría que cambiar las señales del cable plano y revisar la alimentación.
 \end{itemize}
 

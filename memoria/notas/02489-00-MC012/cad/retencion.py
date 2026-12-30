@@ -3,7 +3,7 @@ import conjunto as K
 from concurrent.futures import ProcessPoolExecutor as P; import multiprocessing as M
 DIR={'+X':(1,0,0),'-X':(-1,0,0),'+Y':(0,1,0),'-Y':(0,-1,0),'+Z':(0,0,1),'-Z':(0,0,-1)}
 def f(a):
-    q,parte=a; k={n:v[0] for n,v in K.conjunto(q,60).items() if n not in('cuna','solenoide_cables','cable_plano','microfono')}; mio=[n for i,n in enumerate(m for m in k if m!='chasis') if i%3==parte]; r=[]
+    q,parte=a; k={n:v[0] for n,v in {**K.conjunto(q,60),**{n:v for n,v in K.palpador('10mm' if q<0 else 'retraido').items() if n in('palp_brazo','palp_perno')}}.items() if n not in('cuna','solenoide_cables')}; mio=[n for i,n in enumerate(m for m in k if m!='chasis') if i%3==parte]; r=[]
     for n in mio:
         o={}
         for d,u in DIR.items():
